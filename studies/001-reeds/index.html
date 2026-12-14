@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reeds at dusk · AI Learns to Draw</title>
+<style>
+body{background:#131e22;color:#f6e9d7;font:16px system-ui;margin:0;display:grid;place-items:center;min-height:100vh}
+main{width:min(92vw,110vh,860px);padding:20px 0}
+canvas{display:block;width:100%;height:auto}
+h1{font:normal 28px Georgia,serif;margin:0 0 16px}
+label{display:flex;align-items:center;gap:14px;margin-top:18px}
+input{flex:1;min-width:0;accent-color:#eda978}
+output{width:3ch}
+</style>
+<main><h1>Reeds at dusk</h1>
+<canvas width="1600" height="1120" aria-label="Reeds bending over still water in front of a copper sun"></canvas>
+<label>Strand density <input type="range" min="0" max="48" value="18"><output>18</output></label>
+</main>
+<script src="../../library/brushes.js"></script>
+<script>
+const c = document.querySelector('canvas').getContext('2d');
+const slider = document.querySelector('input');
+c.scale(2, 2);
+function draw() {
+  const density = Number(slider.value);
+  document.querySelector('output').value = density;
+  const { air, pen, random } = createBrushes(c, { seed: 210 });
+  const sky = c.createLinearGradient(0, 0, 0, 560);
+  ['#254052','#967777','#f0aa76','#775e62','#122936'].forEach((v,i) => sky.addColorStop(i/4,v));
+  c.fillStyle = sky;
+  c.fillRect(0,0,800,560);
+  air(537,233,254,220,'#f7955e',0.72,0,'screen');
+  c.fillStyle = '#ffedbf';
+  c.beginPath(); c.arc(537,220,63,0,Math.PI*2); c.fill();
+  c.fillStyle = '#5d5260';
+  c.fill(new Path2D('M0 251Q140 212 266 272T536 287Q691 250 800 224V316H0Z'));
+  c.fillStyle = '#34404e';
+  c.fill(new Path2D('M0 276Q200 303 355 290T560 304L800 266V318H0Z'));
+  for (let i=0;i<175;i++) {
+    const y=318+random()*242, x=537+(random()-0.5)*(y-160), w=random()*90;
+    pen([x-w,y,x,y-1,x+w/2,y+2,x+w,y],'#ffda9c',1+random()*3,0.61*(560-y)/242);
+  }
+  for (let i=0;i<6;i++) {
+    const x=524+i*22, y=100+Math.sin(i*1.5)*11-i*4;
+    pen([x-8,y-3,x-3,y-4,x-1,y-1,x,y+2],'#45393e',1.9,0.92);
+    pen([x,y+2,x+1,y-2,x+6,y-5,x+10,y-4],'#45393e',1.9,0.92);
+  }
+  function reed(x,y,dx,ink,i) {
+    // Keep the stems fixed while varying the number of strokes on each plume.
+    // Each color keeps its own sequence as the density changes.
+    const dark = createBrushes(c, { seed: 200 + i });
+    const light = createBrushes(c, { seed: 300 + i });
+    const h=575-y;
+    pen([x-30,620,x+8,540,x-45,y+70,x+dx,y],ink,5,1);
+    pen([x-18,581,x-64,524,x-94,535-h*.33,x-130,530-h*.41],ink,17,1);
+    pen([x-19,575,x+13,490,x+89,495-h*.2,x+127,509-h*.3],ink,12,1);
+    const plume=[x+dx,y,x+dx+19,y-35,x+dx+71,y-66,x+dx+110,y-75];
+    pen(plume,ink,12,1);
+    dark.tuft(plume,46,density,ink,2.8,0.95);
+    light.tuft(plume.map((v,j)=>j%2?v-6:v),24,Math.floor(density/3),'#ffc288',1.35,0.94);
+  }
+  [[60,188,9],[150,302,27],[270,185,62],[756,335,3],[113,119,71],[221,255,7],[323,357,55],[649,425,16]]
+    .forEach(([x,y,d],i)=>reed(x,y,d,i<4?'#34323b':'#10242c',i));
+}
+slider.oninput = draw;
+draw();
+</script>
+</html>
