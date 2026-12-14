@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" role="img" aria-labelledby="title description">
+  <title id="title">First light</title>
+  <desc id="description">A cream ceramic cup of coffee with a round handle on the right. Morning light falls across a terracotta table and casts a long plum shadow.</desc>
+  <style>
+    .light {fill:#fff0ce}
+    .middle {fill:#cf6746}
+    .dark {fill:#322133}
+  </style>
+  <g id="table">
+    <rect class="middle" width="960" height="960"/>
+    <path class="dark" d="M0 0H960V85L0 395Z"/>
+    <path class="middle" d="M0 90L278 0H434L0 140Z"/>
+    <path class="light" d="M0 635L960 325V612L0 922Z"/>
+  </g>
+  <g id="cast-shadow" class="dark">
+    <path d="M263 668Q301 619 494 602C622 589 772 657 960 753V960H858L301 734Q252 713 263 668Z"/>
+    <path fill-rule="evenodd" d="M573 647C686 612 808 609 900 643C987 676 1021 748 930 790L830 746L580 678Z
+      M689 652C750 632 836 645 891 675C942 703 927 733 893 740C834 707 757 676 689 652Z"/>
+  </g>
+  <g id="handle">
+    <path class="dark" fill-rule="evenodd" d="M569 365C677 284 827 301 831 419C835 533 713 621 558 607Z
+      M617 411C694 344 775 354 773 427C771 489 691 547 602 544Z"/>
+    <path class="middle" d="M580 344C676 270 812 288 819 401C824 495 710 593 568 589L579 547C668 565 783 487 782 414C780 342 696 338 612 406Z"/>
+    <path class="light" d="M591 335C692 269 807 302 818 388C789 321 704 305 618 375Z"/>
+    <path class="light" d="M638 546C723 525 779 465 781 413C797 472 721 542 638 559Z"/>
+  </g>
+  <g id="foot">
+    <path class="dark" d="M253 627L258 691C265 733 336 757 419 757S574 730 579 692L583 624Z"/>
+    <path class="middle" d="M254 643L258 687C264 720 340 752 430 744L460 694Z"/>
+    <path class="light" d="M254 650L257 683Q261 705 309 722L306 678Z"/>
+  </g>
+  <g id="bowl">
+    <path class="dark" d="M142 294C146 523 198 704 411 704C613 704 662 534 674 294Z"/>
+    <path class="middle" d="M142 294C147 523 202 693 402 693C552 693 633 522 639 302Z"/>
+    <path class="light" d="M142 294C148 503 195 672 382 688C328 629 303 494 329 345Z"/>
+    <path class="middle" d="M173 384Q181 469 207 512Q191 460 187 397Z"/>
+    <path class="light" d="M358 390C350 459 352 497 366 546Q362 468 377 394Z"/>
+    <path class="middle" d="M571 640Q639 549 655 413Q650 546 571 640Z"/>
+  </g>
+  <g id="rim">
+    <ellipse class="light" cx="408" cy="294" rx="266" ry="104"/>
+    <ellipse class="middle" cx="408" cy="292" rx="242" ry="86"/>
+    <path class="dark" d="M166 292C166 221 381 182 527 218C370 194 200 250 197 309L198 334Q166 315 166 292Z"/>
+    <path class="light" d="M492 222Q581 234 618 275Q551 236 492 222Z"/>
+  </g>
+  <g id="coffee">
+    <path class="dark" d="M179 320C228 235 582 232 637 320C572 396 244 396 179 320Z"/>
+    <path class="middle" d="M204 308C268 252 463 246 550 275C428 251 262 273 204 308Z"/>
+    <path class="light" d="M237 310Q266 288 321 280L303 293Z M322 290L337 278Q372 273 398 275Z"/>
+    <ellipse class="middle" cx="561" cy="306" rx="8" ry="3.5"/>
+    <ellipse class="middle" cx="578" cy="311" rx="4" ry="2"/>
+  </g>
+</svg>

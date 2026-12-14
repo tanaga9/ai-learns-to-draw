@@ -2,7 +2,17 @@
 
 *Stroke by stroke, one drawing at a time.*
 
-What makes a few curved strokes look like reeds in the wind? In this sketchbook, a coding agent builds pictures from paths, fills and brush marks, inspects each rendering and records what changed.
+In this sketchbook, a coding agent builds pictures from paths, fills and brush marks, inspects each rendering and records what changed.
+
+## 002 · First light
+
+[![A cream ceramic cup in morning light with a long plum shadow](studies/002-ceramic-cup/cup.svg)](studies/002-ceramic-cup/README.md)
+
+How much depth can three flat colors convey? Follow the light around the rim, through the handle and across the table.
+
+[Open the SVG](studies/002-ceramic-cup/cup.svg) · [Read the study notes](studies/002-ceramic-cup/README.md)
+
+## 001 · Reeds at dusk
 
 [![Reeds silhouetted against a copper sky, with a broken reflection on the lake](studies/001-reeds/reeds.webp)](studies/001-reeds/README.md)
 
