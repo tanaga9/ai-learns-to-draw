@@ -11,6 +11,24 @@ In [Reeds](../studies/001-reeds/README.md), a tapered stroke provides the centre
 
 **Limit.** The current [tuft brush](../library/brushes.js) perturbs coordinates along the screen axes. A rotated bundle may appear wider. Compare horizontal and vertical samples before using this for fur.
 
+## Choosing which marks to break
+
+Hide the mark at the intended viewing size. If the direction of a gaze, the lip of a cup or the silhouette of a leaf changes, keep enough of that line connected to carry the shape. Try a break on an adjacent texture stroke first. If hiding the mark only changes the surface, experiment with wider gaps.
+
+In [the bamboo comparison](../studies/003-stroke-width/README.md#b--dry-brush-on-bamboo), the outer strokes stay fixed while the interior spacing changes. The same gap may be too small to survive reduction. Check the actual preview before widening it.
+
+## Varying a repeated shape
+
+**Working hypothesis.** A shared direction and uneven groups can make a bundle look less mechanical while preserving its flow.
+
+Try this on [a reed plume](../studies/001-reeds/README.md). Keep its centre curve, wind direction, strand count and colour fixed. Save an evenly spaced version. Cluster the strands in pairs and threes, leaving wider gaps between clusters. Compare the two silhouettes at thumbnail size.
+
+- If a regular comb pattern remains, vary tip lengths within each cluster. Leave the roots in place.
+- If the flow disappears, restore the centre curve and reduce the angle variation.
+- If a bright tip pulls attention away from the subject, try the [edge comparison](edges-and-focus.md#check-the-focal-point).
+
+For procedural marks, reuse the same seed for each comparison. Change one property at a time so you can tell which edit helped.
+
 ## Faux G-Pen
 
 To vary apparent line weight in SVG, start with a thin open path and duplicate it within a group with `fill="none"`. Keep the endpoints together and spread the control points on either side of the centre line. Each stroke keeps a constant width. On a cubic curve, spread the first control points for an early swell or the second for a late one. [Study 003](../studies/003-stroke-width/strokes.svg) uses seven strokes per mark.

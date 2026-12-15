@@ -1,5 +1,7 @@
 # From observation to invention
 
+These questions can be explored in any order. Browse [Study ideas](IDEAS.md) for individual drawing experiments.
+
 | Question | Evidence or next experiment |
 | --- | --- |
 | How many strokes suggest a seed head? | [Reeds at dusk](studies/001-reeds/README.md) varies strand density while keeping the composition fixed. |

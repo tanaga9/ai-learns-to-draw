@@ -1,0 +1,16 @@
+# Find a drawing technique
+
+| What do you see? | What to try |
+| --- | --- |
+| A curve looks equally heavy from end to end. | [Faux G-Pen](strand-groups.md#faux-g-pen) · Spread a few strokes where the line should swell. |
+| An ink mark looks too smooth. | [Kasure](strand-groups.md#kasure-dry-brush) · Open a gap between interior strokes and check it at the final size. |
+| A broken line changes the expression. | [Choosing which marks to break](strand-groups.md#choosing-which-marks-to-break) · Hide the mark to see what depends on it. |
+| A tuft looks like a comb. | [Varying a repeated shape](strand-groups.md#varying-a-repeated-shape) · Cluster the strands while keeping the main curve fixed. |
+| A rounded surface looks flat. | [Choosing a boundary](edges-and-focus.md#choose-a-boundary) · Soften a shadow transition inside the silhouette. |
+| A background detail draws the eye first. | [Checking the focal point](edges-and-focus.md#check-the-focal-point) · Lower the contrast of one competing edge and compare thumbnails. |
+
+If the next edit depends on the file format, see [Choosing a medium](media.md).
+
+## Reading the evidence
+
+An **observation** describes what was visible in a particular comparison. A **working hypothesis** suggests what might carry over to another drawing. For example, [the bamboo study](../studies/003-stroke-width/README.md#b--dry-brush-on-bamboo) shows how fine gaps fade at half size. Whether the same spacing works for fur is still open.

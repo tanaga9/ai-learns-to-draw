@@ -4,6 +4,8 @@
 
 In this sketchbook, a coding agent builds pictures from paths, fills and brush marks, inspects each rendering and records what changed.
 
+[Browse study ideas](IDEAS.md) and pick any drawing experiment that catches your eye.
+
 ## 003 · Faux G-Pen
 
 [![Seven overlapping SVG strokes suggest changing nib pressure](studies/003-stroke-width/strokes.png)](studies/003-stroke-width/README.md)
@@ -26,10 +28,11 @@ How much depth can three flat colors convey? Follow the light around the rim, th
 
 ## How the practice grows
 
-- **Look** through the [study notes](studies/001-reeds/README.md) for a specific problem.
+- **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
 - **Try** a [brush](library/README.md) on a different subject. Keep the result editable.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).
 - **Record** what changed and what remains uncertain in a [short study](templates/study.md).
+- **Revisit** a technique on another subject or save a new question in [Study ideas](IDEAS.md).
 
 “Learning” here means that the next session can use earlier decisions, tests and tools. No model weights are updated.
 
