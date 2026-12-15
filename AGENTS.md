@@ -4,6 +4,8 @@ Write project material in English by default. Follow the user's language in conv
 
 ## Drawing work
 
+- For variable line weight in SVG, consider [Faux G-Pen](techniques/strand-groups.md#faux-g-pen) before converting a stroke to a filled outline.
+- Treat [kasure (dry brush)](techniques/strand-groups.md#kasure-dry-brush) as a drawing technique. Use deliberate gaps to suggest movement or texture. Preserve intentional breaks during cleanup.
 - Build the image from explicit drawing operations. A reference can inform observation. Identify any reused geometry, tracing or generated imagery in the study notes so readers can interpret the result.
 - For an original composition, design the large shapes first. For a local correction, preserve the rest of the drawing. Inspect the rendered result at the intended size and zoom in on the changed area.
 - Keep an editable source and a representative preview together. Use relative paths and keep local account details out of shared files. Preserve existing artwork and references unless the user requests their removal.

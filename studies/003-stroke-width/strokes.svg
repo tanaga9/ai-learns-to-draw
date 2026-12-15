@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="930" viewBox="0 0 1200 930">
+  <title>Faux G-Pen</title>
+  <desc>Seven paths form a single ink stroke. A hairline view reveals the paths. Three arches compare drawing methods, then three curves show different positions of maximum width.</desc>
+  <rect width="1200" height="930" fill="#fffdf8"/>
+  <g font-family="Helvetica, sans-serif" fill="#1c1b19">
+    <text x="48" y="92" font-family="Georgia, serif" font-size="76" font-style="italic" font-weight="bold">Faux G-Pen</text>
+    <text x="1152" y="54" text-anchor="end" fill="#b43e22" font-size="18" font-weight="bold" letter-spacing="3">STUDY 003</text>
+    <text x="1152" y="91" text-anchor="end" font-size="24">Seven strokes, one ink line</text>
+    <path d="M48 122H1152 M48 410H1152 M48 674H1152" stroke="#29261f" fill="none" stroke-width="1.5"/>
+    <path d="M600 155V377 M400 485V635 M800 485V635 M400 750V892 M800 750V892" fill="none" stroke="#d9cfc2"/>
+    <g fill="#b43e22" font-size="17" letter-spacing="2" font-weight="bold">
+      <text x="48" y="165">01   /   HAIRLINE VIEW</text>
+      <text x="640" y="165">02   /   FULL WIDTH</text>
+      <text x="48" y="452">03   /   THREE WAYS TO DRAW AN ARCH</text>
+      <text x="48" y="716">04   /   MOVING THE WIDEST POINT</text>
+    </g>
+    <g id="hairlines" transform="translate(60 193)" fill="none" stroke="#b43e22" stroke-width="1.1" stroke-linecap="round">
+      <path d="M0 156 C150 -76 307 234 490 0"/>
+      <path d="M0 156 C150 -73 307 248 490 0"/>
+      <path d="M0 156 C150 -70 307 262 490 0"/>
+      <path d="M0 156 C150 -67 307 276 490 0"/>
+      <path d="M0 156 C150 -64 307 290 490 0"/>
+      <path d="M0 156 C150 -61 307 304 490 0"/>
+      <path d="M0 156 C150 -58 307 318 490 0"/>
+    </g>
+    <g id="ink" transform="translate(650 193)" fill="none" stroke="#151413" stroke-width="8.5" stroke-linecap="round">
+      <path d="M0 156 C150 -76 307 234 490 0"/>
+      <path d="M0 156 C150 -73 307 248 490 0"/>
+      <path d="M0 156 C150 -70 307 262 490 0"/>
+      <path d="M0 156 C150 -67 307 276 490 0"/>
+      <path d="M0 156 C150 -64 307 290 490 0"/>
+      <path d="M0 156 C150 -61 307 304 490 0"/>
+      <path d="M0 156 C150 -58 307 318 490 0"/>
+    </g>
+    <g id="comparison" transform="translate(0 426)">
+  <g id="uniform" transform="matrix(1.8,0,0,1.8,20,0)">
+    <path d="M 10 100 Q 100 0 190 100" fill="none" stroke="black" stroke-width="5"/>
+  </g>
+  <g id="tapered" transform="matrix(1.8,0,0,1.8,420,0)">
+    <path d="M 10 100 Q 100 -10 190 100 Q 100 15 10 100 Z" fill="black"/>
+  </g>
+  <g id="layered-strokes" transform="matrix(1.8,0,0,1.8,820,0)"
+     fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round">
+    <path d="M 10 100 Q 100 0 190 100"/>
+    <path d="M 10 100 Q 100 2 190 100"/>
+    <path d="M 10 100 Q 100 4 190 100"/>
+    <path d="M 10 100 Q 100 6 190 100"/>
+    <path d="M 10 100 Q 100 8 190 100"/>
+    <path d="M 10 100 Q 100 10 190 100"/>
+    <path d="M 10 100 Q 100 12 190 100"/>
+  </g>
+    </g>
+    <g id="early" transform="translate(40 766)" fill="none" stroke="black" stroke-width="4.5" stroke-linecap="round">
+      <path d="M0 72 C106 51 214 0 320 0"/>
+      <path d="M0 72 C106 58 214 0 320 0"/>
+      <path d="M0 72 C106 65 214 0 320 0"/>
+      <path d="M0 72 C106 72 214 0 320 0"/>
+      <path d="M0 72 C106 79 214 0 320 0"/>
+      <path d="M0 72 C106 86 214 0 320 0"/>
+      <path d="M0 72 C106 93 214 0 320 0"/>
+    </g>
+    <g id="middle" transform="translate(440 766)" fill="none" stroke="black" stroke-width="4.5" stroke-linecap="round">
+      <path d="M0 72 C106 60 214 -12 320 0"/>
+      <path d="M0 72 C106 64 214 -8 320 0"/>
+      <path d="M0 72 C106 68 214 -4 320 0"/>
+      <path d="M0 72 C106 72 214 0 320 0"/>
+      <path d="M0 72 C106 76 214 4 320 0"/>
+      <path d="M0 72 C106 80 214 8 320 0"/>
+      <path d="M0 72 C106 84 214 12 320 0"/>
+    </g>
+    <g id="late" transform="translate(840 766)" fill="none" stroke="black" stroke-width="4.5" stroke-linecap="round">
+      <path d="M0 72 C106 72 214 -21 320 0"/>
+      <path d="M0 72 C106 72 214 -14 320 0"/>
+      <path d="M0 72 C106 72 214 -7 320 0"/>
+      <path d="M0 72 C106 72 214 0 320 0"/>
+      <path d="M0 72 C106 72 214 7 320 0"/>
+      <path d="M0 72 C106 72 214 14 320 0"/>
+      <path d="M0 72 C106 72 214 21 320 0"/>
+    </g>
+    <g font-size="22" text-anchor="middle">
+      <text x="200" y="646">Uniform stroke</text>
+      <text x="600" y="646">Filled outline</text>
+      <text x="1000" y="646">Faux G-Pen</text>
+      <text x="200" y="893">Early</text>
+      <text x="600" y="893">Middle</text>
+      <text x="1000" y="893">Late</text>
+    </g>
+  </g>
+</svg>

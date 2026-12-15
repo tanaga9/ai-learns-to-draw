@@ -4,6 +4,12 @@
 
 In this sketchbook, a coding agent builds pictures from paths, fills and brush marks, inspects each rendering and records what changed.
 
+## 003 · Faux G-Pen
+
+[![Seven overlapping SVG strokes suggest changing nib pressure](studies/003-stroke-width/strokes.png)](studies/003-stroke-width/README.md)
+
+Follow seven hairlines as they merge into one ink mark. [Open the SVG](studies/003-stroke-width/strokes.svg) or [see how the widest point moves](studies/003-stroke-width/README.md).
+
 ## 002 · First light
 
 [![A cream ceramic cup in morning light with a long plum shadow](studies/002-ceramic-cup/cup.svg)](studies/002-ceramic-cup/README.md)
