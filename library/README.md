@@ -1,4 +1,8 @@
-# Canvas brushes
+# Drawing tools
+
+[Python SVG examples](python-svg/README.md) · [Canvas brushes](#canvas-brushes)
+
+## Canvas brushes
 
 Load [brushes.js](brushes.js) as a classic script in a browser. See [Reeds](../studies/001-reeds/index.html) for a complete local example.
 
@@ -18,4 +22,20 @@ tuft(arc, 30, 12, '#86412d', 2, 0.7);
 
 Supply eight finite coordinates per cubic, positive widths and radii, and a non-negative spread and integer strand count. Opacity is clamped to [0, 1]. For independently adjustable groups, create a brush instance with a separate seed for each group. Recreate the instances at the start of each redraw.
 
-To defer drawing, pass `enqueue: fn => queue.push(fn)` in the options. Replay the closures in order on a cleared canvas with the same transform. Keep the source for long-term storage. Closures live only in the current page.
+To defer drawing, pass `enqueue: fn => queue.push(fn)` in the options. Replay the closures in order on a cleared canvas with the same transform. Capture a representative frame for the study. Closures live only in the current page.
+
+## Compatibility
+
+The shared library prioritizes better drawing tools and simpler code. Backward compatibility is optional. Change or remove functions, parameters, defaults and rendering algorithms whenever that improves the design. Avoid keeping obsolete APIs, duplicate versions or compatibility flags solely for old callers.
+
+Preserve finished SVGs, representative PNG or WebP frames and study notes. A production script can document a process without remaining runnable. This applies to Canvas experiments too. A seed can help isolate a variable during one experiment without promising identical results across versions.
+
+- **Current tools.** Update runnable examples, documentation and tests with the API. Check the drawing operations they demonstrate. A saved illustration may differ from current output.
+- **Published interactions.** Check affected [gallery features](../site/README.md) and adapt their live code if needed. The controls should still work even as individual marks change.
+- **Historical work.** Leave past scripts and saved drawings alone. There is no obligation to vendor dependencies, migrate old callers, regenerate studies or match earlier pixels.
+
+## Maintaining examples
+
+- Start with the smallest operation that another drawing could reuse. Extend an existing example when the controls and purpose fit. Give a new family of tools its own file and link it here.
+- Pair each helper with a runnable example, an editable preview and a note about its limits. Use fresh, public geometry. Link the relevant technique so readers can find the code from a drawing problem.
+- Run the [Python SVG checks](python-svg/README.md#checking-changes) for changes to those examples. Add a test for the behaviour a new example demonstrates.

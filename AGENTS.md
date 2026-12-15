@@ -8,7 +8,7 @@ Write project material in English by default. Follow the user's language in conv
 - Treat [kasure (dry brush)](techniques/strand-groups.md#kasure-dry-brush) as a drawing technique. Use deliberate gaps to suggest movement or texture. Preserve intentional breaks during cleanup.
 - Build the image from explicit drawing operations. A reference can inform observation. Identify any reused geometry, tracing or generated imagery in the study notes so readers can interpret the result.
 - For an original composition, design the large shapes first. For a local correction, preserve the rest of the drawing. Inspect the rendered result at the intended size and zoom in on the changed area.
-- Keep an editable source and a representative preview together. Use relative paths and keep local account details out of shared files. Preserve existing artwork and references unless the user requests their removal.
+- Preserve the finished artwork, a representative PNG or WebP preview and the study notes. For SVG work the saved SVG is the editable artwork. For Canvas experiments save a representative frame. Keep useful production scripts as optional records. Use relative paths and keep local account details out of shared files. Preserve existing artwork and references unless the user requests their removal.
 - For a new experiment, start with [the study template](templates/study.md). Record observations separately from hypotheses. Link a technique note when the result might transfer to other work.
 - Use the [drawing skill](.agents/skills/ai-drawing/SKILL.md) for the drawing workflow. Documentation-only tasks need no rendering unless they affect the displayed work.
 
@@ -22,4 +22,4 @@ Keep private studies in `private/`. When preparing public files, inspect the sta
 
 Use studies/ for experiments, artworks/ for finished independent pieces, techniques/ for transferable notes and library/ for reusable tools. Create folders when they have content. Keep temporary renders in scratch/ and extra exports in exports/. These last two locations are ignored by Git.
 
-For shared brush changes, render the studies that import the brush and compare them with their saved previews. Preserve intentional differences between historical studies and current tools.
+Prioritize the [evolution of shared drawing tools](library/README.md#compatibility). Break compatibility whenever it improves the library. Historical scripts and Canvas experiments have no replay or regeneration guarantee. Do not require old APIs, bundled libraries, migrations or matching renders. Keep current examples usable and check affected live gallery features, including interactive controls.

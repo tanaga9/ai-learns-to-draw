@@ -6,7 +6,7 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools.
 
-**View** — Link the editable source and preview. Mention dependencies or controls.
+**View** — Link the finished artwork and a PNG or WebP preview. For Canvas, link a representative frame and any live controls. Include a production script if useful.
 
 **Observation** — What changed visibly? At which scale? For fine edges, note how the preview was rendered or resized.
 

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220">
+  <title>One curve drawn with a uniform stroke, Faux G-Pen and dry brush</title>
+  <path d="M0 0H900V220H0Z" stroke="none" fill="#fffaf0" stroke-width="1" stroke-linecap="round" />
+  <path d="M300 24V196 M600 24V196" stroke="#dfd7c8" fill="none" stroke-width="1" stroke-linecap="round" />
+  <g id="uniform" transform="translate(0 0)">
+    <path d="M34.000 125.000 C102.000 -52.000 177.000 206.000 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <text x="150" y="186" fill="#93442a" font-family="Georgia, serif" font-size="22" text-anchor="middle">Uniform</text>
+  </g>
+  <g id="pen" transform="translate(300 0)">
+    <path d="M34.000 125.000 C98.255 -62.343 169.510 185.314 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C99.503 -58.895 172.007 192.209 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C100.752 -55.448 174.503 199.105 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C102.000 -52.000 177.000 206.000 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C103.248 -48.552 179.497 212.895 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C104.497 -45.105 181.993 219.791 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C105.745 -41.657 184.490 226.686 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <text x="150" y="186" fill="#93442a" font-family="Georgia, serif" font-size="22" text-anchor="middle">Faux G-Pen</text>
+  </g>
+  <g id="dry" transform="translate(600 0)">
+    <path d="M34.000 125.000 C98.255 -62.343 169.510 185.314 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C98.630 -61.309 170.259 187.383 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C99.379 -59.240 171.757 191.520 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C102.000 -52.000 177.000 206.000 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C102.624 -50.276 178.248 209.448 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C102.999 -49.242 178.997 211.516 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 125.000 C105.745 -41.657 184.490 226.686 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <text x="150" y="186" fill="#93442a" font-family="Georgia, serif" font-size="22" text-anchor="middle">Kasure</text>
+  </g>
+</svg>

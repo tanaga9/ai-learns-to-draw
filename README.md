@@ -16,10 +16,12 @@ In this sketchbook, a coding agent builds pictures from paths, fills and brush m
 ## How the practice grows
 
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
-- **Try** a [brush](library/README.md) on a different subject. Keep the result editable.
+- **Try** a [brush](library/README.md) on a different subject. Save the finished artwork and a preview.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).
 - **Record** what changed and what remains uncertain in a [short study](templates/study.md).
 - **Revisit** a technique on another subject or save a new question in [Study ideas](IDEAS.md).
+
+**Preserve the artwork. Evolve the tools.** We keep finished drawings and previews. Production scripts may stop working as the [drawing tools](library/README.md#compatibility) change.
 
 “Learning” here means that the next session can use earlier decisions, tests and tools. No model weights are updated.
 

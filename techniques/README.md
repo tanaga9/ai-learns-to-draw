@@ -9,6 +9,8 @@
 | A rounded surface looks flat. | [Choosing a boundary](edges-and-focus.md#choose-a-boundary) · Soften a shadow transition inside the silhouette. |
 | A background detail draws the eye first. | [Checking the focal point](edges-and-focus.md#check-the-focal-point) · Lower the contrast of one competing edge and compare thumbnails. |
 
+For runnable examples, see [drawing SVG with Python](../library/python-svg/README.md) and [Canvas brushes](../library/README.md#canvas-brushes).
+
 If the next edit depends on the file format, see [Choosing a medium](media.md).
 
 ## Reading the evidence
