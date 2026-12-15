@@ -14,6 +14,8 @@ Write project material in English by default. Follow the user's language in conv
 
 ## Publication boundaries
 
+Keep three hand-picked studies in the project README. When adding a public study, update the [gallery catalogue](site/build.py) and check the [Pages preview](site/README.md). Change the README selection only when curating the picks.
+
 Keep private studies in `private/`. When preparing public files, inspect the staged paths, text, links and previews for references to private work. Keep identifying details, derived previews and local paths out of public materials unless the user explicitly clears them for publication. Git ignore rules alone cannot prevent a disclosure in another file.
 
 ## Organization
