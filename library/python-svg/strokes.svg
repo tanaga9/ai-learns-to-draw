@@ -4,27 +4,33 @@
   <path d="M0 0H900V220H0Z" stroke="none" fill="#fffaf0" stroke-width="1" stroke-linecap="round" />
   <path d="M300 24V196 M600 24V196" stroke="#dfd7c8" fill="none" stroke-width="1" stroke-linecap="round" />
   <g id="uniform" transform="translate(0 0)">
-    <path d="M34.000 125.000 C102.000 -52.000 177.000 206.000 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.000 27.000 190.000 43.000 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
     <text x="150" y="186" fill="#93442a" font-family="Georgia, serif" font-size="22" text-anchor="middle">Uniform</text>
   </g>
   <g id="pen" transform="translate(300 0)">
-    <path d="M34.000 125.000 C98.255 -62.343 169.510 185.314 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C99.503 -58.895 172.007 192.209 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C100.752 -55.448 174.503 199.105 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C102.000 -52.000 177.000 206.000 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C103.248 -48.552 179.497 212.895 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C104.497 -45.105 181.993 219.791 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C105.745 -41.657 184.490 226.686 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.413 19.011 190.826 27.021 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.344 20.342 190.689 29.684 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.275 21.674 190.551 32.348 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.207 23.005 190.413 35.011 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.138 24.337 190.275 37.674 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.069 25.668 190.138 40.337 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.000 27.000 190.000 43.000 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.931 28.332 189.862 45.663 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.862 29.663 189.725 48.326 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.793 30.995 189.587 50.989 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.725 32.326 189.449 53.652 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.656 33.658 189.311 56.316 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.587 34.989 189.174 58.979 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
     <text x="150" y="186" fill="#93442a" font-family="Georgia, serif" font-size="22" text-anchor="middle">Faux G-Pen</text>
   </g>
   <g id="dry" transform="translate(600 0)">
-    <path d="M34.000 125.000 C98.255 -62.343 169.510 185.314 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C98.630 -61.309 170.259 187.383 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C99.379 -59.240 171.757 191.520 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C102.000 -52.000 177.000 206.000 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C102.624 -50.276 178.248 209.448 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C102.999 -49.242 178.997 211.516 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
-    <path d="M34.000 125.000 C105.745 -41.657 184.490 226.686 266.000 41.000" stroke="#203c41" fill="none" stroke-width="5" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.413 19.011 190.826 27.021 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.372 19.810 190.744 28.619 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.289 21.407 190.579 31.815 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C94.000 27.000 190.000 43.000 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.931 28.332 189.862 45.663 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.890 29.130 189.780 47.261 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
+    <path d="M34.000 114.000 C93.587 34.989 189.174 58.979 266.000 126.000" stroke="#203c41" fill="none" stroke-width="2.75" stroke-linecap="round" />
     <text x="150" y="186" fill="#93442a" font-family="Georgia, serif" font-size="22" text-anchor="middle">Kasure</text>
   </g>
 </svg>

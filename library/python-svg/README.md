@@ -18,9 +18,9 @@ path(page, "M0 0H300V440H0Z", fill="#fffaf0")
 wave = ((34, 92), (104, -20), (178, 143), (266, 25))
 ink = "#203c41"
 cubic(group(page, "guide"), wave, ink, 2)
-faux_g_pen(group(page, "early", y=105), wave, ink, width=5, spread=(24, 4))
-faux_g_pen(group(page, "late", y=210), wave, ink, width=5, spread=(4, 24))
-faux_g_pen(group(page, "broken", y=315), wave, ink, width=5, spread=(4, 24), dry=True)
+faux_g_pen(group(page, "early", y=105), wave, ink, width=1.25, spread=(24, 4))
+faux_g_pen(group(page, "late", y=210), wave, ink, width=1.25, spread=(4, 24))
+faux_g_pen(group(page, "broken", y=315), wave, ink, width=1.25, spread=(4, 24), dry=True)
 save(page, "wave.svg")
 ```
 
@@ -32,14 +32,27 @@ save(page, "wave.svg")
 | `group(parent, name, x=0, y=0)` | Creates an editable group and translates it. Give each group a unique name. |
 | `path(parent, d, ...)` | Takes SVG path data and optional `stroke`, `width` and `fill`. Set a stroke or fill to make it visible. |
 | `cubic(parent, points, color, width)` | Draws one open cubic with round caps. |
-| `faux_g_pen(..., width=5)` | Sets the width of **each** of seven strokes. All seven meet at both tips. |
+| `faux_g_pen(..., width=1.25)` | Sets each strand's width, which also sets the weight at the shared tips. The solid brush adds strands as needed to keep adjacent paths overlapping. |
 | `spread=(11, 22)` | Moves each outer control point up to 11 or 22 units from its original position. Increase the first value for an earlier swell, the second for a later one. |
-| `dry=True` | Redistributes the four inner strokes around the centre line. Gaps depend on width, spread and display size. |
+| `dry=True` | Uses seven strands and clusters four of them to leave gaps. The outer strands and the centre line follow the same paths as in the solid stroke. Gaps depend on width, spread and display size. |
 | `save(page, filename)` | Writes the SVG as UTF-8 XML. |
 
-The preview uses a new cubic and the same width for all three marks. Compare the middle and right groups. Their outer paths match, so the paper shows through without widening the silhouette.
+Each solid mark can contain up to 1,025 strands (512 pairs and a centre line). If the mark would exceed that limit, the function raises `ValueError` before drawing. Increase `width` or reduce `spread`. Dry marks always use seven strands. Coordinates retain Python's floating-point precision to keep fine strands distinct at small scales.
+
+The three swatches use the same curve and hairline width. Compare the middle and right swatches. Their outer paths match, so the paper shows through without widening the silhouette.
 
 **Limit.** The function offsets both controls perpendicular to the straight line joining the endpoints. On a tight turn the apparent width can shrink. For a loop, split the curve into open segments with distinct endpoints. Check the joins, since the strands converge there.
+
+## Export a PNG
+
+With librsvg's `rsvg-convert` installed, render the demo at twice its SVG dimensions from the repository root.
+
+```sh
+python3 library/python-svg/svg_pen.py
+rsvg-convert -z 2 -o scratch/python-svg/strokes.png scratch/python-svg/strokes.svg
+```
+
+Open the PNG at the intended display size and zoom in on a thin, unfilled stroke. Its tapered tips and any intentional gaps should read as they do in the SVG. If paint fills survive but the strokes disappear, compare the same SVG using librsvg before changing the drawing.
 
 ## Checking changes
 

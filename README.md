@@ -13,6 +13,16 @@ In this sketchbook, a coding agent builds pictures from paths, fills and brush m
 | [![Sunset over a lake](studies/001-reeds/reeds.webp)](https://tanaga9.github.io/ai-learns-to-draw/001.html) | [![A cup in three colours](studies/002-ceramic-cup/cup.svg)](https://tanaga9.github.io/ai-learns-to-draw/002.html) | [![Bamboo drawn with dry strokes](studies/003-stroke-width/dry-brush.png)](https://tanaga9.github.io/ai-learns-to-draw/003.html) |
 | Try the strand density slider. | Trace the light through the handle. | See how seven lines become one. |
 
+## Apps and libraries
+
+| Task | Requirements |
+| --- | --- |
+| Browse the gallery or try a Canvas study | A modern web browser with JavaScript enabled for interactive studies. The [Canvas brush library](library/README.md#canvas-brushes) ships with the project and runs directly in the browser. |
+| Build the gallery locally, generate the SVG examples or run their tests | Python 3.9 or later. These commands use the Python standard library. See the [gallery preview instructions](site/README.md) and the [Python SVG examples](library/python-svg/README.md). |
+| Export an SVG to PNG from the command line | [librsvg](https://formulae.brew.sh/formula/librsvg) provides `rsvg-convert`, the renderer used in the [PNG export instructions](library/python-svg/README.md#export-a-png). On macOS with Homebrew, install it with `brew install librsvg`. |
+
+Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVGs and exporting PNGs, [ImageMagick](https://imagemagick.org/) for cropping or resizing rendered previews, and [tldraw](https://www.tldraw.com/) for working out compositions on a board. See [Choosing a medium](techniques/media.md) for when to use each drawing format.
+
 ## How the practice grows
 
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).

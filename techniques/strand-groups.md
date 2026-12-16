@@ -33,6 +33,8 @@ For procedural marks, reuse the same seed for each comparison. Change one proper
 
 To vary apparent line weight in SVG, start with a thin open path and duplicate it within a group with `fill="none"`. Keep the endpoints together and spread the control points on either side of the centre line. Each stroke keeps a constant width. On a cubic curve, spread the first control points for an early swell or the second for a late one. [Study 003](../studies/003-stroke-width/strokes.svg) uses seven strokes per mark.
 
+When a short solid stroke looks striped up close, keep its tips and outer strands in place and add strands between them until the ink joins. The [Python SVG example](../library/python-svg/README.md#adjust-the-mark) calculates this spacing from strand width and spread. Compare the solid and dry marks at the same scale before choosing where to leave gaps.
+
 ## Kasure (dry brush)
 
 Let the paper show through a mark in streaks that follow the movement of the brush. Control where the streaks begin, how wide they open and where they close. A short break can catch the eye at a bend. Longer gaps can suggest bristles pulling apart.

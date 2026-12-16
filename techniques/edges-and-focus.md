@@ -19,6 +19,8 @@ If a bright mark still draws the eye after softening, try reducing its area or b
 | Lost | Bring neighbouring values together along part of a contour and omit the outline there. | Can you infer the missing stretch from the visible ends? |
 | Broken | Leave short gaps along the direction of the mark using [kasure](strand-groups.md#kasure-dry-brush). | Do the gaps suggest texture or split the shape into separate pieces? |
 
+When foreground shapes cover the point where an accessory attaches, check the accessory at thumbnail size. If it reads as floating, reveal just enough of the supporting shape to show the contact, such as a sliver of ear at an earring hook. Check the overlap at full size before refining its contour.
+
 ## Try it on the cup
 
 Work on a copy of [First light](../studies/002-ceramic-cup/cup.svg). Keep the rim, handle opening, foot and cast shadow fixed. Change only the light-to-shadow boundary on the bowl. Compare a sharp division with a narrow gradient. Which makes the bowl feel rounder? Which preserves the graphic rhythm of the table stripes?
