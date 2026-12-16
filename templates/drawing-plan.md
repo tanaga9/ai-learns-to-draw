@@ -4,6 +4,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
 
+**Deliberate departures** — Before drawing an exaggeration, what effect do you want? What visible outcome would count as a failure even if the exaggeration is intentional?
+
 **Starting point** — Which [capability](../CAPABILITIES.md) or accepted drawing applies? What changes this time?
 
 **Main uncertainty** — Which part could undermine the picture? For a study, what will change and what stays fixed?
@@ -14,4 +16,4 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Fallback** — If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
 
-**Final check** — What will you compare at delivery size and in detail? Which judgments need human feedback?
+**Final check** — What visible evidence will you use to [judge the result](../techniques/production-planning.md#review-the-result) at delivery size and in detail? Which judgments need human feedback?

@@ -12,12 +12,12 @@
 
 **Observation** — What changed visibly? At which scale? For fine edges, note how the preview was rendered or resized.
 
-**What didn't work (optional)** — Which change made the drawing harder to read? What did you keep, undo or try instead?
+**Failures and uncertainties** — Where did the result fall short of the brief? What remains unchecked? Keep planned departures separate from explanations proposed after viewing the result.
 
 **Focus check (optional)** — What caught your eye first at thumbnail size? Did changing one edge shift your attention?
 
-**Interpretation** — What else could explain it?
+**Interpretation** — What might explain the observation? What evidence would challenge that explanation?
 
 **Review (when available)** — Separate AI judgments from human feedback. Which feature was accepted or rejected, under what conditions? Record unresolved issues and any change to the plan. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) when the evidence changes what to rely on.
 
-**Next test** — Change one variable and name what should stay fixed.
+**Next test** — Change one variable and name what should stay fixed. For a correction, specify how you will tell whether it worked at the same viewing size.

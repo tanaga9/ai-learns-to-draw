@@ -25,7 +25,21 @@ Draw the silhouettes and the hardest connection early. For a figure, sketch thro
 
 Inspect the rough at the intended size. Separate what is visible from an explanation such as tilt, style or occlusion. Check whether that explanation fits adjacent landmarks. If the structure is unclear, revise the rough, add permitted support or use the fallback. Keep an explicit requirement intact even when it needs a separate preliminary study.
 
-At handoff, record what changed, any unresolved risk and the scope of human feedback. Report unchecked anatomy as uncertain. Save new evidence in the [study record](../templates/study.md) and update the register when a future decision would change.
+## Review the result
+
+Judge the delivered image against the brief at its intended size. Give no bonus for effort, difficulty or ingenuity. AI involvement and the limits of SVG may explain a production decision, but they do not lower the visual standard. If a required action is unreadable, say so even when the lighting and linework succeed.
+
+**Avoid post-hoc rationalization.** Before drawing a deliberate distortion, state its purpose and what must remain clear. A decision made during revision applies to the next version. Never backdate it to excuse the previous one. When reviewing an existing work with unknown intent, describe the visible effect and leave intent unknown. Even a planned exaggeration can fail.
+
+| Finding | What to report |
+| --- | --- |
+| Meets the requirement | Name the visible evidence and limit the claim to the feature checked. |
+| Fails the requirement | Identify the location and consequence. Separate the suspected cause from what is visible. Propose a specific change and compare the result at the same size. |
+| Uncertain | State what could not be established and what view, reference or feedback would resolve it. Keep the question open. |
+
+For example, an oversized glove should still show a firm grip if the brief calls for one. If the thumb merges with the handle at delivery size, record that the contact is unclear. Try separating their silhouettes and check the grip again. Calling the glove cartoonish does nothing to establish that the grip reads.
+
+At handoff, preserve human objections alongside the AI assessment. A plausible explanation or a majority of AI votes cannot settle a disagreement. Save new evidence in the [study record](../templates/study.md) and update the register when a future decision would change.
 
 ## Same subject, different plans
 

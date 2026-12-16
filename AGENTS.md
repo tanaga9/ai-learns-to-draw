@@ -14,6 +14,12 @@ Write project material in English by default. Follow the user's language in conv
 - For a new experiment, start with [the study template](templates/study.md). Record observations separately from hypotheses. Link a technique note when the result might transfer to other work.
 - Use the [drawing skill](.agents/skills/ai-drawing/SKILL.md) for the drawing workflow. Documentation-only tasks need no rendering unless they affect the displayed work.
 
+## Artwork review
+
+- [Judge the visible result](techniques/production-planning.md#review-the-result) against the brief at delivery size. Give no extra credit for effort or difficulty. Apply the same quality standard regardless of AI involvement or medium, including SVG.
+- Never excuse a defect as style or invent intent after seeing the result. State deliberate departures before drawing them and check whether they actually work.
+- Report visible failures directly. Mark unresolved or unchecked features as uncertain. Record the evidence, a possible cause and a concrete correction to test. Preserve human criticism even when AI reviewers agree with each other.
+
 ## Publication boundaries
 
 Keep three hand-picked studies in the project README. When adding a public study, update the [gallery catalogue](site/build.py) and check the [Pages preview](site/README.md). Change the README selection only when curating the picks.

@@ -24,6 +24,8 @@ Use this register to choose a starting point for a [drawing plan](templates/draw
 
 When evidence changes a planning decision, update the narrowest relevant row. Link a saved study or review, name the conditions and describe what failed or remains unknown. Record the scope of human feedback in the source note. A preference for the palette says nothing about the pose. Repeated AI approval cannot confer Confirmed status.
 
+Apply the [artwork review criteria](techniques/production-planning.md#review-the-result) to the specific claim. A useful experiment can document a failed result. Never count a failure or an uncertain judgment as evidence of success by relabelling it as a stylistic choice.
+
 If a later review contradicts a claim, narrow its scope or lower the status and keep the counterexample with the evidence. Keep private evidence and assessments in private notes. Publish only independently supported public claims here.
 
 For a new commission or experiment, see [Planning a drawing](techniques/production-planning.md).

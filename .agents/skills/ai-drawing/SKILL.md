@@ -13,7 +13,7 @@ For uncertain poses, reference choices or interacting risks, use [Planning a dra
 
 Check the [technique index](../../../techniques/README.md) for a relevant comparison. For figures, check head landmarks, joint connections and object contact before detailing. Test explanations such as tilt or occlusion against visible landmarks. Flag unresolved concerns even when AI reviews agree.
 
-For an original drawing, translate the brief into a focal point, value groups and a silhouette. Sketch a small composition before committing to texture. For a reference study, identify which landmarks should stay fixed and record any inherited coordinates. For a correction, isolate the affected marks.
+For an original drawing, translate the brief into a focal point, value groups and a silhouette. Sketch a small composition before committing to texture. Before exaggerating a feature, name the effect and what must remain readable. For a reference study, identify which landmarks should stay fixed and record any inherited coordinates. For a correction, isolate the affected marks.
 
 Check the [drawing tools](../../../library/README.md) for reusable brushes. For Python-generated SVG, see the [runnable examples](../../../library/python-svg/README.md). For SVG edits, keep meaningful group IDs and check clip references after moving paths. If repeated strokes compete with the subject, try the [strand test](../../../techniques/strand-groups.md).
 
@@ -25,7 +25,9 @@ Before breaking a line, [check what disappears when you hide it](../../../techni
 
 Inspect the current artwork at thumbnail and detail scale. At thumbnail size, compare the intended focal point with what catches your eye first. If they differ, [adjust one competing edge](../../../techniques/edges-and-focus.md#check-the-focal-point) and compare at the same size. Zoom in to inspect the edit. For affected interactive gallery pieces, check that the drawing loads and controls visibly respond. If rendering is unavailable, say exactly what remains unchecked.
 
-For a new study, save the finished work, a PNG or WebP preview and a [study note](../../../templates/study.md) together. Keep the final SVG including manual edits. For Canvas, capture a representative frame. Retain useful scripts as optional records. Capture the most useful visible change and one unresolved question. If an attempt failed in an instructive way, record what went wrong and which edit helped.
+When [reviewing the result](../../../techniques/production-planning.md#review-the-result), lead with any visible failure and its effect on the brief. Never invent intent or use style to dismiss a flaw. Give no allowance for difficulty, effort, AI involvement or SVG constraints. Keep uncertain findings open. Separate possible causes from observations, propose a specific correction and recheck the affected feature after any edit.
+
+For a new study, save the finished work, a PNG or WebP preview and a [study note](../../../templates/study.md) together. Keep the final SVG including manual edits. For Canvas, capture a representative frame. Retain useful scripts as optional records. Capture the most useful visible change and one unresolved question. Record failures even when the cause or remedy is unknown.
 
 Keep case-specific findings in the study. When a result recurs on another subject, update the relevant technique note with the comparisons and any limits. Label untested explanations as working hypotheses. Link new techniques from the index. When evidence changes future plans, [update the register](../../../CAPABILITIES.md#maintaining-the-register). Only explicit human acceptance supports Confirmed status. Keep private assessments out of public entries.
 
