@@ -1,5 +1,7 @@
 # Find a drawing technique
 
+Before choosing a technique, [plan the composition and references](production-planning.md) around the brief and [available evidence](../CAPABILITIES.md).
+
 | What do you see? | What to try |
 | --- | --- |
 | A curve looks equally heavy from end to end. | [Faux G-Pen](strand-groups.md#faux-g-pen) · Spread a few strokes where the line should swell. |

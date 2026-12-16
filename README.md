@@ -25,6 +25,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 
 ## How the practice grows
 
+- **Plan** around [documented capabilities](CAPABILITIES.md). Choose what to test early with a [drawing plan](templates/drawing-plan.md).
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
 - **Try** a [brush](library/README.md) on a different subject. Save the finished artwork and a preview.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).

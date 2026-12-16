@@ -1,0 +1,17 @@
+# Drawing plan · Title
+
+Use only the prompts that affect the work. A short plan can live in the [study notes](study.md) or the working conversation. See [planning examples](../techniques/production-planning.md#same-subject-different-plans).
+
+**Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
+
+**Starting point** — Which [capability](../CAPABILITIES.md) or accepted drawing applies? What changes this time?
+
+**Main uncertainty** — Which part could undermine the picture? For a study, what will change and what stays fixed?
+
+**References and reuse** — Which permitted photo, model, drawing or existing paths will inform which decision? What will be invented? Note any restrictions on viewing or sharing.
+
+**Early check** — What will you draw first? What visible result would make you revise it before adding detail?
+
+**Fallback** — If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
+
+**Final check** — What will you compare at delivery size and in detail? Which judgments need human feedback?

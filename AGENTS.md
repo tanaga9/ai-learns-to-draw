@@ -4,6 +4,8 @@ Write project material in English by default. Follow the user's language in conv
 
 ## Drawing work
 
+- For a new drawing, check [capabilities](CAPABILITIES.md) and [plan the approach](techniques/production-planning.md). Preserve the challenge in a study. For finished artwork, prefer supported choices and test uncertain parts early. Keep the brief and reference restrictions intact. Use the [plan template](templates/drawing-plan.md) when helpful.
+- Distinguish observations, AI judgments and human feedback. Record what a person actually accepted before marking a capability Confirmed. Keep private evidence in private notes.
 - For variable line weight in SVG, consider [Faux G-Pen](techniques/strand-groups.md#faux-g-pen) before converting a stroke to a filled outline.
 - Treat [kasure (dry brush)](techniques/strand-groups.md#kasure-dry-brush) as a drawing technique. Use deliberate gaps to suggest movement or texture. Preserve intentional breaks during cleanup.
 - Build the image from explicit drawing operations. A reference can inform observation. Identify any reused geometry, tracing or generated imagery in the study notes so readers can interpret the result.

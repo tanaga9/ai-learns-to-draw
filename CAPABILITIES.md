@@ -1,0 +1,29 @@
+# Drawing capabilities
+
+Use this register to choose a starting point for a [drawing plan](templates/drawing-plan.md). Match the subject, viewpoint, technique and viewing size to the evidence. A working brush can still produce an unconvincing drawing.
+
+## How much can a plan rely on?
+
+- **Confirmed** — A person explicitly accepted the named result under the stated conditions. Reuse within those limits. A new pose or scale may need another check.
+- **Observed** — A saved comparison shows a specific effect. Try it in the rough and check the result at delivery size.
+- **Unverified** — Evidence is missing, conflicting or outside the task's conditions. Find support, test the difficult part early or choose a simpler approach that preserves the brief. Treat unlisted capabilities this way too.
+
+## Public evidence
+
+| Task | Status | Evidence and limits | Check on the next drawing |
+| --- | --- | --- | --- |
+| Vary Canvas strand density | Observed | [Reeds](studies/001-reeds/README.md) changed plume density with the framing fixed. The recorded comparison used one browser. | Check whether the silhouette still reads against the new background. |
+| Separate a handle opening from a highlight | Observed | In [First light](studies/002-ceramic-cup/README.md), removing a narrow band preserved the strip above the handle at 600 px. | Hide outlines and inspect the opening at delivery size. |
+| Place a swell along an SVG stroke | Observed | [Faux G-Pen](studies/003-stroke-width/README.md) showed three swell positions at 420 px on open curves. | Test a representative bend before inking the full contour. |
+| Preserve dry-brush gaps | Observed | [Bamboo](studies/003-stroke-width/README.md#b--dry-brush-on-bamboo) retained broad channels at 600 px while some fine gaps faded. | Compare the export with the full-size mark. |
+| Construct a face at a new angle | Unverified | No public comparison establishes an accepted range of turns or tilts. | Check the eyes, lower face and skull against a matching view before shading. |
+| Connect a posed arm to a gripping hand | Unverified | A visible outline alone provides little evidence about hidden joints. | Trace the shoulder-to-wrist path and check digit contact against a pose reference. |
+| Detect structural errors by AI review | Unverified | Consistent verdicts alone cannot establish accuracy. | Compare with independent human judgments on the same features. Record disagreements. |
+
+## Maintaining the register
+
+When evidence changes a planning decision, update the narrowest relevant row. Link a saved study or review, name the conditions and describe what failed or remains unknown. Record the scope of human feedback in the source note. A preference for the palette says nothing about the pose. Repeated AI approval cannot confer Confirmed status.
+
+If a later review contradicts a claim, narrow its scope or lower the status and keep the counterexample with the evidence. Keep private evidence and assessments in private notes. Publish only independently supported public claims here.
+
+For a new commission or experiment, see [Planning a drawing](techniques/production-planning.md).

@@ -1,13 +1,17 @@
 ---
 name: ai-drawing
-description: Draw or revise editable illustrations with explicit strokes, fills and layers in AI Learns to Draw. Use for original compositions, reference studies, Canvas brush experiments and SVG drawing critiques. Skip unrelated UI coding and text-to-image prompt work.
+description: Plan, draw or revise editable illustrations with explicit strokes, fills and layers in AI Learns to Draw. Use for composition and reference planning, original artwork, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
 ---
 
 # AI drawing practice
 
 Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](../../../techniques/media.md) if the handoff is undecided.
 
-Before drawing, check the [technique index](../../../techniques/README.md) for a relevant comparison. If the subject is open, pick any [study idea](../../../IDEAS.md) that fits the brief. Stars are recommendations and the order is flexible.
+For a new drawing, identify the brief's fixed requirements and check [capabilities](../../../CAPABILITIES.md) for comparable evidence. In a study, isolate the skill being tested and keep it visible. For artwork, choose a supported composition and a fallback that preserves the requested action. If the subject is open, pick any [study idea](../../../IDEAS.md) that fits the brief. Stars are recommendations and the order is flexible.
+
+For uncertain poses, reference choices or interacting risks, use [Planning a drawing](../../../techniques/production-planning.md). Decide which permitted sources or geometry to use, what to test in the rough and when to change course. A brief working plan is enough. Use the [template](../../../templates/drawing-plan.md) for a longer handoff.
+
+Check the [technique index](../../../techniques/README.md) for a relevant comparison. For figures, check head landmarks, joint connections and object contact before detailing. Test explanations such as tilt or occlusion against visible landmarks. Flag unresolved concerns even when AI reviews agree.
 
 For an original drawing, translate the brief into a focal point, value groups and a silhouette. Sketch a small composition before committing to texture. For a reference study, identify which landmarks should stay fixed and record any inherited coordinates. For a correction, isolate the affected marks.
 
@@ -23,7 +27,7 @@ Inspect the current artwork at thumbnail and detail scale. At thumbnail size, co
 
 For a new study, save the finished work, a PNG or WebP preview and a [study note](../../../templates/study.md) together. Keep the final SVG including manual edits. For Canvas, capture a representative frame. Retain useful scripts as optional records. Capture the most useful visible change and one unresolved question. If an attempt failed in an instructive way, record what went wrong and which edit helped.
 
-Keep case-specific findings in the study. When a result recurs on another subject, update the relevant technique note with the comparisons and any limits. Label untested explanations as working hypotheses. Link new techniques from the index.
+Keep case-specific findings in the study. When a result recurs on another subject, update the relevant technique note with the comparisons and any limits. Label untested explanations as working hypotheses. Link new techniques from the index. When evidence changes future plans, [update the register](../../../CAPABILITIES.md#maintaining-the-register). Only explicit human acceptance supports Confirmed status. Keep private assessments out of public entries.
 
 If a follow-up question is worth revisiting, add it to [Study ideas](../../../IDEAS.md) or extend an existing entry. Keep private examples, links and identifying details out of shared notes.
 

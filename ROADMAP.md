@@ -2,11 +2,14 @@
 
 These questions can be explored in any order. Browse [Study ideas](IDEAS.md) for individual drawing experiments.
 
+Use the [capability register](CAPABILITIES.md) to choose a question. When making finished artwork, [plan around the evidence](techniques/production-planning.md) and decide which parts need a preliminary study.
+
 | Question | Evidence or next experiment |
 | --- | --- |
 | How many strokes suggest a seed head? | [Reeds at dusk](studies/001-reeds/README.md) varies strand density while keeping the composition fixed. |
 | Can we control depth without adding detail? | Draw one ceramic cup under a side light in three values. Move the light and redraw only the shadow shapes. |
 | Can we change a pose without copying coordinates? | Sketch a head from a written description at two angles. Mark the centre line and eye axis before placing features. Compare the far eye and jaw at thumbnail size. |
+| Does a pose reference help? | Keep the view and character fixed. Save the unaided rough before consulting a posed model. Ask a viewer to compare the two silhouettes without labels and mark any unclear connections. |
 | Can we sustain an original scene? | Combine a figure, a light source and a setting. Compare two thumbnail compositions before detailing either. |
 
 ## A repeatable exercise

@@ -1,0 +1,34 @@
+# Planning a drawing
+
+Start with what the viewer needs to understand. Separate fixed requirements from choices such as camera height, crop or background detail. For a small edit, keep the existing composition and check the affected marks. Use the [plan template](../templates/drawing-plan.md) when several decisions depend on one another.
+
+## Choose the challenge
+
+**Study.** Keep the skill under test visible. Hold surrounding features steady so a failure teaches something. If the question is whether a grip reads, hiding the hand invalidates the test.
+
+**Artwork.** Build around [documented strengths](../CAPABILITIES.md). Spend the most effort on what carries the picture. If the brief leaves the pose open, choose a familiar view and put the novelty in costume, lighting or expression. Test interacting risks separately before combining them.
+
+## Choose support for each uncertain part
+
+| Decision | Useful support | Check before proceeding |
+| --- | --- | --- |
+| Preserve identity at a familiar angle | Reuse an approved construction or editable paths when allowed. | Compare landmarks before adding hair and accessories. |
+| Change viewpoint | Pose a mannequin or 3D head and match camera height, turn and tilt. | Check the projected centre line, near and far eye openings, jaw and neck. A different camera can change all four. |
+| Show contact or weight | Use a permitted photo or pose a model with a similar prop. | Follow the arm through the wrist. Mark which fingers pass in front of the object and where the others disappear. |
+| Keep the story clear with less complexity | Try a different crop, silhouette, prop placement or natural overlap. | Reject a workaround that removes a requested action or obscures the point of the study. |
+
+Respect reference restrictions. In a text-only exercise, stay within the allowed text and construct a fresh rough. If geometry reuse or tracing is allowed, record exactly what carried over and where it came from. Keep private inputs and derived material within the publication boundary.
+
+## Decide at the rough stage
+
+Draw the silhouettes and the hardest connection early. For a figure, sketch through clothing and foreground objects to locate both shoulders, elbows and wrists. Place the eyes and chin on the same head construction. Compare against a similar view when available. Use ratios to describe differences, with the chosen landmarks and viewpoint stated. A single face cannot establish a universal cutoff.
+
+Inspect the rough at the intended size. Separate what is visible from an explanation such as tilt, style or occlusion. Check whether that explanation fits adjacent landmarks. If the structure is unclear, revise the rough, add permitted support or use the fallback. Keep an explicit requirement intact even when it needs a separate preliminary study.
+
+At handoff, record what changed, any unresolved risk and the scope of human feedback. Report unchecked anatomy as uncertain. Save new evidence in the [study record](../templates/study.md) and update the register when a future decision would change.
+
+## Same subject, different plans
+
+**Artwork — a violinist waiting backstage.** The face and instrument must read in a small poster. Start with a familiar head angle and a violin resting beside the player. Check the face and violin silhouette at poster size. If the scroll merges with the jaw, move the instrument lower. If the brief requires active playing, preserve the playing pose and use a matching reference.
+
+**Study — a bow grip.** Keep the bow, camera and wrist angle fixed. Use a permitted close-up to locate the thumb and finger contacts. Compare two line treatments at the same scale. If the fingers merge, remove sleeve detail and redraw the contacts. Keep the grip visible in both attempts.
