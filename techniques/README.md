@@ -4,6 +4,8 @@ Before choosing a technique, [plan the composition and references](production-pl
 
 | What do you see? | What to try |
 | --- | --- |
+| A pose or expression feels wrong and the cause is unclear. | [Figure drawing](figure-drawing.md) · Compare professional workflows and isolate the failing relationship. |
+| A model looks convincing but the drawing feels stiff. | [3D as a mannequin](3d-reference.md) · Keep the spatial cues, hide the guide and redraw the gesture. |
 | A curve looks equally heavy from end to end. | [Faux G-Pen](strand-groups.md#faux-g-pen) · Spread a few strokes where the line should swell. |
 | An ink mark looks too smooth. | [Kasure](strand-groups.md#kasure-dry-brush) · Open a gap between interior strokes and check it at the final size. |
 | A broken line changes the expression. | [Choosing which marks to break](strand-groups.md#choosing-which-marks-to-break) · Hide the mark to see what depends on it. |
@@ -11,7 +13,7 @@ Before choosing a technique, [plan the composition and references](production-pl
 | A rounded surface looks flat. | [Choosing a boundary](edges-and-focus.md#choose-a-boundary) · Soften a shadow transition inside the silhouette. |
 | A background detail draws the eye first. | [Checking the focal point](edges-and-focus.md#check-the-focal-point) · Lower the contrast of one competing edge and compare thumbnails. |
 
-For runnable examples, see [drawing SVG with Python](../library/python-svg/README.md) and [Canvas brushes](../library/README.md#canvas-brushes).
+For runnable examples, see [drawing SVG with Python](../library/python-svg/README.md), [Blender drawing guides](../library/mannequin/README.md) and [Canvas brushes](../library/README.md#canvas-brushes).
 
 If the next edit depends on the file format, see [Choosing a medium](media.md).
 

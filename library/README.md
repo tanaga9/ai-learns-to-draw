@@ -1,6 +1,10 @@
 # Drawing tools
 
-[Python SVG examples](python-svg/README.md) · [Canvas brushes](#canvas-brushes)
+[Python SVG examples](python-svg/README.md) · [Canvas brushes](#canvas-brushes) · [Blender drawing guides](mannequin/README.md)
+
+## Blender drawing guides
+
+Use the [optional Blender example](mannequin/README.md) to project chosen joints and surface points to SVG and JSON. The demo supplies its own geometry. See [3D as a mannequin](../techniques/3d-reference.md) for what to keep when redrawing the pose.
 
 ## Canvas brushes
 

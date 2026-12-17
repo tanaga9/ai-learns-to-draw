@@ -1,0 +1,58 @@
+# Using 3D as a drawing mannequin
+
+**Decide what the model is for before posing it.** A small block can answer a question about a turn. A posed rig can establish a chain of joints. Neither settles how a character should look. Judge the drawing with the guide hidden.
+
+[Figure drawing research](figure-drawing.md) · [Runnable Blender example](../library/mannequin/README.md) · [Editable comparison](../library/mannequin/preview.svg)
+
+![A faceted construction block with projected guides in four views](../library/mannequin/preview.svg)
+
+The gold centre line connects selected surface points. A missing segment means one endpoint is hidden. In the profile, the nose still projects clearly while the far eye marker disappears. In the last view the two lower central marks nearly coincide. Preserve the turn but decide how to separate nose and mouth in the rough. The block was designed for this projection experiment. Its proportions have no authority as a head model.
+
+## Pick the least complicated useful reference
+
+| Need | Practical choice | What remains to draw |
+| --- | --- | --- |
+| A quick check in a drawing application | [CLIP STUDIO PAINT](https://www.clipstudio.net/ja/functions/02.html) offers poseable figures and hand input. Its [head model](https://www.clipstudio.net/ja/news/202303/14_01/) allows adjustment of the features. | Gesture, identity, expression and line design |
+| A reusable stylized starting model | Create a character in [VRoid Studio](https://vroid.com/en/studio) and export VRM. Check the model and asset terms before use. | A design sheet showing what the artist accepts in several views |
+| Several versions of one camera setup | Use Blender, a rigged scene and optionally the [VRM extension](https://vrm-addon-for-blender.info/). A few primitives can stand in for props. | Storytelling, overlaps, contact and intentional shape changes |
+| A tense grip or soft tissue pressed against an object | Observe a real hand with a similar prop or take a permitted photo. Use 3D for camera and scale if needed. | Pressure, compression and a readable finger grouping |
+
+A physical doll is quick to reposition and inspect in the hand. A virtual one makes it practical to save the camera, revisit a pose, hide clothing and compare projections. Both can show a physically unsupported stance. Check contacts from the side.
+
+## Production sequence
+
+1. **Thumbnail first.** Pick a gesture, horizon, crop and gaze target. Identify the uncertain connection. Keep the character sheet nearby. Reserve the freedom to abandon a weak pose.
+2. **Set up a working copy.** Use a trusted local asset. Keep its source, terms, attribution, allowed outputs and any distribution limits with the study. Permission to show an illustration does not establish permission to share a model or a scene that contains it. Keep source scenes, textures and derived guides local unless cleared.
+3. **Block the ground and props.** Match seat height, handle thickness and supporting surfaces. Place the pelvis and rib cage before limbs. Inspect the silhouette, then orbit to check penetration, floating feet, shoulder attachment and whether each hand reaches the object.
+4. **Pose on the intended rig.** In Blender Pose Mode, use the rig's controls when available. Move an IK target for contact and check the bend direction. With forward kinematics, rotate parent joints before children and recheck the wrist. Test the near and far limbs separately. A constrained or driven bone may ignore a direct rotation. Save the working pose before experiments.
+5. **Choose the camera.** For perspective, choose the viewing position first. Moving the camera changes relative near and far sizes. At a fixed position, changing focal length primarily changes framing. Moving back and lengthening the lens to recover the crop reduces near/far size differences. Compare with a neighbouring view and inspect the chosen frame again. See [Blender's camera manual](https://docs.blender.org/manual/en/latest/render/cameras.html?highlight=lens+type).
+6. **Take only the guides you need.** For a head, keep the turn, eye band, a few centre points and visible side plane. For a gesture, keep the spine, shoulders, elbows, wrists and contacts. A neutral render can clarify depth. Hide detailed textures if they distract. The [exporter](../library/mannequin/README.md) supplies projected points and optional PNGs.
+7. **Draw a new rough.** Toggle off the model. Lay out the major shapes from memory of the intended action, then compare the hard relationships. Revise the projection where it harms readability. Try a different jaw taper, lid tension, brow asymmetry, hair masses or spacing between fingers. Preserve support and the requested action. Check both views side by side without the guide.
+8. **Validate the drawing.** Show the image at use size. Check the face without hair ornaments and the grip without cast shadows. Have a viewer describe the action before offering a diagnosis. Record changes and unresolved concerns. Use the [same review standard](production-planning.md#review-the-result) for assisted and unaided work.
+
+For a documented example, [ハラケン's Blender demonstration as reported by いちあっぷ](https://ichi-up.net/2021/25) changes apparent head size after projection. [Feliwinl's community tutorial](https://tips.clip-studio.com/ja-jp/articles/16801) illustrates switching views and hiding the 3D layer. These are examples of decisions an artist can make, not fixed proportions.
+
+## Worked exercise · one character across views
+
+Use an accepted neutral drawing and a simple character description. Select two identity cues in the face itself, such as the slope of the upper lid and the shape of the cheek. Decide what must stay recognizable before looking at the model.
+
+| Pass | Keep | Redesign or check |
+| --- | --- | --- |
+| Front | Head height, centre line and approximate eye band | Compare eye openings, lower face and expression with the design sheet. |
+| Three-quarter | Direction of turn and which side is nearer | Construct the far eye against the temple. Check where the nose overlaps the cheek. Rebuild the hair part and the visible ear. |
+| Profile | Forehead, nose and chin depth order | Draw the negative space beside the nose and lips. Do not reveal a hidden iris to satisfy a two-eye template. |
+| Looking down or up | Pitch and overlap of large planes | Resolve the lower lid, jaw edge and neck attachment again. Do not force a mouth marker through the upper lip. |
+
+Save the plain rough and a guide overlay separately. Match head height for review. Ask what changed in identity before revealing camera angles. If two views disagree, first check camera distance and pose, then compare the independent drawing decisions. A target angle describes the reference camera. A drawn face need not be a literal projection.
+
+## What the coordinates can and cannot tell you
+
+- **Bones represent pivots.** A head bone does not locate the mouth. A wrist joint inside a sleeve is useful even when invisible. Draw those guides through the figure when checking construction.
+- **Surface anchors require a map.** Choose points on the evaluated mesh and verify them in several views. An iris centre, inner corner and upper lid may be on different material layers. Name left and right from the subject's perspective. Save the mapping with the exact asset revision and pose.
+- **A silhouette is view dependent.** A fixed chin point can be hidden in a high view. The apparent contour comes from whichever surface forms the current boundary. Determine that boundary afresh. Connecting jaw markers cannot recover it.
+- **Visibility depends on the test.** A ray can pass through an eye opening if the eyeball is omitted. Conversely, opaque tests can hide points behind transparent hair cards. Include relevant surfaces, check against the render, and keep an explicit unknown state when visibility was not tested.
+- **Avoid false precision.** Pixel agreement checks projection. It says nothing about a plausible stance, a convincing smile or the quality of the mannequin. A threshold for ray intersections is a numerical tolerance, never a rule for facial proportions.
+
+## What to record
+
+For a short [study](../templates/study.md), record the source and permitted use, pose or frame, viewpoint, distance, lens, crop, anchors consulted, any paths reused or traced, deliberate departures, one visible failure and the next check. If a study forbids references, honor that constraint throughout. Do not substitute earlier guides.

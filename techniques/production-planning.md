@@ -10,6 +10,8 @@ Start with what the viewer needs to understand. Separate fixed requirements from
 
 ## Choose support for each uncertain part
 
+For figures, consult [professional examples and repair checks](figure-drawing.md). When a camera or pose is hard to visualize, use [3D as a drawing mannequin](3d-reference.md). Keep the design sheet and the spatial guide separate.
+
 | Decision | Useful support | Check before proceeding |
 | --- | --- | --- |
 | Preserve identity at a familiar angle | Reuse an approved construction or editable paths when allowed. | Compare landmarks before adding hair and accessories. |

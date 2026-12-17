@@ -1,0 +1,20 @@
+{
+  "size": [480, 540],
+  "target": [0, 0, 0],
+  "distance": 5,
+  "lens_mm": 86,
+  "views": [[0, 0], [45, 0], [90, 0], [0, 25]],
+  "occluders": ["Block"],
+  "points": {
+    "top": {"object": "Block", "vertex": 384},
+    "brow": {"object": "Block", "vertex": 288},
+    "far": {"object": "Block", "vertex": 284},
+    "bridge": {"object": "Block", "vertex": 240},
+    "near": {"object": "Block", "vertex": 244},
+    "tip": {"object": "Block", "vertex": 192},
+    "mouth": {"object": "Block", "vertex": 144},
+    "chin": {"object": "Block", "vertex": 0}
+  },
+  "links": [["top", "brow"], ["brow", "bridge"], ["far", "bridge"], ["bridge", "near"],
+            ["bridge", "tip"], ["tip", "mouth"], ["mouth", "chin"]]
+}
