@@ -6,6 +6,7 @@ Before choosing a technique, [plan the composition and references](production-pl
 | --- | --- |
 | A pose or expression feels wrong and the cause is unclear. | [Figure drawing](figure-drawing.md) · Compare professional workflows and isolate the failing relationship. |
 | A model looks convincing but the drawing feels stiff. | [3D as a mannequin](3d-reference.md) · Keep the spatial cues, hide the guide and redraw the gesture. |
+| A sweep wobbles or every detail competes for attention. | [D and Adaptive French Curve](linework.md) · Refine the centre line and choose the ink per mark. |
 | A curve looks equally heavy from end to end. | [Faux G-Pen](strand-groups.md#faux-g-pen) · Spread a few strokes where the line should swell. |
 | An ink mark looks too smooth. | [Kasure](strand-groups.md#kasure-dry-brush) · Open a gap between interior strokes and check it at the final size. |
 | A broken line changes the expression. | [Choosing which marks to break](strand-groups.md#choosing-which-marks-to-break) · Hide the mark to see what depends on it. |

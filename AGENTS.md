@@ -6,7 +6,7 @@ Write project material in English by default. Follow the user's language in conv
 
 - For a new drawing, check [capabilities](CAPABILITIES.md) and [plan the approach](techniques/production-planning.md). Preserve the challenge in a study. For finished artwork, prefer supported choices and test uncertain parts early. Keep the brief and reference restrictions intact. Use the [plan template](templates/drawing-plan.md) when helpful.
 - Distinguish observations, AI judgments and human feedback. Record what a person actually accepted before marking a capability Confirmed. Keep private evidence in private notes.
-- For variable line weight in SVG, consider [Faux G-Pen](techniques/strand-groups.md#faux-g-pen) before converting a stroke to a filled outline.
+- Default to [D, selective line weight](techniques/linework.md), for SVG linework. Choose a uniform width per mark for small, dense or rigid details. Use [Faux G-Pen](techniques/strand-groups.md#faux-g-pen) for expressive tapers before considering a filled outline. Use [Adaptive French Curve (AFC)](library/python-svg/linework/README.md) selectively to refine centre lines. Preserve landmarks, corners and pen lifts.
 - Treat [kasure (dry brush)](techniques/strand-groups.md#kasure-dry-brush) as a drawing technique. Use deliberate gaps to suggest movement or texture. Preserve intentional breaks during cleanup.
 - Build the image from explicit drawing operations. A reference can inform observation. Identify any reused geometry, tracing or generated imagery in the study notes so readers can interpret the result.
 - For an original composition, design the large shapes first. For a local correction, preserve the rest of the drawing. Inspect the rendered result at the intended size and zoom in on the changed area.

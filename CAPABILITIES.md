@@ -14,6 +14,7 @@ Use this register to choose a starting point for a [drawing plan](templates/draw
 | --- | --- | --- | --- |
 | Vary Canvas strand density | Observed | [Reeds](studies/001-reeds/README.md) changed plume density with the framing fixed. The recorded comparison used one browser. | Check whether the silhouette still reads against the new background. |
 | Separate a handle opening from a highlight | Observed | In [First light](studies/002-ceramic-cup/README.md), removing a narrow band preserved the strip above the handle at 600 px. | Hide outlines and inspect the opening at delivery size. |
+| Mix uniform and tapered strokes on fitted curves | Observed | [Waves](library/python-svg/waves.svg) keeps rings and horizontal lines fixed while six sweeps taper at 820 px. | Check corners and contact points on the actual subject. |
 | Place a swell along an SVG stroke | Observed | [Faux G-Pen](studies/003-stroke-width/README.md) showed three swell positions at 420 px on open curves. | Test a representative bend before inking the full contour. |
 | Preserve dry-brush gaps | Observed | [Bamboo](studies/003-stroke-width/README.md#b--dry-brush-on-bamboo) retained broad channels at 600 px while some fine gaps faded. | Compare the export with the full-size mark. |
 | Project selected 3D anchors into SVG | Observed | The [Blender block](library/mannequin/README.md) keeps the same world points across four views and hides the far eye marker in profile. | Compare with the render, then hide guides and assess the drawing independently. |

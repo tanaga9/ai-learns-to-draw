@@ -17,7 +17,9 @@ For an original drawing, translate the brief into a focal point, value groups an
 
 Check the [drawing tools](../../../library/README.md) for reusable brushes. For Python-generated SVG, see the [runnable examples](../../../library/python-svg/README.md). For SVG edits, keep meaningful group IDs and check clip references after moving paths. If repeated strokes compete with the subject, try the [strand test](../../../techniques/strand-groups.md).
 
-For pressure-like variation in SVG, consider [Faux G-Pen](../../../techniques/strand-groups.md#faux-g-pen). Group thin, open paths with `fill="none"` and shared endpoints. Spread their control points where the mark should thicken. Use a filled outline when the shape needs precise contour control.
+For SVG linework, default to [D, selective line weight](../../../techniques/linework.md). First check the centre lines. Use [Adaptive French Curve (AFC)](../../../library/python-svg/linework/README.md) on uneven sweeps. Inspect fit reports and compare landmarks, corners and pen lifts with the guide. Keep the original wherever fitting weakens the drawing.
+
+Choose a uniform width per small ring, rigid detail or dense hatch. Use [Faux G-Pen](../../../techniques/strand-groups.md#faux-g-pen) on open gestures such as upper lids, hair tips and folds. Place the swell deliberately. Carry pressure through smooth joins and split at intentional corners. Keep thin strands unfilled with shared endpoints. Reserve filled outlines for precise contour control. When unsure, compare both treatments on the same centre line at display size and inspect joins and tips close up.
 
 Use [kasure (dry brush)](../../../techniques/strand-groups.md#kasure-dry-brush) to show the direction of a mark or the texture of a surface. With Faux G-Pen, vary the spacing of interior strokes to let the paper show through while keeping the outer contour fixed. Check the effect at the intended size and preserve deliberate gaps during cleanup.
 

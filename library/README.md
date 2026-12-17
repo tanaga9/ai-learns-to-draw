@@ -2,6 +2,10 @@
 
 [Python SVG examples](python-svg/README.md) · [Canvas brushes](#canvas-brushes) · [Blender drawing guides](mannequin/README.md)
 
+## SVG linework
+
+Start with [D, selective line weight](../techniques/linework.md). The [linework package](python-svg/linework/README.md) fits Adaptive French Curves, converts them to editable cubic chains and draws uniform or Faux G-Pen strokes.
+
 ## Blender drawing guides
 
 Use the [optional Blender example](mannequin/README.md) to project chosen joints and surface points to SVG and JSON. The demo supplies its own geometry. See [3D as a mannequin](../techniques/3d-reference.md) for what to keep when redrawing the pose.

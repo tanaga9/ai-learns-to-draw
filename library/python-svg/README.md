@@ -1,5 +1,7 @@
 # Drawing SVG with Python
 
+Use [D, selective line weight](../../techniques/linework.md), as the default. See [AFC and Faux G-Pen](linework/README.md) for automatic curve fitting, smooth cubic chains and pressure along a whole stroke. The examples below cover a single cubic with no dependencies.
+
 [![The same curve drawn with a uniform stroke, Faux G-Pen and kasure](strokes.svg)](strokes.svg)
 
 [Source functions](svg_pen.py) · [Editable example](strokes.svg) · [Brush technique](../../techniques/strand-groups.md#faux-g-pen)
@@ -57,5 +59,7 @@ Open the PNG at the intended display size and zoom in on a thin, unfilled stroke
 ## Checking changes
 
 From the repository root, run `python3 -B -m unittest discover -s library/python-svg -v`. The checks parse a fresh demo, exercise the code above and inspect its stroke groups. The [check workflow](../../.github/workflows/svg-examples.yml) repeats them when these files change on GitHub.
+
+For AFC, pressure profiles and the mixed example, also run the [linework checks](linework/README.md#check-changes). CI runs both suites.
 
 Inspect the current demo at normal size and close up after visual changes. Refresh the illustration here if it no longer explains the technique. Historical drawings and production scripts are outside the [compatibility policy](../README.md#compatibility) checks.
