@@ -43,6 +43,26 @@ save(page, "swell.svg")
 - Set `pressure` with increasing fractions of arc length paired with strengths from 0 to 1. Begin and end at zero strength. The default peaks at 38%. Local normals carry the pressure across cubic joins. Use `dry=True` for seven unevenly spaced strands when the bundle spreads. Solid marks allow up to 1,025 strands.
 - To compare inks, draw the same `center` again with only `width` in another group. Fit once. Skip fitting entirely when the existing centre already works.
 
+## Pen presets
+
+Use a [drawing layer](../drawing/README.md) or an ElementTree parent. A reusable pen keeps settings local to the mark.
+
+```python
+from drawing import Drawing
+from linework import Pen
+
+page = Drawing(80, 100, "Early and late pressure")
+layer = page.layer("curves")
+pen = Pen(6, nib=1, color="#112337", pressure="early")
+pen.draw(layer, "M10 50Q40 10 70 50")
+pen.draw(layer, "M10 90Q40 50 70 90", pressure="late")
+page.save("curves.svg")
+```
+
+Choose `early`, `balanced` or `late` for peak pressure at 25%, 50% or 75% of arc length. `taper_in` rises gradually and releases near the end. `taper_out` reverses that pattern. Both retain shared tips. Use `dry=True` for gaps. Omit nib, pressure and dry for a uniform pen. Use `stroke` directly for custom pressure pairs.
+
+Direct inking accepts smooth open chains of lines, quadratic and cubic Béziers. Quadratics are elevated exactly to cubics for offset calculations. The centre strand keeps the original commands. This operation skips AFC fitting. [Compare the swallows](../drawing/README.md#compare-local-changes).
+
 ## Fit and inspect
 
 [afc.fit_path](afc.py) separates moves and corners above `corner=12` degrees, then fits each run with a baseline turn and up to `max_pulses=5` raised-cosine curvature pulses. It checks sampled displacement and rejects extra detected turns. Move commands and endpoints anchor the fit. Split at essential interior landmarks first. Convert elliptical arcs to Béziers before fitting or keep the original arc as uniform ink.
@@ -55,7 +75,7 @@ save(page, "swell.svg")
 | `original` | AFC rejected the fit or preserved a zero-length subpath. Keep dots as uniform strokes with round caps. Split other guides into simpler runs if needed. |
 | `polyline` | The cubic budget failed or `cubic_tolerance=None` requested samples. Inspect the samples or revise the budget before inking. |
 
-[pen.ink](pen.py) returns a detached SVG group for one smooth open line or cubic chain. `pen.fit_and_ink(guide, fit_options={"tolerance": 1}, width=6, nib=1)` returns the group and one report. It rejects multiple runs and fallback outputs. Split at corners, avoid stationary tangents and reduce spread on tight bends. Inspect self-intersections and close approaches visually.
+[pen.ink](pen.py) returns a detached SVG group for one smooth open line or Bézier chain. `pen.fit_and_ink(guide, fit_options={"tolerance": 1}, width=6, nib=1)` returns the group and one report. It rejects multiple runs and fallback outputs. Split at corners, avoid stationary tangents and reduce spread on tight bends. Inspect self-intersections and close approaches visually.
 
 ## Check changes
 

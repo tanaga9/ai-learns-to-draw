@@ -21,6 +21,8 @@ For an original drawing, translate the brief into a focal point, value groups an
 
 Check the [drawing tools](../../../library/README.md) for reusable brushes. For Python-generated SVG, see the [runnable examples](../../../library/python-svg/README.md). For SVG edits, keep meaningful group IDs and check clip references after moving paths. If repeated strokes compete with the subject, try the [strand test](../../../techniques/strand-groups.md).
 
+For layered SVGs, see [Drawing](../../../library/python-svg/drawing/README.md). Keep explicit layer handles, share a clip with its source shape and check validation notes before rendering. Place project-specific motifs in the artwork script. Try [pen presets](../../../library/python-svg/linework/README.md#pen-presets) directly on a good quadratic or cubic before fitting it.
+
 For SVG linework, default to [D, selective line weight](../../../techniques/linework.md). First check the centre lines. Use [Adaptive French Curve (AFC)](../../../library/python-svg/linework/README.md) on uneven sweeps. Inspect fit reports and compare landmarks, corners and pen lifts with the guide. Keep the original wherever fitting weakens the drawing.
 
 Choose a uniform width per small ring, rigid detail or dense hatch. Use [Faux G-Pen](../../../techniques/strand-groups.md#faux-g-pen) on open gestures such as upper lids, hair tips and folds. Place the swell deliberately. Carry pressure through smooth joins and split at intentional corners. Keep thin strands unfilled with shared endpoints. Reserve filled outlines for precise contour control. When unsure, compare both treatments on the same centre line at display size and inspect joins and tips close up.
@@ -34,6 +36,8 @@ Inspect the whole image at delivery size before cueing a specific issue. At thum
 For [Refined Anime review](../../../styles/refined-anime/review-checklist.md), judge the combined effect of the marks. If the tone drifts, preserve a cue that matters to the story and vary one other cue. Blush can remain vivid. Keep case-specific feedback with the work and follow the [style maintenance guide](../../../styles/README.md#maintain-a-guide) before generalizing.
 
 For a suspected fault, [crop tightly](../../../techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) around the mark, then widen the view to include the structures that constrain it. Edit the source locally. Compare identical crops before and after, then check the full export for changes in action, expression and adjacent features. Record whether the issue surfaced spontaneously, after prompting or only under enlargement. Revisit the plan when feedback contradicts a prediction.
+
+For local SVG revisions, [compare matching crops](../../../library/python-svg/drawing/README.md#compare-local-changes) and check pixel changes outside the planned edit. Use the same renderer and framing. Review the complete result even if no other pixels changed.
 
 For affected interactive gallery pieces, check that the drawing loads and controls visibly respond. If rendering is unavailable, say exactly what remains unchecked.
 

@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
-from svgpathtools import CubicBezier, Line, Path, parse_path
+from svgpathtools import CubicBezier, Line, Path, QuadraticBezier, parse_path
 
 from .afc import fit_path
 
@@ -92,6 +92,14 @@ def _rails(path, profile, radius, precision):
     return pieces
 
 
+def _elevate(segment):
+    """Exact degree elevation for the offset calculation. Keep the source d intact."""
+    if not isinstance(segment, QuadraticBezier):
+        return segment
+    a, b, c = segment.bpoints()
+    return CubicBezier(a, a + (b - a) * (2 / 3), c + (b - c) * (2 / 3), c)
+
+
 def ink(centerline, *, width=7, nib=1.4, pressure=DEFAULT, dry=False, color="#18212d"):
     """Apply the multi-strand Faux G-Pen to an already fitted open path."""
     if not all(isfinite(x) for x in (width, nib)) or not 0 < nib <= width:
@@ -100,7 +108,7 @@ def ink(centerline, *, width=7, nib=1.4, pressure=DEFAULT, dry=False, color="#18
     # A closepath followed by more drawing can have distinct overall endpoints.
     if "Z" in centerline or "z" in centerline:
         raise ValueError("Supply one open stroke without closepath")
-    path = parse_path(centerline)
+    path = Path(*(_elevate(seg) for seg in parse_path(centerline)))
     if (
         not path
         or not path.iscontinuous()
@@ -115,7 +123,7 @@ def ink(centerline, *, width=7, nib=1.4, pressure=DEFAULT, dry=False, color="#18
             or not isfinite(seg.length())
             or seg.length() == 0
         ):
-            raise ValueError("Use finite nonzero lines or cubics")
+            raise ValueError("Use finite nonzero lines, quadratics or cubics")
         if i and abs(path[i - 1].unit_tangent(1) - seg.unit_tangent(0)) > 1e-6:
             raise ValueError("Split corners into separate strokes")
     radius = (width - nib) / 2

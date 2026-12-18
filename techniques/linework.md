@@ -23,6 +23,8 @@ Carry one pressure profile through smooth Bézier joins. Restart it at an actual
 
 ## Compare
 
+Try [pressure presets](../library/python-svg/linework/README.md#pen-presets) on the same quadratic or cubic sweep. Compare where the width peaks before changing the guide.
+
 Keep the centre lines, colour and display scale fixed. For a close comparison, adjust each uniform width to roughly match the apparent amount of ink in its tapered counterpart. Check the focal point at thumbnail size, then inspect gaps, tips and joins close up.
 
 **Observation.** In the [wave example](../library/python-svg/linework_demo.py), the right crest narrows to a point and the lower ripples taper at both ends. The sun, bubbles and horizontal lines are identical on both sides. The widths were chosen by eye, so ink area can differ.

@@ -18,7 +18,9 @@ In this sketchbook, a coding agent builds pictures from paths, fills and brush m
 | Task | Requirements |
 | --- | --- |
 | Browse the gallery or try a Canvas study | A modern web browser with JavaScript enabled for interactive studies. The [Canvas brush library](library/README.md#canvas-brushes) ships with the project and runs directly in the browser. |
-| Build the gallery locally, generate the SVG examples or run their tests | Python 3.9 or later. These commands use the Python standard library. See the [gallery preview instructions](site/README.md) and the [Python SVG examples](library/python-svg/README.md). |
+| Build the gallery locally or run the basic SVG examples and tests | Python 3.9 or later. These commands use the Python standard library. See the [gallery preview instructions](site/README.md) and the [Python SVG examples](library/python-svg/README.md). |
+| Fit curves, use pressure presets or place motifs along a path | Python 3.10+ and the [linework dependencies](library/python-svg/linework/README.md#run-the-example). |
+| Compare rendered SVG crops | Pillow and librsvg. Follow the [lantern example](library/python-svg/drawing/README.md#run-the-lantern) for the full workflow. |
 | Export an SVG to PNG from the command line | [librsvg](https://formulae.brew.sh/formula/librsvg) provides `rsvg-convert`, the renderer used in the [PNG export instructions](library/python-svg/README.md#export-a-png). On macOS with Homebrew, install it with `brew install librsvg`. |
 
 Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVGs and exporting PNGs, [ImageMagick](https://imagemagick.org/) for cropping or resizing rendered previews, and [tldraw](https://www.tldraw.com/) for working out compositions on a board. See [Choosing a medium](techniques/media.md) for when to use each drawing format.

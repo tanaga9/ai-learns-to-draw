@@ -2,6 +2,10 @@
 
 [Python SVG examples](python-svg/README.md) · [Canvas brushes](#canvas-brushes) · [Blender drawing guides](mannequin/README.md)
 
+## Layered SVG and review
+
+Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, gradients, shared clip geometry, colour adjustments and motif placement. [Compare matched crops](python-svg/drawing/README.md#compare-local-changes) and check changes outside the intended edit.
+
 ## SVG linework
 
 Start with [D, selective line weight](../techniques/linework.md). The [linework package](python-svg/linework/README.md) fits Adaptive French Curves, converts them to editable cubic chains and draws uniform or Faux G-Pen strokes.

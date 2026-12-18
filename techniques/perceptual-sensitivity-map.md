@@ -41,6 +41,8 @@ magick scratch/before.png scratch/after.png -crop 64x64+180+300 +repage +append 
 magick scratch/before.png scratch/after.png -crop 192x160+116+252 +repage +append scratch/grip-check.png
 ```
 
+The [SVG comparison example](../library/python-svg/drawing/README.md#compare-local-changes) shows how to export matching views and check for changes outside the planned region.
+
 ## Collect feedback
 
 For an independent check, show one full version first without naming a defect. Ask “What is happening?” Then show the matched crops and ask “What changed?” Finally ask whether that change affects the intended reading. Once cued, a reviewer cannot provide a fresh first impression of the same issue. A single comparison gives a case observation, not a population threshold. Record human reports separately from AI judgments in the [study](../templates/study.md).
