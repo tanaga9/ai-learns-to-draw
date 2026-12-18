@@ -16,6 +16,8 @@
 
 **Focus check (optional)** — What caught your eye first at thumbnail size? Did changing one edge shift your attention?
 
+**[Sensitivity check](../techniques/perceptual-sensitivity-map.md) (optional)** — What did you predict? Who noticed what before prompting, in a tight crop or after zooming? Record the matched views and whether the edit changed the reading of the full picture. Which prediction needs revision?
+
 **Interpretation** — What might explain the observation? What evidence would challenge that explanation?
 
 **Review (when available)** — Separate AI judgments from human feedback. Which feature was accepted or rejected, under what conditions? Record unresolved issues and any change to the plan. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) when the evidence changes what to rely on.

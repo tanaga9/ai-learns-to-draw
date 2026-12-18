@@ -4,6 +4,7 @@ Before choosing a technique, [plan the composition and references](production-pl
 
 | What do you see? | What to try |
 | --- | --- |
+| A small detail could change the action or expression. | [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) · Decide what to test early and compare a tight crop with the whole. |
 | A pose or expression feels wrong and the cause is unclear. | [Figure drawing](figure-drawing.md) · Compare professional workflows and isolate the failing relationship. |
 | A model looks convincing but the drawing feels stiff. | [3D as a mannequin](3d-reference.md) · Keep the spatial cues, hide the guide and redraw the gesture. |
 | A sweep wobbles or every detail competes for attention. | [D and Adaptive French Curve](linework.md) · Refine the centre line and choose the ink per mark. |

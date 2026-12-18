@@ -7,6 +7,8 @@ description: Plan, draw or revise editable illustrations with explicit strokes, 
 
 Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](../../../techniques/media.md) if the handoff is undecided.
 
+At planning time, use the [Perceptual Sensitivity Map](../../../techniques/perceptual-sensitivity-map.md). For the intended task and size, identify likely attention, a change someone might notice and the consequence for the brief. Include easily overlooked contacts if the action depends on them. Pick an early test, permitted support and a fallback for the most consequential uncertainty. Keep predictions tentative and avoid fixed rankings by body part.
+
 For a new drawing, identify the brief's fixed requirements and check [capabilities](../../../CAPABILITIES.md) for comparable evidence. In a study, isolate the skill being tested and keep it visible. For artwork, choose a supported composition and a fallback that preserves the requested action. If the subject is open, pick any [study idea](../../../IDEAS.md) that fits the brief. Stars are recommendations and the order is flexible.
 
 For uncertain poses, reference choices or interacting risks, use [Planning a drawing](../../../techniques/production-planning.md). Decide which permitted sources or geometry to use, what to test in the rough and when to change course. A brief working plan is enough. Use the [template](../../../templates/drawing-plan.md) for a longer handoff.
@@ -25,7 +27,11 @@ Use [kasure (dry brush)](../../../techniques/strand-groups.md#kasure-dry-brush) 
 
 Before breaking a line, [check what disappears when you hide it](../../../techniques/strand-groups.md#choosing-which-marks-to-break). For repetitive textures, keep the main flow fixed and try [uneven clusters](../../../techniques/strand-groups.md#varying-a-repeated-shape) before varying individual tips.
 
-Inspect the current artwork at thumbnail and detail scale. At thumbnail size, compare the intended focal point with what catches your eye first. If they differ, [adjust one competing edge](../../../techniques/edges-and-focus.md#check-the-focal-point) and compare at the same size. Zoom in to inspect the edit. For affected interactive gallery pieces, check that the drawing loads and controls visibly respond. If rendering is unavailable, say exactly what remains unchecked.
+Inspect the whole image at delivery size before cueing a specific issue. At thumbnail size, compare the intended focal point with what catches your eye first. If they differ, [adjust one competing edge](../../../techniques/edges-and-focus.md#check-the-focal-point) and compare at the same size.
+
+For a suspected fault, [crop tightly](../../../techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) around the mark, then widen the view to include the structures that constrain it. Edit the source locally. Compare identical crops before and after, then check the full export for changes in action, expression and adjacent features. Record whether the issue surfaced spontaneously, after prompting or only under enlargement. Revisit the plan when feedback contradicts a prediction.
+
+For affected interactive gallery pieces, check that the drawing loads and controls visibly respond. If rendering is unavailable, say exactly what remains unchecked.
 
 When [reviewing the result](../../../techniques/production-planning.md#review-the-result), lead with any visible failure and its effect on the brief. Never invent intent or use style to dismiss a flaw. Give no allowance for difficulty, effort, AI involvement or SVG constraints. Keep uncertain findings open. Separate possible causes from observations, propose a specific correction and recheck the affected feature after any edit.
 

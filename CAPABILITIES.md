@@ -24,6 +24,8 @@ Use this register to choose a starting point for a [drawing plan](templates/draw
 
 ## Maintaining the register
 
+Keep [sensitivity predictions](techniques/perceptual-sensitivity-map.md) in the plan. A viewer spotting a problem in a marked crop is evidence about that prompted view. Record the viewing task, size and cue alongside the response. Keep detection, preference and acceptance of the full image separate.
+
 When evidence changes a planning decision, update the narrowest relevant row. Link a saved study or review, name the conditions and describe what failed or remains unknown. Record the scope of human feedback in the source note. A preference for the palette says nothing about the pose. Repeated AI approval cannot confer Confirmed status.
 
 Apply the [artwork review criteria](techniques/production-planning.md#review-the-result) to the specific claim. A useful experiment can document a failed result. Never count a failure or an uncertain judgment as evidence of success by relabelling it as a stylistic choice.

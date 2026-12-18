@@ -4,6 +4,7 @@ Write project material in English by default. Follow the user's language in conv
 
 ## Drawing work
 
+- Use a [Perceptual Sensitivity Map](techniques/perceptual-sensitivity-map.md) when planning the rough. Distinguish likely attention, sensitivity to a particular change and its consequence for the brief. Test uncertain relationships with serious consequences early, including small or peripheral ones. A short note is enough.
 - For a new drawing, check [capabilities](CAPABILITIES.md) and [plan the approach](techniques/production-planning.md). Preserve the challenge in a study. For finished artwork, prefer supported choices and test uncertain parts early. Keep the brief and reference restrictions intact. Use the [plan template](templates/drawing-plan.md) when helpful.
 - Distinguish observations, AI judgments and human feedback. Record what a person actually accepted before marking a capability Confirmed. Keep private evidence in private notes.
 - Default to [D, selective line weight](techniques/linework.md), for SVG linework. Choose a uniform width per mark for small, dense or rigid details. Use [Faux G-Pen](techniques/strand-groups.md#faux-g-pen) for expressive tapers before considering a filled outline. Use [Adaptive French Curve (AFC)](library/python-svg/linework/README.md) selectively to refine centre lines. Preserve landmarks, corners and pen lifts.
@@ -16,6 +17,7 @@ Write project material in English by default. Follow the user's language in conv
 
 ## Artwork review
 
+- For a suspected local fault, [inspect a tight crop](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area), then widen it to check the supporting structure. Compare the edit at matching bounds and scale, then recheck the whole at delivery size. Separate spontaneous observations from findings after prompting or zooming.
 - [Judge the visible result](techniques/production-planning.md#review-the-result) against the brief at delivery size. Give no extra credit for effort or difficulty. Apply the same quality standard regardless of AI involvement or medium, including SVG.
 - Never excuse a defect as style or invent intent after seeing the result. State deliberate departures before drawing them and check whether they actually work.
 - Report visible failures directly. Mark unresolved or unchecked features as uncertain. Record the evidence, a possible cause and a concrete correction to test. Preserve human criticism even when AI reviewers agree with each other.

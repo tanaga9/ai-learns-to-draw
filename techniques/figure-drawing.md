@@ -36,6 +36,8 @@ Make a small silhouette with the prop and crop included. Try to read it without 
 
 ### 2. Gather references by question
 
+Use the [sensitivity map](perceptual-sensitivity-map.md) to select relationships to verify. A character sheet can establish the design while leaving a difficult joint unresolved. When allowed, check that joint against a matching pose. If evidence is restricted, record what remains uncertain.
+
 | Question | First choice | What can mislead |
 | --- | --- | --- |
 | Who is this? | Approved face, side view, expression and costume notes | A generic mannequin supplies its own eye spacing and jaw. |
@@ -47,6 +49,8 @@ Make a small silhouette with the prop and crop included. Try to read it without 
 Record source, permission or restrictions, reused paths, tracing and generated content. Keep restricted materials out of public handoffs. A blind exercise needs a separate record of what the artist actually saw.
 
 ### 3. Construct the difficult relationship
+
+For a local repair, [isolate the relevant contour](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area), then widen the crop. Check a lid against both eyes and the head turn, a finger against the palm and object, or a fold against the forms supporting the cloth. Correct the underlying pose if it causes the fault. Recheck the expression or action in the whole figure.
 
 - **Standing or seated figure.** Mark contacts and direction of motion. Place rib cage and pelvis as separate masses, then indicate their tilt and twist. Sketch both shoulder sockets under the clothes. Follow each upper arm, elbow, wrist and palm. For a dynamic pose, ask what happens in the next instant.
 - **Depth.** Place the camera height and establish one ground plane. Use cross-sections to show how a limb turns. Check overlaps and the apparent length of the receding segment against another view. Avoid stretching it to its frontal length.

@@ -4,6 +4,8 @@
 
 ## Check the focal point
 
+Use this check for attention. The [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) adds two separate questions. Which change might a viewer detect? Would that change affect the intended reading?
+
 1. Name the first thing you want someone to see. Look at a small preview and note what you actually notice first.
 2. If another shape competes, pick one of its edges. Save a copy and change just that edge. Try lowering its contrast first if the surrounding shapes still need crisp outlines.
 3. Compare both versions at the same size. Keep the edit if the intended subject stands out and the other shape remains legible. Zoom in to check for halos, accidental seams or lost tips.

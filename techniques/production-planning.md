@@ -8,6 +8,12 @@ Start with what the viewer needs to understand. Separate fixed requirements from
 
 **Artwork.** Build around [documented strengths](../CAPABILITIES.md). Spend the most effort on what carries the picture. If the brief leaves the pose open, choose a familiar view and put the novelty in costume, lighting or expression. Test interacting risks separately before combining them.
 
+## Decide what to test first
+
+Use a [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) to separate where attention may go, what change might be noticed and how it could change the meaning of the picture. Mark the relationship on the rough. Pair each consequential uncertainty with a reference or construction check and a fallback. A visible focal point can be familiar to draw while an easily missed contact needs the first test.
+
+For example, a player watching the conductor may draw attention to the face. If the bow grip is uncertain, check the thumb against the stick before painting the eyes. See the [worked plan](perceptual-sensitivity-map.md#worked-plan).
+
 ## Choose support for each uncertain part
 
 For figures, consult [professional examples and repair checks](figure-drawing.md). When a camera or pose is hard to visualize, use [3D as a drawing mannequin](3d-reference.md). Keep the design sheet and the spatial guide separate.
@@ -28,6 +34,8 @@ Draw the silhouettes and the hardest connection early. For a figure, sketch thro
 Inspect the rough at the intended size. Separate what is visible from an explanation such as tilt, style or occlusion. Check whether that explanation fits adjacent landmarks. If the structure is unclear, revise the rough, add permitted support or use the fallback. Keep an explicit requirement intact even when it needs a separate preliminary study.
 
 ## Review the result
+
+Look at the whole before pointing out the predicted fault. For a local concern, [compare a tight crop, the surrounding structure and the whole](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area). Keep the framing and scale matched between revisions. Record any difference between what drew attention, what required a cue and what actually changed the reading of the picture.
 
 Judge the delivered image against the brief at its intended size. Give no bonus for effort, difficulty or ingenuity. AI involvement and the limits of SVG may explain a production decision, but they do not lower the visual standard. If a required action is unreadable, say so even when the lighting and linework succeed.
 

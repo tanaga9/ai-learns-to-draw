@@ -10,6 +10,14 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Main uncertainty** — Which part could undermine the picture? For a study, what will change and what stays fixed?
 
+**[Perceptual Sensitivity Map](../techniques/perceptual-sensitivity-map.md)** — Use one line per critical relationship or mark the rough directly. Include a small supporting cue if losing it would change the action. Leave unsupported predictions open.
+
+| Relationship | Where might attention go? | What change might be noticed, and when? | What could become unclear or misleading? | Early test or reference |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
+
+**Inspection views** — Which tight crop isolates the issue? What must the wider crop include? What should stay unchanged when you compare both versions at delivery size?
+
 **References and reuse** — Which permitted photo, model, drawing or existing paths will inform which decision? What will be invented? Note any restrictions on viewing or sharing.
 
 **Early check** — What will you draw first? What visible result would make you revise it before adding detail?
