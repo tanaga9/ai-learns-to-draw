@@ -10,6 +10,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Starting point** — Which [capability](../CAPABILITIES.md) or accepted drawing applies? What changes this time?
 
+**[Drawing as Code](../DRAWING_AS_CODE.md)** — Which mark, shape or relationship should you be able to change independently? What would you look for in the render to decide whether to keep the edit?
+
 **Main uncertainty** — Which part could undermine the picture? For a study, what will change and what stays fixed?
 
 **[Perceptual Sensitivity Map](../techniques/perceptual-sensitivity-map.md)** — Use one line per critical relationship or mark the rough directly. Include a small supporting cue if losing it would change the action. Leave unsupported predictions open.

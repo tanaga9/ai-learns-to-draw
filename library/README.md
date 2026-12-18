@@ -48,6 +48,8 @@ Preserve finished SVGs, representative PNG or WebP frames and study notes. A pro
 
 ## Maintaining examples
 
+Under [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), extract the operation that helps another artist make a choice. For example, share the ability to vary pressure along a path and leave the shape of a particular eyelid with the portrait. Test the operation and inspect the rendered example separately.
+
 - Start with the smallest operation that another drawing could reuse. Extend an existing example when the controls and purpose fit. Give a new family of tools its own file and link it here.
 - Pair each helper with a runnable example, an editable preview and a note about its limits. Use fresh, public geometry. Link the relevant technique so readers can find the code from a drawing problem.
 - Run the [Python SVG checks](python-svg/README.md#checking-changes) for changes to those examples. Add a test for the behaviour a new example demonstrates.

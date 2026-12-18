@@ -1,11 +1,15 @@
 ---
 name: ai-drawing
-description: Plan, draw or revise editable illustrations with explicit strokes, fills and layers in AI Learns to Draw. Use for composition and reference planning, original artwork, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
+description: Plan, draw or revise editable illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, original artwork, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
 ---
 
 # AI drawing practice
 
 Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](../../../techniques/media.md) if the handoff is undecided.
+
+Follow [Drawing as Code (DaC)](../../../DRAWING_AS_CODE.md). Identify a visible choice and keep the relevant marks independently editable. Draw with explicit operations, render at the intended size and compare the result against the brief. Use direct SVG edits, a script or both as appropriate. Keep a change only if the picture benefits. Record what the comparison taught you.
+
+For original DaC work, construct the composition and forms yourself. Do not generate a finished image to trace. For a permitted reference or adaptation, record what was observed, reused, traced or generated and what the drawing actually demonstrates.
 
 When the brief names or invites a [project style](../../../styles/README.md), read its guide and record the intended impression and what can vary. For [Refined Anime](../../../styles/refined-anime/README.md), choose how composure and charm will coexist.
 

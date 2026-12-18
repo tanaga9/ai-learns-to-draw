@@ -2,6 +2,8 @@
 
 Start with what the viewer needs to understand. Separate fixed requirements from choices such as camera height, crop or background detail. For a small edit, keep the existing composition and check the affected marks. Use the [plan template](../templates/drawing-plan.md) when several decisions depend on one another.
 
+In [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), connect the visual question to an edit you can make and inspect. If the question is whether a highlight obscures a handle, keep the highlight separate so you can hide it without changing the silhouette. Use a parameter only if varying it helps answer the question.
+
 ## Choose the challenge
 
 **Study.** Keep the skill under test visible. Hold surrounding features steady so a failure teaches something. If the question is whether a grip reads, hiding the hand invalidates the test.

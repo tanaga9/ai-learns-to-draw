@@ -2,7 +2,7 @@
 
 *Stroke by stroke, one drawing at a time.*
 
-In this sketchbook, a coding agent builds pictures from paths, fills and brush marks, inspects each rendering and records what changed.
+We call our practice [**Drawing as Code (DaC)**](DRAWING_AS_CODE.md). A coding agent builds pictures from paths, fills and brush marks, renders them and revises what it sees. Each study records what changed and what still needs work.
 
 [**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [Browse study ideas](IDEAS.md)
 

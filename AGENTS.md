@@ -2,6 +2,10 @@
 
 Write project material in English by default. Follow the user's language in conversation.
 
+## Drawing as Code (DaC)
+
+Follow [Drawing as Code](DRAWING_AS_CODE.md) as the project’s creative practice. Express visual decisions as explicit drawing operations. Choose the simplest way to control the marks that matter. Direct SVG edits are welcome. Render, inspect and revise against the brief. Keep reusable operations in the library and subject-specific choices in the artwork.
+
 ## Drawing work
 
 - Choose a [style](styles/README.md) when the brief calls for one. For [Refined Anime](styles/refined-anime/README.md), preserve composure and understated charm together. Judge the combined effect at delivery size. Keep individual treatments flexible and one-off preferences local to the work.
@@ -11,7 +15,7 @@ Write project material in English by default. Follow the user's language in conv
 - For layered Python SVG work, use the [drawing tools](library/python-svg/drawing/README.md) where useful. Share geometry between a painted shape and its clip. Keep character construction and motif designs in the work. Check validation notes and inspect the rendered result.
 - Default to [D, selective line weight](techniques/linework.md), for SVG linework. Choose a uniform width per mark for small, dense or rigid details. Use [Faux G-Pen](techniques/strand-groups.md#faux-g-pen) for expressive tapers before considering a filled outline. Use [Adaptive French Curve (AFC)](library/python-svg/linework/README.md) selectively to refine centre lines. Preserve landmarks, corners and pen lifts.
 - Treat [kasure (dry brush)](techniques/strand-groups.md#kasure-dry-brush) as a drawing technique. Use deliberate gaps to suggest movement or texture. Preserve intentional breaks during cleanup.
-- Build the image from explicit drawing operations. A reference can inform observation. Identify any reused geometry, tracing or generated imagery in the study notes so readers can interpret the result.
+- Respect the brief’s reference limits. For original DaC work, design the composition and construct the forms yourself. Do not use a generated picture as a tracing shortcut. Identify any reused geometry, tracing or generated imagery in the study notes so readers can interpret the result.
 - For an original composition, design the large shapes first. For a local correction, preserve the rest of the drawing. Inspect the rendered result at the intended size and zoom in on the changed area.
 - Preserve the finished artwork, a representative PNG or WebP preview and the study notes. For SVG work the saved SVG is the editable artwork. For Canvas experiments save a representative frame. Keep useful production scripts as optional records. Use relative paths and keep local account details out of shared files. Preserve existing artwork and references unless the user requests their removal.
 - For a new experiment, start with [the study template](templates/study.md). Record observations separately from hypotheses. Link a technique note when the result might transfer to other work.

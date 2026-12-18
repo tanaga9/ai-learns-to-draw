@@ -6,7 +6,9 @@
 
 **Plan (optional)** — What stays fixed? What risk will you test first? Link a [drawing plan](drawing-plan.md) if one exists.
 
-**Inputs** — Brief, reference provenance, reused geometry and tools.
+**Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
+
+**[Drawing as Code](../DRAWING_AS_CODE.md) (optional)** — Which drawing operation did you change? What did you keep fixed? Note any final edits that a script would miss.
 
 **View** — Link the finished artwork and a PNG or WebP preview. For Canvas, link a representative frame and any live controls. Include a production script if useful.
 

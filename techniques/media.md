@@ -1,5 +1,7 @@
 # Choosing a medium
 
+For [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), choose a medium by the visual decisions you need to control. Write SVG paths directly for a local contour, use Python to compare calculated variations or use a Canvas control to adjust marks while viewing them.
+
 Prefer SVG for editable drawings. Keep the final SVG even if a Python script produced the first draft. Use Canvas when interaction is part of the experiment.
 
 | Intended edit | Starting point | Check before handoff |
