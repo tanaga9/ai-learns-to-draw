@@ -1,0 +1,14 @@
+# Review checklist · Refined Anime
+
+Select the questions that matter for the [plan](../../templates/drawing-plan.md). Describe what you see before suggesting a cause.
+
+1. **Whole image.** At delivery size, what impression comes first? Where does the warmth or charm come through? Does the intended action still read?
+2. **Structure.** Can you follow the gaze, weight and visible points of contact? Flag uncertain anatomy separately from style preferences.
+3. **Emphasis.** Which edge or colour competes with the intended focus? Has restraint removed a detail essential to the character?
+4. **Combination.** If the tone has shifted, which cues might reinforce each other? Which cue carries information that the scene needs?
+5. **Comparison.** Keep that cue fixed and change one other variable. Inspect a [tight crop, its surroundings and the full image](../../techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) at matched scales. What improved or got worse?
+6. **Decision.** Keep, revise or restore the earlier treatment. Record the visible reason and unresolved questions in the [study](../../templates/study.md). Preserve the viewer's actual feedback and its scope.
+
+A count of preferred techniques cannot determine whether the picture succeeds.
+
+[Style overview](README.md) · [Common failures](anti-patterns.md)

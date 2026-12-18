@@ -4,6 +4,7 @@ Write project material in English by default. Follow the user's language in conv
 
 ## Drawing work
 
+- Choose a [style](styles/README.md) when the brief calls for one. For [Refined Anime](styles/refined-anime/README.md), preserve composure and understated charm together. Judge the combined effect at delivery size. Keep individual treatments flexible and one-off preferences local to the work.
 - Use a [Perceptual Sensitivity Map](techniques/perceptual-sensitivity-map.md) when planning the rough. Distinguish likely attention, sensitivity to a particular change and its consequence for the brief. Test uncertain relationships with serious consequences early, including small or peripheral ones. A short note is enough.
 - For a new drawing, check [capabilities](CAPABILITIES.md) and [plan the approach](techniques/production-planning.md). Preserve the challenge in a study. For finished artwork, prefer supported choices and test uncertain parts early. Keep the brief and reference restrictions intact. Use the [plan template](templates/drawing-plan.md) when helpful.
 - Distinguish observations, AI judgments and human feedback. Record what a person actually accepted before marking a capability Confirmed. Keep private evidence in private notes.

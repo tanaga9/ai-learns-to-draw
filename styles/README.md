@@ -1,0 +1,26 @@
+# Drawing styles
+
+A style describes the impression to preserve across different subjects. Choose one when the brief calls for it, or describe a different direction in the [drawing plan](../templates/drawing-plan.md). The brief takes precedence. No style applies by default.
+
+## Project styles
+
+| Name | Direction | Start here |
+| --- | --- | --- |
+| [Refined Anime](refined-anime/README.md) | Cool, composed and stylish, with an understated sense of cuteness. | [Review questions](refined-anime/review-checklist.md) |
+
+These names describe the project's own art direction. For ways to draw a particular effect, see [techniques](../techniques/README.md). For evidence about what we can reliably deliver, see [capabilities](../CAPABILITIES.md).
+
+## Read a guide
+
+| Label | How to use it |
+| --- | --- |
+| **Required** | Preserve this defining effect when using the style. Judge it in the finished picture. |
+| **Preferred** | Start here when it suits the subject. Other treatments can achieve the same effect. |
+| **Avoid** | Watch for this unwanted outcome. Change the combination that produces it. |
+| **Experimental** | A comparison worth trying. Its result is open. |
+
+## Maintain a guide
+
+Keep the defining effects short. Explain what a suggestion helps the viewer see and when another choice could work. Record a one-off preference with the work. Before generalizing a technique, compare different subjects or lighting conditions, seek counterexamples and link shareable evidence. Keep uncertain ideas experimental. Revise advice when its limits become clearer.
+
+Add a new style here with its intended impression, a few practical choices and a way to judge them at delivery size. Keep private evidence in private notes. A style decision does not establish a drawing capability or excuse a visible failure.

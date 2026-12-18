@@ -4,6 +4,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
 
+**[Style](../styles/README.md) (optional)** — What should come across first? Which secondary quality should remain visible? What can vary? For [Refined Anime](../styles/refined-anime/README.md), where will composure and charm come from?
+
 **Deliberate departures** — Before drawing an exaggeration, what effect do you want? What visible outcome would count as a failure even if the exaggeration is intentional?
 
 **Starting point** — Which [capability](../CAPABILITIES.md) or accepted drawing applies? What changes this time?
@@ -21,6 +23,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 **References and reuse** — Which permitted photo, model, drawing or existing paths will inform which decision? What will be invented? Note any restrictions on viewing or sharing.
 
 **Early check** — What will you draw first? What visible result would make you revise it before adding detail?
+
+**Style comparison (if needed)** — Which cues might reinforce one another too strongly? Which one serves the story, and what else could you vary while keeping it?
 
 **Fallback** — If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
 

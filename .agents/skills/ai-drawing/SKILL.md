@@ -7,6 +7,8 @@ description: Plan, draw or revise editable illustrations with explicit strokes, 
 
 Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](../../../techniques/media.md) if the handoff is undecided.
 
+When the brief names or invites a [project style](../../../styles/README.md), read its guide and record the intended impression and what can vary. For [Refined Anime](../../../styles/refined-anime/README.md), choose how composure and charm will coexist.
+
 At planning time, use the [Perceptual Sensitivity Map](../../../techniques/perceptual-sensitivity-map.md). For the intended task and size, identify likely attention, a change someone might notice and the consequence for the brief. Include easily overlooked contacts if the action depends on them. Pick an early test, permitted support and a fallback for the most consequential uncertainty. Keep predictions tentative and avoid fixed rankings by body part.
 
 For a new drawing, identify the brief's fixed requirements and check [capabilities](../../../CAPABILITIES.md) for comparable evidence. In a study, isolate the skill being tested and keep it visible. For artwork, choose a supported composition and a fallback that preserves the requested action. If the subject is open, pick any [study idea](../../../IDEAS.md) that fits the brief. Stars are recommendations and the order is flexible.
@@ -28,6 +30,8 @@ Use [kasure (dry brush)](../../../techniques/strand-groups.md#kasure-dry-brush) 
 Before breaking a line, [check what disappears when you hide it](../../../techniques/strand-groups.md#choosing-which-marks-to-break). For repetitive textures, keep the main flow fixed and try [uneven clusters](../../../techniques/strand-groups.md#varying-a-repeated-shape) before varying individual tips.
 
 Inspect the whole image at delivery size before cueing a specific issue. At thumbnail size, compare the intended focal point with what catches your eye first. If they differ, [adjust one competing edge](../../../techniques/edges-and-focus.md#check-the-focal-point) and compare at the same size.
+
+For [Refined Anime review](../../../styles/refined-anime/review-checklist.md), judge the combined effect of the marks. If the tone drifts, preserve a cue that matters to the story and vary one other cue. Blush can remain vivid. Keep case-specific feedback with the work and follow the [style maintenance guide](../../../styles/README.md#maintain-a-guide) before generalizing.
 
 For a suspected fault, [crop tightly](../../../techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) around the mark, then widen the view to include the structures that constrain it. Edit the source locally. Compare identical crops before and after, then check the full export for changes in action, expression and adjacent features. Record whether the issue surfaced spontaneously, after prompting or only under enlargement. Revisit the plan when feedback contradicts a prediction.
 

@@ -8,6 +8,10 @@ Start with what the viewer needs to understand. Separate fixed requirements from
 
 **Artwork.** Build around [documented strengths](../CAPABILITIES.md). Spend the most effort on what carries the picture. If the brief leaves the pose open, choose a familiar view and put the novelty in costume, lighting or expression. Test interacting risks separately before combining them.
 
+## Choose an art direction
+
+When a [project style](../styles/README.md) fits, name the defining effect and leave the means flexible. For [Refined Anime](../styles/refined-anime/README.md), a musician might carry composure in the silhouette and warmth in a glance. Sketch both before deciding on line weight or lighting. Preserve any treatment requested in the brief.
+
 ## Decide what to test first
 
 Use a [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) to separate where attention may go, what change might be noticed and how it could change the meaning of the picture. Mark the relationship on the rough. Pair each consequential uncertainty with a reference or construction check and a fallback. A visible focal point can be familiar to draw while an easily missed contact needs the first test.
@@ -38,6 +42,8 @@ Inspect the rough at the intended size. Separate what is visible from an explana
 Look at the whole before pointing out the predicted fault. For a local concern, [compare a tight crop, the surrounding structure and the whole](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area). Keep the framing and scale matched between revisions. Record any difference between what drew attention, what required a cue and what actually changed the reading of the picture.
 
 Judge the delivered image against the brief at its intended size. Give no bonus for effort, difficulty or ingenuity. AI involvement and the limits of SVG may explain a production decision, but they do not lower the visual standard. If a required action is unreadable, say so even when the lighting and linework succeed.
+
+Check the intended impression alongside the action. If several details reinforce an unwanted effect, keep the most informative one and test a change elsewhere. The [Refined Anime review](../styles/refined-anime/review-checklist.md) includes a check for lost warmth after simplification.
 
 **Avoid post-hoc rationalization.** Before drawing a deliberate distortion, state its purpose and what must remain clear. A decision made during revision applies to the next version. Never backdate it to excuse the previous one. When reviewing an existing work with unknown intent, describe the visible effect and leave intent unknown. Even a planned exaggeration can fail.
 
