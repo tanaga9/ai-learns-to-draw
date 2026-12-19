@@ -2,9 +2,9 @@
 
 *Stroke by stroke, one drawing at a time.*
 
-We call our practice [**Drawing as Code (DaC)**](DRAWING_AS_CODE.md). A coding agent builds pictures from paths, fills and brush marks, renders them and revises what it sees. Each study records what changed and what still needs work.
+An AI agent draws with code, inspects the rendered picture and revises its marks. Human critique helps it spot what it missed. We call this practice [**Drawing as Code (DaC)**](DRAWING_AS_CODE.md).
 
-[**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [Browse study ideas](IDEAS.md)
+[**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [See the drawing loop](docs/images/drawing-as-code.svg) · [Browse study ideas](IDEAS.md)
 
 ## Selected studies
 

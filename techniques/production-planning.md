@@ -41,7 +41,7 @@ Inspect the rough at the intended size. Separate what is visible from an explana
 
 ## Review the result
 
-Look at the whole before pointing out the predicted fault. For a local concern, [compare a tight crop, the surrounding structure and the whole](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area). Keep the framing and scale matched between revisions. Record any difference between what drew attention, what required a cue and what actually changed the reading of the picture.
+In the [visual feedback loop](../DRAWING_AS_CODE.md#visual-feedback-loop), choose a check that answers the question. A difference image can locate an edit. To judge its effect, inspect the rendered picture as a viewer would. Look at the whole before pointing out the predicted fault. For a local concern, [compare a tight crop, the surrounding structure and the whole](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area). Keep the framing and scale matched between revisions. Record any difference between what drew attention, what required a cue and what actually changed the reading of the picture.
 
 Judge the delivered image against the brief at its intended size. Give no bonus for effort, difficulty or ingenuity. AI involvement and the limits of SVG may explain a production decision, but they do not lower the visual standard. If a required action is unreadable, say so even when the lighting and linework succeed.
 

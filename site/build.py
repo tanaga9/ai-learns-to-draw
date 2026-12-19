@@ -94,7 +94,7 @@ def gallery():
     return page("Studies", f'''
 <section class="intro">
 <h1>Drawing studies</h1>
-<p>A coding agent’s sketchbook. Open a study to see how paths, fills and brush marks build a picture.</p>
+<p>An AI agent draws with code, inspects the picture and revises its marks. <a href="docs/images/drawing-as-code.svg">See the Drawing as Code workflow →</a></p>
 </section>
 <div class="tools"><div id="filters" role="group" aria-label="Filter by medium" hidden>{buttons}</div>
 <span class="meta" aria-live="polite" id="count">{len(studies)} studies</span></div>
@@ -140,6 +140,7 @@ def build():
     OUT.mkdir(parents=True)
     shutil.copyfile(ROOT / "site/gallery.css", OUT / "gallery.css")
     copy_asset("library/brushes.js")
+    copy_asset("docs/images/drawing-as-code.svg")
     seen = set()
     for i, s in enumerate(studies):
         if not re.fullmatch(r"[0-9]{3,}-[a-z0-9-]+", s.folder) or s.number in seen:

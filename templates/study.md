@@ -8,8 +8,6 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
-**[Drawing as Code](../DRAWING_AS_CODE.md) (optional)** — Which drawing operation did you change? What did you keep fixed? Note any final edits that a script would miss.
-
 **View** — Link the finished artwork and a PNG or WebP preview. For Canvas, link a representative frame and any live controls. Include a production script if useful.
 
 **Observation** — What changed visibly? At which scale? For fine edges, note how the preview was rendered or resized.
@@ -27,3 +25,12 @@
 **Review (when available)** — Separate AI judgments from human feedback. Which feature was accepted or rejected, under what conditions? Record unresolved issues and any change to the plan. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) when the evidence changes what to rely on.
 
 **Next test** — Change one variable and name what should stay fixed. For a correction, specify how you will tell whether it worked at the same viewing size.
+
+## Drawing decision (optional)
+
+For a useful [Drawing as Code](../DRAWING_AS_CODE.md) comparison, pick one edit. Reuse the observations and review above where they already answer these questions.
+
+- **Intent** — What should the viewer notice?
+- **Change** — Which mark, operation or parameter changed? What stayed fixed? Include any manual edits the script would miss.
+- **Result** — Compare the same view at the same scale. What changed in the detail and in the whole picture?
+- **Decision** — What did the agent keep, undo or leave open, and why? Distinguish that choice from any human preference or approval.

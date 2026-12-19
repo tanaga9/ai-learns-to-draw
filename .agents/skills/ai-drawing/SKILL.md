@@ -7,7 +7,7 @@ description: Plan, draw or revise editable illustrations using Drawing as Code (
 
 Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](../../../techniques/media.md) if the handoff is undecided.
 
-Follow [Drawing as Code (DaC)](../../../DRAWING_AS_CODE.md). Identify a visible choice and keep the relevant marks independently editable. Draw with explicit operations, render at the intended size and compare the result against the brief. Use direct SVG edits, a script or both as appropriate. Keep a change only if the picture benefits. Record what the comparison taught you.
+Follow [Drawing as Code (DaC)](../../../DRAWING_AS_CODE.md). Identify a visible choice and keep the relevant marks independently editable. Follow the [visual feedback loop](../../../DRAWING_AS_CODE.md#visual-feedback-loop). Open the rendered preview yourself and inspect it against the brief. After changing a mark, render again and compare both versions at delivery size. Use direct SVG edits, a script or both as appropriate. Keep a change only if the picture benefits. Record what the comparison taught you.
 
 For original DaC work, construct the composition and forms yourself. Do not generate a finished image to trace. For a permitted reference or adaptation, record what was observed, reused, traced or generated and what the drawing actually demonstrates.
 
@@ -41,13 +41,13 @@ For [Refined Anime review](../../../styles/refined-anime/review-checklist.md), j
 
 For a suspected fault, [crop tightly](../../../techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) around the mark, then widen the view to include the structures that constrain it. Edit the source locally. Compare identical crops before and after, then check the full export for changes in action, expression and adjacent features. Record whether the issue surfaced spontaneously, after prompting or only under enlargement. Revisit the plan when feedback contradicts a prediction.
 
-For local SVG revisions, [compare matching crops](../../../library/python-svg/drawing/README.md#compare-local-changes) and check pixel changes outside the planned edit. Use the same renderer and framing. Review the complete result even if no other pixels changed.
+For local SVG revisions, [compare matching crops](../../../library/python-svg/drawing/README.md#compare-local-changes) and check pixel changes outside the planned edit. Use the same renderer and framing. Review the complete result even if no other pixels changed. Report automated checks separately from visual judgments. Treat your preferred version as an AI choice unless a person explicitly accepts it.
 
 For affected interactive gallery pieces, check that the drawing loads and controls visibly respond. If rendering is unavailable, say exactly what remains unchecked.
 
 When [reviewing the result](../../../techniques/production-planning.md#review-the-result), lead with any visible failure and its effect on the brief. Never invent intent or use style to dismiss a flaw. Give no allowance for difficulty, effort, AI involvement or SVG constraints. Keep uncertain findings open. Separate possible causes from observations, propose a specific correction and recheck the affected feature after any edit.
 
-For a new study, save the finished work, a PNG or WebP preview and a [study note](../../../templates/study.md) together. Keep the final SVG including manual edits. For Canvas, capture a representative frame. Retain useful scripts as optional records. Capture the most useful visible change and one unresolved question. Record failures even when the cause or remedy is unknown.
+For a new study, save the finished work, a PNG or WebP preview and a [study note](../../../templates/study.md) together. Keep the final SVG including manual edits. For Canvas, capture a representative frame. Retain useful scripts as optional records. Capture the most useful visible change and one unresolved question. When a comparison explains a choice, use the optional [drawing decision](../../../templates/study.md#drawing-decision-optional) to connect intent, edit, result and decision. Record failures even when the cause or remedy is unknown.
 
 Keep case-specific findings in the study. When a result recurs on another subject, update the relevant technique note with the comparisons and any limits. Label untested explanations as working hypotheses. Link new techniques from the index. When evidence changes future plans, [update the register](../../../CAPABILITIES.md#maintaining-the-register). Only explicit human acceptance supports Confirmed status. Keep private assessments out of public entries.
 
