@@ -49,13 +49,13 @@ When the agent must invent the composition or principal forms, make independent 
 
 ## Choose a production route
 
-Plan for ImageGen + CR on new finished illustrations. Decide how to group layers, preserve contacts and test the redraw. See [exceptions](../WORKFLOW.md#route-choices-and-exceptions) and [future review](../WORKFLOW.md#when-to-reconsider-the-default).
+Plan for MAC + CR on new finished illustrations. [Choose the cleanup backend](model-assisted-cleanup.md#cleanup-backends) before sharing a guide. Default to ImageGen or explicitly select configured Forge Neo. Decide how to group layers, preserve contacts and test the redraw. See [exceptions](../WORKFLOW.md#route-choices-and-exceptions) and [future review](../WORKFLOW.md#when-to-reconsider-the-default).
 
 For each open [shape decision](../DRAWING_AS_CODE.md#shape-uncertainty), name the constraint, the alternatives and the check that will settle the choice. For example, keep a hand on the handle and try two sleeve shapes. Compare them with the wrist visible. If the grip itself is unclear, check the hand and handle together before deciding where the cuff ends.
 
 Use the [production framework](../DRAWING_AS_CODE.md#production-framework) per layer. Pick a single rough for a fixed design or [Ensemble Rough Sketching (ERS)](ensemble-rough-sketching.md) to explore competing lines in the same composition. Share the pose and framing, leave the uncertain contours open and inspect the blend before committing to cleanup. If the action changes across sketches, resolve it first.
 
-For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Pass the chosen guide to ImageGen and plan to redraw all adopted locks and check the full expression. Choose the background workflow separately.
+For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Pass the chosen guide to the selected backend and plan to redraw all adopted locks and check the full expression. Choose the background workflow separately.
 
 ## Choose the cleanup method
 
@@ -63,9 +63,9 @@ Keep the marks under direct control when the brief tests independent constructio
 
 ## Plan the next edit
 
-Use [Code Reconstruction](code-reconstruction.md) when a permitted reference contains forms you need to edit individually. For [ImageGen](code-reconstruction.md#imagegen-outputs), plan a redraw of every adopted part unless the experiment ends at the raster. Choose a manageable region for each pass. Identify the adjacent shapes needed to judge it and reserve a view of the whole. If the brief requires an entirely vector result, include every visible layer in the plan.
+Use [Code Reconstruction](code-reconstruction.md) when a permitted reference contains forms you need to edit individually. For [generated outputs](code-reconstruction.md#generated-outputs), plan a redraw of every adopted part unless the experiment ends at the raster. Choose a manageable region for each pass. Identify the adjacent shapes needed to judge it and reserve a view of the whole. If the brief requires an entirely vector result, include every visible layer in the plan.
 
-For example, first check a reconstructed eye at native size. Then place it in the face without carrying over the study's surrounding skin or hair. If the gaze changes, check both lid openings and pupil positions before refining highlights. If the reconstruction falls short, revise the affected marks or expand the region. Keep the ImageGen reference separate from the finished artwork.
+For example, first check a reconstructed eye at native size. Then place it in the face without carrying over the study's surrounding skin or hair. If the gaze changes, check both lid openings and pupil positions before refining highlights. If the reconstruction falls short, revise the affected marks or expand the region. Keep the generated reference separate from the finished artwork.
 
 ## Decide at the rough stage
 

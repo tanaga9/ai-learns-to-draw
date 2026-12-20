@@ -26,11 +26,11 @@ Check the [technique index](../../../techniques/README.md) for a relevant compar
 If credible evidence suggests direct production has improved, read and record the current date from a clock. From 2030-01-01, use the [review criteria](../../../CAPABILITIES.md#reviewing-direct-dac) to propose a change supported by human comparisons. Keep the [default](../../../WORKFLOW.md#when-to-reconsider-the-default) unless the user approves a revision.
 
 
-Follow the [standard workflow](../../../WORKFLOW.md). For a new illustration, plan and test the composition at 01–02, compare the three roughs and mean at 03–05 and group layers for cleanup. Use ImageGen at 06, evaluate at 07 and reconstruct all adopted material in code at 08. Assemble, refine, review and deliver at 09–12. For a correction, [resume at the source of the fault](../../../WORKFLOW.md#where-to-resume), keep unaffected layers stable and repeat the relevant checks.
+Follow the [standard workflow](../../../WORKFLOW.md). For a new illustration, plan and test the composition at 01–02, compare the three roughs and mean at 03–05 and group layers for cleanup. Use the selected cleanup backend at 06, evaluate at 07 and reconstruct all adopted material in code at 08. Assemble, refine, review and deliver at 09–12. For a correction, [resume at the source of the fault](../../../WORKFLOW.md#where-to-resume), keep unaffected layers stable and repeat the relevant checks.
 
 For an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Prefer the blend for direct drawing or cleanup. If the proposals conflict structurally, resolve the conflict first. Respect delegation limits, fixed designs and solo tests. Record any skipped step or reason for choosing another guide.
 
-Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Use ImageGen + CR by default. Record a [specific exception](../../../WORKFLOW.md#route-choices-and-exceptions) for a direct pass. If ImageGen is unavailable, preserve the guide and report the blocker. ImageGen output used for further work or delivery requires CR. Inspect each handoff and return to the first stage where a required relationship changed.
+Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Use MAC + CR by default. Record a [specific exception](../../../WORKFLOW.md#route-choices-and-exceptions) for a direct pass. Generated output used for further work or delivery requires CR. Inspect each handoff and return to the first stage where a required relationship changed.
 
 ## Specialist Model Delegation
 
@@ -53,6 +53,10 @@ Use [Ensemble Rough Sketching (ERS)](../../../techniques/ensemble-rough-sketchin
 
 ## Model-Assisted Cleanup
 
+Select the [cleanup backend](../../../techniques/model-assisted-cleanup.md#cleanup-backends) at planning time. Default to ImageGen. For explicitly selected Forge Neo, use only the repository’s `private/forge-neo/PROFILE.md` for connection instructions, model recommendations and prompts. If missing or inadequate, report Forge Neo as unsupported without probing. If blocked, preserve the guide and stop before sending it elsewhere. Keep profile contents and run settings private.
+
+For [img2img](../../../techniques/model-assisted-cleanup.md#check-an-img2img-pass), check the actual guide, frame and selected model before submission. Compare trials from the same original guide. Separate requested settings, returned metadata and observed effects. Keep personal presets private. Never automatically repeat a submission with an unknown outcome.
+
 When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanup (MAC)](../../../techniques/model-assisted-cleanup.md). Keep any task being tested as independent drawing outside the model pass.
 
 1. Design the rough and choose line-only, flat colour or lit output. Name what must survive and what the model may correct. Preserve a common frame and light direction across separate passes.
@@ -61,12 +65,14 @@ When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanu
 
 ## Code Reconstruction
 
-Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. For [ImageGen outputs](../../../techniques/code-reconstruction.md#imagegen-outputs), list every adopted region and layer. Redraw them all, in passes if useful. Only a standalone experiment with no further work may end with the raster. Record that exception and reconstruct any adopted material if work resumes.
+Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. For [generated outputs](../../../techniques/code-reconstruction.md#generated-outputs), list every adopted region and layer. Redraw them all, in passes if useful. Only a standalone experiment with no further work may end with the raster. Record that exception and reconstruct any adopted material if work resumes.
 
 1. Record the source frame, crop and scale. Mark the relationships that carry identity or action. Decide what to preserve, correct or simplify before drawing.
 2. Build named shapes, clips and strokes. Separate reusable marks from adjacent skin, hair or other context. For a turned face, construct the far eye from its own landmarks. Check both eyes together.
 3. Render the rebuilt part without the reference. Test the intended edit and undo it. Compare the source and reconstruction at matched bounds, native size and in context. Fix geometry before softening a seam. Verify any vector-only claim against the actual assets.
-4. Remove linked and embedded ImageGen rasters from the deliverable. Render the whole work without access to those files and check for missing details, masks and effects. Report incomplete redraws as work in progress. Save the editable work, a matched comparison and notes distinguishing source-derived geometry, generated material, retained pixels and edits. Report remaining differences and untested controls.
+4. Remove linked and embedded generated rasters from the deliverable. Render the whole work without access to those files and check for missing details, masks and effects. Report incomplete redraws as work in progress. Save the editable work, a matched comparison and notes distinguishing source-derived geometry, generated material, retained pixels and edits. Report remaining differences and untested controls.
+
+[Locate the first change](../../../techniques/code-reconstruction.md#locate-a-change) in matched views. Compare each redraw with its own cleanup before attributing a difference to the backend. When geometry holds but the expression shifts, isolate edge contrast, length or softness. Verify unique SVG IDs, local edit bounds and restoration after undo.
 
 ## Drawing and review
 

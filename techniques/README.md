@@ -12,6 +12,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 | You can describe a visual choice but need help drawing or judging it. | [Specialist Model Delegation (SMD)](specialist-model-delegation.md) · Decide what to delegate and how to verify a proposal. |
 | One early sketch has settled a contour you still want to explore. | [Ensemble Rough Sketching](ensemble-rough-sketching.md) · Blend independent proposals and inspect where they differ. |
 | A rough reads clearly but the contours or colour boundaries are undecided. | [Model-Assisted Cleanup](model-assisted-cleanup.md) · Choose what an image model can resolve and check the result in context. |
+| The landmarks match, but an expression looks harsher after redrawing. | [Preserve edge softness](code-reconstruction.md#preserve-edge-softness) · Test the visible length and contrast of one boundary. |
 | A reference captures the expression, but you need to edit the gaze. | [Code Reconstruction](code-reconstruction.md) · Redraw the needed parts and check them in the whole face. |
 | A sweep wobbles or every detail competes for attention. | [D and Adaptive French Curve](linework.md) · Refine the centre line and choose the ink per mark. |
 | A curve looks equally heavy from end to end. | [Faux G-Pen](strand-groups.md#faux-g-pen) · Spread a few strokes where the line should swell. |

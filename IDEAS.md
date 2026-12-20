@@ -6,7 +6,7 @@ Pick whatever sounds fun today. Skip around, revisit a favourite or add a new id
 - **★★** Recommended for a focused drawing question
 - **★** A playful experiment
 
-[Ink](#ink) · [Light](#light) · [Texture](#texture) · [Figures](#figures) · [Composition](#composition) · [Colour](#colour) · [Ensemble roughs](#ensemble-roughs)
+[Ink](#ink) · [Light](#light) · [Texture](#texture) · [Figures](#figures) · [Composition](#composition) · [Colour](#colour) · [Ensemble roughs](#ensemble-roughs) · [Cleanup and reconstruction](#cleanup-and-reconstruction)
 
 ## Ink
 
@@ -72,6 +72,19 @@ Pick any [ERS](techniques/ensemble-rough-sketching.md) question independently. L
 | ★★★ | Local vs global variation | Shift the whole eye in one set and only the iris and pupil in another. Match the pupil positions across sets. Compare canvas coordinates, offsets from the inner corner and perceived gaze. |
 | ★★ | Selective uncertainty | Keep the face fixed and blend alternative fringe shapes. Compare cleanup of one fringe with cleanup of the blend. Do the eyelids and gaze stay put? |
 | ★★ | Shared error | Give every rough the same visible gap between a hand and its handle. Compare repeated cleanup with a matched set showing contact. Does the gap survive, and does the grip read correctly? |
+
+## Cleanup and reconstruction
+
+Pick a [cleanup](techniques/model-assisted-cleanup.md#comparing-backends) or [reconstruction](techniques/code-reconstruction.md#locate-a-change) question. Judge each picture on its own before showing pairs.
+
+| Pick | Idea | Try it |
+| --- | --- | --- |
+| ★★★ | Soft Edge Reconstruction | Keep a cheek contour fixed. Compare adjoining fills, a tapered stroke and a clipped gradient. Which preserves the turn of the face at reading size? |
+| ★★★ | Code Reconstruction Fidelity | Compare a cleanup and its redraw at native and delivery sizes. Where did the expression change first? Test one correction while keeping the landmarks fixed. |
+| ★★★ | Denoising Strength Study | Branch three strengths from one colour rough with the same seed and prompt. Which resolves a doubled edge while preserving the gaze? Repeat with another seed. |
+| ★★ | Cleanup Backend Comparison | Give two backends the same guide on several subjects. Compare cleanups, then redraws. Track time and corrections to reach the same target. Does the preference survive reconstruction? |
+| ★★ | LoRA Ablation Study | Cross adapter on/off with trigger present/absent. Keep the guide, seed and other settings fixed. Does a change in contour contrast follow the adapter, the words or both? |
+| ★★ | Layer-wise Reconstruction | Rebuild a windblown portrait in separate hair, face, clothing and background layers. Move one layer slightly and check for exposed gaps, doubled edges and detached shadows. |
 
 ## Adding an idea
 

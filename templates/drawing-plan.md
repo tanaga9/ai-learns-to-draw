@@ -2,7 +2,7 @@
 
 Use only the prompts that affect the work. A short plan can live in the [study notes](study.md) or the working conversation. See [planning examples](../techniques/production-planning.md#same-subject-different-plans).
 
-**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, use 01–12 with ImageGen + CR by default. For a correction or experiment, name the narrower scope and why.
+**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, use 01–12 with MAC + CR by default. For a correction or experiment, name the narrower scope and why.
 
 **Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
 
@@ -18,9 +18,13 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — Which decisions are open? What brief and anchors will three independent drawing subagents share? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Which layers need a shared ImageGen pass? If skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Which ImageGen regions must be redrawn before continuing? Where will you inspect the assembly?
+**[Cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends)** — ImageGen (default) or explicitly selected Forge Neo? May this backend receive the guide? For Forge Neo, is the private profile usable? If unavailable, record the blocker and keep the guide. Omit connection details, model settings and prompts.
 
-| Layer | Guide selected at 05 | ImageGen + CR (06–08) or reason for exception | Evidence needed before 09 |
+**[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which approved guide will actually be sent? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
+
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Which layers need a shared cleanup pass? If skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Which generated regions must be redrawn before continuing? Where will you inspect the assembly?
+
+| Layer | Guide selected at 05 | MAC + CR (06–08) or reason for exception | Evidence needed before 09 |
 | --- | --- | --- | --- |
 | … | … | … | … |
 
@@ -38,9 +42,11 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 | --- | --- | --- | --- |
 | … | Lines, flats or lit colour · opaque or transparent | … | … |
 
-**[Code Reconstruction](../techniques/code-reconstruction.md) (required for adopted ImageGen material)** — Which source version, crop and scale will you use? List all adopted layers and effects to redraw. If stopping at the raster, why is this a standalone experiment with no follow-up? Which neighbouring shapes belong outside the reusable part?
+**[Code Reconstruction](../techniques/code-reconstruction.md) (required for any generated material you keep)** — Which source version, crop and scale will you use? List all adopted layers and effects to redraw. If stopping at the raster, why is this a standalone experiment with no follow-up? Which neighbouring shapes belong outside the reusable part?
 
-**Reconstruction check** — Does the whole work render without the ImageGen files? What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
+**[Fidelity check](../techniques/code-reconstruction.md#locate-a-change)** — Which expression, contact or soft edge is most vulnerable? What may be deliberately simplified? Which crop and wider view will distinguish cleanup changes from redraw losses?
+
+**Reconstruction check** — Does the whole work render without the generated files? What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
 
 **Assembly (if layered)** — Which contacts stay together? Which layer owns each shared edge? What will you compare between the first composite and the final render?
 

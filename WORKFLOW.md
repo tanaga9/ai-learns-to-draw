@@ -4,7 +4,7 @@ Use this sequence to take an original illustration from a brief to an editable w
 
 **First ask whether the picture holds up on its own.** Inspect each candidate at delivery size before considering style or comparing versions. A better alternative can still fail. [Review visual quality first](#visual-quality-first).
 
-**Default production route: ImageGen + Code Reconstruction (CR).** Use the reviewed guide for ImageGen cleanup, evaluate the result and redraw every adopted part in code. [Direct DaC has a narrower role](#route-choices-and-exceptions).
+**Default production route: Model-Assisted Cleanup (MAC) + Code Reconstruction (CR).** Use the reviewed guide for [cleanup](techniques/model-assisted-cleanup.md#cleanup-backends) with ImageGen by default or Forge Neo when selected, evaluate the result and redraw every adopted part in code. [Direct DaC has a narrower role](#route-choices-and-exceptions).
 
 **Default art direction: [Refined Anime](styles/refined-anime/README.md).** Aim for a cool, stylish first impression with understated charm. Follow a different direction when the brief specifies one. Preserve the existing style in local edits. A technique study can isolate its question without adopting a full art direction.
 
@@ -24,7 +24,7 @@ flowchart TB
     b --> blend
     c --> blend
     blend --> inspect["05 · Check structure and select a guide"]
-    inspect --> model["06 · MAC<br/>Clean up with ImageGen"]
+    inspect --> model["06 · MAC<br/>ImageGen (default)<br/>or Forge Neo"]
     model --> judge["07 · Check the cleanup"]
     judge --> redraw["08 · CR<br/>Redraw adopted forms in code"]
     redraw --> assemble["09 · Assemble the layers"]
@@ -70,9 +70,9 @@ Record **pass**, **fail** or **uncertain**, and who judged it. On failure, retur
 | **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the same frame, anchors, pose and palette. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
 | **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. Prefer the blend as the guide. |
 | **05 · Check the guide** | Repair structural conflicts and save the chosen guide separately. | For example, resolve which finger crosses a handle while leaving the exact contour open. Record why if a single rough or a redraw works better. |
-| **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), send the guide and style context to ImageGen. Save the returned lines, flats or lit image. | Use [SMD](techniques/specialist-model-delegation.md) to specify fixed cues, permissible changes, rejection criteria and fallback. Keep interacting forms together. |
+| **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), use the guide and style context with the selected backend. Save the returned lines, flats or lit image. | Use [SMD](techniques/specialist-model-delegation.md) to specify fixed cues, permissible changes, rejection criteria and fallback. Keep interacting forms together. |
 | **07 · Evaluate** | Compare each return with the guide and test overlaps in a provisional composite. Select the reference for each accepted part. | Reject changes that break identity, anatomy, contact, perspective or lighting. Record corrections to make during the redraw. |
-| **08 · Reconstruct** | [Redraw](techniques/code-reconstruction.md#imagegen-outputs) every adopted ImageGen region as editable marks, including backgrounds, shadows and effects. | Render without the generated files. Compare matching crops and the complete picture. Test and undo a local edit. Embedding or masking a PNG leaves this step unfinished. |
+| **08 · Reconstruct** | [Redraw](techniques/code-reconstruction.md#generated-outputs) every region retained from the generated image as editable marks, including backgrounds, shadows and effects. | Render without the generated files. Compare matching crops and the complete picture. Test and undo a local edit. Embedding or masking a PNG leaves this step unfinished. |
 | **09 · Assemble** | Combine the editable layers and save the first assembly for comparison. | Check ownership of shared edges, occlusion, cast shadows, scale and light direction. |
 | **10 · Refine** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare with the previous render at the same size. Keep changes that improve the intended reading. |
 | **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own before checking style. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
@@ -80,14 +80,16 @@ Record **pass**, **fail** or **uncertain**, and who judged it. On failure, retur
 
 ## Route choices and exceptions
 
-- **Direct DaC.** Reserve a full direct pass for an explicit request, a controlled comparison or an exercise that excludes model help. Record the reason. Direct edits, construction aids and supporting marks remain available throughout. If ImageGen is unavailable, report the interruption and preserve the guide instead of silently switching routes.
-- **ImageGen.** Once an ImageGen result contributes to production, 08 is required for all adopted material, even a small correction. Work in sections if useful. Keep generated references separate from the deliverable.
+- **Cleanup backend.** At 01, plan for ImageGen unless Forge Neo is explicitly selected for local img2img. Before 06, follow the [backend selection rules](techniques/model-assisted-cleanup.md#cleanup-backends). Forge Neo is unsupported without a usable `private/forge-neo/PROFILE.md`. Preserve the guide and report an unavailable selection. Never switch backends or sharing scope silently.
+
+- **Direct DaC.** Reserve a full direct pass for an explicit request, a controlled comparison or an exercise that excludes model help. Record the reason. Direct edits, construction aids and supporting marks remain available throughout.
+- **Both backends.** Once a generated result contributes to production, 08 is required for all adopted material, even a small correction. Work in sections if useful. Keep generated references separate from the deliverable.
 - **Standalone experiment.** A test that ends with the raster and has no further production may stop at 07. Save the evidence and limits. If the work resumes, complete 08 for the adopted material first.
 - **Existing work or constrained study.** For a local correction, enter at the affected step and preserve the rest. For a supplied reference, start with the relevant structure checks. Respect restrictions on reference use, delegation and independent drawing. Record any skipped rough or blend and the reason.
 
 ## When to reconsider the default
 
-As of December 2026, plan to use ImageGen + CR through at least the end of 2029. This is a working estimate for this project. No date predicts when direct drawing will be reliable.
+As of December 2026, plan to use MAC + CR through at least the end of 2029. This is a working estimate for this project. No date predicts when direct drawing will be reliable.
 
 If an agent sees credible improvement during planning, read the current date from a clock and record it. From **2030-01-01** onward, the agent may propose a targeted change using the [capability review](CAPABILITIES.md#reviewing-direct-dac). If the date is unavailable or the evidence is weak, continue with the default. The date and agent confidence alone never change the workflow. Keep this route until the user approves a revision.
 
@@ -102,7 +104,9 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | The roughs lack useful alternatives | 03 | Clarify anchors and reopen the disputed choice for independent passes. |
 | Misregistration or unequal weights | 04 | Check frame, dimensions and the averaging operation. |
 | Anatomy or contact already fails in the guide | 05 | Check the landmarks and supporting structure against permitted evidence. |
+| An img2img pass ignores or crops the guide | 06 | [Check the actual input](techniques/model-assisted-cleanup.md#check-an-img2img-pass), resize mode and frame before tuning the prompt. |
 | Cleanup departs from a sound guide | 06 | Narrow the delegated change or repair the guide. Recheck at 07. |
+| A contour aligns but the expression changes in the redraw | 08 | [Compare edge softness](techniques/code-reconstruction.md#preserve-edge-softness) and visible stroke length at matched scale. Keep confirmed landmarks fixed. |
 | The redraw loses a feature or still needs the raster | 08 | Compare the isolated marks with the source and rebuild missing forms. |
 | A seam, overlap or contact fails only after assembly | 09 | Inspect stacking order, masks and edge ownership. |
 | The intended impression is lost | 01, 05, 06, 08 or 10 | Clarify an unclear brief at 01. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |

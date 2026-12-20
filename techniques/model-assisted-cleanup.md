@@ -2,13 +2,42 @@
 
 [Standard workflow](../WORKFLOW.md) · 06–07 · Clean up and evaluate before reconstruction
 
-**Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The artist or agent checks the returned drawing, integrates it through explicit drawing operations and judges the rendered result. ImageGen supplies a reference for the redraw.
+**Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The artist or agent checks the returned drawing, integrates it through explicit drawing operations and judges the rendered result. The selected backend supplies a reference for the redraw.
 
-Use ImageGen cleanup and CR by default for new finished illustrations. Editable paths are produced during CR. Respect [brief restrictions and exceptions](../WORKFLOW.md#route-choices-and-exceptions). A generated picture wrapped in SVG alone does not demonstrate this process.
+Use MAC followed by CR by default for new finished illustrations. Editable paths are produced during CR. Respect [brief restrictions and exceptions](../WORKFLOW.md#route-choices-and-exceptions). A generated picture wrapped in SVG alone does not demonstrate this process.
 
 Use a single rough or an [ERS blend](ensemble-rough-sketching.md). Check that the guide still communicates one action. Preserve a copy before any local corrections. When reviewing a blend, compare the return with individual proposals to find details introduced by just one pass.
 
 Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decide whether to hand off cleanup and how to check it. The lead can retain a rough even after requesting a return. A polished result alone cannot verify the underlying construction.
+
+## Cleanup backends
+
+**ImageGen is the default.** Use it when the brief allows it and no other backend is specified. Select **Forge Neo** for local img2img when requested or explicitly agreed in the plan. A configured profile alone does not change the default. Resolve sharing restrictions before sending any guide.
+
+### Forge Neo profile
+
+Use only `private/forge-neo/PROFILE.md` relative to the repository root. This Git-ignored file is the local setup guide. Read it only when considering Forge Neo. Keep these details there:
+
+- The approved local or LAN endpoint, access method and a reference to credentials if needed. Keep secret values out of the document.
+- Recommended models, selection criteria, optional adapters and any model-specific restrictions.
+- Positive and negative prompt guidance, recommended settings and how to run img2img with the guide. Include framing, denoising strength and seed policy where relevant.
+
+If the profile is absent, unreadable or lacks the information needed for the requested pass, treat Forge Neo as unsupported. Do not search for other configurations, guess addresses or probe services. If the selected backend is unavailable, keep the guide and report the blocker. Obtain approval before switching backends. Never send a local-only input to a remote service.
+
+Record the backend and the visual decisions in shareable notes. Keep run details private. Check exported metadata, screenshots and logs for connection details, model names and prompts before sharing.
+
+### Check an img2img pass
+
+1. **Verify the input.** Confirm that the selected route accepts the intended source and target model. A reference used to write a prompt may never reach the image model. Inspect the prepared request for the actual guide, dimensions, crop or padding and denoising strength. Check the endpoint and model components before sending. Keep the approved guide unchanged.
+2. **Separate evidence.** Distinguish a requested adapter, a resolved inventory entry, a record in the returned metadata and a verified file hash. Mark missing evidence as unknown. Even a hash match cannot tell you which visible change the adapter caused. Record the actual seed and settings privately where available.
+3. **Branch from the guide.** When testing strength, reuse the original input, model, prompt, seed and framing. Feeding one cleanup into the next tests cumulative change. For an adapter test, keep trigger text fixed or test the trigger separately. If several inputs changed, describe the combined result.
+4. **Handle uncertain outcomes.** Save and inspect each return. If a generation request times out after submission, report the outcome as unknown and check for an existing result before considering another run. Do not automatically resubmit.
+
+### Comparing backends
+
+Use the same approved guide, framing, target size and visual constraints. Record differences in controls privately. Judge each cleanup and its redraw separately at delivery size before comparing them. Compare the cleanups with each other and the redraws with each other. Then check [each redraw against its own cleanup](code-reconstruction.md#locate-a-change). Keep the original dimensions alongside normalized views. Different prompts, sampling controls or amounts of manual correction limit what a pair can show. Matching seed numbers across backends do not establish equivalent noise.
+
+Compare several subjects and seek human feedback before proposing a new default. The [Direct DaC review date](../WORKFLOW.md#when-to-reconsider-the-default) applies only to skipping cleanup.
 
 ## Decide what to delegate
 
@@ -44,10 +73,10 @@ In the composite, align the tyres with the road and draw the contact shadows on 
 
 ## When to reconstruct a return
 
-Use placement and masks to test a provisional composite. Plan [Code Reconstruction](code-reconstruction.md#imagegen-outputs) for every adopted ImageGen region before further production. Only a standalone experiment with no follow-up may end at the raster. Clear colour boundaries and separate shadow shapes can make a redraw easier. Preserve expressive detail where the brief needs it. Compare the return to the rough first, then the redraw to the return, so you can locate where a change entered the picture.
+Use placement and masks to test a provisional composite. Plan [Code Reconstruction](code-reconstruction.md#generated-outputs) for every region retained from the generated image before further production. Only a standalone experiment with no follow-up may end at the raster. Clear colour boundaries and separate shadow shapes can make a redraw easier. Preserve expressive detail where the brief needs it. Compare the return to the rough first, then the redraw to the return, so you can locate where a change entered the picture.
 
 ## Handoff and evidence
 
-Keep the rough, selected model outputs, editable composition, final preview and [study notes](../templates/study.md) together. Record the tool or model when known, essential instructions, any reused material, visible departures, direct edits and unresolved faults. Preserve private inputs and derivatives within their publication boundary.
+Keep the rough, selected model outputs, editable composition, final preview and [study notes](../templates/study.md) together. In shared notes, record the backend, the intended visual constraints, any reused material, visible departures, direct edits and unresolved faults. Preserve private inputs and derivatives within their publication boundary.
 
 State which layers contain generated pixels and which marks remain editable. An [SVG composite](media.md) can expose placement and masks while the linework inside a PNG remains raster. A successful composite supports a claim about integration. Independent anatomy construction, repeatability and human acceptance each need their own evidence.

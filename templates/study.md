@@ -1,6 +1,6 @@
 # Number · Title
 
-**Session** — Date, agent or model (if known), medium and renderer.
+**Session** — Date, agent or model (if shareable), medium and renderer.
 
 **Question** — What should this attempt reveal?
 
@@ -10,13 +10,15 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
-**[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if used)** — Which decision did the lead delegate, to which model and with what constraints? What did the lead keep, revise or reject, and why? Identify reference-only use, adopted geometry and retained pixels. Reuse the method notes below where they cover these details.
+**[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if used)** — Which decision did the lead delegate, to which backend or specialist and with what visual constraints? What did the lead keep, revise or reject, and why? Identify reference-only use, adopted geometry and retained pixels. Reuse the method notes below where they cover these details.
 
 **[Ensemble Rough Sketching](../techniques/ensemble-rough-sketching.md) (if used)** — Record the common brief, independent passes, shared dependencies, registration, colour space, averaging and optional blur. Compare the individual roughs, unblurred mean and chosen result where permitted. Which alternatives survived? What remains uncertain about quality or bias?
 
-**[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. Record the model or tool, key instructions, deviations, direct corrections and what remains raster. What changed after assembly at the same viewing size?
+**[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. Record the [cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends), visual intent, deviations, direct corrections and what remains raster. Keep Forge Neo profile contents and run settings private. What changed after assembly at the same viewing size?
 
-**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. Which ImageGen parts were adopted and redrawn? Did the whole work render without the generated files? If the experiment ended at the raster, record that limit and the redraw needed before reuse. Which edits did you test? Note resizing or blending that affects the comparison.
+**[Matched comparisons](../techniques/model-assisted-cleanup.md#comparing-backends) (if used)** — Identify the guide, cleanup and redraw for each route. Which difference appeared first at each stage? What was deliberately corrected? Note native sizes, common comparison bounds and any coupled changes. Keep private settings and evidence out of shared notes.
+
+**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. Which generated parts were adopted and redrawn? Did the whole work render without the generated files? If the experiment ended at the raster, record that limit and the redraw needed before reuse. Which edits did you test? Note resizing or blending that affects the comparison.
 
 **View** — Link the finished artwork and a PNG or WebP preview. For Canvas, link a representative frame and any live controls. Include a production script if useful.
 

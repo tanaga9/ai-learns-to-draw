@@ -52,13 +52,13 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
 | Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
 | How will the forms be proposed? | When [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their equal-weight [ERS](techniques/ensemble-rough-sketching.md) blend. Compare all four and favour the blend as the guide. |
-| How will the picture be made? | Default to ImageGen [cleanup](techniques/model-assisted-cleanup.md) followed by evaluation and [CR](techniques/code-reconstruction.md). |
+| How will the picture be made? | Default to [model-assisted cleanup](techniques/model-assisted-cleanup.md#cleanup-backends) followed by evaluation and [CR](techniques/code-reconstruction.md). |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
 | How will the result be judged? | Plan [sensitive relationships](techniques/perceptual-sensitivity-map.md), inspect the whole and matched crops, check structure and [review](techniques/production-planning.md#review-the-result) after each change. |
 
 ### Production routes
 
-- **Finished illustration.** Use ImageGen + CR by default. Review the rough, evaluate the cleanup and redraw all adopted material as editable marks. [Check the result independently](WORKFLOW.md#visual-quality-first) before assessing style.
+- **Finished illustration.** Use MAC + CR by default. Review the rough, evaluate the cleanup and redraw all adopted material as editable marks. [Check the result independently](WORKFLOW.md#visual-quality-first) before assessing style.
 - **Direct DaC.** Keep direct construction for [specific exceptions](WORKFLOW.md#route-choices-and-exceptions), including unaided tests and comparisons. Direct SVG revisions remain part of either route.
 - **Supplied reference.** Reconstruct a permitted source directly when its design is already given.
 
@@ -78,13 +78,13 @@ Disagreement is a visible difference between proposals. It cannot tell us how di
 
 ## Model-Assisted Cleanup
 
-[Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) with ImageGen is the standard cleanup step for new finished illustrations. Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and controls the final assembly in code. For example, keep a figure and a street on separate layers so you can shift the street without changing the pose.
+[Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) is the standard cleanup step for new finished illustrations. [Select ImageGen by default or configured Forge Neo](techniques/model-assisted-cleanup.md#cleanup-backends). Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and controls the final assembly in code. For example, keep a figure and a street on separate layers so you can shift the street without changing the pose.
 
 Label provisional composites and standalone raster experiments as hybrids when they include generated pixels. Name the decisions you controlled and the parts the model supplied. The same visual feedback loop and quality standard apply.
 
 ## Code Reconstruction
 
-[Code Reconstruction (CR)](techniques/code-reconstruction.md) turns a permitted visual reference into editable drawing operations. For [ImageGen outputs](techniques/code-reconstruction.md#imagegen-outputs), CR is required for every adopted part, including backgrounds and effects. Only a standalone experiment with no further production may stop at the raster. If work resumes, reconstruct the selected material first.
+[Code Reconstruction (CR)](techniques/code-reconstruction.md) turns a permitted visual reference into editable drawing operations. For [generated outputs](techniques/code-reconstruction.md#generated-outputs), CR is required for every adopted part, including backgrounds and effects. Only a standalone experiment with no further production may stop at the raster. If work resumes, reconstruct the selected material first.
 
 For example, a model may suggest an expression. Rebuild the eye openings, irises and highlights separately to control the gaze. Check the result in the whole face and test the edit. Describe the source of the design separately from the final file format.
 

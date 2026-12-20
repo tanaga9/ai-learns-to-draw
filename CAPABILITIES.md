@@ -4,9 +4,13 @@ Use this register to choose a starting point for a [drawing plan](templates/draw
 
 ## Reviewing Direct DaC
 
-The working assumption for original finished illustrations is that unaided direct drawing is unreliable. The lead can also miss serious defects. Treat production and evaluation as separate risks. [ImageGen + CR](WORKFLOW.md#when-to-reconsider-the-default) still requires an independent check of the finished redraw.
+The working assumption for original finished illustrations is that unaided direct drawing is unreliable. The lead can also miss serious defects. Treat production and evaluation as separate risks. [MAC + CR](WORKFLOW.md#when-to-reconsider-the-default) still requires an independent check of the finished redraw.
 
 For a proposed change, compare both routes on several subjects and poses using the same rough per pair, brief, framing and output size. Show each result on its own before revealing the method. Record human judgments of whether each picture holds up, including failures and disagreements with the agent. Compare style only among passing results. Include the cleanup separately to identify losses in reconstruction. Propose only the scope supported by repeated human acceptance. A single preference or a model release is insufficient.
+
+## Evidence for assisted work
+
+Record separately whether a backend completed a pass, the cleanup preserved the brief, the redraw retained the important visual cues, and the requested edit worked. A successful render or a reversible edit establishes only the tested operation. To investigate whether one cleanup is easier to reconstruct, compare redraws at a shared quality target and record correction passes, time and unresolved losses. A single pair cannot establish a ranking. See [backend comparisons](techniques/model-assisted-cleanup.md#comparing-backends).
 
 ## Production and evaluation
 

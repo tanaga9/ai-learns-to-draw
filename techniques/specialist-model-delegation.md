@@ -17,11 +17,11 @@ Check [production and evaluation evidence](../CAPABILITIES.md#production-and-eva
 
 When [starting from scratch](production-planning.md#starting-from-scratch), the lead normally commissions three independent subagent roughs and saves their [ERS blend](ensemble-rough-sketching.md). Separate sessions can share a model family. Prefer the reviewed blend as the specialist's guide unless another version better preserves the brief. Follow the [standard route and exceptions](../WORKFLOW.md#route-choices-and-exceptions).
 
-[MAC](model-assisted-cleanup.md) is one way to delegate cleanup. The lead must [reconstruct adopted ImageGen material](code-reconstruction.md#imagegen-outputs) in code for further production or delivery, even for a small correction.
+[MAC](model-assisted-cleanup.md) delegates cleanup to the [selected backend](model-assisted-cleanup.md#cleanup-backends). The lead must [reconstruct all retained model output](code-reconstruction.md#generated-outputs) in code for further production or delivery, even for a small correction.
 
 ## Before and after the handoff
 
-1. **Check the brief.** Respect restrictions on references, generated imagery, sharing and reuse. Consultation also counts as reference use. Keep the skill being tested in an unaided study with the artist. Record any exception to ImageGen + CR.
+1. **Check the brief.** Respect restrictions on references, generated imagery, sharing and reuse. Consultation also counts as reference use. Keep the skill being tested in an unaided study with the artist. Record any exception to MAC + CR.
 2. **Define the choice.** Keep the original rough. Name the allowed change, fixed landmarks and visible reason to reject a candidate. Supply enough context to judge the relationship. Resolve conflicting anatomy, contact or direction before sending the rough.
 3. **Check the return.** Compare the same bounds and scale with the input. Inspect the [sensitive detail and its support](perceptual-sensitivity-map.md#compare-landmarks), then the whole at delivery size. Use a permitted reference, construction or relevant human feedback where evaluation is uncertain. More generated versions cannot verify a disputed joint.
 4. **Decide and record.** Keep, revise or reject the proposal. Restore the earlier drawing or use a supported alternative if a critical check fails. If no check is available, report the unresolved feature. Record the task, model if known, evidence, decision and any borrowed geometry or pixels in the [study note](../templates/study.md). Keep private inputs and derived images within the same publication boundary.
