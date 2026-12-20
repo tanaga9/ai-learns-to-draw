@@ -23,11 +23,14 @@ Check the [technique index](../../../techniques/README.md) for a relevant compar
 
 ## Choose a production route
 
-Follow the [standard workflow](../../../WORKFLOW.md). For a new illustration, plan and test the composition at 01–02, compare the three roughs and mean at 03–05 and choose a route per layer. Direct drawing joins at 09. For ImageGen cleanup, evaluate the return and reconstruct all adopted material at 06–08. Assemble, refine, review and deliver at 09–12. For a correction, [resume at the source of the fault](../../../WORKFLOW.md#where-to-resume), keep unaffected layers stable and repeat the relevant checks.
+If credible evidence suggests direct production has improved, read and record the current date from a clock. From 2030-01-01, use the [review criteria](../../../CAPABILITIES.md#reviewing-direct-dac) to propose a change supported by human comparisons. Keep the [default](../../../WORKFLOW.md#when-to-reconsider-the-default) unless the user approves a revision.
+
+
+Follow the [standard workflow](../../../WORKFLOW.md). For a new illustration, plan and test the composition at 01–02, compare the three roughs and mean at 03–05 and group layers for cleanup. Use ImageGen at 06, evaluate at 07 and reconstruct all adopted material in code at 08. Assemble, refine, review and deliver at 09–12. For a correction, [resume at the source of the fault](../../../WORKFLOW.md#where-to-resume), keep unaffected layers stable and repeat the relevant checks.
 
 For an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Prefer the blend for direct drawing or cleanup. If the proposals conflict structurally, resolve the conflict first. Respect delegation limits, fixed designs and solo tests. Record any skipped step or reason for choosing another guide.
 
-Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Direct DaC can take a single rough or an ensemble through to delivery. MAC is optional. ImageGen output used for further work or delivery requires CR. Inspect each handoff and return to the first stage where a required relationship changed.
+Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Use ImageGen + CR by default. Record a [specific exception](../../../WORKFLOW.md#route-choices-and-exceptions) for a direct pass. If ImageGen is unavailable, preserve the guide and report the blocker. ImageGen output used for further work or delivery requires CR. Inspect each handoff and return to the first stage where a required relationship changed.
 
 ## Specialist Model Delegation
 
@@ -66,6 +69,9 @@ Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to re
 4. Remove linked and embedded ImageGen rasters from the deliverable. Render the whole work without access to those files and check for missing details, masks and effects. Report incomplete redraws as work in progress. Save the editable work, a matched comparison and notes distinguishing source-derived geometry, generated material, retained pixels and edits. Report remaining differences and untested controls.
 
 ## Drawing and review
+
+At 07, 08 and 11, [judge each candidate on its own](../../../WORKFLOW.md#visual-quality-first) at delivery size before discussing style or ranking alternatives. Record pass, fail or uncertain and the reviewer. If it fails, revise even when the cause is unclear. If uncertain, seek evidence or present a draft. Preserve human rejection without recasting it as a style preference.
+
 
 For an original drawing, translate the brief into a focal point, value groups and a silhouette. Sketch a small composition before committing to texture. Before exaggerating a feature, name the effect and what must remain readable. For a reference study, identify which landmarks should stay fixed and record any inherited coordinates. For a correction, isolate the affected marks.
 

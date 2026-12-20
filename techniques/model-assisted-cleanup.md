@@ -4,7 +4,7 @@
 
 **Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The artist or agent checks the returned drawing, integrates it through explicit drawing operations and judges the rendered result. ImageGen supplies a reference for the redraw.
 
-Choose MAC when the brief permits generated imagery and the next useful decision concerns the picture as a whole or an independently editable layer. Keep drawing directly when the exercise tests your own construction or the client needs individual vector strokes throughout. A generated picture wrapped in SVG alone does not demonstrate this process.
+Use ImageGen cleanup and CR by default for new finished illustrations. Editable paths are produced during CR. Respect [brief restrictions and exceptions](../WORKFLOW.md#route-choices-and-exceptions). A generated picture wrapped in SVG alone does not demonstrate this process.
 
 Use a single rough or an [ERS blend](ensemble-rough-sketching.md). Check that the guide still communicates one action. Preserve a copy before any local corrections. When reviewing a blend, compare the return with individual proposals to find details introduced by just one pass.
 

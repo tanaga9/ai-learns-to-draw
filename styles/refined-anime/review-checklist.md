@@ -1,6 +1,6 @@
 # Review checklist · Refined Anime
 
-Select the questions that matter for the [plan](../../templates/drawing-plan.md). Describe what you see before suggesting a cause.
+First [judge the picture on its own](../../WORKFLOW.md#visual-quality-first). If it fails or remains uncertain, address that result before assessing style. Select the questions that matter for the [plan](../../templates/drawing-plan.md). Describe what you see before suggesting a cause.
 
 1. **Whole image.** At delivery size, what impression comes first? Where does the warmth or charm come through? Does the intended action still read?
 2. **Structure.** Can you follow the gaze, weight and visible points of contact? Flag uncertain anatomy separately from style preferences.

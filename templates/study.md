@@ -28,6 +28,8 @@
 
 **[Sensitivity check](../techniques/perceptual-sensitivity-map.md) (optional)** — What did you predict? Who noticed what before prompting, in a tight crop or after zooming? Record the matched views and whether the edit changed the reading of the full picture. Which prediction needs revision?
 
+**[Standalone assessment](../WORKFLOW.md#visual-quality-first)** — For each candidate, how did the agent and human viewers judge the picture before any style comparison? Record missing feedback explicitly.
+
 **[Style check](../styles/README.md) (optional)** — Which combination shaped the impression at delivery size? What changed when one cue varied? What remains specific to this picture?
 
 **Interpretation** — What might explain the observation? Which effects cannot be separated? What evidence would challenge that explanation?

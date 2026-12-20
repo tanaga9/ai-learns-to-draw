@@ -2,6 +2,12 @@
 
 Use this register to choose a starting point for a [drawing plan](templates/drawing-plan.md). Match the subject, viewpoint, technique and viewing size to the evidence. A working brush can still produce an unconvincing drawing.
 
+## Reviewing Direct DaC
+
+The working assumption for original finished illustrations is that unaided direct drawing is unreliable. The lead can also miss serious defects. Treat production and evaluation as separate risks. [ImageGen + CR](WORKFLOW.md#when-to-reconsider-the-default) still requires an independent check of the finished redraw.
+
+For a proposed change, compare both routes on several subjects and poses using the same rough per pair, brief, framing and output size. Show each result on its own before revealing the method. Record human judgments of whether each picture holds up, including failures and disagreements with the agent. Compare style only among passing results. Include the cleanup separately to identify losses in reconstruction. Propose only the scope supported by repeated human acceptance. A single preference or a model release is insufficient.
+
 ## Production and evaluation
 
 Assess two capabilities separately for each important drawing decision.

@@ -52,21 +52,19 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
 | Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
 | How will the forms be proposed? | When [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their equal-weight [ERS](techniques/ensemble-rough-sketching.md) blend. Compare all four and favour the blend as the guide. |
-| How will the picture be made? | Draw directly in code, use [MAC](techniques/model-assisted-cleanup.md) for cleanup or rebuild a permitted reference with [CR](techniques/code-reconstruction.md). Combine methods by layer when useful. |
+| How will the picture be made? | Default to ImageGen [cleanup](techniques/model-assisted-cleanup.md) followed by evaluation and [CR](techniques/code-reconstruction.md). |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
 | How will the result be judged? | Plan [sensitive relationships](techniques/perceptual-sensitivity-map.md), inspect the whole and matched crops, check structure and [review](techniques/production-planning.md#review-the-result) after each change. |
 
 ### Production routes
 
-- **Direct DaC.** Construct and finish the marks directly. A single rough or an ensemble can guide the drawing.
-- **DaC with MAC.** Clean up a rough with a model. For ImageGen, reconstruct the chosen forms in code before final assembly.
-- **DaC with CR.** Rebuild all or part of a permitted reference. The reference can come from MAC or another source.
-
-One possible sequence is a shared spatial guide → ERS → ImageGen cleanup → CR → composition and refinement → review. Direct drawing can bypass cleanup and reconstruction. If a relationship fails, return to the earliest step where it changed. Combining methods does not establish that the full sequence is reliable.
+- **Finished illustration.** Use ImageGen + CR by default. Review the rough, evaluate the cleanup and redraw all adopted material as editable marks. [Check the result independently](WORKFLOW.md#visual-quality-first) before assessing style.
+- **Direct DaC.** Keep direct construction for [specific exceptions](WORKFLOW.md#route-choices-and-exceptions), including unaided tests and comparisons. Direct SVG revisions remain part of either route.
+- **Supplied reference.** Reconstruct a permitted source directly when its design is already given.
 
 ## Specialist Model Delegation
 
-[Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md) is an optional strategy for assigning visual decisions within a drawing. The lead defines the intent and checks the result. A specialist may suggest an alternative, resolve a local shape or produce a layer. The lead decides what to use and how to integrate it. A single rough can suffice. Use ERS for multiple proposals, MAC for cleanup and CR when a permitted reference needs to become editable.
+[Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md) assigns bounded visual decisions such as the standard cleanup pass to a specialist. The lead defines the intent and checks the result. A specialist may suggest an alternative, resolve a local shape or produce a layer. The lead decides what to use and how to integrate it. A single rough can suffice. Use ERS for multiple proposals, MAC for cleanup and CR when a permitted reference needs to become editable.
 
 ## Shape uncertainty
 
@@ -80,7 +78,7 @@ Disagreement is a visible difference between proposals. It cannot tell us how di
 
 ## Model-Assisted Cleanup
 
-[Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) is an optional production method within DaC. Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and controls the final assembly in code. For example, keep a figure and a street on separate layers so you can shift the street without changing the pose.
+[Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) with ImageGen is the standard cleanup step for new finished illustrations. Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and controls the final assembly in code. For example, keep a figure and a street on separate layers so you can shift the street without changing the pose.
 
 Label provisional composites and standalone raster experiments as hybrids when they include generated pixels. Name the decisions you controlled and the parts the model supplied. The same visual feedback loop and quality standard apply.
 

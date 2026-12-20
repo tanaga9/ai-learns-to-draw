@@ -2,7 +2,7 @@
 
 Use only the prompts that affect the work. A short plan can live in the [study notes](study.md) or the working conversation. See [planning examples](../techniques/production-planning.md#same-subject-different-plans).
 
-**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, use 01–12 with the route chosen per layer. For a correction or experiment, name the narrower scope and why.
+**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, use 01–12 with ImageGen + CR by default. For a correction or experiment, name the narrower scope and why.
 
 **Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
 
@@ -18,9 +18,9 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — Which decisions are open? What brief and anchors will three independent drawing subagents share? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Draw directly or use cleanup? Which ImageGen regions must be redrawn before continuing? Where will you inspect the assembly?
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Which layers need a shared ImageGen pass? If skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Which ImageGen regions must be redrawn before continuing? Where will you inspect the assembly?
 
-| Layer | Guide selected at 05 | Direct drawing or 06–08 | Evidence needed before 09 |
+| Layer | Guide selected at 05 | ImageGen + CR (06–08) or reason for exception | Evidence needed before 09 |
 | --- | --- | --- | --- |
 | … | … | … | … |
 
@@ -32,7 +32,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Ensemble Rough Sketching](../techniques/ensemble-rough-sketching.md) (if used)** — How many independent passes? What frame, anchors and colour cues are shared? What must vary freely? How will you isolate the passes and combine them equally? Which disagreement would require a structural check? For a study, choose the single control in advance.
 
-**[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Which rough and inputs may the model see? What must stay fixed and what may it correct? Which parts stay under direct control?
+**[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (default)** — Which rough and inputs may the model see? What must stay fixed and what may it correct? Which parts stay under direct control?
 
 | Pass | Return and background | Shared anchors, light and overlap | Reject or repair if… |
 | --- | --- | --- | --- |
@@ -59,6 +59,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 **References and reuse** — Which permitted photo, model, drawing or existing paths will inform which decision? What will be invented? Note any restrictions on viewing or sharing.
 
 **Early check** — What will you draw first? What visible result would make you revise it before adding detail?
+
+**[Visual quality first](../WORKFLOW.md#visual-quality-first)** — At 07, 08 and 11, does each picture stand on its own at delivery size? Record pass, fail or uncertain and who judged it. Which step needs another pass?
 
 **Style comparison (if needed)** — Which cues might reinforce one another too strongly? Which one serves the story, and what else could you vary while keeping it?
 

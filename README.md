@@ -6,6 +6,8 @@ An AI agent draws with code, inspects the rendered picture and revises its marks
 
 [**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [Standard production workflow](WORKFLOW.md) · [See the drawing loop](docs/images/drawing-as-code.svg) · [Browse study ideas](IDEAS.md)
 
+For finished illustrations, the standard route is **three independent roughs → reviewed blend → ImageGen cleanup → evaluation → editable redraw in code**. [Judge the picture on its own](WORKFLOW.md#visual-quality-first) before assessing its style.
+
 ## Selected studies
 
 | [Reeds at dusk](studies/001-reeds/README.md) | [First light](studies/002-ceramic-cup/README.md) | [Faux G-Pen](studies/003-stroke-width/README.md) |

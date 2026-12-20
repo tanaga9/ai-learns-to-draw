@@ -2,11 +2,15 @@
 
 Use this sequence to take an original illustration from a brief to an editable work and a viewing copy. [Drawing as Code](DRAWING_AS_CODE.md) describes the practice. This guide sets out what to produce, what to check and [where to resume after a failed check](#where-to-resume).
 
+**First ask whether the picture holds up on its own.** Inspect each candidate at delivery size before considering style or comparing versions. A better alternative can still fail. [Review visual quality first](#visual-quality-first).
+
+**Default production route: ImageGen + Code Reconstruction (CR).** Use the reviewed guide for ImageGen cleanup, evaluate the result and redraw every adopted part in code. [Direct DaC has a narrower role](#route-choices-and-exceptions).
+
 **Default art direction: [Refined Anime](styles/refined-anime/README.md).** Aim for a cool, stylish first impression with understated charm. Follow a different direction when the brief specifies one. Preserve the existing style in local edits. A technique study can isolate its question without adopting a full art direction.
 
 ## From brief to delivery
 
-Read from top to bottom. The three roughs are parallel attempts. After reviewing the blend, choose a route **per layer**. A directly drawn foreground can share a scene with a background redrawn from ImageGen.
+Read from top to bottom. The three roughs are parallel attempts. At 05, choose which layers to clean up together and which contacts must remain intact.
 
 ```mermaid
 flowchart TB
@@ -20,13 +24,10 @@ flowchart TB
     b --> blend
     c --> blend
     blend --> inspect["05 · Check structure and select a guide"]
-    inspect --> route{"How will this layer<br/>be drawn?"}
-    route --> direct["Direct DaC<br/>Draw in code"]
-    route --> model["06 · MAC<br/>Clean up with ImageGen"]
+    inspect --> model["06 · MAC<br/>Clean up with ImageGen"]
     model --> judge["07 · Check the cleanup"]
     judge --> redraw["08 · CR<br/>Redraw adopted forms in code"]
-    direct --> assemble["09 · Assemble the layers"]
-    redraw --> assemble
+    redraw --> assemble["09 · Assemble the layers"]
     assemble --> finish["10 · Refine line, colour and light"]
     finish --> review["11 · Review the whole and details"]
     review --> save["12 · Export and record decisions"]
@@ -38,22 +39,26 @@ flowchart TB
     classDef modelStep fill:#ffedd5,stroke:#f97316,color:#431407
     classDef cr fill:#f3e8ff,stroke:#9333ea,stroke-width:3px,color:#3b0764
     classDef check fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    classDef decision fill:#f1f5f9,stroke:#64748b,color:#334155
     class start,done terminal
-    class plan,layout,brief,blend,direct,assemble,finish,save lead
+    class plan,layout,brief,blend,assemble,finish,save lead
     class a,b,c sub
     class model modelStep
     class redraw cr
     class inspect,judge,review check
-    class route decision
 ```
 
 Green marks the lead's drawing and coordination, blue the independent proposals and orange the specialist pass. Purple marks reconstruction. Yellow marks review. Inspect each render throughout the process.
 
+## Visual quality first
+
+At 07, 08 and 11, look at the whole picture before naming the style, explaining the method or showing a comparison. Does it stand as a finished illustration? For an isolated layer, judge it in a provisional assembly. Check the pose, expression, anatomy, contacts, composition and finish. An unconvincing result can fail even when the exact cause is unknown.
+
+Record **pass**, **fail** or **uncertain**, and who judged it. On failure, return to the earliest affected step. If uncertain, seek the missing evidence or present the result as a draft. Only assess style fit after the picture passes this first check. Never turn a human rejection into a preference about style. Evaluate the redraw independently of its reference.
+
 ## Carry the style through production
 
 - **01–05 · Plan and roughs.** Choose a clear silhouette, a focal point and a quieter cue for warmth. For example, give all three subagents the same upright stance and a glance toward a friend. Let each decide the exact lid curves. Check that the gesture survives the blend.
-- **06–08 · Cleanup and redraw.** If using ImageGen, describe the intended contrast in words alongside the guide. Compare the expression and emphasis before and after cleanup, then again after reconstruction. Apply the same criteria to direct drawing.
+- **06–08 · Cleanup and redraw.** Describe the intended contrast in words alongside the guide. Compare the expression and emphasis before and after cleanup, then again after reconstruction. Apply the same criteria to direct drawing.
 - **09–11 · Assembly and review.** Start with crisp contours, distinct shadow shapes and subtle gradients where useful. Check whether light, line weight and colour compete with the focal point. Use the [Refined Anime checklist](styles/refined-anime/review-checklist.md) at delivery size. Keep the treatments flexible.
 
 ## What to check at each step
@@ -70,15 +75,21 @@ Green marks the lead's drawing and coordination, blue the independent proposals 
 | **08 · Reconstruct** | [Redraw](techniques/code-reconstruction.md#imagegen-outputs) every adopted ImageGen region as editable marks, including backgrounds, shadows and effects. | Render without the generated files. Compare matching crops and the complete picture. Test and undo a local edit. Embedding or masking a PNG leaves this step unfinished. |
 | **09 · Assemble** | Combine the editable layers and save the first assembly for comparison. | Check ownership of shared edges, occlusion, cast shadows, scale and light direction. |
 | **10 · Refine** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare with the previous render at the same size. Keep changes that improve the intended reading. |
-| **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Check the brief again. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
+| **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own before checking style. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
 | **12 · Deliver** | Save the editable original, PNG or WebP preview and [notes](templates/study.md). | Reopen the work without generated references. Check the export size, visual result, provenance and sharing permissions. |
 
 ## Route choices and exceptions
 
-- **Direct drawing.** After 05, construct the layer in code and join at 09. Choose the marks and controls that suit the planned edit. Direct SVG edits are welcome.
-- **ImageGen.** Cleanup is optional. Once an ImageGen result contributes to production, 08 is required for all adopted material, even a small correction. Work in sections if useful. Keep generated references separate from the deliverable.
+- **Direct DaC.** Reserve a full direct pass for an explicit request, a controlled comparison or an exercise that excludes model help. Record the reason. Direct edits, construction aids and supporting marks remain available throughout. If ImageGen is unavailable, report the interruption and preserve the guide instead of silently switching routes.
+- **ImageGen.** Once an ImageGen result contributes to production, 08 is required for all adopted material, even a small correction. Work in sections if useful. Keep generated references separate from the deliverable.
 - **Standalone experiment.** A test that ends with the raster and has no further production may stop at 07. Save the evidence and limits. If the work resumes, complete 08 for the adopted material first.
 - **Existing work or constrained study.** For a local correction, enter at the affected step and preserve the rest. For a supplied reference, start with the relevant structure checks. Respect restrictions on reference use, delegation and independent drawing. Record any skipped rough or blend and the reason.
+
+## When to reconsider the default
+
+As of December 2026, plan to use ImageGen + CR through at least the end of 2029. This is a working estimate for this project. No date predicts when direct drawing will be reliable.
+
+If an agent sees credible improvement during planning, read the current date from a clock and record it. From **2030-01-01** onward, the agent may propose a targeted change using the [capability review](CAPABILITIES.md#reviewing-direct-dac). If the date is unavailable or the evidence is weak, continue with the default. The date and agent confidence alone never change the workflow. Keep this route until the user approves a revision.
 
 ## Where to resume
 
@@ -86,11 +97,12 @@ Find the earliest version that introduced the problem. Return to that step, pres
 
 | What failed? | Resume at | First action |
 | --- | --- | --- |
+| The picture fails as a whole | 05, 07, 08 or 11 | Compare the guide, cleanup, redraw and assembly to locate the first failure. If unclear, record the rejection and test one suspected cause. |
 | Composition, camera or pose | 02 | Recheck the silhouette and spatial guide. |
 | The roughs lack useful alternatives | 03 | Clarify anchors and reopen the disputed choice for independent passes. |
 | Misregistration or unequal weights | 04 | Check frame, dimensions and the averaging operation. |
 | Anatomy or contact already fails in the guide | 05 | Check the landmarks and supporting structure against permitted evidence. |
-| Cleanup departs from a sound guide | 06 | Narrow the delegated change or draw directly. Recheck at 07. |
+| Cleanup departs from a sound guide | 06 | Narrow the delegated change or repair the guide. Recheck at 07. |
 | The redraw loses a feature or still needs the raster | 08 | Compare the isolated marks with the source and rebuild missing forms. |
 | A seam, overlap or contact fails only after assembly | 09 | Inspect stacking order, masks and edge ownership. |
 | The intended impression is lost | 01, 05, 06, 08 or 10 | Clarify an unclear brief at 01. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |

@@ -49,15 +49,17 @@ When the agent must invent the composition or principal forms, make independent 
 
 ## Choose a production route
 
+Plan for ImageGen + CR on new finished illustrations. Decide how to group layers, preserve contacts and test the redraw. See [exceptions](../WORKFLOW.md#route-choices-and-exceptions) and [future review](../WORKFLOW.md#when-to-reconsider-the-default).
+
 For each open [shape decision](../DRAWING_AS_CODE.md#shape-uncertainty), name the constraint, the alternatives and the check that will settle the choice. For example, keep a hand on the handle and try two sleeve shapes. Compare them with the wrist visible. If the grip itself is unclear, check the hand and handle together before deciding where the cuff ends.
 
 Use the [production framework](../DRAWING_AS_CODE.md#production-framework) per layer. Pick a single rough for a fixed design or [Ensemble Rough Sketching (ERS)](ensemble-rough-sketching.md) to explore competing lines in the same composition. Share the pose and framing, leave the uncertain contours open and inspect the blend before committing to cleanup. If the action changes across sketches, resolve it first.
 
-For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Draw the chosen locks directly or pass them to MAC. If ImageGen supplies the fringe, plan to redraw all adopted locks and check the full expression. Choose the background workflow separately.
+For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Pass the chosen guide to ImageGen and plan to redraw all adopted locks and check the full expression. Choose the background workflow separately.
 
 ## Choose the cleanup method
 
-Keep the marks under direct control when the brief tests independent construction or requires editable paths. When generated material is permitted, [Model-Assisted Cleanup](model-assisted-cleanup.md) can resolve selected parts of a rough. Decide whether the return should contain lines, flat colours or lighting. Plan one shared frame before splitting layers. If an overlap carries the action, test it in the first assembly before adding finer detail.
+Keep the marks under direct control when the brief tests independent construction. When generated material is permitted, [Model-Assisted Cleanup](model-assisted-cleanup.md) can resolve selected parts of a rough. Decide whether the return should contain lines, flat colours or lighting. Plan one shared frame before splitting layers. If an overlap carries the action, test it in the first assembly before adding finer detail.
 
 ## Plan the next edit
 
@@ -72,6 +74,8 @@ Draw the silhouettes and the hardest connection early. For a figure, sketch thro
 Inspect the rough at the intended size. Separate what is visible from an explanation such as tilt, style or occlusion. Check whether that explanation fits adjacent landmarks. If the structure is unclear, revise the rough, add permitted support or use the fallback. Keep an explicit requirement intact even when it needs a separate preliminary study.
 
 ## Review the result
+
+Apply [visual quality first](../WORKFLOW.md#visual-quality-first). Assess each image independently at delivery size. State failure or uncertainty before discussing technique. Style fit cannot rescue a failed illustration.
 
 In the [visual feedback loop](../DRAWING_AS_CODE.md#visual-feedback-loop), choose a check that answers the question. A difference image can locate an edit. To judge its effect, inspect the rendered picture as a viewer would. Look at the whole before pointing out the predicted fault. For a local concern, [compare a tight crop, the surrounding structure and the whole](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area). Keep the framing and scale matched between revisions. Record any difference between what drew attention, what required a cue and what actually changed the reading of the picture.
 
