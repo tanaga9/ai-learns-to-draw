@@ -22,6 +22,8 @@ Use only `private/forge-neo/PROFILE.md` relative to the repository root. This Gi
 - Recommended models, selection criteria, optional adapters and any model-specific restrictions.
 - Positive and negative prompt guidance, recommended settings and how to run img2img with the guide. Include framing, denoising strength and seed policy where relevant.
 
+Use the [shared img2img client](../library/forge_neo/README.md) for Forge Neo. It reads the local profile and a project-specific case. Inspect the guide, run the read-only checks and review the prepared request before generating. Keep backend preferences in the local profile. The shared client needs no external skill or notebook.
+
 If the profile is absent, unreadable or lacks the information needed for the requested pass, treat Forge Neo as unsupported. Do not search for other configurations, guess addresses or probe services. If the selected backend is unavailable, keep the guide and report the blocker. Obtain approval before switching backends. Never send a local-only input to a remote service.
 
 Record the backend and the visual decisions in shareable notes. Keep run details private. Check exported metadata, screenshots and logs for connection details, model names and prompts before sharing.

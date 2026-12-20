@@ -14,6 +14,10 @@ Start with [D, selective line weight](../techniques/linework.md). The [linework 
 
 Use the [optional Blender example](mannequin/README.md) to project chosen joints and surface points to SVG and JSON. The demo supplies its own geometry. See [3D as a mannequin](../techniques/3d-reference.md) for what to keep when redrawing the pose.
 
+## Forge Neo cleanup
+
+Use the [img2img client](forge_neo/README.md) to check a configured backend, review a single guide and save a verified response. It uses Python and Pillow. Configuration and generated files live in the private workspace.
+
 ## Canvas brushes
 
 Load [brushes.js](brushes.js) as a classic script in a browser. See [Reeds](../studies/001-reeds/index.html) for a complete local example.

@@ -57,6 +57,8 @@ Use [Ensemble Rough Sketching (ERS)](../../../techniques/ensemble-rough-sketchin
 
 Select the [cleanup backend](../../../techniques/model-assisted-cleanup.md#cleanup-backends) at planning time. Default to ImageGen. For explicitly selected Forge Neo, use only the repository’s `private/forge-neo/PROFILE.md` for connection instructions, model recommendations and prompts. If missing or inadequate, report Forge Neo as unsupported without probing. If blocked, preserve the guide and stop before sending it elsewhere. Keep profile contents and run settings private.
 
+For Forge Neo use the [repository client](../../../library/forge_neo/README.md). Read the local profile and inspect the guide. Run `probe` and `prepare` before `generate`. Review the resolved stack and the single guide, then submit at most once per case. No external skill or notebook is required.
+
 For [img2img](../../../techniques/model-assisted-cleanup.md#check-an-img2img-pass), check the actual guide, frame and selected model before submission. Compare trials from the same original guide. Separate requested settings, returned metadata and observed effects. Keep personal presets private. Never automatically repeat a submission with an unknown outcome.
 
 When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanup (MAC)](../../../techniques/model-assisted-cleanup.md). Keep any task being tested as independent drawing outside the model pass.
