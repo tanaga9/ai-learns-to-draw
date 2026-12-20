@@ -6,7 +6,7 @@
 
 **Comparison (if used)** — Explore a pattern, isolate a change in a controlled comparison or validate a prediction across repeated trials? Record the planned comparison, what varied, what stayed fixed and what you could not control. Flag any comparison added after seeing results. For validation, name the success criterion, subjects and repeats in advance.
 
-**Plan (optional)** — What stays fixed? What risk will you test first? Link a [drawing plan](drawing-plan.md) if one exists.
+**Plan (optional)** — What stays fixed? What risk will you test first? Link a [drawing plan](drawing-plan.md) if one exists. Which [workflow steps](../WORKFLOW.md) did the study cover, and where did it stop?
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
@@ -16,7 +16,7 @@
 
 **[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. Record the model or tool, key instructions, deviations, direct corrections and what remains raster. What changed after assembly at the same viewing size?
 
-**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. What was simplified, corrected or left raster? Which edits did you test? Note resizing or blending that affects the comparison.
+**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. Which ImageGen parts were adopted and redrawn? Did the whole work render without the generated files? If the experiment ended at the raster, record that limit and the redraw needed before reuse. Which edits did you test? Note resizing or blending that affects the comparison.
 
 **View** — Link the finished artwork and a PNG or WebP preview. For Canvas, link a representative frame and any live controls. Include a production script if useful.
 

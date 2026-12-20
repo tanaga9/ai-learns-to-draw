@@ -1,5 +1,7 @@
 # Ensemble Rough Sketching (ERS)
 
+[Standard workflow](../WORKFLOW.md) · 03–05 · Prepare and select a guide
+
 **Ensemble Rough Sketching is a production method within [Drawing as Code](../DRAWING_AS_CODE.md#production-framework).** Draw the same composition independently several times, then blend the roughs with equal weight. The resulting guide shows where proposals overlap and where several contours remain plausible. The artist or agent still chooses what to keep.
 
 Use ERS when one early drawing might settle a shape prematurely. Use a single rough when a specific silhouette is already approved. If the proposals explore different poses or compositions, compare them side by side and choose a direction before blending.

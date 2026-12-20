@@ -1,6 +1,8 @@
 # Model-Assisted Cleanup (MAC)
 
-**Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The artist or agent checks the returned drawing, integrates it through explicit drawing operations and judges the rendered result. The model may contribute finished pixels.
+[Standard workflow](../WORKFLOW.md) · 06–07 · Clean up and evaluate before reconstruction
+
+**Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The artist or agent checks the returned drawing, integrates it through explicit drawing operations and judges the rendered result. ImageGen supplies a reference for the redraw.
 
 Choose MAC when the brief permits generated imagery and the next useful decision concerns the picture as a whole or an independently editable layer. Keep drawing directly when the exercise tests your own construction or the client needs individual vector strokes throughout. A generated picture wrapped in SVG alone does not demonstrate this process.
 
@@ -42,7 +44,7 @@ In the composite, align the tyres with the road and draw the contact shadows on 
 
 ## When to reconstruct a return
 
-If a change calls for moving a whole layer, use the placement and masking controls. If it calls for changing marks inside that layer, consider [Code Reconstruction](code-reconstruction.md). Plan for it in the rough. Clear colour boundaries and separate shadow shapes can make a redraw easier. Preserve expressive detail where the brief needs it. Compare the return to the rough first, then the redraw to the return, so you can locate where a change entered the picture.
+Use placement and masks to test a provisional composite. Plan [Code Reconstruction](code-reconstruction.md#imagegen-outputs) for every adopted ImageGen region before further production. Only a standalone experiment with no follow-up may end at the raster. Clear colour boundaries and separate shadow shapes can make a redraw easier. Preserve expressive detail where the brief needs it. Compare the return to the rough first, then the redraw to the return, so you can locate where a change entered the picture.
 
 ## Handoff and evidence
 

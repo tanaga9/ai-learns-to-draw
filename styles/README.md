@@ -1,6 +1,6 @@
 # Drawing styles
 
-A style describes the impression to preserve across different subjects. Choose one when the brief calls for it, or describe a different direction in the [drawing plan](../templates/drawing-plan.md). The brief takes precedence. No style applies by default.
+A style describes the impression to preserve across different subjects. The [standard workflow](../WORKFLOW.md) defaults to [Refined Anime](refined-anime/README.md) for new illustrations. Record any other requested direction in the [drawing plan](../templates/drawing-plan.md). Preserve the existing style for local edits. Focused studies may omit a style when it is unrelated to the question.
 
 ## Project styles
 

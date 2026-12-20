@@ -1,0 +1,115 @@
+# Standard production workflow
+
+Use this sequence to take an original illustration from a brief to an editable work and a viewing copy. [Drawing as Code](DRAWING_AS_CODE.md) describes the practice. This guide sets out what to produce, what to check and [where to resume after a failed check](#where-to-resume).
+
+**Default art direction: [Refined Anime](styles/refined-anime/README.md).** Aim for a cool, stylish first impression with understated charm. Follow a different direction when the brief specifies one. Preserve the existing style in local edits. A technique study can isolate its question without adopting a full art direction.
+
+## From brief to delivery
+
+Read from top to bottom. The three roughs are parallel attempts. After reviewing the blend, choose a route **per layer**. A directly drawn foreground can share a scene with a background redrawn from ImageGen.
+
+```mermaid
+flowchart TB
+    start([Start]) --> plan["01 · Plan the illustration"]
+    plan --> layout["02 · Set the camera and composition"]
+    layout --> brief["03 · Share the brief and anchors"]
+    brief --> a["Subagent 1<br/>Rough A"]
+    brief --> b["Subagent 2<br/>Rough B"]
+    brief --> c["Subagent 3<br/>Rough C"]
+    a --> blend["04 · ERS<br/>Blend the three roughs equally"]
+    b --> blend
+    c --> blend
+    blend --> inspect["05 · Check structure and select a guide"]
+    inspect --> route{"How will this layer<br/>be drawn?"}
+    route --> direct["Direct DaC<br/>Draw in code"]
+    route --> model["06 · MAC<br/>Clean up with ImageGen"]
+    model --> judge["07 · Check the cleanup"]
+    judge --> redraw["08 · CR<br/>Redraw adopted forms in code"]
+    direct --> assemble["09 · Assemble the layers"]
+    redraw --> assemble
+    assemble --> finish["10 · Refine line, colour and light"]
+    finish --> review["11 · Review the whole and details"]
+    review --> save["12 · Export and record decisions"]
+    save --> done([Finish])
+
+    classDef terminal fill:#334155,stroke:#1e293b,color:#fff
+    classDef lead fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef sub fill:#dbeafe,stroke:#3b82f6,color:#172554
+    classDef modelStep fill:#ffedd5,stroke:#f97316,color:#431407
+    classDef cr fill:#f3e8ff,stroke:#9333ea,stroke-width:3px,color:#3b0764
+    classDef check fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    classDef decision fill:#f1f5f9,stroke:#64748b,color:#334155
+    class start,done terminal
+    class plan,layout,brief,blend,direct,assemble,finish,save lead
+    class a,b,c sub
+    class model modelStep
+    class redraw cr
+    class inspect,judge,review check
+    class route decision
+```
+
+Green marks the lead's drawing and coordination, blue the independent proposals and orange the specialist pass. Purple marks reconstruction. Yellow marks review. Inspect each render throughout the process.
+
+## Carry the style through production
+
+- **01–05 · Plan and roughs.** Choose a clear silhouette, a focal point and a quieter cue for warmth. For example, give all three subagents the same upright stance and a glance toward a friend. Let each decide the exact lid curves. Check that the gesture survives the blend.
+- **06–08 · Cleanup and redraw.** If using ImageGen, describe the intended contrast in words alongside the guide. Compare the expression and emphasis before and after cleanup, then again after reconstruction. Apply the same criteria to direct drawing.
+- **09–11 · Assembly and review.** Start with crisp contours, distinct shadow shapes and subtle gradients where useful. Check whether light, line weight and colour compete with the focal point. Use the [Refined Anime checklist](styles/refined-anime/review-checklist.md) at delivery size. Keep the treatments flexible.
+
+## What to check at each step
+
+| Step | Work and output | Before moving on |
+| --- | --- | --- |
+| **01 · Plan** | Write a [short plan](templates/drawing-plan.md) with the subject, intended impression, [style](styles/README.md), delivery size and reference limits. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
+| **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Use [3D guides](techniques/3d-reference.md) for difficult spatial relationships when allowed. | Check the action at thumbnail size. Test weight, perspective and contact before detailing. Keep the design independent of mannequin proportions. |
+| **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the same frame, anchors, pose and palette. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
+| **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. Prefer the blend as the guide. |
+| **05 · Check the guide** | Repair structural conflicts and save the chosen guide separately. | For example, resolve which finger crosses a handle while leaving the exact contour open. Record why if a single rough or a redraw works better. |
+| **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), send the guide and style context to ImageGen. Save the returned lines, flats or lit image. | Use [SMD](techniques/specialist-model-delegation.md) to specify fixed cues, permissible changes, rejection criteria and fallback. Keep interacting forms together. |
+| **07 · Evaluate** | Compare each return with the guide and test overlaps in a provisional composite. Select the reference for each accepted part. | Reject changes that break identity, anatomy, contact, perspective or lighting. Record corrections to make during the redraw. |
+| **08 · Reconstruct** | [Redraw](techniques/code-reconstruction.md#imagegen-outputs) every adopted ImageGen region as editable marks, including backgrounds, shadows and effects. | Render without the generated files. Compare matching crops and the complete picture. Test and undo a local edit. Embedding or masking a PNG leaves this step unfinished. |
+| **09 · Assemble** | Combine the editable layers and save the first assembly for comparison. | Check ownership of shared edges, occlusion, cast shadows, scale and light direction. |
+| **10 · Refine** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare with the previous render at the same size. Keep changes that improve the intended reading. |
+| **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Check the brief again. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
+| **12 · Deliver** | Save the editable original, PNG or WebP preview and [notes](templates/study.md). | Reopen the work without generated references. Check the export size, visual result, provenance and sharing permissions. |
+
+## Route choices and exceptions
+
+- **Direct drawing.** After 05, construct the layer in code and join at 09. Choose the marks and controls that suit the planned edit. Direct SVG edits are welcome.
+- **ImageGen.** Cleanup is optional. Once an ImageGen result contributes to production, 08 is required for all adopted material, even a small correction. Work in sections if useful. Keep generated references separate from the deliverable.
+- **Standalone experiment.** A test that ends with the raster and has no further production may stop at 07. Save the evidence and limits. If the work resumes, complete 08 for the adopted material first.
+- **Existing work or constrained study.** For a local correction, enter at the affected step and preserve the rest. For a supplied reference, start with the relevant structure checks. Respect restrictions on reference use, delegation and independent drawing. Record any skipped rough or blend and the reason.
+
+## Where to resume
+
+Find the earliest version that introduced the problem. Return to that step, preserve unaffected work and repeat the affected checks through delivery. Keep the original and revised views at matching scale.
+
+| What failed? | Resume at | First action |
+| --- | --- | --- |
+| Composition, camera or pose | 02 | Recheck the silhouette and spatial guide. |
+| The roughs lack useful alternatives | 03 | Clarify anchors and reopen the disputed choice for independent passes. |
+| Misregistration or unequal weights | 04 | Check frame, dimensions and the averaging operation. |
+| Anatomy or contact already fails in the guide | 05 | Check the landmarks and supporting structure against permitted evidence. |
+| Cleanup departs from a sound guide | 06 | Narrow the delegated change or draw directly. Recheck at 07. |
+| The redraw loses a feature or still needs the raster | 08 | Compare the isolated marks with the source and rebuild missing forms. |
+| A seam, overlap or contact fails only after assembly | 09 | Inspect stacking order, masks and edge ownership. |
+| The intended impression is lost | 01, 05, 06, 08 or 10 | Clarify an unclear brief at 01. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |
+| Line weight, colour or light distracts | 10 | Isolate the treatment and compare it with the previous version. |
+| The export alone differs from the reviewed picture | 12 | Check bounds, fonts, dependencies and renderer settings. Recheck the exported image at 11. |
+
+## Working files
+
+Example for an SVG illustration. Create folders only when used. Keep private material under `private/` and share only cleared files. Use `studies/` for experiments and `artworks/` for finished independent work.
+
+```text
+artworks/<title>/
+├── plan.md
+├── rough/       # A, B, C, unblurred mean and chosen guide
+├── cleanup/     # Permitted references and provisional composite
+├── src/         # Optional production scripts
+├── artwork.svg
+├── artwork.png
+└── README.md    # Decisions, comparisons, credits and limits
+```
+
+The saved SVG includes final hand edits. A production script is optional and may not reproduce them. For Canvas experiments, save a representative frame. Keep temporary renders in `scratch/` and extra exports in `exports/`.

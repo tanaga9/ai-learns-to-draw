@@ -2,11 +2,13 @@
 
 Use only the prompts that affect the work. A short plan can live in the [study notes](study.md) or the working conversation. See [planning examples](../techniques/production-planning.md#same-subject-different-plans).
 
+**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, use 01–12 with the route chosen per layer. For a correction or experiment, name the narrower scope and why.
+
 **Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
 
 **[Capabilities](../CAPABILITIES.md#production-and-evaluation)** — For the feature most at risk, who can draw it and under what conditions? Who can judge it and against what evidence? Record separate support or uncertainty for each.
 
-**[Style](../styles/README.md) (optional)** — What should come across first? Which secondary quality should remain visible? What can vary? For [Refined Anime](../styles/refined-anime/README.md), where will composure and charm come from?
+**[Style](../styles/README.md)** — Default to [Refined Anime](../styles/refined-anime/README.md) for new illustrations unless the brief specifies otherwise. What gives the image presence? Where does understated charm come through? Which cues should the roughs, cleanup and redraw share, and what can vary?
 
 **Deliberate departures** — Before drawing an exaggeration, what effect do you want? What visible outcome would count as a failure even if the exaggeration is intentional?
 
@@ -16,9 +18,13 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — Which decisions are open? What brief and anchors will three independent drawing subagents share? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Draw directly or use cleanup? Keep the result or reconstruct selected parts? Where will you inspect the assembly?
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Draw directly or use cleanup? Which ImageGen regions must be redrawn before continuing? Where will you inspect the assembly?
 
-**[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if useful)** — What visual decision needs help? Which model fits it, and what may it see or produce? Is the return for consultation, exploration, a local decision or a finished layer?
+| Layer | Guide selected at 05 | Direct drawing or 06–08 | Evidence needed before 09 |
+| --- | --- | --- | --- |
+| … | … | … | … |
+
+**[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if useful)** — What visual decision needs help? Which model fits it, and what may it see or produce? Is the return for consultation, exploration, a local decision or a layer reference?
 
 | Drawing task | Lead keeps fixed | Specialist may change | Reviewer and rejection test | Fallback |
 | --- | --- | --- | --- | --- |
@@ -32,9 +38,9 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 | --- | --- | --- | --- |
 | … | Lines, flats or lit colour · opaque or transparent | … | … |
 
-**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Which permitted source version, crop and scale will you use? What must become editable, what can remain raster and which relationships must survive? Which neighbouring shapes belong outside the reusable part?
+**[Code Reconstruction](../techniques/code-reconstruction.md) (required for adopted ImageGen material)** — Which source version, crop and scale will you use? List all adopted layers and effects to redraw. If stopping at the raster, why is this a standalone experiment with no follow-up? Which neighbouring shapes belong outside the reusable part?
 
-**Reconstruction check** — What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
+**Reconstruction check** — Does the whole work render without the ImageGen files? What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
 
 **Assembly (if layered)** — Which contacts stay together? Which layer owns each shared edge? What will you compare between the first composite and the final render?
 
@@ -56,6 +62,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Style comparison (if needed)** — Which cues might reinforce one another too strongly? Which one serves the story, and what else could you vary while keeping it?
 
-**Fallback** — If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
+**[Fallback](../WORKFLOW.md#where-to-resume)** — Which step will you return to, and which checks must you repeat? If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
 
 **Final check** — What visible evidence will you use to [judge the result](../techniques/production-planning.md#review-the-result) at delivery size and in detail? Which judgments need human feedback?
+
+**[Delivery](../WORKFLOW.md#working-files)** — Where will you keep the editable work, viewing copy and decision notes? Which references and intermediates must stay private?

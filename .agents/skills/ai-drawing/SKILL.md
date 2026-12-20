@@ -11,7 +11,7 @@ Follow [Drawing as Code (DaC)](../../../DRAWING_AS_CODE.md). Identify a visible 
 
 For independent drawing, construct the composition and forms yourself. Do not present a traced or reconstructed image as independent construction. For a permitted reference or adaptation, record what was observed, reused, traced or generated and what the drawing actually demonstrates.
 
-When the brief names or invites a [project style](../../../styles/README.md), read its guide and record the intended impression and what can vary. For [Refined Anime](../../../styles/refined-anime/README.md), choose how composure and charm will coexist.
+For new illustrations, read the default [Refined Anime guide](../../../styles/refined-anime/README.md) unless the brief sets another [direction](../../../styles/README.md). Preserve the existing style in local edits. Focused studies may omit a style. [Carry the intended impression](../../../WORKFLOW.md#carry-the-style-through-production) through the shared rough brief, any model instructions, reconstruction and final review. For Refined Anime, specify how composure and understated charm will coexist.
 
 At planning time, use the [Perceptual Sensitivity Map](../../../techniques/perceptual-sensitivity-map.md). For the intended task and size, identify likely attention, a change someone might notice and the consequence for the brief. Include easily overlooked contacts if the action depends on them. Pick an early test, permitted support and a fallback for the most consequential uncertainty. Keep predictions tentative and avoid fixed rankings by body part.
 
@@ -23,9 +23,11 @@ Check the [technique index](../../../techniques/README.md) for a relevant compar
 
 ## Choose a production route
 
+Follow the [standard workflow](../../../WORKFLOW.md). For a new illustration, plan and test the composition at 01–02, compare the three roughs and mean at 03–05 and choose a route per layer. Direct drawing joins at 09. For ImageGen cleanup, evaluate the return and reconstruct all adopted material at 06–08. Assemble, refine, review and deliver at 09–12. For a correction, [resume at the source of the fault](../../../WORKFLOW.md#where-to-resume), keep unaffected layers stable and repeat the relevant checks.
+
 For an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Prefer the blend for direct drawing or cleanup. If the proposals conflict structurally, resolve the conflict first. Respect delegation limits, fixed designs and solo tests. Record any skipped step or reason for choosing another guide.
 
-Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Direct DaC can take a single rough or an ensemble through to delivery. MAC and CR are optional. Inspect each handoff and return to the first stage where a required relationship changed.
+Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Direct DaC can take a single rough or an ensemble through to delivery. MAC is optional. ImageGen output used for further work or delivery requires CR. Inspect each handoff and return to the first stage where a required relationship changed.
 
 ## Specialist Model Delegation
 
@@ -52,16 +54,16 @@ When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanu
 
 1. Design the rough and choose line-only, flat colour or lit output. Name what must survive and what the model may correct. Preserve a common frame and light direction across separate passes.
 2. Keep dependent contacts together. For separate layers, plan overlap and transparency. Compare each return with the rough before accepting it. Repair or retry a failed unit without disturbing accepted layers.
-3. Assemble in code and save the first composite. Check edges against the background, then refine placement, focus and colour. Compare at matching size and inspect sensitive joins. Save selected outputs and identify generated pixels, direct edits and remaining limitations in the notes.
+3. Save a provisional composite in code for comparison. Check edges against the background, then refine placement, focus and colour. Compare at matching size and inspect sensitive joins. Save selected outputs and identify generated pixels, direct edits and remaining limitations in the notes.
 
 ## Code Reconstruction
 
-Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. Choose the whole subject or a selected part according to the intended edit.
+Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. For [ImageGen outputs](../../../techniques/code-reconstruction.md#imagegen-outputs), list every adopted region and layer. Redraw them all, in passes if useful. Only a standalone experiment with no further work may end with the raster. Record that exception and reconstruct any adopted material if work resumes.
 
 1. Record the source frame, crop and scale. Mark the relationships that carry identity or action. Decide what to preserve, correct or simplify before drawing.
 2. Build named shapes, clips and strokes. Separate reusable marks from adjacent skin, hair or other context. For a turned face, construct the far eye from its own landmarks. Check both eyes together.
 3. Render the rebuilt part without the reference. Test the intended edit and undo it. Compare the source and reconstruction at matched bounds, native size and in context. Fix geometry before softening a seam. Verify any vector-only claim against the actual assets.
-4. Save the editable work, a matched comparison and notes distinguishing source-derived geometry, generated material, retained pixels and edits. Report remaining differences and untested controls.
+4. Remove linked and embedded ImageGen rasters from the deliverable. Render the whole work without access to those files and check for missing details, masks and effects. Report incomplete redraws as work in progress. Save the editable work, a matched comparison and notes distinguishing source-derived geometry, generated material, retained pixels and edits. Report remaining differences and untested controls.
 
 ## Drawing and review
 

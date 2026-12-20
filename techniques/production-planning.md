@@ -1,6 +1,6 @@
 # Planning a drawing
 
-Start with what the viewer needs to understand. Separate fixed requirements from choices such as camera height, crop or background detail. For a small edit, keep the existing composition and check the affected marks. Use the [plan template](../templates/drawing-plan.md) when several decisions depend on one another.
+Use the [standard workflow](../WORKFLOW.md) for the sequence and [return points](../WORKFLOW.md#where-to-resume). Start with what the viewer needs to understand. Separate fixed requirements from choices such as camera height, crop or background detail. For a small edit, keep the existing composition and check the affected marks. Use the [plan template](../templates/drawing-plan.md) when several decisions depend on one another.
 
 In [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), connect the visual question to an edit you can make and inspect. If the question is whether a highlight obscures a handle, keep the highlight separate so you can hide it without changing the silhouette. Use a parameter only if varying it helps answer the question.
 
@@ -12,7 +12,7 @@ In [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), connect the visual question t
 
 ## Choose an art direction
 
-When a [project style](../styles/README.md) fits, name the defining effect and leave the means flexible. For [Refined Anime](../styles/refined-anime/README.md), a musician might carry composure in the silhouette and warmth in a glance. Sketch both before deciding on line weight or lighting. Preserve any treatment requested in the brief.
+The [standard workflow](../WORKFLOW.md#carry-the-style-through-production) defaults to Refined Anime for new illustrations. Name the defining effect in the shared brief and leave the means flexible. Follow a different [project style](../styles/README.md) or custom direction when requested. For [Refined Anime](../styles/refined-anime/README.md), a musician might carry composure in the silhouette and warmth in a glance. Sketch both before deciding on line weight or lighting. Preserve any treatment requested in the brief.
 
 ## Decide what to test first
 
@@ -53,7 +53,7 @@ For each open [shape decision](../DRAWING_AS_CODE.md#shape-uncertainty), name th
 
 Use the [production framework](../DRAWING_AS_CODE.md#production-framework) per layer. Pick a single rough for a fixed design or [Ensemble Rough Sketching (ERS)](ensemble-rough-sketching.md) to explore competing lines in the same composition. Share the pose and framing, leave the uncertain contours open and inspect the blend before committing to cleanup. If the action changes across sketches, resolve it first.
 
-For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Draw the chosen locks directly or pass them to MAC. If the final edit requires changing just the gaze, plan CR for the eyes and check the full expression. Choose the background workflow separately.
+For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Draw the chosen locks directly or pass them to MAC. If ImageGen supplies the fringe, plan to redraw all adopted locks and check the full expression. Choose the background workflow separately.
 
 ## Choose the cleanup method
 
@@ -61,9 +61,9 @@ Keep the marks under direct control when the brief tests independent constructio
 
 ## Plan the next edit
 
-Use [Code Reconstruction](code-reconstruction.md) when a permitted reference contains forms you need to edit individually. Choose the smallest region that preserves the brief. Identify the adjacent shapes needed to judge it and reserve a view of the whole. If the brief requires an entirely vector result, include every visible layer in the plan.
+Use [Code Reconstruction](code-reconstruction.md) when a permitted reference contains forms you need to edit individually. For [ImageGen](code-reconstruction.md#imagegen-outputs), plan a redraw of every adopted part unless the experiment ends at the raster. Choose a manageable region for each pass. Identify the adjacent shapes needed to judge it and reserve a view of the whole. If the brief requires an entirely vector result, include every visible layer in the plan.
 
-For example, first check a reconstructed eye at native size. Then place it in the face without carrying over the study's surrounding skin or hair. If the gaze changes, check both lid openings and pupil positions before refining highlights. If the reconstruction falls short, revise the affected marks or expand the region. Retain the source layer only where the brief allows it.
+For example, first check a reconstructed eye at native size. Then place it in the face without carrying over the study's surrounding skin or hair. If the gaze changes, check both lid openings and pupil positions before refining highlights. If the reconstruction falls short, revise the affected marks or expand the region. Keep the ImageGen reference separate from the finished artwork.
 
 ## Decide at the rough stage
 

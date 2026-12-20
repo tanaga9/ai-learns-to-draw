@@ -2,7 +2,7 @@
 
 *Cool, composed and stylish, with an understated sense of cuteness.*
 
-Refined Anime is the first formal [project style](../README.md). **Restraint is part of the design.** Give the viewer a strong first impression and leave room to discover a softer detail. A confident stance might carry the picture while a slight lift of the lower lid gives the face warmth.
+Refined Anime is the default [project style](../README.md) for new illustrations in the [standard workflow](../../WORKFLOW.md). **Restraint is part of the design.** Give the viewer a strong first impression and leave room to discover a softer detail. A confident stance might carry the picture while a slight lift of the lower lid gives the face warmth.
 
 ## Required
 

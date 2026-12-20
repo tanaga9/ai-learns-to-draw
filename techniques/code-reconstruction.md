@@ -1,8 +1,18 @@
 # Code Reconstruction (CR)
 
+[Standard workflow](../WORKFLOW.md) · 08 · Rebuild adopted forms before assembly
+
 **Code Reconstruction is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** Use a permitted image as a visible reference and redraw the chosen forms as editable drawing operations. Define success by what the viewer still sees and what the next artist can change.
 
-The reference may be a drawing, a render or a [Model-Assisted Cleanup (MAC)](model-assisted-cleanup.md) result. MAC can supply a finished layer or a reference for CR. Either method can be used on its own. Keep the source's restrictions and provenance even when the finished file contains no source pixels.
+The reference may be a drawing, a render or a [Model-Assisted Cleanup (MAC)](model-assisted-cleanup.md) result. Keep the source's restrictions and provenance even when the finished file contains no source pixels.
+
+## ImageGen outputs
+
+Redraw every part of an ImageGen raster that you carry into further production or finished artwork. Use the image as a visual reference and construct editable marks in code, including backgrounds, shadows and effects. Work region by region if helpful. Discarded alternatives need no redraw.
+
+The only exception is a standalone experiment that ends with the raster result. Label it as such and record its limits. If the result later becomes a production input, reconstruct the adopted parts before continuing.
+
+Keep the original separately for comparison. Embedding, linking, masking, filtering or encoding a PNG in code leaves its forms uneditable. Remove the generated raster from the deliverable, render without the source available and check the entire composition against the reference. Test a local edit to the rebuilt marks. A PNG exported from the reconstructed artwork is a valid deliverable.
 
 When [ERS](ensemble-rough-sketching.md) precedes cleanup, record which proposal or cleanup result defines the intended form. Compare the reconstruction with that reference. Check earlier alternatives separately if you need to understand where the design changed.
 
@@ -12,12 +22,12 @@ After [specialist assistance](specialist-model-delegation.md), check the chosen 
 
 | Intended change | What to keep editable | How to check it |
 | --- | --- | --- |
-| Move a subject against the background | Placement, mask and stacking order | An ordinary composite may be sufficient. Check the exposed background. |
+| Move a subject against the background | Placement, mask and stacking order | Use a provisional composite to test placement. Check the exposed background. |
 | Change where a character looks | Eye openings, irises, pupils and reflections | Move the irises and pupils together. Inspect both eyes and check clipping at the lids. |
 | Revise a face without disturbing the costume | Facial landmarks, expression, overlapping locks and contact edges | Compare the isolated face and the assembled portrait. Inspect the hairline, ear and jaw. |
 | Deliver a fully vector illustration | Every visible layer, including effects and masks | Render without the reference and inspect all linked and embedded assets. |
 
-**Selective Code Reconstruction** rebuilds only the regions where those controls matter. The final composite may retain raster layers. State the scope precisely. A vector eye in a raster portrait supports a vector claim for the eye alone.
+**Selective Code Reconstruction** rebuilds only the regions where those controls matter. For ImageGen, selective passes must together cover every adopted part. Other permitted raster sources may remain when the brief allows. State the scope precisely. A vector eye in a raster portrait supports a vector claim for the eye alone.
 
 ## Reconstruct a part
 

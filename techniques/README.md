@@ -1,6 +1,6 @@
 # Find a drawing technique
 
-Before choosing a technique, [plan the composition and references](production-planning.md) around the brief and [available evidence](../CAPABILITIES.md).
+Follow the [standard workflow](../WORKFLOW.md) from brief to delivery. Before choosing a technique, [plan the composition and references](production-planning.md) around the brief and [available evidence](../CAPABILITIES.md).
 
 For the intended impression and ways to evaluate it, see [drawing styles](../styles/README.md), including [Refined Anime](../styles/refined-anime/README.md).
 

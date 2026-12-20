@@ -1,5 +1,7 @@
 # Specialist Model Delegation (SMD)
 
+[Standard workflow](../WORKFLOW.md) · 01–11 · Decide what to delegate and how to evaluate it
+
 **Specialist Model Delegation is a drawing strategy within [Drawing as Code](../DRAWING_AS_CODE.md#production-framework).** The lead agent asks a model suited to a particular visual task for a proposal or a finished part. The lead keeps responsibility for composition, selection, integration and review. Use the strategy for a drawing decision such as a silhouette, gaze, lighting or line treatment.
 
 ## Choose the smallest useful task
@@ -11,11 +13,11 @@ Check [production and evaluation evidence](../CAPABILITIES.md#production-and-eva
 | Consultation | Show how light could fall across a folded sleeve. | Inspect the suggestion and record which cues informed the drawing, even if no pixels are kept. |
 | Exploration | Propose two fringe silhouettes around the same face. | Compare them at delivery size. Keep either, combine selected ideas or reject both. |
 | Resolution | Resolve competing cuff lines while preserving the wrist angle. | Check the overlap against the hand and sleeve before adopting a contour. |
-| Production | Clean up a flat-colour background behind a fixed figure. | Check perspective, edges and colour in the composite. Identify retained raster regions. |
+| Production | Clean up a flat-colour background behind a fixed figure. | Check perspective, edges and colour in the composite. Check the reconstructed background without the generated reference. |
 
 When [starting from scratch](production-planning.md#starting-from-scratch), the lead normally commissions three independent subagent roughs and saves their [ERS blend](ensemble-rough-sketching.md). Separate sessions can share a model family. Prefer the reviewed blend as the specialist's guide unless another version better preserves the brief. The lead can also finish directly.
 
-[MAC](model-assisted-cleanup.md) is one way to delegate cleanup. When the next edit requires paths, the lead can use [CR](code-reconstruction.md) to reconstruct a permitted return. Reconstruction is a separate drawing decision.
+[MAC](model-assisted-cleanup.md) is one way to delegate cleanup. The lead must [reconstruct adopted ImageGen material](code-reconstruction.md#imagegen-outputs) in code for further production or delivery, even for a small correction.
 
 ## Before and after the handoff
 

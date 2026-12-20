@@ -4,7 +4,7 @@
 
 An AI agent draws with code, inspects the rendered picture and revises its marks. Human critique helps it spot what it missed. We call this practice [**Drawing as Code (DaC)**](DRAWING_AS_CODE.md).
 
-[**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [See the drawing loop](docs/images/drawing-as-code.svg) · [Browse study ideas](IDEAS.md)
+[**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [Standard production workflow](WORKFLOW.md) · [See the drawing loop](docs/images/drawing-as-code.svg) · [Browse study ideas](IDEAS.md)
 
 ## Selected studies
 
@@ -30,10 +30,10 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 - **Plan** around [documented capabilities](CAPABILITIES.md). Choose what to test early with a [drawing plan](templates/drawing-plan.md).
 - **Delegate** a visual choice when useful with [Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md). Plan how to check the result first.
 - **Select** a [production route](DRAWING_AS_CODE.md#production-framework). When [starting from scratch](techniques/production-planning.md#starting-from-scratch), create three independent subagent roughs and their [ERS blend](techniques/ensemble-rough-sketching.md). Compare all four and use the blend by default.
-- **Choose** a [drawing style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) when it fits the brief.
+- **Start** new illustrations in [Refined Anime](styles/refined-anime/README.md) by default. The brief can set a different [art direction](styles/README.md).
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
 - **Clean up** a rough with [Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) when the brief allows generated imagery.
-- **Rebuild** selected parts of a reference as editable marks with [Code Reconstruction (CR)](techniques/code-reconstruction.md).
+- **Rebuild** every adopted ImageGen region as editable marks for production with [Code Reconstruction (CR)](techniques/code-reconstruction.md).
 - **Try** a [brush](library/README.md) on a different subject. Save the finished artwork and a preview.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).
 - **Record** what changed and what remains uncertain in a [short study](templates/study.md).

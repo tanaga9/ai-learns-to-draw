@@ -42,11 +42,13 @@ Respect the brief's restrictions on references and reuse. For independent drawin
 
 ## Production framework
 
+The [standard production workflow](WORKFLOW.md) puts these decisions in order from brief to delivery. Apply the [visual feedback loop](#visual-feedback-loop) within each step. Use the [return table](WORKFLOW.md#where-to-resume) when an earlier decision needs revision.
+
 DaC is the creative practice. A [production plan](templates/drawing-plan.md) selects methods for each part of the picture. The same style and review standard can apply across different routes.
 
 | Decision | Options |
 | --- | --- |
-| What should the viewer feel? | Choose a [style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) or describe the intended impression. |
+| What should the viewer feel? | Start new illustrations in [Refined Anime](styles/refined-anime/README.md) unless the brief sets another [direction](styles/README.md). |
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
 | Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
 | How will the forms be proposed? | When [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their equal-weight [ERS](techniques/ensemble-rough-sketching.md) blend. Compare all four and favour the blend as the guide. |
@@ -57,10 +59,10 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 ### Production routes
 
 - **Direct DaC.** Construct and finish the marks directly. A single rough or an ensemble can guide the drawing.
-- **DaC with MAC.** Clean up a rough with a model and integrate the chosen layers in code.
+- **DaC with MAC.** Clean up a rough with a model. For ImageGen, reconstruct the chosen forms in code before final assembly.
 - **DaC with CR.** Rebuild all or part of a permitted reference. The reference can come from MAC or another source.
 
-One possible sequence is a shared spatial guide → ERS → MAC → selective CR → composition and refinement → review. Omit stages that do not serve the brief. If a relationship fails, return to the earliest step where it changed. Combining methods does not establish that the full sequence is reliable.
+One possible sequence is a shared spatial guide → ERS → ImageGen cleanup → CR → composition and refinement → review. Direct drawing can bypass cleanup and reconstruction. If a relationship fails, return to the earliest step where it changed. Combining methods does not establish that the full sequence is reliable.
 
 ## Specialist Model Delegation
 
@@ -80,11 +82,11 @@ Disagreement is a visible difference between proposals. It cannot tell us how di
 
 [Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) is an optional production method within DaC. Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and controls the final assembly in code. For example, keep a figure and a street on separate layers so you can shift the street without changing the pose.
 
-Describe the result as a hybrid when it includes generated pixels. Name the decisions you controlled and the parts the model supplied. The same visual feedback loop and quality standard apply.
+Label provisional composites and standalone raster experiments as hybrids when they include generated pixels. Name the decisions you controlled and the parts the model supplied. The same visual feedback loop and quality standard apply.
 
 ## Code Reconstruction
 
-[Code Reconstruction (CR)](techniques/code-reconstruction.md) turns a permitted visual reference into editable drawing operations. Choose the route according to the next change.
+[Code Reconstruction (CR)](techniques/code-reconstruction.md) turns a permitted visual reference into editable drawing operations. For [ImageGen outputs](techniques/code-reconstruction.md#imagegen-outputs), CR is required for every adopted part, including backgrounds and effects. Only a standalone experiment with no further production may stop at the raster. If work resumes, reconstruct the selected material first.
 
 For example, a model may suggest an expression. Rebuild the eye openings, irises and highlights separately to control the gaze. Check the result in the whole face and test the edit. Describe the source of the design separately from the final file format.
 
