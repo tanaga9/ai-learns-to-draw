@@ -6,6 +6,8 @@ The reference may be a drawing, a render or a [Model-Assisted Cleanup (MAC)](mod
 
 When [ERS](ensemble-rough-sketching.md) precedes cleanup, record which proposal or cleanup result defines the intended form. Compare the reconstruction with that reference. Check earlier alternatives separately if you need to understand where the design changed.
 
+After [specialist assistance](specialist-model-delegation.md), check the chosen reference against the brief before reconstructing it. Record any corrected faults. A faithful redraw demonstrates reconstruction under those conditions and can reproduce a flaw in the source.
+
 ## Choose the scope by the next edit
 
 | Intended change | What to keep editable | How to check it |

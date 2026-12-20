@@ -2,6 +2,22 @@
 
 Use this register to choose a starting point for a [drawing plan](templates/drawing-plan.md). Match the subject, viewpoint, technique and viewing size to the evidence. A working brush can still produce an unconvincing drawing.
 
+## Production and evaluation
+
+Assess two capabilities separately for each important drawing decision.
+
+- **Production** — Can the artist or agent construct the required form under these conditions? Distinguish independent drawing, model-assisted work and reconstruction.
+- **Evaluation** — Can the reviewer detect a relevant failure and distinguish it from an acceptable variation? Specify the reviewer, viewing size, available cues and basis for checking the verdict.
+
+| Production supported? | Evaluation supported? | Plan for this feature |
+| --- | --- | --- |
+| Yes | Yes | Draw directly and inspect the result in context. |
+| No | Yes | Try permitted references or [specialist proposals](techniques/specialist-model-delegation.md). Set the rejection test first. |
+| Yes | No | Keep the drawing editable. Arrange a separate check against construction, a matching reference or human feedback. |
+| No | No | Establish a way to check the relationship first. Use a supported view if the brief permits it. Keep any unresolved judgment explicit. |
+
+“Supported” depends on the task and its consequences. An observed effect may justify a rough trial while a critical contact still needs independent evidence. Missing evidence leaves a capability unverified.
+
 ## How much can a plan rely on?
 
 - **Confirmed** — A person explicitly accepted the named result under the stated conditions. Reuse within those limits. A new pose or scale may need another check.
@@ -10,19 +26,23 @@ Use this register to choose a starting point for a [drawing plan](templates/draw
 
 ## Public evidence
 
-| Task | Status | Evidence and limits | Check on the next drawing |
-| --- | --- | --- | --- |
-| Vary Canvas strand density | Observed | [Reeds](studies/001-reeds/README.md) changed plume density with the framing fixed. The recorded comparison used one browser. | Check whether the silhouette still reads against the new background. |
-| Separate a handle opening from a highlight | Observed | In [First light](studies/002-ceramic-cup/README.md), removing a narrow band preserved the strip above the handle at 600 px. | Hide outlines and inspect the opening at delivery size. |
-| Mix uniform and tapered strokes on fitted curves | Observed | [Waves](library/python-svg/waves.svg) keeps rings and horizontal lines fixed while six sweeps taper at 820 px. | Check corners and contact points on the actual subject. |
-| Place a swell along an SVG stroke | Observed | [Faux G-Pen](studies/003-stroke-width/README.md) showed three swell positions at 420 px on open curves. | Test a representative bend before inking the full contour. |
-| Preserve dry-brush gaps | Observed | [Bamboo](studies/003-stroke-width/README.md#b--dry-brush-on-bamboo) retained broad channels at 600 px while some fine gaps faded. | Compare the export with the full-size mark. |
-| Project selected 3D anchors into SVG | Observed | The [Blender block](library/mannequin/README.md) keeps the same world points across four views and hides the far eye marker in profile. | Compare with the render, then hide guides and assess the drawing independently. |
-| Construct a face at a new angle | Unverified | No public comparison establishes an accepted range of turns or tilts. | Check the eyes, lower face and skull against a matching view before shading. |
-| Connect a posed arm to a gripping hand | Unverified | A visible outline alone provides little evidence about hidden joints. | Trace the shoulder-to-wrist path and check digit contact against a pose reference. |
-| Detect structural errors by AI review | Unverified | Consistent verdicts alone cannot establish accuracy. | Compare with independent human judgments on the same features. Record disagreements. |
+Each status applies only to its named task and capability. An unlisted counterpart remains Unverified.
+
+| Task | Capability | Status | Evidence and limits | Check on the next drawing |
+| --- | --- | --- | --- | --- |
+| Vary Canvas strand density | Production | Observed | [Reeds](studies/001-reeds/README.md) changed plume density with the framing fixed. The recorded comparison used one browser. | Check whether the silhouette still reads against the new background. |
+| Separate a handle opening from a highlight | Production | Observed | In [First light](studies/002-ceramic-cup/README.md), removing a narrow band preserved the strip above the handle at 600 px. | Hide outlines and inspect the opening at delivery size. |
+| Mix uniform and tapered strokes on fitted curves | Production | Observed | [Waves](library/python-svg/waves.svg) keeps rings and horizontal lines fixed while six sweeps taper at 820 px. | Check corners and contact points on the actual subject. |
+| Place a swell along an SVG stroke | Production | Observed | [Faux G-Pen](studies/003-stroke-width/README.md) showed three swell positions at 420 px on open curves. | Test a representative bend before inking the full contour. |
+| Preserve dry-brush gaps | Production | Observed | [Bamboo](studies/003-stroke-width/README.md#b--dry-brush-on-bamboo) retained broad channels at 600 px while some fine gaps faded. | Compare the export with the full-size mark. |
+| Project selected 3D anchors into SVG | Production | Observed | The [Blender block](library/mannequin/README.md) keeps the same world points across four views and hides the far eye marker in profile. | Compare with the render, then hide guides and assess the drawing independently. |
+| Construct a face at a new angle | Production | Unverified | No public comparison establishes an accepted range of turns or tilts. | Check the eyes, lower face and skull against a matching view before shading. |
+| Connect a posed arm to a gripping hand | Production | Unverified | A visible outline alone provides little evidence about hidden joints. | Trace the shoulder-to-wrist path and check digit contact against a pose reference. |
+| Detect structural errors by AI review | Evaluation | Unverified | Consistent verdicts alone cannot establish accuracy. | Compare with independent human judgments on the same features. Record disagreements. |
 
 ## Maintaining the register
+
+A person accepting a finished image does not confirm that a reviewer can detect faults. For evaluation claims, record the original verdict before revealing the check, include acceptable cases as well as faults, and report misses and false alarms. Confirmation requires explicit human acceptance of the scoped evaluation result. Credit an assisted result to its actual production route.
 
 Keep [sensitivity predictions](techniques/perceptual-sensitivity-map.md) in the plan. A viewer spotting a problem in a marked crop is evidence about that prompted view. Record the viewing task, size and cue alongside the response. Keep detection, preference and acceptance of the full image separate.
 

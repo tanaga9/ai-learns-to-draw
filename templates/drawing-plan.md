@@ -4,6 +4,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
 
+**[Capabilities](../CAPABILITIES.md#production-and-evaluation)** — For the feature most at risk, who can draw it and under what conditions? Who can judge it and against what evidence? Record separate support or uncertainty for each.
+
 **[Style](../styles/README.md) (optional)** — What should come across first? Which secondary quality should remain visible? What can vary? For [Refined Anime](../styles/refined-anime/README.md), where will composure and charm come from?
 
 **Deliberate departures** — Before drawing an exaggeration, what effect do you want? What visible outcome would count as a failure even if the exaggeration is intentional?
@@ -13,6 +15,12 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 **[Drawing as Code](../DRAWING_AS_CODE.md)** — Which mark, shape or relationship should you be able to change independently? What would you look for in the render to decide whether to keep the edit?
 
 **[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Will you use one rough or an ensemble, draw directly or use cleanup, keep the result or reconstruct selected parts? Where will you inspect the assembly?
+
+**[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if useful)** — What visual decision needs help? Which model fits it, and what may it see or produce? Is the return for consultation, exploration, a local decision or a finished layer?
+
+| Drawing task | Lead keeps fixed | Specialist may change | Reviewer and rejection test | Fallback |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
 
 **[Ensemble Rough Sketching](../techniques/ensemble-rough-sketching.md) (if used)** — How many independent passes? What frame, anchors and colour cues are shared? What must vary freely? How will you isolate the passes and combine them equally? Which disagreement would require a structural check? For a study, choose the single control in advance.
 

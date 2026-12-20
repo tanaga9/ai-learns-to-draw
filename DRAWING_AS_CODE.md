@@ -48,6 +48,7 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 | --- | --- |
 | What should the viewer feel? | Choose a [style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) or describe the intended impression. |
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
+| Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
 | How will the forms be proposed? | Draw one rough or combine independent proposals with [ERS](techniques/ensemble-rough-sketching.md). |
 | How will the picture be made? | Draw directly in code, use [MAC](techniques/model-assisted-cleanup.md) for cleanup or rebuild a permitted reference with [CR](techniques/code-reconstruction.md). Combine methods by layer when useful. |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
@@ -60,6 +61,10 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 - **DaC with CR.** Rebuild all or part of a permitted reference. The reference can come from MAC or another source.
 
 One possible sequence is a shared spatial guide → ERS → MAC → selective CR → composition and refinement → review. Omit stages that do not serve the brief. If a relationship fails, return to the earliest step where it changed. Combining methods does not establish that the full sequence is reliable.
+
+## Specialist Model Delegation
+
+[Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md) is an optional strategy for assigning visual decisions within a drawing. The lead defines the intent and checks the result. A specialist may suggest an alternative, resolve a local shape or produce a layer. The lead decides what to use and how to integrate it. A single rough can suffice. Use ERS for multiple proposals, MAC for cleanup and CR when a permitted reference needs to become editable.
 
 ## Shape uncertainty
 

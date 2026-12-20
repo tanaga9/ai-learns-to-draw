@@ -1,6 +1,6 @@
 ---
 name: ai-drawing
-description: Plan, draw or revise editable illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, original artwork, Ensemble Rough Sketching, Model-Assisted Cleanup, Code Reconstruction, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
+description: Plan, draw or revise editable illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, original artwork, Specialist Model Delegation, Ensemble Rough Sketching, Model-Assisted Cleanup, Code Reconstruction, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
 ---
 
 # AI drawing practice
@@ -24,6 +24,14 @@ Check the [technique index](../../../techniques/README.md) for a relevant compar
 ## Choose a production route
 
 Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Direct DaC can take a single rough or an ensemble through to delivery. MAC and CR are optional. Inspect each handoff and return to the first stage where a required relationship changed.
+
+## Specialist Model Delegation
+
+Use [Specialist Model Delegation (SMD)](../../../techniques/specialist-model-delegation.md) for a specific drawing decision when the brief permits it. Keep direct drawing available. No ensemble or additional agent is required.
+
+1. Check [production and evaluation](../../../CAPABILITIES.md#production-and-evaluation) separately. Name the feature, who can draw it and what can verify it. If evaluation is weak, line up a permitted reference, construction check or human review. Leave unsupported judgments open.
+2. Choose a specialist for a concrete task such as proposing sleeve folds or cleaning a silhouette. Define fixed landmarks, allowable changes, rejection criteria and a fallback. Preserve the rough and respect reference and sharing limits even for consultation.
+3. As lead, inspect the return in context, compare it with the original and decide whether to keep, revise or reject it. Recheck the integrated drawing at delivery size. Record assistance and distinguish reference use, generated pixels and reconstruction. Keep evidence of unaided drawing and fault detection separate.
 
 ## Ensemble Rough Sketching
 

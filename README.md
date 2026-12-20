@@ -28,6 +28,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 ## How the practice grows
 
 - **Plan** around [documented capabilities](CAPABILITIES.md). Choose what to test early with a [drawing plan](templates/drawing-plan.md).
+- **Delegate** a visual choice when useful with [Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md). Plan how to check the result first.
 - **Select** a [production route](DRAWING_AS_CODE.md#production-framework). Start with one rough or blend independent proposals using [Ensemble Rough Sketching (ERS)](techniques/ensemble-rough-sketching.md).
 - **Choose** a [drawing style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) when it fits the brief.
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).

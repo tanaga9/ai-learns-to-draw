@@ -6,6 +6,8 @@ Choose MAC when the brief permits generated imagery and the next useful decision
 
 Use a single rough or an [ERS blend](ensemble-rough-sketching.md). Check that the guide still communicates one action. Preserve a copy before any local corrections. When reviewing a blend, compare the return with individual proposals to find details introduced by just one pass.
 
+Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decide whether to hand off cleanup and how to check it. The lead can retain a rough even after requesting a return. A polished result alone cannot verify the underlying construction.
+
 ## Decide what to delegate
 
 Tell the model which alternatives it may resolve and which relationships to preserve. For instance, allow a choice of fringe contours while keeping both pupils visible and the gaze on a specific object. If the rough suggests incompatible gaze directions, settle the target first. Check the return in the full scene.

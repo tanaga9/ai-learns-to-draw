@@ -26,6 +26,8 @@ A poster 480 px wide must show a player watching the conductor while bowing. The
 
 In a bow-grip lesson the contact itself becomes the intended focus. In a portrait the same hand might fall outside the frame. Revisit the map when the task, crop, scale or feedback changes.
 
+For a consequential feature, check [evaluation evidence](../CAPABILITIES.md#production-and-evaluation) before relying on your own inspection. A reviewer who catches a marked error in a close-up may miss it in the full picture. Plan a second check suited to the risk, including for specialist returns.
+
 ## Compare landmarks
 
 When reviewing [independent roughs](ensemble-rough-sketching.md), compare the spread of proposals with the consequence of a change. Inspect a disputed contact early if it could change the action. Check a critical contact against permitted evidence even if the roughs agree. Give a loose strand more freedom if its position leaves the expression and silhouette intact. Pixel differences alone cannot predict what a viewer will notice.

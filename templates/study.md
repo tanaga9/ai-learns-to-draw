@@ -10,6 +10,8 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
+**[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if used)** — Which decision did the lead delegate, to which model and with what constraints? What did the lead keep, revise or reject, and why? Identify reference-only use, adopted geometry and retained pixels. Reuse the method notes below where they cover these details.
+
 **[Ensemble Rough Sketching](../techniques/ensemble-rough-sketching.md) (if used)** — Record the common brief, independent passes, shared dependencies, registration, colour space, averaging and optional blur. Compare the individual roughs, unblurred mean and chosen result where permitted. Which alternatives survived? What remains uncertain about quality or bias?
 
 **[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. Record the model or tool, key instructions, deviations, direct corrections and what remains raster. What changed after assembly at the same viewing size?
@@ -31,6 +33,8 @@
 **Interpretation** — What might explain the observation? Which effects cannot be separated? What evidence would challenge that explanation?
 
 **Review (when available)** — Separate AI judgments from human feedback. Which feature was accepted or rejected, under what conditions? Record unresolved issues and any change to the plan. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) when the evidence changes what to rely on.
+
+**[Capability evidence](../CAPABILITIES.md#production-and-evaluation) (if relevant)** — What could the artist produce independently or with assistance? Which judgments were checked, by whom and against what? Record misses, false alarms and unresolved cases separately.
 
 **Next test** — Change one variable and name what should stay fixed. For a correction, specify how you will tell whether it worked at the same viewing size.
 

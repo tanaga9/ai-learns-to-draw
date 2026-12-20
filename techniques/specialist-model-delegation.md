@@ -1,0 +1,29 @@
+# Specialist Model Delegation (SMD)
+
+**Specialist Model Delegation is a drawing strategy within [Drawing as Code](../DRAWING_AS_CODE.md#production-framework).** The lead agent asks a model suited to a particular visual task for a proposal or a finished part. The lead keeps responsibility for composition, selection, integration and review. Use the strategy for a drawing decision such as a silhouette, gaze, lighting or line treatment.
+
+## Choose the smallest useful task
+
+Check [production and evaluation evidence](../CAPABILITIES.md#production-and-evaluation) for the specific feature. A model that produces attractive alternatives may also change the pose. Pick a specialist for the visible result you can test. When its suitability is unknown, try a small permitted sample before committing a layer.
+
+| Purpose | Example request | What the lead does with the return |
+| --- | --- | --- |
+| Consultation | Show how light could fall across a folded sleeve. | Inspect the suggestion and record which cues informed the drawing, even if no pixels are kept. |
+| Exploration | Propose two fringe silhouettes around the same face. | Compare them at delivery size. Keep either, combine selected ideas or reject both. |
+| Resolution | Resolve competing cuff lines while preserving the wrist angle. | Check the overlap against the hand and sleeve before adopting a contour. |
+| Production | Clean up a flat-colour background behind a fixed figure. | Check perspective, edges and colour in the composite. Identify retained raster regions. |
+
+These are independent choices. [ERS](ensemble-rough-sketching.md) can supply alternative roughs when useful. A single rough is enough. Additional drawing agents are optional, and separate sessions do not imply different model families. [MAC](model-assisted-cleanup.md) is one way to delegate cleanup. When the next edit requires paths, the lead can use [CR](code-reconstruction.md) to reconstruct a permitted return. Reconstruction is a separate drawing decision.
+
+## Before and after the handoff
+
+1. **Check the brief.** Respect restrictions on references, generated imagery, sharing and reuse. Consultation also counts as reference use. Keep the skill being tested in an unaided study with the artist. Use direct drawing when it already serves the brief.
+2. **Define the choice.** Keep the original rough. Name the allowed change, fixed landmarks and visible reason to reject a candidate. Supply enough context to judge the relationship. Resolve conflicting anatomy, contact or direction before sending the rough.
+3. **Check the return.** Compare the same bounds and scale with the input. Inspect the [sensitive detail and its support](perceptual-sensitivity-map.md#compare-landmarks), then the whole at delivery size. Use a permitted reference, construction or relevant human feedback where evaluation is uncertain. More generated versions cannot verify a disputed joint.
+4. **Decide and record.** Keep, revise or reject the proposal. Restore the earlier drawing or use a supported alternative if a critical check fails. If no check is available, report the unresolved feature. Record the task, model if known, evidence, decision and any borrowed geometry or pixels in the [study note](../templates/study.md). Keep private inputs and derived images within the same publication boundary.
+
+## Example · A hand holding a cup
+
+The lead can construct the cup and handle but has little evidence for drawing a bent thumb or judging its contact. First check a permitted grip reference and mark where the thumb crosses the handle. Keep the cup rim, wrist axis and contact points fixed. A specialist may suggest how the cuff folds around the wrist. Include the handle and fingers in the crop so a changed grip is visible.
+
+Reject a beautifully inked cuff if it hides the contact required by the brief. Restore the original wrist and try a simpler cuff. If the grip remains uncertain, record it separately. A successful fold study establishes no evidence of unaided hand construction.

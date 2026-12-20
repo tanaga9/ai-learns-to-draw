@@ -4,6 +4,8 @@
 
 Use ERS when one early drawing might settle a shape prematurely. Use a single rough when a specific silhouette is already approved. If the proposals explore different poses or compositions, compare them side by side and choose a direction before blending.
 
+Use the blend directly or apply [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to a particular open choice. Independent sketch passes and specialist cleanup are separate decisions. Agreement among passes does not qualify them to evaluate the result.
+
 ## Choose what to leave open
 
 Use [shape uncertainty](../DRAWING_AS_CODE.md#shape-uncertainty) to decide what the next drawing or cleanup pass should receive.

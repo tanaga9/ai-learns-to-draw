@@ -33,6 +33,12 @@ For figures, consult [professional examples and repair checks](figure-drawing.md
 
 Respect reference restrictions. In a text-only exercise, stay within the allowed text and construct a fresh rough. If geometry reuse or tracing is allowed, record exactly what carried over and where it came from. Keep private inputs and derived material within the publication boundary.
 
+## Decide who draws and who checks
+
+For each consequential feature, check [production and evaluation evidence](../CAPABILITIES.md#production-and-evaluation) separately. If you can judge a fold but struggle to construct it, consider [Specialist Model Delegation (SMD)](specialist-model-delegation.md). Choose the smallest permitted task, mark what must stay fixed and plan a fallback.
+
+If you can draw the fold but cannot judge whether it hides a broken wrist, plan a wider comparison with a permitted reference. If neither capability has support, establish a structural check before relying on a candidate. Keep the challenge visible in a study.
+
 ## Choose a production route
 
 For each open [shape decision](../DRAWING_AS_CODE.md#shape-uncertainty), name the constraint, the alternatives and the check that will settle the choice. For example, keep a hand on the handle and try two sleeve shapes. Compare them with the wrist visible. If the grip itself is unclear, check the hand and handle together before deciding where the cuff ends.
