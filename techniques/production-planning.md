@@ -33,6 +33,22 @@ For figures, consult [professional examples and repair checks](figure-drawing.md
 
 Respect reference restrictions. In a text-only exercise, stay within the allowed text and construct a fresh rough. If geometry reuse or tracing is allowed, record exactly what carried over and where it came from. Keep private inputs and derived material within the publication boundary.
 
+## Choose a production route
+
+Use the [production framework](../DRAWING_AS_CODE.md#production-framework) per layer. Pick a single rough for a fixed design or [Ensemble Rough Sketching (ERS)](ensemble-rough-sketching.md) to explore competing lines in the same composition. Share the pose and framing, leave the uncertain contours open and inspect the blend before committing to cleanup. If the action changes across sketches, resolve it first.
+
+For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Draw the chosen locks directly or pass them to MAC. If the final edit requires changing just the gaze, plan CR for the eyes and check the full expression. Choose the background workflow separately.
+
+## Choose the cleanup method
+
+Keep the marks under direct control when the brief tests independent construction or requires editable paths. When generated material is permitted, [Model-Assisted Cleanup](model-assisted-cleanup.md) can resolve selected parts of a rough. Decide whether the return should contain lines, flat colours or lighting. Plan one shared frame before splitting layers. If an overlap carries the action, test it in the first assembly before adding finer detail.
+
+## Plan the next edit
+
+Use [Code Reconstruction](code-reconstruction.md) when a permitted reference contains forms you need to edit individually. Choose the smallest region that preserves the brief. Identify the adjacent shapes needed to judge it and reserve a view of the whole. If the brief requires an entirely vector result, include every visible layer in the plan.
+
+For example, first check a reconstructed eye at native size. Then place it in the face without carrying over the study's surrounding skin or hair. If the gaze changes, check both lid openings and pupil positions before refining highlights. If the reconstruction falls short, revise the affected marks or expand the region. Retain the source layer only where the brief allows it.
+
 ## Decide at the rough stage
 
 Draw the silhouettes and the hardest connection early. For a figure, sketch through clothing and foreground objects to locate both shoulders, elbows and wrists. Place the eyes and chin on the same head construction. Compare against a similar view when available. Use ratios to describe differences, with the chosen landmarks and viewpoint stated. A single face cannot establish a universal cutoff.

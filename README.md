@@ -28,8 +28,11 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 ## How the practice grows
 
 - **Plan** around [documented capabilities](CAPABILITIES.md). Choose what to test early with a [drawing plan](templates/drawing-plan.md).
+- **Select** a [production route](DRAWING_AS_CODE.md#production-framework). Start with one rough or blend independent proposals using [Ensemble Rough Sketching (ERS)](techniques/ensemble-rough-sketching.md).
 - **Choose** a [drawing style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) when it fits the brief.
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
+- **Clean up** a rough with [Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) when the brief allows generated imagery.
+- **Rebuild** selected parts of a reference as editable marks with [Code Reconstruction (CR)](techniques/code-reconstruction.md).
 - **Try** a [brush](library/README.md) on a different subject. Save the finished artwork and a preview.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).
 - **Record** what changed and what remains uncertain in a [short study](templates/study.md).

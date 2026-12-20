@@ -1,0 +1,46 @@
+# Code Reconstruction (CR)
+
+**Code Reconstruction is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** Use a permitted image as a visible reference and redraw the chosen forms as editable drawing operations. Define success by what the viewer still sees and what the next artist can change.
+
+The reference may be a drawing, a render or a [Model-Assisted Cleanup (MAC)](model-assisted-cleanup.md) result. MAC can supply a finished layer or a reference for CR. Either method can be used on its own. Keep the source's restrictions and provenance even when the finished file contains no source pixels.
+
+When [ERS](ensemble-rough-sketching.md) precedes cleanup, record which proposal or cleanup result defines the intended form. Compare the reconstruction with that reference. Check earlier alternatives separately if you need to understand where the design changed.
+
+## Choose the scope by the next edit
+
+| Intended change | What to keep editable | How to check it |
+| --- | --- | --- |
+| Move a subject against the background | Placement, mask and stacking order | An ordinary composite may be sufficient. Check the exposed background. |
+| Change where a character looks | Eye openings, irises, pupils and reflections | Move the irises and pupils together. Inspect both eyes and check clipping at the lids. |
+| Revise a face without disturbing the costume | Facial landmarks, expression, overlapping locks and contact edges | Compare the isolated face and the assembled portrait. Inspect the hairline, ear and jaw. |
+| Deliver a fully vector illustration | Every visible layer, including effects and masks | Render without the reference and inspect all linked and embedded assets. |
+
+**Selective Code Reconstruction** rebuilds only the regions where those controls matter. The final composite may retain raster layers. State the scope precisely. A vector eye in a raster portrait supports a vector claim for the eye alone.
+
+## Reconstruct a part
+
+1. **Register the reference.** Record the source version, dimensions, crop origin and scale. Compare like stages of lighting and colour grading. For a grid enlarged by a factor of four, divide local coordinates by four before adding the crop origin. Keep the same frame for each revision.
+2. **Mark relationships.** Use the [sensitivity map](perceptual-sensitivity-map.md) to choose what must survive. For a face, place both pupils, lid corners, nose, mouth corners and chin together. Check the gaze, head turn and expression. Identify any suspected fault in the reference and plan corrections separately from deliberate simplifications.
+3. **Build the large forms.** Draw the silhouette and local colours first. Clip shadows and internal details to the shapes that own them. Use gradients where a gradual change matters. Separate neighbouring forms that may move independently. Colour sampling and automatic tracing can supply guides. Inspect the resulting paths and group them by the edit they serve.
+4. **Draw the marks.** Preserve pen lifts, taper and intentional gaps. Use [selective line weight](linework.md) for fine marks. A broad lash mass can have its own silhouette with tapered strokes at its edge. Skip curve fitting where a simple curve already holds the landmarks.
+5. **Return to context.** Reuse only the marks that belong to the part. An eye study may include skin and stray hair for comparison. Leave those with the face when transferring the eye. Check transforms, unique IDs and clip references after import. Construct the far eye against its own visible width, tilt and iris coverage. Mirroring the near eye can flatten the turn.
+
+## Compare before blending
+
+Open the complete render at delivery size before inspecting details. Show the reference and redraw side by side at the same bounds and scale. Label which is which and identify any original pixels retained in the comparison.
+
+| View | Question | If it fails |
+| --- | --- | --- |
+| Enlarged crop | Where do the paths depart from the source? | Check endpoints, lid overlap and intentional breaks. An enlarged raster has limited edge detail. |
+| Native reference size | Does the new edge weight change the expression? | Compare the same geometry under matched resizing. Adjust the mark if the difference persists. |
+| Wider view | Do the gaze and smile still work together? | Review both eyes, brows and mouth corners before adding texture. |
+| Composite at delivery size | Can you see a join or a double contour? | Check registration, overlap and mask edges. Keep a plain assembly for comparison. |
+
+If only edge softness differs, try a local adjustment on the composite and compare again. Keep the editable geometry intact. Record the renderer, export scale and any softening that affects the comparison. A blur radius depends on output size. A softer join cannot correct a misplaced pupil.
+
+## Verify the handoff
+
+- **Appearance.** Render the reconstructed region with the reference hidden or removed. Save the [matched views](../templates/study.md) and describe losses in shape, colour or texture. Identify what remains uncertain.
+- **Control.** Make one intended edit, render it, check for unintended changes elsewhere and restore the chosen version. A file full of paths can still be hard to edit. Report controls you did not test.
+- **Format.** For vector-only delivery, inspect nested assets, patterns, masks and linked files for bitmap dependencies. An SVG can contain an embedded PNG. Keep the editable artwork, preview and any required assets together.
+- **Evidence.** Record manual measurement, tracing, sampled colours, reused components, generated references and retained raster regions. Keep private sources and derivatives private. Reference-based reconstruction, independent construction and human acceptance are separate claims. Follow the [review standard](production-planning.md#review-the-result).

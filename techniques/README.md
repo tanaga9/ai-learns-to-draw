@@ -9,6 +9,9 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 | A small detail could change the action or expression. | [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) · Decide what to test early and compare a tight crop with the whole. |
 | A pose or expression feels wrong and the cause is unclear. | [Figure drawing](figure-drawing.md) · Compare professional workflows and isolate the failing relationship. |
 | A model looks convincing but the drawing feels stiff. | [3D as a mannequin](3d-reference.md) · Keep the spatial cues, hide the guide and redraw the gesture. |
+| One early sketch has settled a contour you still want to explore. | [Ensemble Rough Sketching](ensemble-rough-sketching.md) · Blend independent proposals and inspect where they differ. |
+| A rough reads clearly but the contours or colour boundaries are undecided. | [Model-Assisted Cleanup](model-assisted-cleanup.md) · Choose what an image model can resolve and check the result in context. |
+| A reference captures the expression, but you need to edit the gaze. | [Code Reconstruction](code-reconstruction.md) · Redraw the needed parts and check them in the whole face. |
 | A sweep wobbles or every detail competes for attention. | [D and Adaptive French Curve](linework.md) · Refine the centre line and choose the ink per mark. |
 | A curve looks equally heavy from end to end. | [Faux G-Pen](strand-groups.md#faux-g-pen) · Spread a few strokes where the line should swell. |
 | An ink mark looks too smooth. | [Kasure](strand-groups.md#kasure-dry-brush) · Open a gap between interior strokes and check it at the final size. |

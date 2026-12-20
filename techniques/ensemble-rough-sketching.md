@@ -1,0 +1,59 @@
+# Ensemble Rough Sketching (ERS)
+
+**Ensemble Rough Sketching is a production method within [Drawing as Code](../DRAWING_AS_CODE.md#production-framework).** Draw the same composition independently several times, then blend the roughs with equal weight. The resulting guide shows where proposals overlap and where several contours remain plausible. The artist or agent still chooses what to keep.
+
+Use ERS when one early drawing might settle a shape prematurely. Use a single rough when a specific silhouette is already approved. If the proposals explore different poses or compositions, compare them side by side and choose a direction before blending.
+
+## Design the independent passes
+
+Start with two or three roughs. Three with simple flat colours and no added blur are a useful first trial. Vary the count and treatment to suit the question.
+
+| Share before drawing | Leave open to each pass |
+| --- | --- |
+| Canvas, crop, pose, camera, approximate bounds and a few landmarks | Local proportions, curves and how the forms turn between anchors |
+| Intended expression, action, required objects and [style](../styles/README.md) | Exact eyelid shape, hair grouping, folds and line breaks |
+| Background, approximate stroke weight and palette if using flats | Minor colour boundaries and the placement of exploratory strokes |
+
+Use the same permitted references for every pass. A shared [3D guide](3d-reference.md) can constrain the viewpoint. Label the guided features when interpreting agreement. Sharing final contours would remove the choice under study.
+
+Freeze the brief before the first pass. For independent agent drawings, use separate sessions without inherited conversation, peer files or critiques. Assign distinct output paths. Each artist may inspect their own drawing. Collect the results before showing anyone the other versions. Record shared models, guides or other dependencies. If earlier drawings were visible, label the results as informed variations. Jittering or blurring one drawing does not produce independent proposals.
+
+## Blend without losing the originals
+
+1. Check canvas dimensions, framing and the intended action. If the whole subject shifted, document any registration transform and keep the unaligned inputs. Avoid warping away the local variation you want to study.
+2. Render the roughs at the same resolution in a common colour space. Flatten each separately over the same opaque background. For a simple colour rough, average corresponding sRGB channel values, including the fills. For three inputs each channel becomes `(a + b + c) / 3`. Stacking identical opacity settings with ordinary source-over blending gives later layers more weight.
+3. Save the unblurred mean. Keep optional blur as a separate variant and record its radius or sigma in pixels at the working resolution. A blur spreads each mark. The mean can retain distinct candidate contours.
+
+For three matching sRGB inputs with white paper, ImageMagick can produce the guide directly.
+
+```sh
+magick r1.png r2.png r3.png -colorspace sRGB -background white -alpha remove -alpha off -evaluate-sequence mean -depth 8 ensemble.png
+```
+
+A quick check is to reverse the input order and compare the pixels. With black lines on white, a pixel covered by one of three opaque lines is light grey. Three matching black marks stay black. Different colours, stroke widths and antialiasing also change the result. Darkness is an unreliable measure of anatomical correctness.
+
+## Decide what to pass on
+
+Inspect the whole at delivery size, then use the [sensitivity map](perceptual-sensitivity-map.md) to check consequential details against each proposal.
+
+| What you see | Decision |
+| --- | --- |
+| Several close sweeps along one sleeve | Keep the alternatives. Choose a sweep directly or let [MAC](model-assisted-cleanup.md) resolve it. |
+| Two incompatible grips or a doubled gaze | Recheck the structure with permitted support. Select or redraw that relationship and save the correction separately. |
+| A faint accessory or extra seam | Verify the count and attachment against the brief. A minority mark can survive cleanup. |
+| A strong contour shared by every rough | Check it against the pose and reference. Shared construction errors can also reinforce one another. |
+
+For direct drawing, use the mean as a guide and inspect the chosen strokes. For MAC, specify which relationships must survive and where local corrections are welcome. Compare the return with the blend **and** the individual roughs. If [CR](code-reconstruction.md) follows, identify the selected reference and compare the redraw with that version.
+
+## Test whether ERS helped
+
+For a controlled comparison, choose a single rough by assignment before seeing the drawings. Save the shared brief, individual inputs, mean and [study record](../templates/study.md). Keep private material within the same publication boundary.
+
+| Input | No added blur | Same Gaussian blur |
+| --- | --- | --- |
+| Preselected single | A | B |
+| Equal mean | C | D |
+
+Compare A with C and B with D for the effect of combining proposals. Compare A with B and C with D for blur. Keep canvas, cleanup instructions, model and available settings fixed. Record uncontrolled variation. A cue repeated in the prompt may survive even when faint in the image.
+
+One run can show which alternatives survived. To test whether a choice depends less on one rough, omit one proposal at a time, compare against each individual input and repeat cleanup. Evaluate quality separately across subjects and record human feedback when available. The method is defined here. Its effect on accuracy and consistency remains an open question.

@@ -8,6 +8,12 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
+**[Ensemble Rough Sketching](../techniques/ensemble-rough-sketching.md) (if used)** — Record the common brief, independent passes, shared dependencies, registration, colour space, averaging and optional blur. Compare the individual roughs, unblurred mean and chosen result where permitted. Which alternatives survived? What remains uncertain about quality or bias?
+
+**[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. Record the model or tool, key instructions, deviations, direct corrections and what remains raster. What changed after assembly at the same viewing size?
+
+**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. What was simplified, corrected or left raster? Which edits did you test? Note resizing or blending that affects the comparison.
+
 **View** — Link the finished artwork and a PNG or WebP preview. For Canvas, link a representative frame and any live controls. Include a production script if useful.
 
 **Observation** — What changed visibly? At which scale? For fine edges, note how the preview was rendered or resized.

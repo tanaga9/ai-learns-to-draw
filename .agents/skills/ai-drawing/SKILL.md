@@ -1,6 +1,6 @@
 ---
 name: ai-drawing
-description: Plan, draw or revise editable illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, original artwork, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
+description: Plan, draw or revise editable illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, original artwork, Ensemble Rough Sketching, Model-Assisted Cleanup, Code Reconstruction, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
 ---
 
 # AI drawing practice
@@ -9,7 +9,7 @@ Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](.
 
 Follow [Drawing as Code (DaC)](../../../DRAWING_AS_CODE.md). Identify a visible choice and keep the relevant marks independently editable. Follow the [visual feedback loop](../../../DRAWING_AS_CODE.md#visual-feedback-loop). Open the rendered preview yourself and inspect it against the brief. After changing a mark, render again and compare both versions at delivery size. Use direct SVG edits, a script or both as appropriate. Keep a change only if the picture benefits. Record what the comparison taught you.
 
-For original DaC work, construct the composition and forms yourself. Do not generate a finished image to trace. For a permitted reference or adaptation, record what was observed, reused, traced or generated and what the drawing actually demonstrates.
+For independent drawing, construct the composition and forms yourself. Do not present a traced or reconstructed image as independent construction. For a permitted reference or adaptation, record what was observed, reused, traced or generated and what the drawing actually demonstrates.
 
 When the brief names or invites a [project style](../../../styles/README.md), read its guide and record the intended impression and what can vary. For [Refined Anime](../../../styles/refined-anime/README.md), choose how composure and charm will coexist.
 
@@ -20,6 +20,37 @@ For a new drawing, identify the brief's fixed requirements and check [capabiliti
 For uncertain poses, reference choices or interacting risks, use [Planning a drawing](../../../techniques/production-planning.md). Decide which permitted sources or geometry to use, what to test in the rough and when to change course. A brief working plan is enough. Use the [template](../../../templates/drawing-plan.md) for a longer handoff.
 
 Check the [technique index](../../../techniques/README.md) for a relevant comparison. For figures, check head landmarks, joint connections and object contact before detailing. Test explanations such as tilt or occlusion against visible landmarks. Flag unresolved concerns even when AI reviews agree.
+
+## Choose a production route
+
+Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Direct DaC can take a single rough or an ensemble through to delivery. MAC and CR are optional. Inspect each handoff and return to the first stage where a required relationship changed.
+
+## Ensemble Rough Sketching
+
+Use [Ensemble Rough Sketching (ERS)](../../../techniques/ensemble-rough-sketching.md) when several independent interpretations of one composition would help choose contours.
+
+1. Freeze a common brief, canvas, anchors, permitted guides and areas of freedom. For independent agent passes, use authorized fresh sessions with separate output files. Give each only the shared instructions and guides. Keep peers’ drawings, code and feedback out of view until all passes are complete. Disclose any limits on independence.
+2. Check framing and pose compatibility. Keep the originals. Average equally on a common opaque background at matching dimensions and colour space. Inspect the unblurred mean first. Record any alignment or blur separately.
+3. Compare the individual roughs with the blend. Check high-risk contacts, counts and gaze against the brief. Resolve contradictory structures before direct drawing or MAC. Save the blend and document what survived cleanup. For a comparison, select the single control before seeing the roughs.
+
+## Model-Assisted Cleanup
+
+When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanup (MAC)](../../../techniques/model-assisted-cleanup.md). Keep any task being tested as independent drawing outside the model pass.
+
+1. Design the rough and choose line-only, flat colour or lit output. Name what must survive and what the model may correct. Preserve a common frame and light direction across separate passes.
+2. Keep dependent contacts together. For separate layers, plan overlap and transparency. Compare each return with the rough before accepting it. Repair or retry a failed unit without disturbing accepted layers.
+3. Assemble in code and save the first composite. Check edges against the background, then refine placement, focus and colour. Compare at matching size and inspect sensitive joins. Save selected outputs and identify generated pixels, direct edits and remaining limitations in the notes.
+
+## Code Reconstruction
+
+Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. Choose the whole subject or a selected part according to the intended edit.
+
+1. Record the source frame, crop and scale. Mark the relationships that carry identity or action. Decide what to preserve, correct or simplify before drawing.
+2. Build named shapes, clips and strokes. Separate reusable marks from adjacent skin, hair or other context. For a turned face, construct the far eye from its own landmarks. Check both eyes together.
+3. Render the rebuilt part without the reference. Test the intended edit and undo it. Compare the source and reconstruction at matched bounds, native size and in context. Fix geometry before softening a seam. Verify any vector-only claim against the actual assets.
+4. Save the editable work, a matched comparison and notes distinguishing source-derived geometry, generated material, retained pixels and edits. Report remaining differences and untested controls.
+
+## Drawing and review
 
 For an original drawing, translate the brief into a focal point, value groups and a silhouette. Sketch a small composition before committing to texture. Before exaggerating a feature, name the effect and what must remain readable. For a reference study, identify which landmarks should stay fixed and record any inherited coordinates. For a correction, isolate the affected marks.
 

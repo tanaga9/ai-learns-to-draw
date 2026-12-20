@@ -38,7 +38,44 @@ The agent can choose a working version on its own. Record human acceptance only 
 
 Use a function when it helps control a drawing decision. A pressure curve can serve many subjects. The exact bend of a character's eyelid belongs to that drawing. Leave room to vary individual marks even when a loop supplies the first pass.
 
-Respect the brief's restrictions on references and reuse. For an original DaC piece, invent the composition and construct its forms. Do not delegate the picture to an image generator and trace it as evidence of independent drawing. If a study uses tracing, inherited paths or generated material, identify the contribution and limit conclusions to the work actually done. Keep private sources and derived material private.
+Respect the brief's restrictions on references and reuse. For independent drawing, invent the composition and construct its forms. Do not delegate the picture to an image generator and trace it as evidence of independent drawing. If a study uses tracing, inherited paths or generated material, identify the contribution and limit conclusions to the work actually done. Keep private sources and derived material private.
+
+## Production framework
+
+DaC is the creative practice. A [production plan](templates/drawing-plan.md) selects methods for each part of the picture. The same style and review standard can apply across different routes.
+
+| Decision | Options |
+| --- | --- |
+| What should the viewer feel? | Choose a [style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) or describe the intended impression. |
+| What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
+| How will the forms be proposed? | Draw one rough or combine independent proposals with [ERS](techniques/ensemble-rough-sketching.md). |
+| How will the picture be made? | Draw directly in code, use [MAC](techniques/model-assisted-cleanup.md) for cleanup or rebuild a permitted reference with [CR](techniques/code-reconstruction.md). Combine methods by layer when useful. |
+| How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
+| How will the result be judged? | Plan [sensitive relationships](techniques/perceptual-sensitivity-map.md), inspect the whole and matched crops, check structure and [review](techniques/production-planning.md#review-the-result) after each change. |
+
+### Production routes
+
+- **Direct DaC.** Construct and finish the marks directly. A single rough or an ensemble can guide the drawing.
+- **DaC with MAC.** Clean up a rough with a model and integrate the chosen layers in code.
+- **DaC with CR.** Rebuild all or part of a permitted reference. The reference can come from MAC or another source.
+
+One possible sequence is a shared spatial guide → ERS → MAC → selective CR → composition and refinement → review. Omit stages that do not serve the brief. If a relationship fails, return to the earliest step where it changed. Combining methods does not establish that the full sequence is reliable.
+
+## Ensemble Rough Sketching
+
+[Ensemble Rough Sketching (ERS)](techniques/ensemble-rough-sketching.md) combines independent drawings of the same composition into an equal-weight guide. Inspect where contours diverge before choosing a line or passing the guide to cleanup. Agreement can also reflect shared assumptions.
+
+## Model-Assisted Cleanup
+
+[Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) is an optional production method within DaC. Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and controls the final assembly in code. For example, keep a figure and a street on separate layers so you can shift the street without changing the pose.
+
+Describe the result as a hybrid when it includes generated pixels. Name the decisions you controlled and the parts the model supplied. The same visual feedback loop and quality standard apply.
+
+## Code Reconstruction
+
+[Code Reconstruction (CR)](techniques/code-reconstruction.md) turns a permitted visual reference into editable drawing operations. Choose the route according to the next change.
+
+For example, a model may suggest an expression. Rebuild the eye openings, irises and highlights separately to control the gaze. Check the result in the whole face and test the edit. Describe the source of the design separately from the final file format.
 
 ## What survives a session
 

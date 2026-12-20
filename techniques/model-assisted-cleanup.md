@@ -1,0 +1,45 @@
+# Model-Assisted Cleanup (MAC)
+
+**Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The artist or agent checks the returned drawing, integrates it through explicit drawing operations and judges the rendered result. The model may contribute finished pixels.
+
+Choose MAC when the brief permits generated imagery and the next useful decision concerns the picture as a whole or an independently editable layer. Keep drawing directly when the exercise tests your own construction or the client needs individual vector strokes throughout. A generated picture wrapped in SVG alone does not demonstrate this process.
+
+Use a single rough or an [ERS blend](ensemble-rough-sketching.md). Check that the guide still communicates one action. Preserve a copy before any local corrections. When reviewing a blend, compare the return with individual proposals to find details introduced by just one pass.
+
+## Decide what to delegate
+
+| Pass | Give the model | Ask it to resolve | Keep under direct control |
+| --- | --- | --- | --- |
+| Model-Assisted Inking | Searching lines, optionally with colour cues | A clean line through competing marks | Landmarks, intentional breaks and where contours meet |
+| Colour cleanup | A rough with simple local colours | Lines and colour boundaries together | Palette relationships, overlaps and the extent of shading |
+| Lit layer | A colour rough and a shared lighting plan | Form, shadows and highlights within the layer | Framing, key light direction, depth and final emphasis |
+
+Inking is the line-only case. A flat-colour return can be the final treatment or the basis for a lighting pass. Choose the smallest handoff that serves the picture. A whole image, one subject or a local region can each be a valid unit.
+
+## From rough to composite
+
+1. **Compose first.** Draw the large shapes together at the intended aspect ratio. Establish the focal point, eye line or horizon, light direction and foreground order. Use the [sensitivity map](perceptual-sensitivity-map.md) to pick a relationship whose loss would change the picture. Test that relationship before polishing.
+2. **Leave useful ambiguity.** Keep alternative strokes or soften a contour where the model may choose a line. Preserve enough structure to read the gesture. Block in flat colours where overlapping outlines make ownership unclear. If the rough cannot communicate a required contact, clarify it first.
+3. **Choose layer boundaries.** Split elements that need independent placement or correction, such as a subject and the setting. Keep a grip and its handle together when their contact matters. If splitting is necessary, supply shared anchors or faint context, specify what to omit in the return and extend the lower colour beneath the overlap. Let the front layer define the visible edge.
+4. **Brief each pass.** Supply the rough, intended impression, fixed relationships, allowed corrections and output treatment. Specify the frame or crop coordinates, margins and whether the background must be transparent. For multiple passes, share camera, light and palette cues. Use only inputs permitted for the chosen tool.
+5. **Check the return against the rough.** Align by the frame and compare silhouettes, expression, anatomy, contacts and negative space. Allow local corrections within the stated freedom. Reject a changed action or identity even if the finish is appealing. For a failed contact, revise the guide or redraw the junction. Retry the affected unit while preserving accepted work.
+6. **Integrate in DaC.** Save a plain composite before finishing. Set placement, scale, masks and stacking order explicitly. Inspect transparency over the actual background and a contrasting field. Correct gaps, halos and accidental tangencies before adjusting colour, focus or light. Keep important corrections independently switchable.
+7. **Compare at delivery size.** Look at the whole first. Compare the plain and adjusted versions at matching bounds. Check the high-risk junction in a [tight and wider crop](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area), then return to the whole. If a softer background costs a necessary detail, reduce or localize the effect.
+
+## Example handoff
+
+A cyclist waits at a crossing. The bicycle and rider share a layer because both hands must meet the bars. The street can move independently. Mark the tyre contacts and vanishing point on the composition rough.
+
+> Clean up the rider and bicycle from the supplied colour rough. Keep the side view, both tyre contacts, the backward glance and the hands resting on the grips. Resolve the loose jacket folds and stray contour lines. Return flat colours with fine ink on transparency, same frame and margins. Omit the street and ground shadow.
+
+In the composite, align the tyres with the road and draw the contact shadows on a separate layer. Toggle the shadows to see whether they ground the wheels. If a hand misses the grip, repair the rider layer before judging the shadows.
+
+## When to reconstruct a return
+
+If a change calls for moving a whole layer, use the placement and masking controls. If it calls for changing marks inside that layer, consider [Code Reconstruction](code-reconstruction.md). Plan for it in the rough. Clear colour boundaries and separate shadow shapes can make a redraw easier. Preserve expressive detail where the brief needs it. Compare the return to the rough first, then the redraw to the return, so you can locate where a change entered the picture.
+
+## Handoff and evidence
+
+Keep the rough, selected model outputs, editable composition, final preview and [study notes](../templates/study.md) together. Record the tool or model when known, essential instructions, any reused material, visible departures, direct edits and unresolved faults. Preserve private inputs and derivatives within their publication boundary.
+
+State which layers contain generated pixels and which marks remain editable. An [SVG composite](media.md) can expose placement and masks while the linework inside a PNG remains raster. A successful composite supports a claim about integration. Independent anatomy construction, repeatability and human acceptance each need their own evidence.
