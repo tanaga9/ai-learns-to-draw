@@ -46,10 +46,12 @@ Follow the [standard workflow](WORKFLOW.md) for a new illustration. Use MAC, eva
 
 Keep three hand-picked studies in the project README. When adding a public study, update the [gallery catalogue](site/build.py) and check the [Pages preview](site/README.md). Change the README selection only when curating the picks.
 
-Keep private studies in `private/`. When preparing public files, inspect the staged paths, text, links and previews for references to private work. Keep identifying details, derived previews and local paths out of public materials unless the user explicitly clears them for publication. Git ignore rules alone cannot prevent a disclosure in another file.
+Before choosing a private destination or assigning output paths, read `private/AGENTS.md` and consult `private/README.md` if present. Follow the [private layout](WORKFLOW.md#private-workspace) even when these local files are absent. Keep new work inside its category and revisions with their project.
+
+When preparing public files, inspect the staged paths, text, links and previews for references to private work. Keep identifying details, derived previews and local paths out of public materials unless the user explicitly clears them for publication. Git ignore rules alone cannot prevent a disclosure in another file.
 
 ## Organization
 
-Use studies/ for experiments, artworks/ for finished independent pieces, techniques/ for transferable notes and library/ for reusable tools. Create folders when they have content. Keep temporary renders in scratch/ and extra exports in exports/. These last two locations are ignored by Git.
+Use studies/ for experiments, artworks/ for finished independent pieces, techniques/ for transferable notes and library/ for reusable tools. Create folders when they have content. For public work, keep temporary renders in `scratch/` and extra exports in `exports/`. For private work, keep both inside the private project.
 
 Prioritize the [evolution of shared drawing tools](library/README.md#compatibility). Break compatibility whenever it improves the library. Historical scripts and Canvas experiments have no replay or regeneration guarantee. Do not require old APIs, bundled libraries, migrations or matching renders. Keep current examples usable and check affected live gallery features, including interactive controls.

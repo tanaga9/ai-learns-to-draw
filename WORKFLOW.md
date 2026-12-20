@@ -115,7 +115,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 
 ## Working files
 
-Example for an SVG illustration. Create folders only when used. Keep private material under `private/` and share only cleared files. Use `studies/` for experiments and `artworks/` for finished independent work.
+Choose the project folder at 01, before assigning roughs or running scripts. At 12, check the saved paths and links. Use `studies/` for experiments and `artworks/` for independent work. For [private work](#private-workspace), place the example below under `private/`. Create folders only when used.
 
 ```text
 artworks/<title>/
@@ -128,4 +128,12 @@ artworks/<title>/
 └── README.md    # Decisions, comparisons, credits and limits
 ```
 
-The saved SVG includes final hand edits. A production script is optional and may not reproduce them. For Canvas experiments, save a representative frame. Keep temporary renders in `scratch/` and extra exports in `exports/`.
+The saved SVG includes final hand edits. A production script is optional and may not reproduce them. For Canvas experiments, save a representative frame. For public projects, keep temporary renders in `scratch/` and extra exports in `exports/`.
+
+### Private workspace
+
+Read `private/AGENTS.md` for local rules and `private/README.md` for the project index when available. Both are Git-ignored. On a fresh checkout, use the same layout and create directories as needed.
+
+Reserve the root of `private/` for those two files and six categories. Use `artworks/<title>/` for pictures, `studies/<question>/` for standalone experiments, `references/` for originals, `publishing/` for article materials, `notes/` for general notes and `forge-neo/` for local backend configuration. Keep `private/forge-neo/PROFILE.md` at its [designated location](techniques/model-assisted-cleanup.md#forge-neo-profile).
+
+Keep versions, comparisons, temporary renders and exports inside the owning project. Give each contributor an explicit output path. Update the local index when a project is added or moved. Share only cleared files.

@@ -4,6 +4,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, use 01–12 with MAC + CR by default. For a correction or experiment, name the narrower scope and why.
 
+**[Working files](../WORKFLOW.md#working-files)** — Is the work public or private? Which project owns it? Where should each contributor save their outputs? Keep private paths in the local plan.
+
 **Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
 
 **[Capabilities](../CAPABILITIES.md#production-and-evaluation)** — For the feature most at risk, who can draw it and under what conditions? Who can judge it and against what evidence? Record separate support or uncertainty for each.

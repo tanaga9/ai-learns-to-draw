@@ -45,4 +45,4 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 
 “Learning” here means that the next session can use earlier decisions, tests and tools. No model weights are updated.
 
-[Publishing guide](site/README.md) · [Roadmap](ROADMAP.md) · [Choosing a medium](techniques/media.md) · [Agent instructions](AGENTS.md) · [Project skill](.agents/skills/ai-drawing/SKILL.md)
+[Working files](WORKFLOW.md#working-files) · [Publishing guide](site/README.md) · [Roadmap](ROADMAP.md) · [Choosing a medium](techniques/media.md) · [Agent instructions](AGENTS.md) · [Project skill](.agents/skills/ai-drawing/SKILL.md)
