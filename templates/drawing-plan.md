@@ -14,7 +14,9 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Drawing as Code](../DRAWING_AS_CODE.md)** — Which mark, shape or relationship should you be able to change independently? What would you look for in the render to decide whether to keep the edit?
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Will you use one rough or an ensemble, draw directly or use cleanup, keep the result or reconstruct selected parts? Where will you inspect the assembly?
+**[Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — Which decisions are open? What brief and anchors will three independent drawing subagents share? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
+
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Draw directly or use cleanup? Keep the result or reconstruct selected parts? Where will you inspect the assembly?
 
 **[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if useful)** — What visual decision needs help? Which model fits it, and what may it see or produce? Is the return for consultation, exploration, a local decision or a finished layer?
 

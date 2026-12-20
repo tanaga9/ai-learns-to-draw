@@ -39,6 +39,14 @@ For each consequential feature, check [production and evaluation evidence](../CA
 
 If you can draw the fold but cannot judge whether it hides a broken wrist, plan a wider comparison with a permitted reference. If neither capability has support, establish a structural check before relying on a candidate. Keep the challenge visible in a study.
 
+## Starting from scratch
+
+When the agent must invent the composition or principal forms, make independent roughs the default first drawing step. A text brief, palette or style guide still leaves those decisions open. For a supplied composition, a local correction, a reconstruction or a study of solo drawing, follow the existing design or study protocol. A new export alone does not call for new proposals.
+
+1. The lead sets the brief, common canvas, pose, anchors, permitted references and open choices. Assign three drawing subagents one rough each in [isolated sessions](ensemble-rough-sketching.md#design-the-independent-passes). Keep the lead's own candidate out of the shared brief. If exploring different compositions, choose a direction first and obtain compatible roughs for that composition.
+2. Check framing and resolve incompatible poses or contacts. Preserve each rough and [render the unblurred equal-weight mean](ensemble-rough-sketching.md#blend-without-losing-the-originals) before selecting a guide, even if one proposal looks promising. Compare all four at the same size. Prefer the blend for direct drawing or cleanup. If averaging weakens the silhouette, expression or contact, try a local correction or use a stronger individual drawing. Reject all candidates if needed.
+3. Record which guide you used and why. Note any skipped pass or missing blend, including incompatible inputs. Respect user limits and solo study protocols. If isolated sessions are unavailable, label solo variations accurately.
+
 ## Choose a production route
 
 For each open [shape decision](../DRAWING_AS_CODE.md#shape-uncertainty), name the constraint, the alternatives and the check that will settle the choice. For example, keep a hand on the handle and try two sleeve shapes. Compare them with the wrist visible. If the grip itself is unclear, check the hand and handle together before deciding where the cuff ends.

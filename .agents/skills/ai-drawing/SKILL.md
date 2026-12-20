@@ -23,11 +23,13 @@ Check the [technique index](../../../techniques/README.md) for a relevant compar
 
 ## Choose a production route
 
+For an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Prefer the blend for direct drawing or cleanup. If the proposals conflict structurally, resolve the conflict first. Respect delegation limits, fixed designs and solo tests. Record any skipped step or reason for choosing another guide.
+
 Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Direct DaC can take a single rough or an ensemble through to delivery. MAC and CR are optional. Inspect each handoff and return to the first stage where a required relationship changed.
 
 ## Specialist Model Delegation
 
-Use [Specialist Model Delegation (SMD)](../../../techniques/specialist-model-delegation.md) for a specific drawing decision when the brief permits it. Keep direct drawing available. No ensemble or additional agent is required.
+Use [Specialist Model Delegation (SMD)](../../../techniques/specialist-model-delegation.md) for a specific drawing decision when the brief permits it. Decide separately whether the selected rough needs specialist help.
 
 1. Check [production and evaluation](../../../CAPABILITIES.md#production-and-evaluation) separately. Name the feature, who can draw it and what can verify it. If evaluation is weak, line up a permitted reference, construction check or human review. Leave unsupported judgments open.
 2. Choose a specialist for a concrete task such as proposing sleeve folds or cleaning a silhouette. Define fixed landmarks, allowable changes, rejection criteria and a fallback. Preserve the rough and respect reference and sharing limits even for consultation.

@@ -49,7 +49,7 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 | What should the viewer feel? | Choose a [style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) or describe the intended impression. |
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
 | Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
-| How will the forms be proposed? | Draw one rough or combine independent proposals with [ERS](techniques/ensemble-rough-sketching.md). |
+| How will the forms be proposed? | When [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their equal-weight [ERS](techniques/ensemble-rough-sketching.md) blend. Compare all four and favour the blend as the guide. |
 | How will the picture be made? | Draw directly in code, use [MAC](techniques/model-assisted-cleanup.md) for cleanup or rebuild a permitted reference with [CR](techniques/code-reconstruction.md). Combine methods by layer when useful. |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
 | How will the result be judged? | Plan [sensitive relationships](techniques/perceptual-sensitivity-map.md), inspect the whole and matched crops, check structure and [review](techniques/production-planning.md#review-the-result) after each change. |

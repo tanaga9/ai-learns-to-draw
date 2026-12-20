@@ -8,6 +8,7 @@ Follow [Drawing as Code](DRAWING_AS_CODE.md) as the project’s creative practic
 
 ## Drawing work
 
+- When inventing an original picture from scratch, [start with three independent subagent roughs](techniques/production-planning.md#starting-from-scratch) in isolated sessions. Save the originals and their unblurred equal-weight blend before choosing a guide. Compare all four and prefer the blend for drawing or cleanup. Respect user restrictions and record why if you skip a pass, omit the blend or choose another guide. Model cleanup remains optional.
 - Plan for [shape uncertainty](DRAWING_AS_CODE.md#shape-uncertainty). Name what stays fixed and what can remain open. Blur softens existing marks. Independent proposals can show alternative forms. Resolve conflicting anatomy or contact before delegating cleanup.
 - Use the [production framework](DRAWING_AS_CODE.md#production-framework) to choose a route per layer. Plan construction aids, roughs, direct drawing or model cleanup, optional reconstruction and final review separately. Keep style and quality criteria consistent across routes.
 - Choose a [style](styles/README.md) when the brief calls for one. For [Refined Anime](styles/refined-anime/README.md), preserve composure and understated charm together. Judge the combined effect at delivery size. Keep individual treatments flexible and one-off preferences local to the work.

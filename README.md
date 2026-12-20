@@ -29,7 +29,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 
 - **Plan** around [documented capabilities](CAPABILITIES.md). Choose what to test early with a [drawing plan](templates/drawing-plan.md).
 - **Delegate** a visual choice when useful with [Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md). Plan how to check the result first.
-- **Select** a [production route](DRAWING_AS_CODE.md#production-framework). Start with one rough or blend independent proposals using [Ensemble Rough Sketching (ERS)](techniques/ensemble-rough-sketching.md).
+- **Select** a [production route](DRAWING_AS_CODE.md#production-framework). When [starting from scratch](techniques/production-planning.md#starting-from-scratch), create three independent subagent roughs and their [ERS blend](techniques/ensemble-rough-sketching.md). Compare all four and use the blend by default.
 - **Choose** a [drawing style](styles/README.md) such as [Refined Anime](styles/refined-anime/README.md) when it fits the brief.
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
 - **Clean up** a rough with [Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) when the brief allows generated imagery.

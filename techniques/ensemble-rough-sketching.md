@@ -22,7 +22,7 @@ Resolve incompatible poses or contacts before blending. A local variant of a sha
 
 ## Design the independent passes
 
-Start with two or three roughs. Three with simple flat colours and no added blur are a useful first trial. Vary the count and treatment to suit the question.
+For original work [starting from scratch](production-planning.md#starting-from-scratch), create three independent subagent roughs and save their unblurred equal-weight mean before selecting a guide. Review all four at the same scale. Prefer the mean when it preserves the intended action and expression. If it obscures a key cue, keep the saved mean and try a local correction, a single proposal or a redraw. Record the visible reason for the choice. For a focused study, follow its comparison protocol.
 
 | Share before drawing | Leave open to each pass |
 | --- | --- |

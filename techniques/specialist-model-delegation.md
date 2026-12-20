@@ -13,7 +13,9 @@ Check [production and evaluation evidence](../CAPABILITIES.md#production-and-eva
 | Resolution | Resolve competing cuff lines while preserving the wrist angle. | Check the overlap against the hand and sleeve before adopting a contour. |
 | Production | Clean up a flat-colour background behind a fixed figure. | Check perspective, edges and colour in the composite. Identify retained raster regions. |
 
-These are independent choices. [ERS](ensemble-rough-sketching.md) can supply alternative roughs when useful. A single rough is enough. Additional drawing agents are optional, and separate sessions do not imply different model families. [MAC](model-assisted-cleanup.md) is one way to delegate cleanup. When the next edit requires paths, the lead can use [CR](code-reconstruction.md) to reconstruct a permitted return. Reconstruction is a separate drawing decision.
+When [starting from scratch](production-planning.md#starting-from-scratch), the lead normally commissions three independent subagent roughs and saves their [ERS blend](ensemble-rough-sketching.md). Separate sessions can share a model family. Prefer the reviewed blend as the specialist's guide unless another version better preserves the brief. The lead can also finish directly.
+
+[MAC](model-assisted-cleanup.md) is one way to delegate cleanup. When the next edit requires paths, the lead can use [CR](code-reconstruction.md) to reconstruct a permitted return. Reconstruction is a separate drawing decision.
 
 ## Before and after the handoff
 
