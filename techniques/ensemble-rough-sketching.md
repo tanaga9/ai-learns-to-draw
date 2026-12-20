@@ -4,6 +4,20 @@
 
 Use ERS when one early drawing might settle a shape prematurely. Use a single rough when a specific silhouette is already approved. If the proposals explore different poses or compositions, compare them side by side and choose a direction before blending.
 
+## Choose what to leave open
+
+Use [shape uncertainty](../DRAWING_AS_CODE.md#shape-uncertainty) to decide what the next drawing or cleanup pass should receive.
+
+| Intended choice | Guide |
+| --- | --- |
+| Preserve a settled design | Keep the single rough and its landmarks. |
+| Soften an existing edge | Blur a copy. This adds no independent proposal for where the edge belongs. |
+| Show several plausible placements | Use the unblurred equal mean and inspect the individual proposals. |
+| Explore softer edges on those proposals | Blur the saved mean separately. Check which alternatives merge or disappear. |
+| Reconsider one detail | Keep the surrounding form fixed and compare local variants in context. Disclose any shared geometry. |
+
+Resolve incompatible poses or contacts before blending. A local variant of a shared drawing supplies evidence about the varied part only.
+
 ## Design the independent passes
 
 Start with two or three roughs. Three with simple flat colours and no added blur are a useful first trial. Vary the count and treatment to suit the question.
@@ -23,6 +37,8 @@ Freeze the brief before the first pass. For independent agent drawings, use sepa
 1. Check canvas dimensions, framing and the intended action. If the whole subject shifted, document any registration transform and keep the unaligned inputs. Avoid warping away the local variation you want to study.
 2. Render the roughs at the same resolution in a common colour space. Flatten each separately over the same opaque background. For a simple colour rough, average corresponding sRGB channel values, including the fills. For three inputs each channel becomes `(a + b + c) / 3`. Stacking identical opacity settings with ordinary source-over blending gives later layers more weight.
 3. Save the unblurred mean. Keep optional blur as a separate variant and record its radius or sigma in pixels at the working resolution. A blur spreads each mark. The mean can retain distinct candidate contours.
+
+Average pixels when you want traces of competing contours. Averaging landmark coordinates first would place a single mark between the proposals. Different drawings can produce the same pixel mean, so the blend cannot uniquely recover the originals. Keep the source geometry for [landmark comparisons](perceptual-sensitivity-map.md#compare-landmarks).
 
 For three matching sRGB inputs with white paper, ImageMagick can produce the guide directly.
 
@@ -56,4 +72,6 @@ For a controlled comparison, choose a single rough by assignment before seeing t
 
 Compare A with C and B with D for the effect of combining proposals. Compare A with B and C with D for blur. Keep canvas, cleanup instructions, model and available settings fixed. Record uncontrolled variation. A cue repeated in the prompt may survive even when faint in the image.
 
-One run can show which alternatives survived. To test whether a choice depends less on one rough, omit one proposal at a time, compare against each individual input and repeat cleanup. Evaluate quality separately across subjects and record human feedback when available. The method is defined here. Its effect on accuracy and consistency remains an open question.
+Comparing B with C is useful for **exploration**. It contrasts a softened drawing with overlapping proposals. Both the number of roughs and the blur change, so a difference in the returns cannot isolate either effect. Label comparisons chosen after seeing the results.
+
+One run can show a resemblance to a proposal. It cannot establish which cue caused the model to draw a feature. For **validation**, define a prediction and a visible success criterion before repeating the controlled comparison across subjects. To test dependence on one rough, omit one proposal at a time and compare against each individual input. Evaluate quality separately and record human feedback when available. Accuracy and consistency remain open questions.

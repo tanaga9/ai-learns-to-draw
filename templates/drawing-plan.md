@@ -28,7 +28,9 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Assembly (if layered)** — Which contacts stay together? Which layer owns each shared edge? What will you compare between the first composite and the final render?
 
-**Main uncertainty** — Which part could undermine the picture? For a study, what will change and what stays fixed?
+**[Shape uncertainty](../DRAWING_AS_CODE.md#shape-uncertainty)** — What must stay fixed? Where do you want a softer edge, and where do you need different shapes or positions? Which choice can wait for cleanup? What evidence will settle it?
+
+**Main risk** — Which part could undermine the picture even if every proposal agrees? For a study, what will change and what stays fixed?
 
 **[Perceptual Sensitivity Map](../techniques/perceptual-sensitivity-map.md)** — Use one line per critical relationship or mark the rough directly. Include a small supporting cue if losing it would change the action. Leave unsupported predictions open.
 
@@ -36,7 +38,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 | --- | --- | --- | --- | --- |
 | … | … | … | … | … |
 
-**Inspection views** — Which tight crop isolates the issue? What must the wider crop include? What should stay unchanged when you compare both versions at delivery size?
+**Inspection views** — Which tight crop isolates the issue? Which [local landmark](../techniques/perceptual-sensitivity-map.md#compare-landmarks) in the wider view helps distinguish a shift of the whole form from a change within it? What should stay unchanged at delivery size?
 
 **References and reuse** — Which permitted photo, model, drawing or existing paths will inform which decision? What will be invented? Note any restrictions on viewing or sharing.
 

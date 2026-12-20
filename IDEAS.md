@@ -6,7 +6,7 @@ Pick whatever sounds fun today. Skip around, revisit a favourite or add a new id
 - **★★** Recommended for a focused drawing question
 - **★** A playful experiment
 
-[Ink](#ink) · [Light](#light) · [Texture](#texture) · [Figures](#figures) · [Composition](#composition) · [Colour](#colour)
+[Ink](#ink) · [Light](#light) · [Texture](#texture) · [Figures](#figures) · [Composition](#composition) · [Colour](#colour) · [Ensemble roughs](#ensemble-roughs)
 
 ## Ink
 
@@ -61,6 +61,17 @@ Pick whatever sounds fun today. Skip around, revisit a favourite or add a new id
 | ★★★ | A palette after dark | Paint the same doorway at noon and dusk. Compare greyscale copies to see which changes in brightness carry the time of day. |
 | ★★ | Reflected colour | Set a white ball on red paper. Add colour to the underside in small steps. When does the ball itself start to look pink? |
 | ★ | A tiny accent | Place one orange mark in a blue harbour. Try it on the horizon, on a boat and in the reflection. |
+
+## Ensemble roughs
+
+Pick any [ERS](techniques/ensemble-rough-sketching.md) question independently. Label controlled edits to a shared drawing separately from independent passes.
+
+| Pick | Idea | Try it |
+| --- | --- | --- |
+| ★★★ | Disagreement mapping | Map the pixel variation across three roughs beside their mean. Which bright regions reflect a change in position, and which reflect ink width or colour alone? |
+| ★★★ | Local vs global variation | Shift the whole eye in one set and only the iris and pupil in another. Match the pupil positions across sets. Compare canvas coordinates, offsets from the inner corner and perceived gaze. |
+| ★★ | Selective uncertainty | Keep the face fixed and blend alternative fringe shapes. Compare cleanup of one fringe with cleanup of the blend. Do the eyelids and gaze stay put? |
+| ★★ | Shared error | Give every rough the same visible gap between a hand and its handle. Compare repeated cleanup with a matched set showing contact. Does the gap survive, and does the grip read correctly? |
 
 ## Adding an idea
 

@@ -35,6 +35,8 @@ Respect reference restrictions. In a text-only exercise, stay within the allowed
 
 ## Choose a production route
 
+For each open [shape decision](../DRAWING_AS_CODE.md#shape-uncertainty), name the constraint, the alternatives and the check that will settle the choice. For example, keep a hand on the handle and try two sleeve shapes. Compare them with the wrist visible. If the grip itself is unclear, check the hand and handle together before deciding where the cuff ends.
+
 Use the [production framework](../DRAWING_AS_CODE.md#production-framework) per layer. Pick a single rough for a fixed design or [Ensemble Rough Sketching (ERS)](ensemble-rough-sketching.md) to explore competing lines in the same composition. Share the pose and framing, leave the uncertain contours open and inspect the blend before committing to cleanup. If the action changes across sketches, resolve it first.
 
 For example, a portrait might use independent proposals for a windblown fringe while keeping a supplied pose guide fixed. Draw the chosen locks directly or pass them to MAC. If the final edit requires changing just the gaze, plan CR for the eyes and check the full expression. Choose the background workflow separately.

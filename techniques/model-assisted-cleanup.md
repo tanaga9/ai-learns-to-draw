@@ -8,6 +8,10 @@ Use a single rough or an [ERS blend](ensemble-rough-sketching.md). Check that th
 
 ## Decide what to delegate
 
+Tell the model which alternatives it may resolve and which relationships to preserve. For instance, allow a choice of fringe contours while keeping both pupils visible and the gaze on a specific object. If the rough suggests incompatible gaze directions, settle the target first. Check the return in the full scene.
+
+Record key cues supplied in text as well as in the image. A match with a rough can also follow from the prompt. The return alone cannot show whether the model selected a candidate line or drew a new one.
+
 | Pass | Give the model | Ask it to resolve | Keep under direct control |
 | --- | --- | --- | --- |
 | Model-Assisted Inking | Searching lines, optionally with colour cues | A clean line through competing marks | Landmarks, intentional breaks and where contours meet |

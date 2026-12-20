@@ -4,6 +4,8 @@
 
 **Question** — What should this attempt reveal?
 
+**Comparison (if used)** — Explore a pattern, isolate a change in a controlled comparison or validate a prediction across repeated trials? Record the planned comparison, what varied, what stayed fixed and what you could not control. Flag any comparison added after seeing results. For validation, name the success criterion, subjects and repeats in advance.
+
 **Plan (optional)** — What stays fixed? What risk will you test first? Link a [drawing plan](drawing-plan.md) if one exists.
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
@@ -26,7 +28,7 @@
 
 **[Style check](../styles/README.md) (optional)** — Which combination shaped the impression at delivery size? What changed when one cue varied? What remains specific to this picture?
 
-**Interpretation** — What might explain the observation? What evidence would challenge that explanation?
+**Interpretation** — What might explain the observation? Which effects cannot be separated? What evidence would challenge that explanation?
 
 **Review (when available)** — Separate AI judgments from human feedback. Which feature was accepted or rejected, under what conditions? Record unresolved issues and any change to the plan. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) when the evidence changes what to rely on.
 

@@ -26,6 +26,16 @@ A poster 480 px wide must show a player watching the conductor while bowing. The
 
 In a bow-grip lesson the contact itself becomes the intended focus. In a portrait the same hand might fall outside the frame. Revisit the map when the task, crop, scale or feedback changes.
 
+## Compare landmarks
+
+When reviewing [independent roughs](ensemble-rough-sketching.md), compare the spread of proposals with the consequence of a change. Inspect a disputed contact early if it could change the action. Check a critical contact against permitted evidence even if the roughs agree. Give a loose strand more freedom if its position leaves the expression and silhouette intact. Pixel differences alone cannot predict what a viewer will notice.
+
+1. Compare the same landmark in a common canvas frame. Account for changes in crop, scale and transforms.
+2. Measure its offset from a nearby anchor in **each** drawing, then compare the offsets. For a pupil, try `pupil_x - inner_corner_x`. If eye widths vary, also compare the distance as a fraction of the visible eye width, provided both corners are identifiable. For a turning head, check the eye axis and perspective first.
+3. Locate the change before editing. If a pupil and its inner corner both shift 6 px to the right, their horizontal offset stays fixed. Check the eye against the head before moving the pupil. A stationary pupil can also shift relative to a moving lid. Check both eyes and their target at delivery size.
+
+For three or more proposals the range (maximum minus minimum) is a simple descriptive measure. Subtracting two ranges loses the pairing between landmarks. Record the reference frame and units, and leave the comparison open if an anchor is obscured.
+
 ## Inspect and correct a small area
 
 1. **Whole image first.** Save the baseline. At delivery size, describe the action and expression before zooming. If a viewer has already flagged a location, label that inspection as prompted.

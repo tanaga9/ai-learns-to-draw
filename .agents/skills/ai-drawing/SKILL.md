@@ -27,11 +27,14 @@ Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework)
 
 ## Ensemble Rough Sketching
 
+Plan for [shape uncertainty](../../../DRAWING_AS_CODE.md#shape-uncertainty) per feature. Keep an approved contour sharp. Blur a copy to soften an edge or use independent proposals to explore alternative shapes. If both matter, compare the unblurred blend with a separately blurred copy.
+
 Use [Ensemble Rough Sketching (ERS)](../../../techniques/ensemble-rough-sketching.md) when several independent interpretations of one composition would help choose contours.
 
 1. Freeze a common brief, canvas, anchors, permitted guides and areas of freedom. For independent agent passes, use authorized fresh sessions with separate output files. Give each only the shared instructions and guides. Keep peers’ drawings, code and feedback out of view until all passes are complete. Disclose any limits on independence.
 2. Check framing and pose compatibility. Keep the originals. Average equally on a common opaque background at matching dimensions and colour space. Inspect the unblurred mean first. Record any alignment or blur separately.
-3. Compare the individual roughs with the blend. Check high-risk contacts, counts and gaze against the brief. Resolve contradictory structures before direct drawing or MAC. Save the blend and document what survived cleanup. For a comparison, select the single control before seeing the roughs.
+3. Prioritize disagreements that could change the action or expression. [Compare landmarks](../../../techniques/perceptual-sensitivity-map.md#compare-landmarks) in the shared frame and relative to the supporting form. Recheck critical contacts, counts and gaze even where all passes agree. Resolve contradictory structures before direct drawing or MAC.
+4. Save the blend and compare the result with each rough. Describe visible matches without inferring which line a model chose. For a controlled comparison, select the single control before seeing the roughs. Label comparisons added after inspection and record which variables changed together.
 
 ## Model-Assisted Cleanup
 

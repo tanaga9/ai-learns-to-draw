@@ -8,6 +8,7 @@ Follow [Drawing as Code](DRAWING_AS_CODE.md) as the project’s creative practic
 
 ## Drawing work
 
+- Plan for [shape uncertainty](DRAWING_AS_CODE.md#shape-uncertainty). Name what stays fixed and what can remain open. Blur softens existing marks. Independent proposals can show alternative forms. Resolve conflicting anatomy or contact before delegating cleanup.
 - Use the [production framework](DRAWING_AS_CODE.md#production-framework) to choose a route per layer. Plan construction aids, roughs, direct drawing or model cleanup, optional reconstruction and final review separately. Keep style and quality criteria consistent across routes.
 - Choose a [style](styles/README.md) when the brief calls for one. For [Refined Anime](styles/refined-anime/README.md), preserve composure and understated charm together. Judge the combined effect at delivery size. Keep individual treatments flexible and one-off preferences local to the work.
 - Use a [Perceptual Sensitivity Map](techniques/perceptual-sensitivity-map.md) when planning the rough. Distinguish likely attention, sensitivity to a particular change and its consequence for the brief. Test uncertain relationships with serious consequences early, including small or peripheral ones. A short note is enough.
@@ -27,6 +28,7 @@ Follow [Drawing as Code](DRAWING_AS_CODE.md) as the project’s creative practic
 
 ## Artwork review
 
+- When a feature shifts, [compare its position](techniques/perceptual-sensitivity-map.md#compare-landmarks) both on the canvas and relative to its support. Prioritize consequences for the brief. Agreement between drawings cannot establish correctness.
 - For a suspected local fault, [inspect a tight crop](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area), then widen it to check the supporting structure. Compare the edit at matching bounds and scale, then recheck the whole at delivery size. Separate spontaneous observations from findings after prompting or zooming.
 - [Judge the visible result](techniques/production-planning.md#review-the-result) against the brief at delivery size. Give no extra credit for effort or difficulty. Apply the same quality standard regardless of AI involvement or medium, including SVG.
 - Never excuse a defect as style or invent intent after seeing the result. State deliberate departures before drawing them and check whether they actually work.

@@ -61,6 +61,12 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 
 One possible sequence is a shared spatial guide → ERS → MAC → selective CR → composition and refinement → review. Omit stages that do not serve the brief. If a relationship fails, return to the earliest step where it changed. Combining methods does not establish that the full sequence is reliable.
 
+## Shape uncertainty
+
+**Shape uncertainty** means that several shapes or positions are still under consideration. Decide which relationships to fix, which alternatives to keep visible and when to choose between them. For example, fix where a character is looking while exploring several eyelid curves.
+
+Disagreement is a visible difference between proposals. It cannot tell us how difficult the drawing was or how confident the artist was. An error violates a structural constraint or the brief, and every proposal can share it.
+
 ## Ensemble Rough Sketching
 
 [Ensemble Rough Sketching (ERS)](techniques/ensemble-rough-sketching.md) combines independent drawings of the same composition into an equal-weight guide. Inspect where contours diverge before choosing a line or passing the guide to cleanup. Agreement can also reflect shared assumptions.
