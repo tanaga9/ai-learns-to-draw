@@ -6,7 +6,7 @@
 
 Use MAC followed by CR by default for new finished illustrations. Editable paths are produced during CR. Respect [brief restrictions and exceptions](../WORKFLOW.md#route-choices-and-exceptions). A generated picture wrapped in SVG alone does not demonstrate this process.
 
-Use a single rough or an [ERS blend](ensemble-rough-sketching.md). Check that the guide still communicates one action. Preserve a copy before any local corrections. When reviewing a blend, compare the return with individual proposals to find details introduced by just one pass.
+For original work starting from scratch, submit the [unblurred equal-weight ERS mean](ensemble-rough-sketching.md) as the actual cleanup image, including for ImageGen. Check that the mean still communicates one action. If a required relationship is unclear, test a local repair on a copy and preserve the original. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Compare the return with the mean and the individual proposals.
 
 Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decide whether to hand off cleanup and how to check it. The lead can retain a rough even after requesting a return. A polished result alone cannot verify the underlying construction.
 

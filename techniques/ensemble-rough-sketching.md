@@ -24,7 +24,7 @@ Resolve incompatible poses or contacts before blending. A local variant of a sha
 
 ## Design the independent passes
 
-For original work [starting from scratch](production-planning.md#starting-from-scratch), create three independent subagent roughs and save their unblurred equal-weight mean before selecting a guide. Review all four at the same scale. Prefer the mean when it preserves the intended action and expression. If it obscures a key cue, keep the saved mean and try a local correction, a single proposal or a redraw. Record the visible reason for the choice. For a focused study, follow its comparison protocol.
+For original work [starting from scratch](production-planning.md#starting-from-scratch), create three independent subagent roughs and save their unblurred equal-weight mean before selecting a guide. Review all four at the same scale. Use the mean as the actual MAC input, including for ImageGen. If a required cue is unclear, keep the saved mean and test a local repair on a copy first. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. For a focused study, follow its comparison protocol.
 
 | Share before drawing | Leave open to each pass |
 | --- | --- |

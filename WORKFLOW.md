@@ -23,7 +23,7 @@ flowchart TB
     a --> blend["04 · ERS<br/>Blend the three roughs equally"]
     b --> blend
     c --> blend
-    blend --> inspect["05 · Check structure and select a guide"]
+    blend --> inspect["05 · Check and prepare the mean guide"]
     inspect --> model["06 · MAC<br/>ImageGen (default)<br/>or Forge Neo"]
     model --> judge["07 · Check the cleanup"]
     judge --> redraw["08 · CR<br/>Redraw adopted forms in code"]
@@ -70,9 +70,9 @@ At 10–11, distinguish [a successful edit from a better picture](PHILOSOPHY.md#
 | **01 · Plan** | Write a [short plan](templates/drawing-plan.md) with the subject, [style](styles/README.md), delivery size and reference limits. [Define the goal](techniques/production-planning.md#define-the-goal) for the intended viewer. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
 | **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Use [3D guides](techniques/3d-reference.md) for difficult spatial relationships when allowed. | Check the action at thumbnail size. Test weight, perspective and contact before detailing. Keep the design independent of mannequin proportions. |
 | **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the same frame, anchors, pose and palette. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
-| **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. Prefer the blend as the guide. |
-| **05 · Check the guide** | Repair structural conflicts and save the chosen guide separately. | For example, resolve which finger crosses a handle while leaving the exact contour open. Record why if a single rough or a redraw works better. |
-| **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), use the guide and style context with the selected backend. Save the returned lines, flats or lit image. | Use [SMD](techniques/specialist-model-delegation.md) to specify fixed cues, permissible changes, rejection criteria and fallback. Keep interacting forms together. |
+| **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. |
+| **05 · Check the guide** | Prepare the mean for use as the cleanup guide. Preserve the original mean and test any needed local repairs on a separate copy. | Confirm that required relationships read in the guide, including which fingers cross a handle. Record the visible blocker and repair attempt if a [guide exception](#route-choices-and-exceptions) applies. |
+| **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), submit the mean or its locally repaired copy as the input image to ImageGen or the selected backend. Save the returned lines, flats or lit image. | Verify the submitted image. Use [SMD](techniques/specialist-model-delegation.md) to specify fixed cues, permissible changes, rejection criteria and fallback. Keep interacting forms together. |
 | **07 · Evaluate** | Compare each return with the guide and test overlaps in a provisional composite. Select the reference for each accepted part. | Reject changes that break identity, anatomy, contact, perspective or lighting. Record corrections to make during the redraw. |
 | **08 · Reconstruct** | [Redraw](techniques/code-reconstruction.md#generated-outputs) every region retained from the generated image as editable marks, including backgrounds, shadows and effects. | Render without the generated files. Compare matching crops and the complete picture. Test and undo a local edit. Embedding or masking a PNG leaves this step unfinished. |
 | **09 · Assemble** | Combine the editable layers and save the first assembly for comparison. | Check ownership of shared edges, occlusion, cast shadows, scale and light direction. |
@@ -81,6 +81,8 @@ At 10–11, distinguish [a successful edit from a better picture](PHILOSOPHY.md#
 | **12 · Deliver** | Save the editable original, PNG or WebP preview and [notes](templates/study.md). | Reopen the work without generated references. Check the export size, visual result, provenance and sharing permissions. |
 
 ## Route choices and exceptions
+
+- **Cleanup guide.** For an original illustration starting from scratch, use the unblurred equal-weight mean as the actual MAC input, including for ImageGen. When the mean obscures a brief-critical relationship, keep the original and test a local repair on a copy. Use another guide only if the repair still leaves a brief-critical problem or the brief restricts use or preparation of the mean. Record the visible problem, the repair attempted or applicable restriction, and the image actually submitted.
 
 - **Cleanup backend.** At 01, plan for ImageGen unless Forge Neo is explicitly selected for local img2img. Before 06, follow the [backend selection rules](techniques/model-assisted-cleanup.md#cleanup-backends). Use the [shared img2img client](library/forge_neo/README.md) for Forge Neo. It is unsupported without a usable `private/forge-neo/PROFILE.md`. Preserve the guide and report an unavailable selection. Never switch backends or sharing scope silently.
 
