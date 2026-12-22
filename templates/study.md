@@ -34,6 +34,8 @@
 
 **[Style check](../styles/README.md) (optional)** — Which combination shaped the impression at delivery size? What changed when one cue varied? What remains specific to this picture?
 
+**[Test a review criterion](../CAPABILITIES.md#testing-a-review-criterion) (optional)** — What did the agent predict on a fresh drawing before feedback? Which versions passed standalone review? For each viewer, separate style fit from preference. Record ties, rejection, uncertainty, missing feedback and disagreements. What would you change about the criterion and test next? Keep private responses in private notes.
+
 **Interpretation** — What might explain the observation? Which effects cannot be separated? What evidence would challenge that explanation?
 
 **Review (when available)** — Separate AI judgments from human feedback. Which feature was accepted or rejected, under what conditions? Record unresolved issues and any change to the plan. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) when the evidence changes what to rely on.
@@ -49,4 +51,4 @@ For a useful [Drawing as Code](../DRAWING_AS_CODE.md) comparison, pick one edit.
 - **Intent** — What should the viewer notice?
 - **Change** — Which mark, operation or parameter changed? What stayed fixed? Include any manual edits the script would miss.
 - **Result** — Compare the same view at the same scale. What changed in the detail and in the whole picture?
-- **Decision** — What did the agent keep, undo or leave open, and why? Distinguish that choice from any human preference or approval.
+- **Decision** — Did the edit work as intended? Did it improve the picture? What did the agent keep, undo or leave open, and why? Distinguish that choice from any human preference or approval.

@@ -1,0 +1,43 @@
+# Why AI Learns to Draw
+
+**Can an AI agent learn what a small community values in an illustration, draw for that audience, and tell when a revision brings the picture closer to what they want?**
+
+People who have spent years looking at a particular style can see a difference that others barely notice. They may agree that one picture captures the style better even when they prefer different pictures. A detail that seems safe to drop can be the reason someone wanted the illustration in the first place.
+
+We want to make those pictures with the tools available today. Sometimes a viewer only discovers what they wanted when they see it. We want the agent to explore possibilities beyond what anyone thought to ask for.
+
+## What it means for an AI to draw
+
+An early feedback loop let an agent write a prompt, inspect the generated image and try again without human intervention. The agent could understand the request and still fail to get the image model to draw it. It could also satisfy its own interpretation of the request and declare success while the picture still needed work.
+
+**Automating another attempt is easier than deciding whether it helped.**
+
+We give a general-purpose agent responsibility for the choices between the brief and the finished picture. It can study references, plan a composition, [delegate a difficult drawing decision](techniques/specialist-model-delegation.md), build a tool or change its approach. It can consider how people responded to earlier work when deciding what to try next.
+
+[Drawing as Code](DRAWING_AS_CODE.md) lets the agent revise individual marks and preserve decisions that already work. In our trials, the agent drew more convincingly from a reference than from scratch. Code gives it precise control over where a line goes. Choosing where that line belongs remains a drawing problem.
+
+## What counts as improvement?
+
+[Making a picture and judging it](CAPABILITIES.md#production-and-evaluation) are separate abilities. An agent can miss a serious flaw in its own drawing and then explain the flaw convincingly once someone points it out. We distinguish three questions.
+
+| Question | What to check |
+| --- | --- |
+| Did the edit work? | Compare the result with the requested change. Check what else moved or disappeared. |
+| Does the picture hold up? | [Judge the whole illustration](WORKFLOW.md#visual-quality-first) at its intended size. A broken pose still needs fixing, whatever the style. |
+| Is it closer to the intended style? | Among pictures that hold up, can the agent recognise the distinctions that matter to people familiar with the style? |
+
+A viewer can reject a picture without being able to explain why. Respect that judgment. A preference for one version tells us which picture worked for that viewer. It may tell us very little about which detail made the difference.
+
+## How we test a goal
+
+The central research problem is to define criteria an agent can use to decide **what to keep, what to revise and when to stop**. A useful criterion should help the agent choose on a new picture, before anyone tells it the answer.
+
+One way to test a criterion is to have the agent judge a revision first. Then ask viewers familiar with the style to compare the same versions without seeing the agent’s verdict. Ask which comes closer to the intended style and, separately, which they prefer. Leave room for a tie, uncertainty or rejection of both.
+
+If the agent keeps recommending changes that viewers want undone, revisit the criterion. If viewers disagree, preserve the disagreement. Turning one critique into a permanent rule can narrow the very range of expression we want to explore.
+
+## What we share
+
+We can improve the [way we draw](WORKFLOW.md) long before any single model can handle every niche style. Share [studies](studies/), [tools](library/README.md) and comparisons that show what changed, what survived the edit and where the agent’s judgment failed. Keep personal references, settings and feedback private unless their owners choose to share them.
+
+A method developed for one small community can give another a starting point, even when the two want very different pictures.

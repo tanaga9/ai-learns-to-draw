@@ -2,7 +2,9 @@
 
 *Stroke by stroke, one drawing at a time.*
 
-An AI agent draws with code, inspects the rendered picture and revises its marks. Human critique helps it spot what it missed. We call this practice [**Drawing as Code (DaC)**](DRAWING_AS_CODE.md).
+Can an AI agent capture a niche illustration style and recognise when a revision brings the picture closer to what its fans want? [Why we draw](PHILOSOPHY.md)
+
+An agent draws with code, inspects the result and revises individual marks. We combine this practice, [**Drawing as Code (DaC)**](DRAWING_AS_CODE.md), with specialist models. We test the agent’s judgments against human feedback and share what worked and where it failed.
 
 [**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [Standard production workflow](WORKFLOW.md) · [See the drawing loop](docs/images/drawing-as-code.svg) · [Browse study ideas](IDEAS.md)
 
@@ -38,6 +40,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 - **Rebuild** every region retained from the generated image as editable marks for production with [Code Reconstruction (CR)](techniques/code-reconstruction.md).
 - **Try** a [brush](library/README.md) on a different subject. Save the finished artwork and a preview.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).
+- **Test a judgment** on a fresh drawing. Can the agent [recognise an improvement](CAPABILITIES.md#testing-a-review-criterion) before hearing what viewers think?
 - **Record** what changed and what remains uncertain in a [short study](templates/study.md).
 - **Revisit** a technique on another subject or save a new question in [Study ideas](IDEAS.md).
 

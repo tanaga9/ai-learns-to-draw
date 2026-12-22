@@ -6,7 +6,7 @@ Pick whatever sounds fun today. Skip around, revisit a favourite or add a new id
 - **★★** Recommended for a focused drawing question
 - **★** A playful experiment
 
-[Ink](#ink) · [Light](#light) · [Texture](#texture) · [Figures](#figures) · [Composition](#composition) · [Colour](#colour) · [Ensemble roughs](#ensemble-roughs) · [Cleanup and reconstruction](#cleanup-and-reconstruction)
+[Ink](#ink) · [Light](#light) · [Texture](#texture) · [Figures](#figures) · [Composition](#composition) · [Colour](#colour) · [Ensemble roughs](#ensemble-roughs) · [Cleanup and reconstruction](#cleanup-and-reconstruction) · [Judging revisions](#judging-revisions)
 
 ## Ink
 
@@ -85,6 +85,15 @@ Pick a [cleanup](techniques/model-assisted-cleanup.md#comparing-backends) or [re
 | ★★ | Cleanup Backend Comparison | Give two backends the same guide on several subjects. Compare cleanups, then redraws. Track time and corrections to reach the same target. Does the preference survive reconstruction? |
 | ★★ | LoRA Ablation Study | Cross adapter on/off with trigger present/absent. Keep the guide, seed and other settings fixed. Does a change in contour contrast follow the adapter, the words or both? |
 | ★★ | Layer-wise Reconstruction | Rebuild a windblown portrait in separate hair, face, clothing and background layers. Move one layer slightly and check for exposed gaps, doubled edges and detached shadows. |
+
+## Judging revisions
+
+Use the [review study](CAPABILITIES.md#testing-a-review-criterion) to compare independent judgments. Keep unanswered questions open when feedback is unavailable.
+
+| Pick | Idea | Try it |
+| --- | --- | --- |
+| ★★★ | A new subject | Take a cue that helped a portrait feel composed yet warm. Predict the effect of changing it on a new character before seeing viewer feedback. Where does the prediction fail? |
+| ★★★ | Style fit and preference | After standalone review, vary the order of two passing versions across viewers. Ask which better captures the intended style and which they like more. When do the answers differ? |
 
 ## Adding an idea
 

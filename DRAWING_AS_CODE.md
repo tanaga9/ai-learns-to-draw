@@ -14,7 +14,7 @@ In the [lantern example](library/python-svg/drawing/README.md#compare-local-chan
 
 ## Visual feedback loop
 
-The AI agent opens the rendered image, checks it against the brief and chooses a change to test. It renders again and compares both versions at the same size. It can keep the edit, refine it or go back. If it cannot inspect the image, it reports what remains unchecked.
+Before editing, state the visible effect you want and what would make you undo the change. Inspect the rendered image against the brief, make the edit and compare both versions at the same size. If you cannot inspect the image, report what remains unchecked.
 
 Consider the [swallow in the lantern example](library/python-svg/drawing/README.md#compare-local-changes). Move the widest part of a stroke along the wing while keeping the curve fixed.
 
@@ -24,7 +24,9 @@ Consider the [swallow in the lantern example](library/python-svg/drawing/README.
 | AI visual inspection | The agent checks the wing tip close up, then judges whether the bird still reads at display size. It can miss a flaw. |
 | Human critique | A viewer may notice a different problem or prefer the earlier gesture. Record what they actually said and which version, if any, they accepted. |
 
-The agent can choose a working version on its own. Record human acceptance only when someone explicitly gives it, and keep unresolved concerns visible.
+Suppose the intent is to make the wing feel lighter without losing the tip at delivery size. The stroke can taper exactly as planned and still make the wing look clipped. In that case, restore the tip and try a different taper. Once the gesture reads and the rest of the picture holds up, stop adjusting the stroke unless there is another visible problem to solve.
+
+These checks have different roles in [judging improvement](PHILOSOPHY.md#what-counts-as-improvement). The agent can choose a working version on its own. Record human acceptance only when someone explicitly gives it, and keep unresolved concerns visible.
 
 ## How we work
 

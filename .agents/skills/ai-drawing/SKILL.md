@@ -7,6 +7,8 @@ description: Plan, draw or revise editable illustrations using Drawing as Code (
 
 Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](../../../techniques/media.md) if the handoff is undecided.
 
+Use the [project goal](../../../PHILOSOPHY.md) to frame the brief. Identify the intended viewer and the effect to preserve. When the brief leaves room, propose another way to achieve that effect. Before editing, [define a visible improvement](../../../techniques/production-planning.md#define-the-goal) and a reason to undo the change.
+
 Follow [Drawing as Code (DaC)](../../../DRAWING_AS_CODE.md). Identify a visible choice and keep the relevant marks independently editable. Follow the [visual feedback loop](../../../DRAWING_AS_CODE.md#visual-feedback-loop). Open the rendered preview yourself and inspect it against the brief. After changing a mark, render again and compare both versions at delivery size. Use direct SVG edits, a script or both as appropriate. Keep a change only if the picture benefits. Record what the comparison taught you.
 
 Before creating files or assigning roughs, identify the owning project. For private work, read `private/AGENTS.md` and check `private/README.md` at the repository root when present. Follow the [private layout](../../../WORKFLOW.md#private-workspace) even on a fresh checkout. Give subagents and scripts explicit paths inside the project. Keep alternate versions together. Check the saved paths and update the local index for new or moved projects.
@@ -82,6 +84,8 @@ Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to re
 
 At 07, 08 and 11, [judge each candidate on its own](../../../WORKFLOW.md#visual-quality-first) at delivery size before discussing style or ranking alternatives. Record pass, fail or uncertain and the reviewer. If it fails, revise even when the cause is unclear. If uncertain, seek evidence or present a draft. Preserve human rejection without recasting it as a style preference.
 
+
+Check the edit against the intended change, then decide whether it helped the whole picture. Keep, revise or undo it. Stop refining once the goal is met. Preserve uncertain alternatives. For a [study of the agent’s judgment](../../../CAPABILITIES.md#testing-a-review-criterion), record its prediction before feedback on a new picture. Compare style fit and personal preference separately, including ties or rejection of both. Keep missing feedback explicit.
 
 For an original drawing, translate the brief into a focal point, value groups and a silhouette. Sketch a small composition before committing to texture. Before exaggerating a feature, name the effect and what must remain readable. For a reference study, identify which landmarks should stay fixed and record any inherited coordinates. For a correction, isolate the affected marks.
 

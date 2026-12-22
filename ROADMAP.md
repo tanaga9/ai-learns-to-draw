@@ -11,6 +11,7 @@ Use the [capability register](CAPABILITIES.md) to choose a question. When making
 | Can we change a pose without copying coordinates? | Sketch a head from a written description at two angles. Mark the centre line and eye axis before placing features. Compare the far eye and jaw at thumbnail size. |
 | Does a pose reference help? | Keep the view and character fixed. Save the unaided rough before consulting a posed model. Ask a viewer to compare the two silhouettes without labels and mark any unclear connections. |
 | Can we sustain an original scene? | Combine a figure, a light source and a setting. Compare two thumbnail compositions before detailing either. |
+| Can an agent [recognise improvement](PHILOSOPHY.md#how-we-test-a-goal) on a new subject? | [Test a criterion](CAPABILITIES.md#testing-a-review-criterion) before showing the agent any feedback. Where do its decisions differ from viewers’ judgments of quality, style fit or preference? |
 
 ## A repeatable exercise
 

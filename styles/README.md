@@ -21,6 +21,8 @@ These names describe the project's own art direction. For ways to draw a particu
 
 ## Maintain a guide
 
+For versions that [hold up on their own](../WORKFLOW.md#visual-quality-first), separate “Which better captures this style?” from “Which do you prefer?” A viewer can answer differently. Preserve that distinction when [testing a criterion](../CAPABILITIES.md#testing-a-review-criterion). Treat a guide as a working description of an intended effect, never as evidence of what an entire community likes.
+
 Keep the defining effects short. Explain what a suggestion helps the viewer see and when another choice could work. Record a one-off preference with the work. Before generalizing a technique, compare different subjects or lighting conditions, seek counterexamples and link shareable evidence. Keep uncertain ideas experimental. Revise advice when its limits become clearer.
 
 Add a new style here with its intended impression, a few practical choices and a way to judge them at delivery size. Keep private evidence in private notes. A style decision does not establish a drawing capability or excuse a visible failure.

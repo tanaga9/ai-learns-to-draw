@@ -6,7 +6,9 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Working files](../WORKFLOW.md#working-files)** — Is the work public or private? Which project owns it? Where should each contributor save their outputs? Keep private paths in the local plan.
 
-**Intent** — Study or artwork? What must the viewer see, at what size? Which pose, framing, materials or restrictions must survive every revision?
+**Intent** — Study or artwork? Who is the picture for? What should they notice or feel at delivery size? Which pose, framing or other constraints must survive? Where are you guessing about the audience?
+
+**[Goal for a revision](../techniques/production-planning.md#define-the-goal)** — What visible change would help? What must survive? What would make you undo the edit, try another approach or stop?
 
 **[Capabilities](../CAPABILITIES.md#production-and-evaluation)** — For the feature most at risk, who can draw it and under what conditions? Who can judge it and against what evidence? Record separate support or uncertainty for each.
 
@@ -70,7 +72,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Visual quality first](../WORKFLOW.md#visual-quality-first)** — At 07, 08 and 11, does each picture stand on its own at delivery size? Record pass, fail or uncertain and who judged it. Which step needs another pass?
 
-**Style comparison (if needed)** — Which cues might reinforce one another too strongly? Which one serves the story, and what else could you vary while keeping it?
+**Style comparison (if needed)** — Among passing versions, which better fits the requested style? What cue carries that impression? What evidence is there about viewer preference, if any?
 
 **[Fallback](../WORKFLOW.md#where-to-resume)** — Which step will you return to, and which checks must you repeat? If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
 

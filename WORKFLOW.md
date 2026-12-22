@@ -55,6 +55,8 @@ At 07, 08 and 11, look at the whole picture before naming the style, explaining 
 
 Record **pass**, **fail** or **uncertain**, and who judged it. On failure, return to the earliest affected step. If uncertain, seek the missing evidence or present the result as a draft. Only assess style fit after the picture passes this first check. Never turn a human rejection into a preference about style. Evaluate the redraw independently of its reference.
 
+At 10–11, distinguish [a successful edit from a better picture](PHILOSOPHY.md#what-counts-as-improvement). Restore a required cue if the change loses it. Stop refining when the brief is met and the picture passes review. If you cannot judge a consequential difference, preserve both versions and report the uncertainty.
+
 ## Carry the style through production
 
 - **01–05 · Plan and roughs.** Choose a clear silhouette, a focal point and a quieter cue for warmth. For example, give all three subagents the same upright stance and a glance toward a friend. Let each decide the exact lid curves. Check that the gesture survives the blend.
@@ -65,7 +67,7 @@ Record **pass**, **fail** or **uncertain**, and who judged it. On failure, retur
 
 | Step | Work and output | Before moving on |
 | --- | --- | --- |
-| **01 · Plan** | Write a [short plan](templates/drawing-plan.md) with the subject, intended impression, [style](styles/README.md), delivery size and reference limits. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
+| **01 · Plan** | Write a [short plan](templates/drawing-plan.md) with the subject, [style](styles/README.md), delivery size and reference limits. [Define the goal](techniques/production-planning.md#define-the-goal) for the intended viewer. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
 | **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Use [3D guides](techniques/3d-reference.md) for difficult spatial relationships when allowed. | Check the action at thumbnail size. Test weight, perspective and contact before detailing. Keep the design independent of mannequin proportions. |
 | **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the same frame, anchors, pose and palette. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
 | **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. Prefer the blend as the guide. |
@@ -74,7 +76,7 @@ Record **pass**, **fail** or **uncertain**, and who judged it. On failure, retur
 | **07 · Evaluate** | Compare each return with the guide and test overlaps in a provisional composite. Select the reference for each accepted part. | Reject changes that break identity, anatomy, contact, perspective or lighting. Record corrections to make during the redraw. |
 | **08 · Reconstruct** | [Redraw](techniques/code-reconstruction.md#generated-outputs) every region retained from the generated image as editable marks, including backgrounds, shadows and effects. | Render without the generated files. Compare matching crops and the complete picture. Test and undo a local edit. Embedding or masking a PNG leaves this step unfinished. |
 | **09 · Assemble** | Combine the editable layers and save the first assembly for comparison. | Check ownership of shared edges, occlusion, cast shadows, scale and light direction. |
-| **10 · Refine** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare with the previous render at the same size. Keep changes that improve the intended reading. |
+| **10 · Refine** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare at the same size against the goal from 01. Keep, revise or undo the change and explain what the viewer gains or loses. |
 | **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own before checking style. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
 | **12 · Deliver** | Save the editable original, PNG or WebP preview and [notes](templates/study.md). | Reopen the work without generated references. Check the export size, visual result, provenance and sharing permissions. |
 
@@ -110,6 +112,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | The redraw loses a feature or still needs the raster | 08 | Compare the isolated marks with the source and rebuild missing forms. |
 | A seam, overlap or contact fails only after assembly | 09 | Inspect stacking order, masks and edge ownership. |
 | The intended impression is lost | 01, 05, 06, 08 or 10 | Clarify an unclear brief at 01. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |
+| The edit meets the criterion but viewers repeatedly reject the result | 01 | Revisit the criterion against the original brief and feedback. Keep the rejected examples. [Test the revised criterion](CAPABILITIES.md#testing-a-review-criterion) on new work before relying on it. |
 | Line weight, colour or light distracts | 10 | Isolate the treatment and compare it with the previous version. |
 | The export alone differs from the reviewed picture | 12 | Check bounds, fonts, dependencies and renderer settings. Recheck the exported image at 11. |
 

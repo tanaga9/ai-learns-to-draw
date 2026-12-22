@@ -4,6 +4,8 @@ Write project material in English by default. Follow the user's language in conv
 
 ## Drawing as Code (DaC)
 
+Start from the [project goal](PHILOSOPHY.md). Use the brief and permitted references to identify what matters to the intended viewer. Before revising, name the effect to improve and what must survive. Treat assumptions about an audience as hypotheses.
+
 Follow [Drawing as Code](DRAWING_AS_CODE.md) as the project’s creative practice. Express visual decisions as explicit drawing operations. Choose the simplest way to control the marks that matter. Direct SVG edits are welcome. Follow the [visual feedback loop](DRAWING_AS_CODE.md#visual-feedback-loop). Inspect the rendered image yourself, revise against the brief and compare the new render with the previous one. Report any visual check you could not perform. Keep reusable operations in the library and subject-specific choices in the artwork.
 
 ## Drawing work
@@ -33,6 +35,8 @@ Follow the [standard workflow](WORKFLOW.md) for a new illustration. Use MAC, eva
 
 ## Artwork review
 
+- Separate [what changed, whether the picture holds up and whether it fits the intended style](PHILOSOPHY.md#what-counts-as-improvement). Use the result to keep, revise or undo the edit. If the evidence cannot settle the choice, preserve the alternatives and say what remains uncertain.
+- Keep style fit, personal preference and explicit acceptance distinct. When [testing a review criterion](CAPABILITIES.md#testing-a-review-criterion), record the agent’s judgment before feedback. Preserve disagreement and keep one-off preferences local to the work.
 - [Judge each image on its own](WORKFLOW.md#visual-quality-first) before comparing versions or evaluating style. A failed work needs revision even if its failure is hard to localize. Report unresolved work as a draft. Preserve the human verdict separately from any diagnosis.
 
 - [Locate changes](techniques/code-reconstruction.md#locate-a-change) from guide to cleanup, cleanup to redraw and redraw to assembly. Compare like stages across routes. Check edge contrast and softness when aligned landmarks still read differently.

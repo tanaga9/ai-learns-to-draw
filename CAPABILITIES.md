@@ -28,6 +28,17 @@ Assess two capabilities separately for each important drawing decision.
 
 “Supported” depends on the task and its consequences. An observed effect may justify a rough trial while a critical contact still needs independent evidence. Missing evidence leaves a capability unverified.
 
+## Testing a review criterion
+
+Use this optional study to test [whether an agent can recognise an improvement](PHILOSOPHY.md#how-we-test-a-goal). A criterion should describe an effect a viewer can judge. A measurement can help locate a change, but it cannot establish that the change helped.
+
+1. **Set the test.** Choose a fresh picture that did not shape the criterion. State the intended effect, what must survive, the viewing size and what result would count against the criterion.
+2. **Record the agent’s judgment.** Inspect each version [on its own](WORKFLOW.md#visual-quality-first). Among passing versions, predict which fits the intended style better and why. Record the prediction before seeing feedback.
+3. **Collect independent judgments when available.** Show the same images at the same size without revealing the agent’s verdict or which version is newer. Ask viewers familiar with the style to judge each picture first. For passing versions, ask “Which better captures the intended style?” and “Which do you prefer?” Allow ties, uncertainty and rejection of both.
+4. **Check the prediction.** Compare answers to the same question. Retain misses and disagreements, including cases where the preferred image was less faithful to the style. If the criterion keeps favouring rejected edits, revise it and try a new picture. Record missing feedback as unverified.
+
+Record the conditions in the [study notes](templates/study.md). Agreement on one pair supports a narrow observation. It cannot establish a community-wide preference or confirm that the agent will recognise the effect on a new subject.
+
 ## How much can a plan rely on?
 
 - **Confirmed** — A person explicitly accepted the named result under the stated conditions. Reuse within those limits. A new pose or scale may need another check.

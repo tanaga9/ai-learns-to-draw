@@ -4,6 +4,12 @@ Use the [standard workflow](../WORKFLOW.md) for the sequence and [return points]
 
 In [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), connect the visual question to an edit you can make and inspect. If the question is whether a highlight obscures a handle, keep the highlight separate so you can hide it without changing the silhouette. Use a parameter only if varying it helps answer the question.
 
+## Define the goal
+
+Use the brief to name the viewer, the intended effect and a reason to undo a change. Keep any guess about the audience tentative. When the means are open, let the agent propose different ways to achieve the effect.
+
+For a musician watching a conductor, a short plan is enough. “At reading size, the musician should look more at ease while still following the conductor. Undo a change that makes the gaze wander.” This gives the agent a [decision to test](../PHILOSOPHY.md#what-counts-as-improvement) while leaving expression, gesture and lighting open.
+
 ## Choose the challenge
 
 **Study.** Keep the skill under test visible. Hold surrounding features steady so a failure teaches something. If the question is whether a grip reads, hiding the hand invalidates the test.
