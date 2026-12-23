@@ -8,6 +8,13 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Intent** — Study or artwork? Who is the picture for? What should they notice or feel at delivery size? Which pose, framing or other constraints must survive? Where are you guessing about the audience?
 
+**[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
+
+| Scope | What should hold? | Source and limits | When and how to check | Reopen if… |
+| --- | --- | --- | --- | --- |
+| Local · one feature | … | … | … | … |
+| Relational · parts seen together | … | … | … | … |
+
 **[Goal for a revision](../techniques/production-planning.md#define-the-goal)** — What visible change would help? What must survive? What would make you undo the edit, try another approach or stop?
 
 **[Capabilities](../CAPABILITIES.md#production-and-evaluation)** — For the feature most at risk, who can draw it and under what conditions? Who can judge it and against what evidence? Record separate support or uncertainty for each.
@@ -22,13 +29,13 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — Which decisions are open? What brief and anchors will three independent drawing subagents share? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
 
-**[Cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends)** — ImageGen (default) or explicitly selected Forge Neo? May this backend receive the guide? For Forge Neo, is the private profile usable? If unavailable, record the blocker and keep the guide. Omit connection details, model settings and prompts.
+**[Cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends)** — For each pass, ImageGen (default) or explicitly selected Forge Neo? May this backend receive the guide and all visible context? For Forge Neo, is the private profile usable? If unavailable, record the blocker and keep the guide. Omit connection details, model settings and prompts.
 
 **[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which approved guide will actually be sent? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — For each layer, which guides are allowed? Prefer the reviewed blend for original work. What visible issue would justify a local correction, single rough or redraw? Which layers need a shared cleanup pass? If skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Which generated regions must be redrawn before continuing? Where will you inspect the assembly?
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For original work from scratch, submit the reviewed mean or its locally repaired copy. If using another guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
 
-| Layer | Guide selected at 05 | MAC + CR (06–08) or reason for exception | Evidence needed before 09 |
+| Part or group | Guide selected at 05 | Backend and MAC + CR (06–08) or reason for exception | Evidence needed before 09 |
 | --- | --- | --- | --- |
 | … | … | … | … |
 
@@ -76,6 +83,6 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Fallback](../WORKFLOW.md#where-to-resume)** — Which step will you return to, and which checks must you repeat? If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
 
-**Final check** — What visible evidence will you use to [judge the result](../techniques/production-planning.md#review-the-result) at delivery size and in detail? Which judgments need human feedback?
+**Final check** — [Judge the whole](../techniques/production-planning.md#review-the-result) at delivery size against the original intent. Did any successful local change weaken the scene? What should you keep, reopen or undo? Which judgments still need human feedback?
 
 **[Delivery](../WORKFLOW.md#working-files)** — Where will you keep the editable work, viewing copy and decision notes? Which references and intermediates must stay private?

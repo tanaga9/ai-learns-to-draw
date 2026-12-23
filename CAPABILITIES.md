@@ -12,6 +12,8 @@ For a proposed change, compare both routes on several subjects and poses using t
 
 Record separately whether a backend completed a pass, the cleanup preserved the brief, the redraw retained the important visual cues, and the requested edit worked. A successful render or a reversible edit establishes only the tested operation. To investigate whether one cleanup is easier to reconstruct, compare redraws at a shared quality target and record correction passes, time and unresolved losses. A single pair cannot establish a ranking. See [backend comparisons](techniques/model-assisted-cleanup.md#comparing-backends).
 
+When [checking parts of a picture separately](techniques/production-planning.md#hierarchical-goal-decomposition), record who selected each reference and what they endorsed. Reproducing a selected expression gives evidence about reconstruction. Choosing the right expression for an interaction and predicting whether viewers will like the full scene each need separate evidence.
+
 ## Production and evaluation
 
 Assess two capabilities separately for each important drawing decision.

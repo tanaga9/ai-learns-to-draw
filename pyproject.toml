@@ -1,0 +1,18 @@
+[project]
+name = "ai-learns-to-draw"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2,<3"]
+
+[dependency-groups]
+linework = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "svgpathtools>=1.6",
+]
+imaging = ["pillow>=10.1"]
+vision = ["opencv-python-headless>=4.10,<5"]
+
+[tool.uv]
+package = false
+default-groups = ["linework", "imaging", "vision"]

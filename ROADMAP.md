@@ -19,4 +19,6 @@ Keep the same brief for the cup across attempts. Use a square frame, a table, a 
 
 ## Tools worth testing
 
+See the [development plan for AI drawing agents](docs/agent-drawing-tools.md) for reusable references, visual inspection, 3D guides and recovery across sessions. The first trial asks whether a fresh agent can resume a local revision with just a project path and a goal ID.
+
 Try a variable-width SVG outline when a human needs to reshape a stroke. Test a raster brush engine if pigment pickup becomes important. Try a layered OpenRaster handoff when someone wants to paint over the result. Keep the same small motif across tools and record what survives reopening.

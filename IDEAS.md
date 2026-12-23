@@ -94,6 +94,7 @@ Use the [review study](CAPABILITIES.md#testing-a-review-criterion) to compare in
 | --- | --- | --- |
 | ★★★ | A new subject | Take a cue that helped a portrait feel composed yet warm. Predict the effect of changing it on a new character before seeing viewer feedback. Where does the prediction fail? |
 | ★★★ | Style fit and preference | After standalone review, vary the order of two passing versions across viewers. Ask which better captures the intended style and which they like more. When do the answers differ? |
+| ★★★ | A face in context | Test a [partial goal](techniques/production-planning.md#hierarchical-goal-decomposition). Vary one expression in a two-person scene. Which crop best matches a chosen reference? Separately, show the full scenes to viewers without revealing the crop choice. Which conveys reassurance, if either? |
 
 ## Adding an idea
 

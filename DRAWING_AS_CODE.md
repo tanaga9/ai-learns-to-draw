@@ -51,9 +51,10 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 | Decision | Options |
 | --- | --- |
 | What should the viewer feel? | Start new illustrations in [Refined Anime](styles/refined-anime/README.md) unless the brief sets another [direction](styles/README.md). |
+| Which decisions can we settle along the way? | Use [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition) to set local targets, test relationships and revisit the effect of the whole. Keep each decision reversible where practical. |
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
 | Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
-| How will the forms be proposed? | When [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their equal-weight [ERS](techniques/ensemble-rough-sketching.md) blend. Compare all four and favour the blend as the guide. |
+| How will the forms be proposed? | When [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their unblurred equal-weight [ERS](techniques/ensemble-rough-sketching.md) mean. Compare all four and use the mean for cleanup under the [guide rules](WORKFLOW.md#route-choices-and-exceptions). |
 | How will the picture be made? | Default to [model-assisted cleanup](techniques/model-assisted-cleanup.md#cleanup-backends) followed by evaluation and [CR](techniques/code-reconstruction.md). |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
 | How will the result be judged? | Plan [sensitive relationships](techniques/perceptual-sensitivity-map.md), inspect the whole and matched crops, check structure and [review](techniques/production-planning.md#review-the-result) after each change. |
@@ -66,7 +67,7 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 
 ## Specialist Model Delegation
 
-[Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md) assigns bounded visual decisions such as the standard cleanup pass to a specialist. The lead defines the intent and checks the result. A specialist may suggest an alternative, resolve a local shape or produce a layer. The lead decides what to use and how to integrate it. A single rough can suffice. Use ERS for multiple proposals, MAC for cleanup and CR when a permitted reference needs to become editable.
+[Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md) assigns bounded visual decisions such as the standard cleanup pass to a specialist. The lead defines the intent and checks the result. A specialist may suggest an alternative, resolve a local shape or produce a layer. The lead decides what to use and how to integrate it. Use ERS for multiple proposals, MAC for cleanup and CR to redraw every adopted part of a generated image.
 
 ## Shape uncertainty
 

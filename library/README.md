@@ -2,6 +2,33 @@
 
 [Python SVG examples](python-svg/README.md) · [Canvas brushes](#canvas-brushes) · [Blender drawing guides](mannequin/README.md)
 
+For proposed tools and their acceptance tests, see the [agent tooling development plan](../docs/agent-drawing-tools.md).
+
+## Agent environment
+
+Use [uv](https://docs.astral.sh/uv/) from the repository root. Python 3.12 is the reference interpreter. Install the system commands separately. On macOS, use Homebrew for any missing tools.
+
+```sh
+brew install uv exiftool librsvg
+uv sync --locked --python 3.12
+uv run --locked python -B library/check_environment.py
+```
+
+The [read-only check](check_environment.py) validates ExifTool JSON with Pydantic and compares the dimensions of public PNG and WebP fixtures with Pillow and OpenCV. It also checks the numerical imports and the presence of `rsvg-convert`. It does not test for private metadata or contact a generation service.
+
+Use `uv run --locked python` in place of `python3` for project scripts. No shell activation is needed. The [project configuration](../pyproject.toml) selects Pydantic v2 plus the `linework`, `imaging` and `vision` groups by default. Use only the headless OpenCV distribution in this environment. Blender runs its own Python. Keep experimental ML stacks separate.
+
+The individual requirements files below the library directories still support isolated installs and the existing CI jobs. When changing shared requirements, update the corresponding group and run `uv lock`. Commit [uv.lock](../uv.lock) with the configuration. Keep `.venv/` local. The lock covers the current tools under the [compatibility policy](#compatibility).
+
+Run all four offline suites from the repository root.
+
+```sh
+uv run --locked python -B -m unittest discover -s library/python-svg
+uv run --locked python -B -m unittest discover -s library/forge_neo/tests
+(cd library/python-svg && uv run --locked python -B -m unittest discover -s linework/tests)
+(cd library/python-svg && uv run --locked python -B -m unittest discover -s render_tests)
+```
+
 ## Layered SVG and review
 
 Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, gradients, shared clip geometry, colour adjustments and motif placement. [Compare matched crops](python-svg/drawing/README.md#compare-local-changes) and check changes outside the intended edit.

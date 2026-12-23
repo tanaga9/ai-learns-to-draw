@@ -49,6 +49,12 @@ flowchart TB
 
 Green marks the lead's drawing and coordination, blue the independent proposals and orange the specialist pass. Purple marks reconstruction. Yellow marks review. Inspect each render throughout the process.
 
+## Check parts and relationships throughout
+
+Use [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition) within the existing steps. At 01–02, state the intended effect of the whole and identify any part or interaction that needs its own evidence. Add a reference or refine a tentative goal when the need becomes clear. Keep the original brief visible.
+
+At 03–05, test relationships with rough neighbours in place. At 06–08, groups can progress separately through cleanup, evaluation and reconstruction. Check each return in a provisional composite, then check the editable redraw in the same context. Keep interacting forms together and follow the [guide and backend rules](#route-choices-and-exceptions) for each pass. At 09–11, revisit those relationships in the assembled scene and judge the whole independently.
+
 ## Visual quality first
 
 At 07, 08 and 11, look at the whole picture before naming the style, explaining the method or showing a comparison. Does it stand as a finished illustration? For an isolated layer, judge it in a provisional assembly. Check the pose, expression, anatomy, contacts, composition and finish. An unconvincing result can fail even when the exact cause is unknown.
@@ -113,6 +119,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | A contour aligns but the expression changes in the redraw | 08 | [Compare edge softness](techniques/code-reconstruction.md#preserve-edge-softness) and visible stroke length at matched scale. Keep confirmed landmarks fixed. |
 | The redraw loses a feature or still needs the raster | 08 | Compare the isolated marks with the source and rebuild missing forms. |
 | A seam, overlap or contact fails only after assembly | 09 | Inspect stacking order, masks and edge ownership. |
+| The parts match their targets but the interaction reads incorrectly | First affected step | Compare the pair across layout, guide, cleanup, redraw and assembly. Revisit the choice of target if needed. Recheck the interaction and the full scene. |
 | The intended impression is lost | 01, 05, 06, 08 or 10 | Clarify an unclear brief at 01. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |
 | The edit meets the criterion but viewers repeatedly reject the result | 01 | Revisit the criterion against the original brief and feedback. Keep the rejected examples. [Test the revised criterion](CAPABILITIES.md#testing-a-review-criterion) on new work before relying on it. |
 | Line weight, colour or light distracts | 10 | Isolate the treatment and compare it with the previous version. |

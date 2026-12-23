@@ -7,6 +7,8 @@ description: Plan, draw or revise editable illustrations using Drawing as Code (
 
 Resolve Markdown links relative to this SKILL.md file. Read [the medium guide](../../../techniques/media.md) if the handoff is undecided.
 
+Run Python drawing tools with `uv run --locked python` in the repository. For setup or missing dependencies, see the [agent environment check](../../../library/README.md#agent-environment). Use Blender’s interpreter for its scripts.
+
 Use the [project goal](../../../PHILOSOPHY.md) to frame the brief. Identify the intended viewer and the effect to preserve. When the brief leaves room, propose another way to achieve that effect. Before editing, [define a visible improvement](../../../techniques/production-planning.md#define-the-goal) and a reason to undo the change.
 
 Follow [Drawing as Code (DaC)](../../../DRAWING_AS_CODE.md). Identify a visible choice and keep the relevant marks independently editable. Follow the [visual feedback loop](../../../DRAWING_AS_CODE.md#visual-feedback-loop). Open the rendered preview yourself and inspect it against the brief. After changing a mark, render again and compare both versions at delivery size. Use direct SVG edits, a script or both as appropriate. Keep a change only if the picture benefits. Record what the comparison taught you.
@@ -35,6 +37,14 @@ Follow the [standard workflow](../../../WORKFLOW.md). For a new illustration, pl
 For an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Use the mean as the actual input image for MAC, including ImageGen. If a structural conflict obscures a required relationship, preserve the original mean and test a local repair on a copy first. Follow the [guide exceptions](../../../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Respect delegation limits, fixed designs and solo tests. Record any skipped step and which image was submitted.
 
 Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose only the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Use MAC + CR by default. Record a [specific exception](../../../WORKFLOW.md#route-choices-and-exceptions) for a direct pass. Generated output used for further work or delivery requires CR. Inspect each handoff and return to the first stage where a required relationship changed.
+
+## Hierarchical Goal Decomposition
+
+Use [HGD](../../../techniques/production-planning.md#hierarchical-goal-decomposition) when you can settle part of a drawing before you know exactly how the whole should look. Keep the intended effect in view. For a small correction, one decision and its consequences may be enough.
+
+1. Name the local target, its source and the limit of the evidence. A pose guide can constrain reach. Select a proposed expression in context before using it as a redraw target. Add support when needed within the brief and the approved scope of each pass.
+2. Identify the relationship most at risk. Check both sides together as soon as rough placeholders exist. Repeat after cleanup, reconstruction and assembly. If the relationship fails, preserve the previous version and revisit the earliest affected decision.
+3. Inspect the whole at delivery size. Keep, revise or undo the local choice based on the scene. If the intended effect is still uncertain, keep alternatives and say what remains unknown. Never infer global success or human preference from local matches.
 
 ## Specialist Model Delegation
 

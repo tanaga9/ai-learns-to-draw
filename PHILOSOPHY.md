@@ -28,6 +28,14 @@ We give a general-purpose agent responsibility for the choices between the brief
 
 A viewer can reject a picture without being able to explain why. Respect that judgment. A preference for one version tells us which picture worked for that viewer. It may tell us very little about which detail made the difference.
 
+## When we only know part of the goal
+
+Can we get closer to the picture an audience wants by settling smaller questions along the way, even when nobody can describe the finished picture precisely?
+
+A 3D pose can show where a hand meets a shoulder. A viewer might pick a drawing for the expression alone. Each gives us a target we can draw towards. We still need to see the two people together to judge whether the gesture feels reassuring or intrusive. Even a convincing gesture can get lost in a crowded scene.
+
+We call this way of planning [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition). We can test a part, its relationships and the whole picture at different times. Whether those smaller decisions help us anticipate the audience’s response remains an open question. A tally of successful checks cannot answer it.
+
 ## How we test a goal
 
 The central research problem is to define criteria an agent can use to decide **what to keep, what to revise and when to stop**. A useful criterion should help the agent choose on a new picture, before anyone tells it the answer.

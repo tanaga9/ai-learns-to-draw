@@ -14,6 +14,8 @@ Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decid
 
 **ImageGen is the default.** Use it when the brief allows it and no other backend is specified. Select **Forge Neo** for local img2img when requested or explicitly agreed in the plan. A configured profile alone does not change the default. Resolve sharing restrictions before sending any guide.
 
+For [separate goals](production-planning.md#hierarchical-goal-decomposition), plan each pass with its own allowed inputs, backend and check in the scene. If a new need arises, confirm the scope before sending the guide. Keep local-only imagery and its derivatives out of remote inputs, including context layers in a composite.
+
 ### Forge Neo profile
 
 Use only `private/forge-neo/PROFILE.md` relative to the repository root. This Git-ignored file is the local setup guide. Read it only when considering Forge Neo. Keep these details there:

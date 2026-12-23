@@ -6,6 +6,8 @@
 
 ## Choose the smallest useful task
 
+Start with the [goal](production-planning.md#hierarchical-goal-decomposition). A 3D construction check may settle a question without delegation. If the goal concerns an interaction, include enough context to judge both sides. A model’s proposal becomes a target for reconstruction only after the lead selects it for a specified purpose. Check the resulting scene separately.
+
 Check [production and evaluation evidence](../CAPABILITIES.md#production-and-evaluation) for the specific feature. A model that produces attractive alternatives may also change the pose. Pick a specialist for the visible result you can test. When its suitability is unknown, try a small permitted sample before committing a layer.
 
 | Purpose | Example request | What the lead does with the return |
@@ -15,7 +17,7 @@ Check [production and evaluation evidence](../CAPABILITIES.md#production-and-eva
 | Resolution | Resolve competing cuff lines while preserving the wrist angle. | Check the overlap against the hand and sleeve before adopting a contour. |
 | Production | Clean up a flat-colour background behind a fixed figure. | Check perspective, edges and colour in the composite. Check the reconstructed background without the generated reference. |
 
-When [starting from scratch](production-planning.md#starting-from-scratch), the lead normally commissions three independent subagent roughs and saves their [ERS blend](ensemble-rough-sketching.md). Separate sessions can share a model family. Prefer the reviewed blend as the specialist's guide unless another version better preserves the brief. Follow the [standard route and exceptions](../WORKFLOW.md#route-choices-and-exceptions).
+When [starting from scratch](production-planning.md#starting-from-scratch), the lead normally commissions three independent subagent roughs and saves their [ERS blend](ensemble-rough-sketching.md). Separate sessions can share a model family. Use the unblurred equal-weight mean for cleanup. Test needed local repairs on a copy first and follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions).
 
 [MAC](model-assisted-cleanup.md) delegates cleanup to the [selected backend](model-assisted-cleanup.md#cleanup-backends). The lead must [reconstruct all retained model output](code-reconstruction.md#generated-outputs) in code for further production or delivery, even for a small correction.
 

@@ -19,6 +19,8 @@ For finished illustrations, the standard route is **three independent roughs →
 
 ## Apps and libraries
 
+For one environment across linework, image review and agent tooling, follow the [uv setup and environment check](library/README.md#agent-environment). Basic SVG examples and the gallery still run with the standard library alone.
+
 | Task | Requirements |
 | --- | --- |
 | Browse the gallery or try a Canvas study | A modern web browser with JavaScript enabled for interactive studies. The [Canvas brush library](library/README.md#canvas-brushes) ships with the project and runs directly in the browser. |
@@ -31,7 +33,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 
 ## How the practice grows
 
-- **Plan** around [documented capabilities](CAPABILITIES.md). Choose what to test early with a [drawing plan](templates/drawing-plan.md).
+- **Plan** around [documented capabilities](CAPABILITIES.md). Use a [drawing plan](templates/drawing-plan.md) to decide [what to check in each part, between parts and in the whole picture](techniques/production-planning.md#hierarchical-goal-decomposition).
 - **Delegate** a visual choice when useful with [Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md). Plan how to check the result first.
 - **Select** a [production route](DRAWING_AS_CODE.md#production-framework). When [starting from scratch](techniques/production-planning.md#starting-from-scratch), create three independent subagent roughs and their [ERS blend](techniques/ensemble-rough-sketching.md). Compare all four and use the blend by default.
 - **Start** new illustrations in [Refined Anime](styles/refined-anime/README.md) by default. The brief can set a different [art direction](styles/README.md).

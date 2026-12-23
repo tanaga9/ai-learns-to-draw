@@ -10,6 +10,33 @@ Use the brief to name the viewer, the intended effect and a reason to undo a cha
 
 For a musician watching a conductor, a short plan is enough. “At reading size, the musician should look more at ease while still following the conductor. Undo a change that makes the gaze wander.” This gives the agent a [decision to test](../PHILOSOPHY.md#what-counts-as-improvement) while leaving expression, gesture and lighting open.
 
+## Hierarchical Goal Decomposition
+
+**Hierarchical Goal Decomposition (HGD)** is a planning strategy for drawings where we know some of the answers before others. Start with the intended effect, however tentative. Break out only the decisions that benefit from their own target or check. A goal can span several layers or cover a single mark.
+
+| Goal | Question | Example evidence |
+| --- | --- | --- |
+| **Local** | What can we settle about one part? | A pose guide shows the wrist angle. A selected face gives a reference for the next redraw. |
+| **Relational** | What must read when the parts meet? | With both figures visible, the palm rests on the shoulder and the recipient turns towards the speaker. |
+| **Global** | Does the whole illustration hold up and convey the intended effect? | Inspect the full scene at delivery size. Ask what viewers made of the exchange before pointing out the hand. |
+
+These are scopes of judgment. Move between them as evidence becomes available. Decide **what needs to hold** before using [SMD](specialist-model-delegation.md) to decide **who could help**. For each consequential choice, note the source, what it can establish, when to check it and what would reopen the choice. A short note on the rough can suffice.
+
+### Worked plan for a group scene
+
+The lead character has just come off stage. One friend rests a hand on the lead’s shoulder. Another waits in the doorway. The viewer should notice a quiet moment of relief amid the backstage bustle.
+
+| When | What to settle | Check and limit |
+| --- | --- | --- |
+| Layout | Block in the room and doorway in Blender. Pose the lead and first friend together with [3D mannequins](3d-reference.md). | Check camera height, scale and reach. Leave the expressive contours and mood open. |
+| Rough | Place the second friend in the doorway. Keep the shoulder contact visible in the shared composition. | Check the three silhouettes together at thumbnail size. Move the doorway figure if it merges with the pair. |
+| Cleanup | Use the [reviewed mean](../WORKFLOW.md#route-choices-and-exceptions) for each pass. Clean up the room and doorway figure separately with ImageGen. Keep the touching pair together. If [Forge Neo is explicitly selected and configured](model-assisted-cleanup.md#cleanup-backends) for the pair, use it to explore the lead’s expression. | Check the shoulder contact. Compare the proposed face in the scene before choosing it as a redraw target. Keep local-only material out of remote passes. |
+| Redraw and assembly | [Reconstruct](code-reconstruction.md#generated-outputs) all adopted material. Compare the face with the selected expression, then inspect the pair against the room. | A close match can still look tense beside the friend. Revisit the expression or gesture if necessary. If the doorway steals attention, try lowering its contrast first. |
+
+Use rough stand-ins for unfinished parts. Check the composition as soon as a relationship can be seen. Save the last working version before revising a choice. If the scene suffers, reopen the smallest relevant decision, even the choice of reference. Preserve unrelated work and recheck the affected relationships and the whole. Respect fixed requirements throughout.
+
+Stop when the brief is met and the picture [passes review](../WORKFLOW.md#visual-quality-first). If the decisive effect remains unclear, keep the alternatives and record the unresolved question. For example, “The hand rests on the shoulder in both versions. I can’t tell whether the smile reads as relief or discomfort at poster size.” Keep that judgment separate from any viewer feedback.
+
 ## Choose the challenge
 
 **Study.** Keep the skill under test visible. Hold surrounding features steady so a failure teaches something. If the question is whether a grip reads, hiding the hand invalidates the test.
