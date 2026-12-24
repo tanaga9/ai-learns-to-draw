@@ -1,0 +1,11 @@
+{
+  "request_id": "review-01",
+  "expected_revision": 1,
+  "goal": "shoulder-contact",
+  "evidence": ["pair", "scene"],
+  "reviewer": "agent",
+  "observation": "The hand overlaps the shoulder in the layout.",
+  "decision": "uncertain",
+  "reason": "The blocked shapes leave the wrist angle open.",
+  "question": "Will the contact still read after the sleeve edit?"
+}

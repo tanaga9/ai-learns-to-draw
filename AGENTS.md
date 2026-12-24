@@ -59,6 +59,8 @@ When preparing public files, inspect the staged paths, text, links and previews 
 
 Use the [shared agent environment](library/README.md#agent-environment) for Python drawing tools. Run `uv run --locked python` from the repository instead of relying on a previous session’s virtual environment. Keep Blender scripts in Blender’s own interpreter.
 
+When a drawing project has `project-state.json`, use [Project State](library/project_state/README.md) to check the relevant goal before resuming. Keep the lead as the only writer. Reconcile unknown submissions before taking further action on that goal.
+
 Use studies/ for experiments, artworks/ for finished independent pieces, techniques/ for transferable notes and library/ for reusable tools. Create folders when they have content. For public work, keep temporary renders in `scratch/` and extra exports in `exports/`. For private work, keep both inside the private project.
 
 Prioritize the [evolution of shared drawing tools](library/README.md#compatibility). Break compatibility whenever it improves the library. Historical scripts and Canvas experiments have no replay or regeneration guarantee. Do not require old APIs, bundled libraries, migrations or matching renders. Keep current examples usable and check affected live gallery features, including interactive controls.

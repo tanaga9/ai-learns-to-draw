@@ -1,0 +1,30 @@
+name: Check project state
+on:
+  push:
+    paths:
+      - 'library/project_state/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/project-state.yml'
+  pull_request:
+    paths:
+      - 'library/project_state/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/project-state.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv
+      - run: uv run --locked --no-default-groups python -B -m unittest discover -s library/project_state/tests -v

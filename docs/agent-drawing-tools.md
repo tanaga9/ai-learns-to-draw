@@ -1,6 +1,6 @@
 # Development plan for AI drawing agents
 
-**Status — Environment ready, application features proposed.** The [shared Python environment](../library/README.md#agent-environment) provides the drawing dependencies and Pydantic. ExifTool and librsvg run as system tools. The [production workflow](../WORKFLOW.md) remains in force.
+**Status — Phase 0 implemented.** [Project State](../library/project_state/README.md) uses Pydantic in the [shared Python environment](../library/README.md#agent-environment). Try the [offline example](../library/project_state/README.md#run-a-small-example) before adding inspection or retrieval. The [production workflow](../WORKFLOW.md) remains in force.
 
 **First milestone.** Give a fresh agent a project path and a goal ID. It should be able to find the relevant reference, see the latest drawing in context, identify the next unresolved decision and resume without rereading the conversation or repeating a completed generation.
 
@@ -78,7 +78,7 @@ Use one lead writer for project state. Subagents receive only their assigned bri
 
 ### First command set
 
-Every operation accepts a project root. Keep the JSON manifest at a predictable location within that root. Write revisions atomically. Expose the same operations to Python callers and document the input and output schemas alongside the implementation.
+Phase 0 provides `status`, `plan` and `record` against `project-state.json` in the project root. The [command reference](../library/project_state/README.md#operations) includes Python calls and schema export. The `inspect` and `references` operations remain planned for phase 1.
 
 | Operation | Additional inputs | Result and side effects |
 | --- | --- | --- |
@@ -90,20 +90,18 @@ Every operation accepts a project root. Keep the JSON manifest at a predictable 
 
 Start from an explicit fixture manifest. Add project creation and asset registration when moving to the second drawing. Keep model submission outside this command set.
 
-### Example response from a proposed status command
+### Example impact preview
+
+Run `uv run --locked python -m library.project_state plan library/project_state/example pair 1`. A change to the foreground pair affects two judgments even though only one file needs rebuilding.
 
 ```json
 {
-  "goal": "shoulder-contact",
-  "scope": "relational",
-  "revision": "assembly-04",
-  "check": "Does the palm still rest on the shoulder after the sleeve edit?",
-  "state": "needs_review",
-  "changed": ["sleeve-03"],
-  "reuse": ["room-02", "doorway-figure-01"],
-  "recheck": ["hand-and-shoulder", "whole-scene"],
-  "available_views": ["whole", "contact-with-context", "matched-crops"],
-  "next": "inspect-whole",
+  "revision": 1,
+  "change": "pair",
+  "input_revision": 1,
+  "rebuild": ["scene"],
+  "recheck": ["shoulder-contact", "whole-scene"],
+  "unaffected": ["doorway"],
   "external_requests": 0
 }
 ```

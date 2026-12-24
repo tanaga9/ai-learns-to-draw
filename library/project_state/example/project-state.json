@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "revision": 1,
+  "goals": {
+    "shoulder-contact": {
+      "revision": 1,
+      "scope": "relational",
+      "effect": "A friend rests a hand on the lead’s shoulder.",
+      "parts": [
+        "pair",
+        "scene"
+      ],
+      "references": {
+        "grip": "contact"
+      },
+      "check": "Does the palm still rest on the shoulder after the sleeve edit?",
+      "reopen_if": "The sleeve changes or the contact disappears."
+    },
+    "doorway-pose": {
+      "revision": 1,
+      "scope": "local",
+      "effect": "A small upright figure.",
+      "parts": [
+        "doorway"
+      ],
+      "references": {},
+      "check": "Is the silhouette distinct?",
+      "reopen_if": "The pose changes."
+    },
+    "whole-scene": {
+      "revision": 1,
+      "scope": "global",
+      "effect": "The pair draws attention first.",
+      "parts": [
+        "scene"
+      ],
+      "references": {},
+      "check": "Does the third figure distract?",
+      "reopen_if": "A placement changes."
+    }
+  },
+  "artifacts": {
+    "pair": {
+      "revision": 1,
+      "path": "pair.svg",
+      "sha256": "77eb9cc439824b48f8e5183a05cc5658639c27c9ecccf4f77fa1028c0837c70f",
+      "inputs": {},
+      "operation": "block-in",
+      "settings": {},
+      "tool_version": "fixture-1",
+      "frame": {
+        "width": 320,
+        "height": 180
+      },
+      "sharing": "public"
+    },
+    "doorway": {
+      "revision": 1,
+      "path": "doorway.svg",
+      "sha256": "0aac3e83ac4ed0adae58a5498460dc21fdf697885a364a573d8a5b8cc7bef3f6",
+      "inputs": {},
+      "operation": "block-in",
+      "settings": {},
+      "tool_version": "fixture-1",
+      "frame": {
+        "width": 320,
+        "height": 180
+      },
+      "sharing": "public"
+    },
+    "scene": {
+      "revision": 1,
+      "path": "scene.svg",
+      "sha256": "90649917e89fe7896f6d3ee0f6850922fcac3032c71f386754d9a3fb794c837b",
+      "inputs": {
+        "pair": 1,
+        "doorway": 1
+      },
+      "operation": "assemble",
+      "settings": {},
+      "tool_version": "fixture-1",
+      "frame": {
+        "width": 320,
+        "height": 180
+      },
+      "sharing": "public"
+    }
+  },
+  "references": {
+    "grip": {
+      "source": "pair",
+      "source_revision": 1,
+      "crop": {
+        "width": 44,
+        "height": 46,
+        "x": 103,
+        "y": 56
+      },
+      "permitted": [
+        "contact"
+      ],
+      "excluded": [
+        "anatomy"
+      ],
+      "sharing": "public",
+      "reviewer": null,
+      "feedback": null
+    }
+  },
+  "attempts": {},
+  "decisions": []
+}

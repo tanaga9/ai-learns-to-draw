@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <g id="doorway">
+    <path fill="#c8d5d2" d="M218 160V24h69v136Z"/>
+    <path fill="#617d7c" d="M234 160v-55a19 19 0 0 1 38 0v55Z"/>
+    <circle fill="#617d7c" cx="253" cy="69" r="13"/>
+  </g>
+</svg>

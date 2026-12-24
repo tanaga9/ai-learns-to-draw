@@ -6,6 +6,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Working files](../WORKFLOW.md#working-files)** — Is the work public or private? Which project owns it? Where should each contributor save their outputs? Keep private paths in the local plan.
 
+**[Project State](../library/project_state/README.md) (if used)** — Which goal ID should the next agent open? Which artifact revisions and open questions need to survive the handoff?
+
 **Intent** — Study or artwork? Who is the picture for? What should they notice or feel at delivery size? Which pose, framing or other constraints must survive? Where are you guessing about the audience?
 
 **[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
