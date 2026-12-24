@@ -1,6 +1,6 @@
 # Development plan for AI drawing agents
 
-**Status — Phase 0 implemented.** [Project State](../library/project_state/README.md) uses Pydantic in the [shared Python environment](../library/README.md#agent-environment). Try the [offline example](../library/project_state/README.md#run-a-small-example) before adding inspection or retrieval. The [production workflow](../WORKFLOW.md) remains in force.
+**Status — Phases 0 and 1A implemented.** [Project State](../library/project_state/README.md) uses Pydantic in the [shared Python environment](../library/README.md#agent-environment). Try the [offline example](../library/project_state/README.md#run-a-small-example) and the [visual review demo](../library/visual_review/README.md). The [production workflow](../WORKFLOW.md) remains in force.
 
 **First milestone.** Give a fresh agent a project path and a goal ID. It should be able to find the relevant reference, see the latest drawing in context, identify the next unresolved decision and resume without rereading the conversation or repeating a completed generation.
 
@@ -78,7 +78,7 @@ Use one lead writer for project state. Subagents receive only their assigned bri
 
 ### First command set
 
-Phase 0 provides `status`, `plan` and `record` against `project-state.json` in the project root. The [command reference](../library/project_state/README.md#operations) includes Python calls and schema export. The `inspect` and `references` operations remain planned for phase 1.
+Phase 0 provides `status`, `plan` and `record` against `project-state.json` in the project root. The [command reference](../library/project_state/README.md#operations) includes Python calls and schema export. Phase 1A adds [`inspect`](../library/visual_review/README.md#inspect-a-registered-image). Reference retrieval remains planned for phase 1B.
 
 | Operation | Additional inputs | Result and side effects |
 | --- | --- | --- |

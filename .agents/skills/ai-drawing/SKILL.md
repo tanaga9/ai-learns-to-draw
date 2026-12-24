@@ -94,6 +94,8 @@ Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to re
 
 ## Drawing and review
 
+For registered artwork, use the [Visual Review Toolkit](../../../library/visual_review/README.md) to render the whole before inspecting matched detail and context. Treat differences outside the intended edit as locations to check.
+
 At 07, 08 and 11, [judge each candidate on its own](../../../WORKFLOW.md#visual-quality-first) at delivery size before discussing style or ranking alternatives. Record pass, fail or uncertain and the reviewer. If it fails, revise even when the cause is unclear. If uncertain, seek evidence or present a draft. Preserve human rejection without recasting it as a style preference.
 
 

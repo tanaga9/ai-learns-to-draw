@@ -23,6 +23,18 @@ def run():
     show = actions.add_parser("status", help="Inspect a goal and its evidence")
     preview = actions.add_parser("plan", help="Preview a change to one input")
     write = actions.add_parser("record", help="Read one decision request from stdin")
+    inspect_cmd = actions.add_parser("inspect", help="Render local review views")
+    inspect_cmd.add_argument("root")
+    inspect_cmd.add_argument("artifact")
+    inspect_cmd.add_argument("revision", type=int)
+    inspect_cmd.add_argument("--against", nargs=2, metavar=("ARTIFACT", "REVISION"))
+    region = inspect_cmd.add_mutually_exclusive_group()
+    region.add_argument("--bounds", nargs=4, type=int, metavar=("X", "Y", "WIDTH", "HEIGHT"))
+    region.add_argument("--element")
+    inspect_cmd.add_argument("--scale", type=int, default=2)
+    inspect_cmd.add_argument("--context", type=int, default=24)
+    for flag in ("mirror", "grayscale", "redline"):
+        inspect_cmd.add_argument("--" + flag, action="store_true")
     for command in (show, preview, write):
         command.add_argument("root")
     show.add_argument("goal")
@@ -35,6 +47,20 @@ def run():
         return status(args.root, args.goal)
     if args.command == "plan":
         return plan(args.root, args.artifact, args.revision)
+    if args.command == "inspect":
+        from library.visual_review import inspect
+
+        against = None
+        if args.against:
+            key, revision = args.against
+            try:
+                against = key, int(revision)
+            except ValueError:
+                parser.error("--against requires an integer revision")
+        return inspect(args.root, args.artifact, args.revision, against=against,
+                       bounds=args.bounds, element=args.element, scale=args.scale,
+                       context=args.context, mirror=args.mirror, grayscale=args.grayscale,
+                       redline=args.redline)
     return record(args.root, parse(RecordRequest, sys.stdin.buffer.read()))
 
 

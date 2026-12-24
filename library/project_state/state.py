@@ -115,6 +115,13 @@ def _reviews(project, key, snapshot):
 def _inspect(root, project, key):
     goal = _goal(project, key)
     snapshot = _dependencies(project, goal)
+    issues, local = _verify_artifacts(root, project, snapshot)
+
+    return _goal_status(project, key, snapshot, issues, local)
+
+
+def _verify_artifacts(root, project, snapshot):
+    """Check selected IDs and their dependencies in input order."""
     issues = {}
     local = {r.source for r in project.references.values() if r.sharing == "local"}
     for name in project.order():
@@ -124,12 +131,16 @@ def _inspect(root, project, key):
         problem = _check_file(root, name, asset)
         if problem:
             issues[name] = problem
-        elif any(snapshot[k] != rev or k in issues for k, rev in asset.inputs.items()):
+        elif any(project.artifacts[k].revision != rev or k in issues for k, rev in asset.inputs.items()):
             issues[name] = "stale"
         # A replacement input's permissions cannot clear an older derivative.
         if name in issues or asset.sharing == "local" or local.intersection(asset.inputs):
             local.add(name)
+    return issues, local
 
+
+def _goal_status(project, key, snapshot, issues, local):
+    goal = _goal(project, key)
     refs = {}
     for name, use in goal.references.items():
         ref = project.references[name]
