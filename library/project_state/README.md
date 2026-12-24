@@ -73,4 +73,14 @@ A visual decision is `keep`, `revise`, `reject` or `uncertain`. The last require
 
 The writer locks the project directory, checks the request ID and revision again under the lock, flushes a temporary file and replaces the manifest atomically. A stale revision requires a fresh review. Reusing an ID with different content is a conflict. If the writer stops before replacement, the old manifest remains authoritative. After a lost response, retry the same request. This assumes a local filesystem with POSIX advisory locks and atomic rename. External editors must cooperate.
 
+### Check user approval
+
+For a [required user decision](../../WORKFLOW.md#who-decides) about an artifact, give the decision its own goal. For a 3D blockout, include the actual render shown to the user in `parts`. State which camera, crop, pose, contacts and lighting choices it establishes in `check` and what would reopen them in `reopen_if`. Keep unrelated downstream artwork out of this goal.
+
+The lead records explicit user acceptance with `record` using `reviewer: "human"`, `decision: "keep"` and the shown render ID in `evidence`. Describe the accepted scope in `observation` and `reason`. Preserve any conditions and keep private feedback private. Record an agent's assessment separately.
+
+On resume, run `status` for that goal and resolve blocked attempts or missing evidence first. Check that `current_decisions.human.request.decision` is `keep` and that the evidence, file path, artifact revision and scope match the setup in use. A bare `state: "keep"` can come from an agent. A historical `last_decision` can concern an earlier version. Neither proves current user approval.
+
+If the record is missing, recover and record explicit evidence for this version or wait for the user's decision. Show a substantially changed setup for fresh approval. The lead performs this check before continuing. The tool does not enforce user approval.
+
 Run the [offline tests](tests/test_state.py) with `uv run --locked python -B -m unittest discover -s library/project_state/tests -v`.

@@ -16,7 +16,7 @@
 
 **[Ensemble Rough Sketching](../techniques/ensemble-rough-sketching.md) (if used)** — Record the common brief, independent passes, shared dependencies, registration, colour space, averaging and optional blur. Compare the individual roughs, unblurred mean and chosen result where permitted. Which alternatives survived? What remains uncertain about quality or bias?
 
-**[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. Record the [cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends), visual intent, deviations, direct corrections and what remains raster. Keep Forge Neo profile contents and run settings private. What changed after assembly at the same viewing size?
+**[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. For [layer guides](../techniques/model-assisted-cleanup.md#prepare-layer-guides), record how each submitted image maps to the original mean. Record the [cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends), visual intent, deviations, direct corrections and what remains raster. Keep Forge Neo profile contents and run settings private. What changed after assembly at the same viewing size?
 
 **[Matched comparisons](../techniques/model-assisted-cleanup.md#comparing-backends) (if used)** — Identify the guide, cleanup and redraw for each route. Which difference appeared first at each stage? What was deliberately corrected? Note native sizes, common comparison bounds and any coupled changes. Keep private settings and evidence out of shared notes.
 
@@ -26,13 +26,13 @@
 
 **Observation** — What changed visibly? At which scale? For fine edges, note how the preview was rendered or resized.
 
-**Failures and uncertainties** — Where did the result fall short of the brief? What remains unchecked? Keep planned departures separate from explanations proposed after viewing the result.
+**Failures and uncertainties** — Where did the result fall short of the brief? What did each retry test, what changed and why did you stop? What remains unchecked? Keep planned departures separate from explanations proposed after viewing the result.
 
 **Focus check (optional)** — What caught your eye first at thumbnail size? Did changing one edge shift your attention?
 
 **[Sensitivity check](../techniques/perceptual-sensitivity-map.md) (optional)** — What did you predict? Who noticed what before prompting, in a tight crop or after zooming? Record the matched views and whether the edit changed the reading of the full picture. Which prediction needs revision?
 
-**[Standalone assessment](../WORKFLOW.md#visual-quality-first)** — For each candidate, how did the agent and human viewers judge the picture before any style comparison? Record missing feedback explicitly.
+**[Standalone assessment](../WORKFLOW.md#visual-quality-first)** — Record the reviewer, scope and verdict for each cleanup or reconstruction. For finished candidates, how did the agent and human viewers judge the whole picture before any style comparison? Record missing feedback explicitly.
 
 **[Style check](../styles/README.md) (optional)** — Which combination shaped the impression at delivery size? What changed when one cue varied? What remains specific to this picture?
 

@@ -8,7 +8,7 @@ An agent draws with code, inspects the result and revises individual marks. We c
 
 [**Explore all studies →**](https://tanaga9.github.io/ai-learns-to-draw/) · [Standard production workflow](WORKFLOW.md) · [See the drawing loop](docs/images/drawing-as-code.svg) · [Browse study ideas](IDEAS.md)
 
-For finished illustrations, the standard route is **three independent roughs → reviewed blend → model-assisted cleanup → evaluation → editable redraw in code**. The [cleanup backend](techniques/model-assisted-cleanup.md#cleanup-backends) defaults to ImageGen. Forge Neo is an option for configured local workflows. [Judge the picture on its own](WORKFLOW.md#visual-quality-first) before assessing its style.
+For original illustrations from scratch, the standard route is **three independent roughs → reviewed blend → model-assisted cleanup → visual review**. Deliver the reviewed raster when it meets the brief. Redraw in code when individual marks need editing or a specific correction warrants it. The [cleanup backend](techniques/model-assisted-cleanup.md#cleanup-backends) defaults to ImageGen. Forge Neo is an option for configured local workflows. [Judge the picture on its own](WORKFLOW.md#visual-quality-first) before assessing its style.
 
 ## Selected studies
 

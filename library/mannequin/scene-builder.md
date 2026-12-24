@@ -38,7 +38,7 @@ Use [scene_presets.json](scene_presets.json) as a starting point. Select a saved
 
 Visibility is `clear` or `occluded` only with a ray test against the listed meshes. With no applicable test, the result is `unchecked`. A point outside the view is `outside`. The ray test uses mesh geometry, including faces that might be transparent in a material. Select the meshes that matter to the decision and verify the guide against the render. Missing objects, joints and occluders stop the export with a diagnostic.
 
-Use the rendered guide as an underdrawing in the artwork project. When recording it in [Project State](../project_state/README.md), keep its frame, actual inputs and chosen presets with the artifact revision. Use [Visual Review Toolkit](../visual_review/README.md) to compare registered guides that share the same camera and frame. Preserve private assets and derived views inside the owning private project.
+For illustration work, use `--render` and [obtain user approval of the chosen view](../../techniques/3d-reference.md#production-sequence) before roughs or cleanup. [Check the decision on resume](../project_state/README.md#check-user-approval). When recording it in [Project State](../project_state/README.md), keep its frame, actual inputs and chosen presets with the artifact revision. Use [Visual Review Toolkit](../visual_review/README.md) to compare registered guides that share the same camera and frame. Preserve private assets and derived views inside the owning private project.
 
 The current presets apply explicit transformations. IK fitting, rig retargeting, separate masks, depth maps and shadow passes can be added when a scene needs them.
 

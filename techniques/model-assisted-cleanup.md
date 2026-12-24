@@ -1,12 +1,12 @@
 # Model-Assisted Cleanup (MAC)
 
-[Standard workflow](../WORKFLOW.md) · 06–07 · Clean up and evaluate before reconstruction
+[Standard workflow](../WORKFLOW.md) · 06–07 · Clean up and evaluate the result
 
-**Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The artist or agent checks the returned drawing, integrates it through explicit drawing operations and judges the rendered result. The selected backend supplies a reference for the redraw.
+**Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The lead reviews the result in context and decides what to keep, correct or rebuild.
 
-Use MAC followed by CR by default for new finished illustrations. Editable paths are produced during CR. Respect [brief restrictions and exceptions](../WORKFLOW.md#route-choices-and-exceptions). A generated picture wrapped in SVG alone does not demonstrate this process.
+Use MAC and visual review by default for new finished illustrations. A reviewed raster may be the finished artwork. Use [CR](code-reconstruction.md#generated-outputs) for individual editing or a specific visual correction. Rebuild all visible raster content for fully vector delivery. Respect [brief restrictions and exceptions](../WORKFLOW.md#route-choices-and-exceptions).
 
-For original work starting from scratch, submit the [unblurred equal-weight ERS mean](ensemble-rough-sketching.md) as the actual cleanup image, including for ImageGen. Check that the mean still communicates one action. If a required relationship is unclear, test a local repair on a copy and preserve the original. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Compare the return with the mean and the individual proposals.
+For original work starting from scratch, submit the [unblurred equal-weight ERS mean](ensemble-rough-sketching.md) as the actual cleanup image, including for ImageGen. For separate groups, use the [layer procedure](#prepare-layer-guides). Check that the mean still communicates one action. If a required relationship is unclear, test a local repair on a copy and preserve the original. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Compare the return with the mean and the individual proposals.
 
 Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decide whether to hand off cleanup and how to check it. The lead can retain a rough even after requesting a return. A polished result alone cannot verify the underlying construction.
 
@@ -32,14 +32,14 @@ Record the backend and the visual decisions in shareable notes. Keep run details
 
 ### Check an img2img pass
 
-1. **Verify the input.** Confirm that the selected route accepts the intended source and target model. A reference used to write a prompt may never reach the image model. Inspect the prepared request for the actual guide, dimensions, crop or padding and denoising strength. Check the endpoint and model components before sending. Keep the approved guide unchanged.
+1. **Verify the input.** Confirm that the selected route accepts the intended source and target model. A reference used to write a prompt may never reach the image model. Inspect the prepared request for the actual guide, dimensions, crop or padding and denoising strength. Check the endpoint and model components before sending. Keep the reviewed guide unchanged.
 2. **Separate evidence.** Distinguish a requested adapter, a resolved inventory entry, a record in the returned metadata and a verified file hash. Mark missing evidence as unknown. Even a hash match cannot tell you which visible change the adapter caused. Record the actual seed and settings privately where available.
 3. **Branch from the guide.** When testing strength, reuse the original input, model, prompt, seed and framing. Feeding one cleanup into the next tests cumulative change. For an adapter test, keep trigger text fixed or test the trigger separately. If several inputs changed, describe the combined result.
 4. **Handle uncertain outcomes.** Save and inspect each return. If a generation request times out after submission, report the outcome as unknown and check for an existing result before considering another run. Do not automatically resubmit.
 
 ### Comparing backends
 
-Use the same approved guide, framing, target size and visual constraints. Record differences in controls privately. Judge each cleanup and its redraw separately at delivery size before comparing them. Compare the cleanups with each other and the redraws with each other. Then check [each redraw against its own cleanup](code-reconstruction.md#locate-a-change). Keep the original dimensions alongside normalized views. Different prompts, sampling controls or amounts of manual correction limit what a pair can show. Matching seed numbers across backends do not establish equivalent noise.
+Use the same reviewed guide, framing, target size and visual constraints. Record differences in controls privately. Judge each cleanup separately at delivery size before comparing the returns. When redraws exist, judge those independently, compare like stages and check [each redraw against its own cleanup](code-reconstruction.md#locate-a-change). Keep the original dimensions alongside normalized views. Different prompts, sampling controls or amounts of manual correction limit what a pair can show. Matching seed numbers across backends do not establish equivalent noise.
 
 Compare several subjects and seek human feedback before proposing a new default. The [Direct DaC review date](../WORKFLOW.md#when-to-reconsider-the-default) applies only to skipping cleanup.
 
@@ -57,15 +57,26 @@ Record key cues supplied in text as well as in the image. A match with a rough c
 
 Inking is the line-only case. A flat-colour return can be the final treatment or the basis for a lighting pass. Choose the smallest handoff that serves the picture. A whole image, one subject or a local region can each be a valid unit.
 
+## Prepare layer guides
+
+Keep A, B, C and the full unblurred mean. For each pass, the lead checks the guide against that composition. Choose one of two ways to preserve the three proposals.
+
+- Crop or mask the full mean to isolate the group. Use a locally repaired copy if needed and retain the original.
+- When the roughs have separate layers, render the corresponding group from each rough in the shared frame on the same opaque background. Save their [unblurred equal-weight mean](ensemble-rough-sketching.md#blend-without-losing-the-originals). Check it in the full scene.
+
+Include only permitted context needed for alignment. For example, keep the rider and bicycle together and show a faint road edge for tyre contact. Specify which context to omit from the return. Never include restricted pixels or derivatives in a remote pass. A mask cannot recover hidden background detail. Check exposed areas before accepting a move.
+
+Save the exact input per pass. Record the source versions, group, crop origin and size, mask, scale, padding, context and repairs as applicable. Use that mapping to place the return in the original frame and check margins and contacts. These operations preserve the mean as the guide. Substituting another drawing requires a [guide exception](../WORKFLOW.md#route-choices-and-exceptions).
+
 ## From rough to composite
 
 1. **Compose first.** Draw the large shapes together at the intended aspect ratio. Establish the focal point, eye line or horizon, light direction and foreground order. Use the [sensitivity map](perceptual-sensitivity-map.md) to pick a relationship whose loss would change the picture. Test that relationship before polishing.
 2. **Leave useful ambiguity.** Keep alternative strokes or soften a contour where the model may choose a line. Preserve enough structure to read the gesture. Block in flat colours where overlapping outlines make ownership unclear. If the rough cannot communicate a required contact, clarify it first.
 3. **Choose layer boundaries.** Split elements that need independent placement or correction, such as a subject and the setting. Keep a grip and its handle together when their contact matters. If splitting is necessary, supply shared anchors or faint context, specify what to omit in the return and extend the lower colour beneath the overlap. Let the front layer define the visible edge.
 4. **Brief each pass.** Supply the rough, intended impression, fixed relationships, allowed corrections and output treatment. Specify the frame or crop coordinates, margins and whether the background must be transparent. For multiple passes, share camera, light and palette cues. Use only inputs permitted for the chosen tool.
-5. **Check the return against the rough.** Align by the frame and compare silhouettes, expression, anatomy, contacts and negative space. Allow local corrections within the stated freedom. Reject a changed action or identity even if the finish is appealing. For a failed contact, revise the guide or redraw the junction. Retry the affected unit while preserving accepted work.
-6. **Integrate in DaC.** Save a plain composite before finishing. Set placement, scale, masks and stacking order explicitly. Inspect transparency over the actual background and a contrasting field. Correct gaps, halos and accidental tangencies before adjusting colour, focus or light. Keep important corrections independently switchable.
-7. **Compare at delivery size.** Look at the whole first. Compare the plain and adjusted versions at matching bounds. Check the high-risk junction in a [tight and wider crop](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area), then return to the whole. If a softer background costs a necessary detail, reduce or localize the effect.
+5. **Check the return against the rough.** First [judge the requested treatment](../WORKFLOW.md#visual-quality-first) in context. Align by the frame and compare silhouettes, expression, anatomy, contacts and negative space. Allow local corrections within the stated freedom. Reject a changed action or identity even if the finish is appealing. For a failed contact, revise the guide or redraw the junction. Follow the [retry and stopping rules](../WORKFLOW.md#when-to-stop-retrying) for the affected unit.
+6. **Integrate layered work in DaC.** Save a plain composite before finishing. Set placement, scale, masks and stacking order explicitly. Inspect transparency over the actual background and a contrasting field. Correct gaps, halos and accidental tangencies before adjusting colour, focus or light. Keep important corrections independently switchable.
+7. **Compare at delivery size.** Look at the whole first. If adjusted, compare the plain and adjusted versions at matching bounds. Check the high-risk junction in a [tight and wider crop](perceptual-sensitivity-map.md#inspect-and-correct-a-small-area), then return to the whole. If a softer background costs a necessary detail, reduce or localize the effect.
 
 ## Example handoff
 
@@ -77,7 +88,7 @@ In the composite, align the tyres with the road and draw the contact shadows on 
 
 ## When to reconstruct a return
 
-Judge the cleanup at delivery size and compare it with the approved guide at matched bounds. Inspect brief-critical contacts and the surrounding shapes, and check the frame for clipped details. A reviewed raster can be the finished illustration. Use placement and masks for layered assemblies when needed. Use [Code Reconstruction](code-reconstruction.md#generated-outputs) when marks need to be editable or a redraw can solve a specific problem. Clear colour boundaries and separate shadow shapes can make a redraw easier. When a redraw exists, compare it with its cleanup at matched scale to locate any quality loss before choosing the deliverable.
+Judge the cleanup at delivery size and compare it with the submitted guide at matched bounds. Inspect brief-critical contacts and the surrounding shapes, and check the frame for clipped details. A reviewed raster can be the finished illustration. Use placement and masks for layered assemblies when needed. Use [Code Reconstruction](code-reconstruction.md#generated-outputs) when marks need to be editable or a redraw can solve a specific problem. Clear colour boundaries and separate shadow shapes can make a redraw easier. When a redraw exists, compare it with its cleanup at matched scale to locate any quality loss before choosing the deliverable.
 
 ## Handoff and evidence
 

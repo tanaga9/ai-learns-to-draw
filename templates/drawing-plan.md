@@ -10,7 +10,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Intent** — Study or artwork? Who is the picture for? What should they notice or feel at delivery size? Which pose, framing or other constraints must survive? Where are you guessing about the audience?
 
-**[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed by the user? If an exact real-world pose is open and references are permitted, which sourced options will you show before building the 3D scene? Which variant and contacts did the user choose?
+**[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed by the user? If an exact real-world pose is open and references are permitted, which sourced options will you show before building the 3D scene? Which variant and contacts did the user choose? For 3D, which render and revision did the user explicitly accept, and for which choices? [Verify approval on resume](../WORKFLOW.md#who-decides).
 
 **[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
 
@@ -35,9 +35,9 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends)** — For each pass, ImageGen (default) or explicitly selected Forge Neo? May this backend receive the guide and all visible context? For Forge Neo, is the private profile usable? If unavailable, record the blocker and keep the guide. Omit connection details, model settings and prompts.
 
-**[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which approved guide will actually be sent? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
+**[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which guide did the lead verify for submission? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For original work from scratch, submit the reviewed mean or its locally repaired copy. If using another guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For original work from scratch, submit the reviewed mean, a locally repaired copy or a [layer guide](../techniques/model-assisted-cleanup.md#prepare-layer-guides). How does each input map back to the full mean? If using another guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
 
 | Part or group | Guide selected at 05 | Cleanup backend and planned raster or editable output | Evidence needed before assembly or delivery |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Fidelity check](../techniques/code-reconstruction.md#locate-a-change)** — Which expression, contact or soft edge is most vulnerable? What may be deliberately simplified? Which crop and wider view will distinguish cleanup changes from redraw losses?
 
-**Reconstruction check** — Does the whole work render without the generated files? What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
+**Reconstruction check (if used)** — Can the rebuilt marks render without the source? Which raster regions remain? For fully vector delivery, does the whole work render without raster references? What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
 
 **Assembly (if layered)** — Which contacts stay together? Which layer owns each shared edge? What will you compare between the first composite and the final render?
 
@@ -81,11 +81,11 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Early check** — What will you draw first? What visible result would make you revise it before adding detail?
 
-**[Visual quality first](../WORKFLOW.md#visual-quality-first)** — At 07, 08 and 11, does each picture stand on its own at delivery size? Record pass, fail or uncertain and who judged it. Which step needs another pass?
+**[Visual quality first](../WORKFLOW.md#visual-quality-first)** — At 07, did the requested treatment preserve the structure? At 08, do visual fidelity and editability hold? At 11 and for any earlier finished candidate, does the picture stand on its own at delivery size? Record scope, reviewer and pass, fail or uncertain. Which step needs another pass?
 
 **Style comparison (if needed)** — Among passing versions, which better fits the requested style? What cue carries that impression? What evidence is there about viewer preference, if any?
 
-**[Fallback](../WORKFLOW.md#where-to-resume)** — Which step will you return to, and which checks must you repeat? If that check fails, what will you change while preserving the intent? Which challenge must remain visible?
+**[Fallback](../WORKFLOW.md#where-to-resume)** — Which step will you return to, and which checks must you repeat? If that check fails, what will you change while preserving the intent? Which challenge must remain visible? What new hypothesis justifies a retry, and [when will you stop](../WORKFLOW.md#when-to-stop-retrying)?
 
 **Final check** — [Judge the whole](../techniques/production-planning.md#review-the-result) at delivery size against the original intent. Did any successful local change weaken the scene? What should you keep, reopen or undo? Which judgments still need human feedback?
 
