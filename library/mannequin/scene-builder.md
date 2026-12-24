@@ -1,0 +1,51 @@
+# Blender Scene Builder
+
+Phase 2 provides a headless entry point for choosing a pose, cameras and lighting for a shared scene. It exports construction guides for decisions such as reach, scale and occlusion. Start with the two-figure example or point it at a trusted Blender scene with named bones, meshes and anchors.
+
+## Run the example
+
+From the repository root, choose a fresh output directory. Set `blender_path` to your Blender executable.
+
+```sh
+blender_path=/Applications/Blender.app/Contents/MacOS/Blender
+scene_guide() {
+  "$blender_path" -b --factory-startup --disable-autoexec --python-exit-code 1 \
+    -P library/mannequin/scene_builder.py -- "$@"
+}
+scene_guide --demo --pose shoulder-touch --light window-left \
+  --out scratch/shoulder-contact --render
+scene_guide --demo --pose hand-lifted --light window-left --camera oblique \
+  --out scratch/shoulder-raised --render
+```
+
+Open the root `index.json` for the relative output paths. Each view has its own numbered directory under `views/`, with an SVG overlay and a landmarks JSON giving pixel positions, world positions and visibility. Add `--render` for a PNG in the same frame, with the selected lighting and cast shadows. Layer the SVG at the same origin and scale as the PNG. Repeat `--camera` to choose several views, or omit it to render every configured view.
+
+Inspect contact in more than one view. The named check reports the distance between two anchors in scene units and compares it with the named tolerance. A `within_tolerance` result describes the registered points. It cannot establish that surrounding surfaces meet without gaps or intersections. A link remains visible when two visible anchors separate, so consult the reported distance before interpreting the link.
+
+## Prepare a scene and presets
+
+Use [scene_presets.json](scene_presets.json) as a starting point. Select a saved scene with `--blend scene.blend --config presets.json`. Use a trusted saved rig with assets already loaded, and add `--addon` when its VRM extension is needed. To start from a standalone VRM file, import it in Blender and save the intended scene. The builder reads saved scenes with scripts disabled and confines changes to the working process.
+
+| Preset field | Meaning |
+| --- | --- |
+| `size` | Shared native width and height in pixels. |
+| `poses` | Named selections of local object locations and XYZ Euler rotations in degrees. Use `rotations` triples of rig name, bone name and XYZ angles for joints. Existing constraints can affect the evaluated pose. |
+| `cameras` | Named world-space locations and targets, with focal length in millimetres. Uses the shared projection helper's 36 mm sensor and square pixels. |
+| `lighting` | Named ambient strength and area lights, with world-space location and target, power and size. The chosen preset replaces the loaded scene's world and disables its existing lights for rendering. |
+| `points` | Label and object name, with optional bone or evaluated mesh vertex. With neither, the object origin is used. |
+| `contacts` | Two anchor labels and a positive distance tolerance in scene units. |
+| `occluders` | Explicit evaluated mesh names for ray checks. Set `surface` on a landmark to opt into these checks. Vertex anchors opt in by default. |
+
+Visibility is `clear` or `occluded` only with a ray test against the listed meshes. With no applicable test, the result is `unchecked`. A point outside the view is `outside`. The ray test uses mesh geometry, including faces that might be transparent in a material. Select the meshes that matter to the decision and verify the guide against the render. Missing objects, joints and occluders stop the export with a diagnostic.
+
+Use the rendered guide as an underdrawing in the artwork project. When recording it in [Project State](../project_state/README.md), keep its frame, actual inputs and chosen presets with the artifact revision. Use [Visual Review Toolkit](../visual_review/README.md) to compare registered guides that share the same camera and frame. Preserve private assets and derived views inside the owning private project.
+
+The current presets apply explicit transformations. IK fitting, rig retargeting, separate masks, depth maps and shadow passes can be added when a scene needs them.
+
+## Check changes
+
+```sh
+uv run --locked python -B library/mannequin/check_scene.py "$blender_path"
+```
+
+The check builds the two poses, verifies the PNG/SVG/JSON frames and the changed projection, exercises occlusion and a missing joint, and loads a saved test rig.

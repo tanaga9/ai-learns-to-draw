@@ -27,6 +27,8 @@ For uncertain poses, reference choices or interacting risks, use [Planning a dra
 
 Check the [technique index](../../../techniques/README.md) for a relevant comparison. For figures, check head landmarks, joint connections and object contact before detailing. Test explanations such as tilt or occlusion against visible landmarks. Flag unresolved concerns even when AI reviews agree.
 
+For shared camera, pose and light guides, use the [Blender Scene Builder](../../../library/mannequin/scene-builder.md). Inspect the contact and surrounding forms from a second angle before relying on a point-distance check.
+
 ## Choose a production route
 
 If credible evidence suggests direct production has improved, read and record the current date from a clock. From 2030-01-01, use the [review criteria](../../../CAPABILITIES.md#reviewing-direct-dac) to propose a change supported by human comparisons. Keep the [default](../../../WORKFLOW.md#when-to-reconsider-the-default) unless the user approves a revision.

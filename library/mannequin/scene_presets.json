@@ -1,0 +1,31 @@
+{
+  "size": [720, 500],
+  "poses": {
+    "shoulder-touch": {"objects": {"Friend arm pivot": {"rotation": [0, 0, 0]}}},
+    "hand-lifted": {"objects": {"Friend arm pivot": {"rotation": [0, -18, 0]}}}
+  },
+  "cameras": {
+    "front": {"location": [0, -6.1, 2.25], "target": [-0.1, 0, 1.03], "lens_mm": 58},
+    "oblique": {"location": [3.6, -5, 2.55], "target": [-0.1, 0, 1.03], "lens_mm": 58}
+  },
+  "lighting": {
+    "window-left": {
+      "ambient": 0.4,
+      "areas": {"Key": {"location": [-3, -4, 5], "target": [0, 0, 1], "power": 420, "size": 4}}
+    },
+    "window-right": {
+      "ambient": 0.35,
+      "areas": {"Key": {"location": [3, -3, 4], "target": [0, 0, 1], "power": 360, "size": 3}}
+    }
+  },
+  "points": {
+    "friend-palm": {"object": "Friend palm contact", "surface": true},
+    "lead-shoulder": {"object": "Lead shoulder contact", "surface": true},
+    "friend-crown": {"object": "Friend crown"},
+    "lead-crown": {"object": "Lead crown"}
+  },
+  "contacts": {
+    "palm-to-shoulder": {"anchors": ["friend-palm", "lead-shoulder"], "tolerance": 0.045}
+  },
+  "occluders": ["Friend upper sleeve", "Friend forearm", "Lead torso"]
+}

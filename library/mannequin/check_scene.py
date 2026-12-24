@@ -1,0 +1,114 @@
+"""Run a headless scene-builder integration check with the supplied Blender."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+HERE = Path(__file__).resolve().parent
+PRESETS = HERE / "scene_presets.json"
+
+
+def run(blender, *args, error=None):
+    result = subprocess.run(
+        [blender, "-b", "--factory-startup", "--disable-autoexec", "--python-exit-code", "1",
+         *args], capture_output=True, text=True, timeout=90,
+    )
+    if error:
+        assert result.returncode and error in result.stdout + result.stderr, result
+    else:
+        assert result.returncode == 0, result.stdout + result.stderr
+
+
+def build(blender, out, *args, pose="shoulder-touch", light="window-left", error=None, source=None):
+    run(blender, "-P", str(HERE / "scene_builder.py"), "--", *(source or ("--demo",)),
+        "--out", str(out), "--pose", pose, "--light", light, *map(str, args), error=error)
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def view_file(folder, camera, kind):
+    return folder / read(folder / "index.json")["views"][camera][kind]
+
+
+def check(blender, root):
+    config = read(PRESETS)
+    config["size"] = [240, 160]
+    config["points"]["torso-centre"] = {"object": "Lead torso", "surface": True}
+    preset = root / "presets.json"
+    config["cameras"]["index"] = config["cameras"]["front"]
+    preset.write_text(json.dumps(config))
+    collision = root / "collision"
+    build(blender, collision, "--config", preset, "--camera", "index")
+    catalog = collision / "index.json"
+    entry = read(catalog)["views"]["index"]
+    points = collision / entry["points"]
+    assert points != catalog
+    assert "friend-palm" in read(points)["points"]
+    assert (collision / entry["overlay"]).is_file()
+
+    del config["cameras"]["index"]
+    preset.write_text(json.dumps(config))
+    touch = root / "touch"
+    build(blender, touch, "--config", preset, "--render")
+    front, oblique = (read(view_file(touch, camera, "points")) for camera in ("front", "oblique"))
+    assert set(read(touch / "index.json")["views"]) == {"front", "oblique"}
+    for name, view in (("front", front), ("oblique", oblique)):
+        assert view["contacts"]["palm-to-shoulder"]["state"] == "within_tolerance"
+        assert view["points"]["lead-crown"]["state"] == "unchecked"
+        assert view["points"]["friend-palm"]["state"] in ("clear", "occluded")
+        assert view["points"]["torso-centre"]["state"] == "occluded"
+        svg = ET.parse(view_file(touch, name, "overlay")).getroot()
+        assert svg.get("viewBox") == "0 0 240 160"
+        for circle in svg.iter("{http://www.w3.org/2000/svg}circle"):
+            assert [float(circle.get(k)) for k in ("cx", "cy")] == view["points"][circle.get("data-name")]["xy"]
+        png = view_file(touch, name, "render").read_bytes()
+        assert int.from_bytes(png[16:20], "big") == 240
+        assert int.from_bytes(png[20:24], "big") == 160
+    assert front["points"]["lead-shoulder"]["xyz"] == oblique["points"]["lead-shoulder"]["xyz"]
+    assert front["points"]["lead-shoulder"]["xy"] != oblique["points"]["lead-shoulder"]["xy"]
+
+    lift = root / "lift"
+    build(blender, lift, "--config", preset, "--camera", "oblique",
+          pose="hand-lifted", light="window-right")
+    view = read(view_file(lift, "oblique", "points"))
+    assert view["lighting"] == "window-right"
+    assert view["contacts"]["palm-to-shoulder"]["state"] == "separated"
+    assert view["points"]["friend-palm"]["xyz"] != oblique["points"]["friend-palm"]["xyz"]
+    assert view["points"]["lead-shoulder"] == oblique["points"]["lead-shoulder"]
+    assert set(read(lift / "index.json")["views"]) == {"oblique"}
+    build(blender, lift, error="Choose a new output directory")
+
+    config["points"]["friend-palm"]["bone"] = "missing"
+    preset.write_text(json.dumps(config))
+    bad = root / "bad"
+    build(blender, bad, "--config", preset, error="Missing joint for friend-palm")
+    assert not bad.exists()
+
+    scene = root / "rig.blend"
+    run(blender, "--python-expr", """
+import bpy, sys
+bpy.ops.object.armature_add()
+rig = bpy.context.object
+rig.name = "FixtureRig"
+bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
+""", "--", str(scene))
+    config["points"] = {"joint": {"object": "FixtureRig", "bone": "Bone"}}
+    config["occluders"] = []
+    config["contacts"] = {}
+    config["poses"]["shoulder-touch"] = {"rotations": [["FixtureRig", "Bone", [12, 0, 0]]]}
+    preset.write_text(json.dumps(config))
+    prior = scene.read_bytes()
+    output = root / "rig"
+    build(blender, output, "--config", preset, "--camera", "front", source=("--blend", str(scene)))
+    assert read(view_file(output, "front", "points"))["points"]["joint"]["state"] == "unchecked"
+    assert scene.read_bytes() == prior
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        check(sys.argv[1], Path(tmp))
+    print("Scene Builder integration checks passed.")
