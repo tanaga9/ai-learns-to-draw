@@ -102,6 +102,9 @@
       "excluded": [
         "anatomy"
       ],
+      "subject": ["figures"],
+      "angle": ["front"],
+      "feature": ["shoulder", "hand"],
       "sharing": "public",
       "reviewer": null,
       "feedback": null

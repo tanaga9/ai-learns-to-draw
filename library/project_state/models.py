@@ -61,6 +61,9 @@ class Reference(Model):
     sharing: Sharing = "local"
     reviewer: Reviewer | None = None
     feedback: Text | None = None
+    subject: list[Text] = Field(default_factory=list)
+    angle: list[Text] = Field(default_factory=list)
+    feature: list[Text] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def feedback_source(self):

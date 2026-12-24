@@ -9,7 +9,7 @@ import tempfile
 
 from PIL import Image, ImageOps
 
-from library.project_state.state import StateError, _verify_artifacts, load
+from library.project_state.state import StateError, _verify_artifacts, artifact_closure, load
 from .geometry import ink_box
 
 # Reuse the existing SVG library's native-pixel crop and difference conventions.
@@ -20,10 +20,7 @@ def _source(root, project, key, revision):
     asset = project.artifacts.get(key)
     if not asset or type(revision) is not int or asset.revision != revision:
         raise StateError("unknown_revision", key, "Select a registered artifact and its current revision.")
-    ids = {key}
-    for name in reversed(project.order()):
-        if name in ids:
-            ids.update(project.artifacts[name].inputs)
+    ids = artifact_closure(project, {key})
     issues, local = _verify_artifacts(root, project, ids)
     if issues:
         raise StateError("unverified_artifact", next(iter(issues)), "Restore or register the expected files.")

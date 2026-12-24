@@ -20,13 +20,14 @@ Use `uv run --locked python` in place of `python3` for project scripts. No shell
 
 The individual requirements files below the library directories still support isolated installs and the existing CI jobs. When changing shared requirements, update the corresponding group and run `uv lock`. Commit [uv.lock](../uv.lock) with the configuration. Keep `.venv/` local. The lock covers the current tools under the [compatibility policy](#compatibility).
 
-Run all six offline suites from the repository root.
+Run all seven offline suites from the repository root.
 
 ```sh
 uv run --locked python -B -m unittest discover -s library/python-svg
 uv run --locked python -B -m unittest discover -s library/forge_neo/tests
 uv run --locked python -B -m unittest discover -s library/project_state/tests
 uv run --locked python -B -m unittest discover -s library/visual_review/tests
+uv run --locked python -B -m unittest discover -s library/reference_board/tests
 (cd library/python-svg && uv run --locked python -B -m unittest discover -s linework/tests)
 (cd library/python-svg && uv run --locked python -B -m unittest discover -s render_tests)
 ```
@@ -38,6 +39,10 @@ Use [Project State](project_state/README.md) to resume a drawing, check the evid
 ## Visual Review Toolkit
 
 Use [Visual Review Toolkit](visual_review/README.md) to render registered revisions at matched scales and locate pixel changes outside an intended edit.
+
+## Reference Board
+
+Use [Reference Board](reference_board/README.md) to find registered references by permitted use and tags and prepare a crop beside its source.
 
 ## Layered SVG and review
 

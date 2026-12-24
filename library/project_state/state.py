@@ -68,10 +68,16 @@ def _dependencies(project, goal):
         if use not in ref.permitted or use in ref.excluded:
             raise StateError("use_denied", key, "Choose a reference permitted for this use.")
         ids.add(ref.source)
+    ids = artifact_closure(project, ids)
+    return {key: project.artifacts[key].revision for key in sorted(ids)}
+
+
+def artifact_closure(project, ids):
+    ids = set(ids)
     for key in reversed(project.order()):
         if key in ids:
             ids.update(project.artifacts[key].inputs)
-    return {key: project.artifacts[key].revision for key in sorted(ids)}
+    return ids
 
 
 def _check_file(root, key, asset):

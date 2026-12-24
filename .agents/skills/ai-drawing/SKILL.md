@@ -42,6 +42,8 @@ Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework)
 
 For a project with `project-state.json`, [read the goal status](../../../library/project_state/README.md#operations) before resuming. Use `plan` to separate rebuilds from visual rechecks. The lead can record a decision against the reviewed revision. Keep missing evidence and uncertain submissions open.
 
+Use the [Reference Board](../../../library/reference_board/README.md) to query registered material for the intended use and destination. Request a contact sheet when the crop needs to be seen alongside its source.
+
 Use [HGD](../../../techniques/production-planning.md#hierarchical-goal-decomposition) when you can settle part of a drawing before you know exactly how the whole should look. Keep the intended effect in view. For a small correction, one decision and its consequences may be enough.
 
 1. Name the local target, its source and the limit of the evidence. A pose guide can constrain reach. Select a proposed expression in context before using it as a redraw target. Add support when needed within the brief and the approved scope of each pass.

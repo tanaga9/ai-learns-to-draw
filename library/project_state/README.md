@@ -34,6 +34,7 @@ Each successful invocation prints one JSON value on stdout. A rejected operation
 | `plan ROOT ARTIFACT REVISION` | Read-only. Supply the current **artifact** revision. Preview a change without touching assets. `rebuild` lists dependent artifacts in input order. `recheck` lists goals that depend on the changed context, including via a reference. `unaffected` is relative to this edit alone. |
 | `record ROOT` | Read one request on stdin. Use the **project** revision from status as `expected_revision`. Cite one or more relevant artifact IDs as evidence. The receipt includes every supporting revision and the new project revision. |
 | [`inspect ROOT ARTIFACT REVISION`](../visual_review/README.md#inspect-a-registered-image) | Render whole and matched local previews against an optional earlier artifact. |
+| [`references ROOT GOAL USE`](../reference_board/README.md#search-for-a-reference) | Search by permitted use, destination and optional tags. Render a sheet on request. |
 | `schema NAME` | Print a schema without opening a project. |
 
 Python callers can use the same operations. The functions return dictionaries and raise `StateError` for project errors. Pydantic raises `ValidationError` for invalid model construction.
@@ -49,7 +50,7 @@ preview = plan(root, "pair", info["artifacts"]["pair"]["revision"])
 
 ## Maintain a manifest
 
-Start with [project-state.json](example/project-state.json) in the project root. Phase 0 uses explicit files and IDs. The lead prepares the initial manifest and registers later revisions manually between commands. Keep the previous artwork under a separate filename. Preserve IDs and decision history. Use the [Visual Review Toolkit](../visual_review/README.md) for registered files. Automatic registration and reference search come later.
+Start with [project-state.json](example/project-state.json) in the project root. Phase 0 uses explicit files and IDs. The lead prepares the initial manifest and registers later revisions manually between commands. Keep the previous artwork under a separate filename. Preserve IDs and decision history. Use the [Visual Review Toolkit](../visual_review/README.md) for registered files. Use the [Reference Board](../reference_board/README.md) to search registered references.
 
 - **Project.** Use format `version` 1. Begin each revision counter at 1. Increment the project revision for every manual update. A recorded decision does this automatically. Coordinate manual edits with the single lead writer.
 - **Artifacts.** Give each asset its own project-relative path. Use the SHA-256 of the actual file bytes (for example, `shasum -a 256 image.svg`). Record the original frame, operation, tool version, settings, and exact input revisions. Use an empty input map for source files. Advance the artifact revision when any of these change. After a source edit, leave dependent inputs at their old revisions until those files are rebuilt. Never put secrets or personal settings in a shared manifest.

@@ -23,6 +23,15 @@ def run():
     show = actions.add_parser("status", help="Inspect a goal and its evidence")
     preview = actions.add_parser("plan", help="Preview a change to one input")
     write = actions.add_parser("record", help="Read one decision request from stdin")
+    find = actions.add_parser("references", help="Find references for a goal and intended use")
+    find.add_argument("root")
+    find.add_argument("goal")
+    find.add_argument("use")
+    find.add_argument("--destination", choices=("local", "public"), required=True)
+    for tag in ("subject", "angle", "feature"):
+        find.add_argument("--" + tag, action="append", default=[])
+    find.add_argument("--limit", type=int, default=6)
+    find.add_argument("--sheet", action="store_true")
     inspect_cmd = actions.add_parser("inspect", help="Render local review views")
     inspect_cmd.add_argument("root")
     inspect_cmd.add_argument("artifact")
@@ -47,6 +56,12 @@ def run():
         return status(args.root, args.goal)
     if args.command == "plan":
         return plan(args.root, args.artifact, args.revision)
+    if args.command == "references":
+        from library.reference_board import references
+
+        return references(args.root, args.goal, args.use, args.destination,
+                          subject=args.subject, angle=args.angle, feature=args.feature,
+                          limit=args.limit, sheet=args.sheet)
     if args.command == "inspect":
         from library.visual_review import inspect
 

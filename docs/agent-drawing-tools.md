@@ -1,6 +1,6 @@
 # Development plan for AI drawing agents
 
-**Status — Phases 0 and 1A implemented.** [Project State](../library/project_state/README.md) uses Pydantic in the [shared Python environment](../library/README.md#agent-environment). Try the [offline example](../library/project_state/README.md#run-a-small-example) and the [visual review demo](../library/visual_review/README.md). The [production workflow](../WORKFLOW.md) remains in force.
+**Status — Phases 0, 1A and 1B implemented.** [Project State](../library/project_state/README.md) uses Pydantic in the [shared Python environment](../library/README.md#agent-environment). Try the [offline example](../library/project_state/README.md#run-a-small-example) and the [visual review demo](../library/visual_review/README.md). The [production workflow](../WORKFLOW.md) remains in force.
 
 **First milestone.** Give a fresh agent a project path and a goal ID. It should be able to find the relevant reference, see the latest drawing in context, identify the next unresolved decision and resume without rereading the conversation or repeating a completed generation.
 
@@ -29,7 +29,7 @@ Start with a small working path through each phase. The project owns the meaning
 | Setup | [uv](https://docs.astral.sh/uv/concepts/projects/sync/) with the committed [lockfile](../uv.lock), [Pydantic](https://docs.pydantic.dev/latest/concepts/json_schema/) and [ExifTool](https://github.com/exiftool/exiftool) | Run the [environment check](../library/check_environment.py) on public fixtures. It validates selected metadata and pixel dimensions. A publication audit must also inspect other tags, the actual image and sharing permissions. |
 | 0 · State | Pydantic v2 models and JSON files | Validate records at the boundary, export JSON Schema for agent callers and test invalid inputs. Implement revision checks, atomic writes and recovery separately. |
 | 1A · Review | [librsvg layer geometry](https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_geometry_for_layer.html), Pillow, OpenCV and existing [review helpers](../library/python-svg/review.py) | A local trial located both wing IDs in the lantern example. Use bounds to propose a crop, clamp to the viewport and check visible pixels after clipping. Keep explicit crop coordinates as a fallback. Use ImageMagick for occasional conversions. |
-| 1B · References | Structured tags in manifests, then a disposable SQLite index | Test allowed use and destination before ranking. Use exact tags for short labels like `目元` that a trigram query misses. Check SQLite extensions before relying on them. |
+| 1B · References | [Structured tags in manifests](../library/reference_board/README.md#register-and-query) | Filter by use and destination, validate source revisions and match exact tags such as `目元`. Add a disposable SQLite index if repeated scans become a measured cost. |
 | 2 and 3A · Scenes and characters | Blender Python, pose assets, IK, VRM and the [projection exporter](../library/mannequin/README.md) | Store character-specific mappings and selected views. Test contact and visibility in the actual pose. Keep Blender’s Python isolated. |
 | 3B · Layered production | Existing backend handoffs and explicit dependencies | Automate repeatable local operations first. Keep external submissions, uncertain outcomes and visual decisions under lead control. |
 | 4 · Cloth | [Blender cloth cache](https://docs.blender.org/manual/en/latest/physics/cloth/settings/cache.html) | Try one garment. Separate changes requiring a new simulation from camera-only changes. |
@@ -78,12 +78,12 @@ Use one lead writer for project state. Subagents receive only their assigned bri
 
 ### First command set
 
-Phase 0 provides `status`, `plan` and `record` against `project-state.json` in the project root. The [command reference](../library/project_state/README.md#operations) includes Python calls and schema export. Phase 1A adds [`inspect`](../library/visual_review/README.md#inspect-a-registered-image). Reference retrieval remains planned for phase 1B.
+Phase 0 provides `status`, `plan` and `record` against `project-state.json` in the project root. The [command reference](../library/project_state/README.md#operations) includes Python calls and schema export. Phase 1A adds [`inspect`](../library/visual_review/README.md#inspect-a-registered-image). Phase 1B adds [`references`](../library/reference_board/README.md#search-for-a-reference).
 
 | Operation | Additional inputs | Result and side effects |
 | --- | --- | --- |
 | `status` | Goal ID | Read-only summary of the current decision, pending work and any blocked attempts |
-| `references` | Goal ID, intended use, destination and result limit | Ranked, authorized metadata only. An empty result is valid. |
+| `references` | Goal ID, intended use, destination and result limit | Ranked metadata, with an optional local sheet. An empty result is valid. |
 | `inspect` | Artifact revision, requested view and optional comparison revision | Paths to requested previews, source bounds and scale. Writes only derived views. |
 | `plan` | Proposed change and input revision | Read-only list of affected artifacts, checks and expected external calls |
 | `record` | Goal ID, expected revision, evidence IDs, decision and request ID | Append a decision once. Repeating the same request returns the existing result. Conflicting content requires a new decision. |
