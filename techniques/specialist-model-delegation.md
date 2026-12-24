@@ -15,15 +15,15 @@ Check [production and evaluation evidence](../CAPABILITIES.md#production-and-eva
 | Consultation | Show how light could fall across a folded sleeve. | Inspect the suggestion and record which cues informed the drawing, even if no pixels are kept. |
 | Exploration | Propose two fringe silhouettes around the same face. | Compare them at delivery size. Keep either, combine selected ideas or reject both. |
 | Resolution | Resolve competing cuff lines while preserving the wrist angle. | Check the overlap against the hand and sleeve before adopting a contour. |
-| Production | Clean up a flat-colour background behind a fixed figure. | Check perspective, edges and colour in the composite. Check the reconstructed background without the generated reference. |
+| Production | Clean up a flat-colour background behind a fixed figure. | Check perspective, edges and colour in the composite. If reconstructed, check the rebuilt background without the generated reference. |
 
 When [starting from scratch](production-planning.md#starting-from-scratch), the lead normally commissions three independent subagent roughs and saves their [ERS blend](ensemble-rough-sketching.md). Separate sessions can share a model family. Use the unblurred equal-weight mean for cleanup. Test needed local repairs on a copy first and follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions).
 
-[MAC](model-assisted-cleanup.md) delegates cleanup to the [selected backend](model-assisted-cleanup.md#cleanup-backends). The lead must [reconstruct all retained model output](code-reconstruction.md#generated-outputs) in code for further production or delivery, even for a small correction.
+[MAC](model-assisted-cleanup.md) delegates cleanup to the [selected backend](model-assisted-cleanup.md#cleanup-backends). The lead may keep a reviewed raster or [reconstruct regions that need editable marks](code-reconstruction.md#generated-outputs). Record which output and source material were used.
 
 ## Before and after the handoff
 
-1. **Check the brief.** Respect restrictions on references, generated imagery, sharing and reuse. Consultation also counts as reference use. Keep the skill being tested in an unaided study with the artist. Record any exception to MAC + CR.
+1. **Check the brief.** Respect restrictions on references, generated imagery, sharing and reuse. Consultation also counts as reference use. Keep the skill being tested in an unaided study with the artist. Record any departure from the planned route.
 2. **Define the choice.** Keep the original rough. Name the allowed change, fixed landmarks and visible reason to reject a candidate. Supply enough context to judge the relationship. Resolve conflicting anatomy, contact or direction before sending the rough.
 3. **Check the return.** Compare the same bounds and scale with the input. Inspect the [sensitive detail and its support](perceptual-sensitivity-map.md#compare-landmarks), then the whole at delivery size. Use a permitted reference, construction or relevant human feedback where evaluation is uncertain. More generated versions cannot verify a disputed joint.
 4. **Decide and record.** Keep, revise or reject the proposal. Restore the earlier drawing or use a supported alternative if a critical check fails. If no check is available, report the unresolved feature. Record the task, model if known, evidence, decision and any borrowed geometry or pixels in the [study note](../templates/study.md). Keep private inputs and derived images within the same publication boundary.

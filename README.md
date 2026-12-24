@@ -39,7 +39,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 - **Start** new illustrations in [Refined Anime](styles/refined-anime/README.md) by default. The brief can set a different [art direction](styles/README.md).
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
 - **Clean up** a rough with [Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) when the brief allows generated imagery.
-- **Rebuild** every region retained from the generated image as editable marks for production with [Code Reconstruction (CR)](techniques/code-reconstruction.md).
+- **Choose** the reviewed raster or use [Code Reconstruction (CR)](techniques/code-reconstruction.md) where editable marks or a specific correction matter.
 - **Try** a [brush](library/README.md) on a different subject. Save the finished artwork and a preview.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).
 - **Test a judgment** on a fresh drawing. Can the agent [recognise an improvement](CAPABILITIES.md#testing-a-review-criterion) before hearing what viewers think?

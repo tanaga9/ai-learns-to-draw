@@ -20,9 +20,9 @@
 
 **[Matched comparisons](../techniques/model-assisted-cleanup.md#comparing-backends) (if used)** — Identify the guide, cleanup and redraw for each route. Which difference appeared first at each stage? What was deliberately corrected? Note native sizes, common comparison bounds and any coupled changes. Keep private settings and evidence out of shared notes.
 
-**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. Which generated parts were adopted and redrawn? Did the whole work render without the generated files? If the experiment ended at the raster, record that limit and the redraw needed before reuse. Which edits did you test? Note resizing or blending that affects the comparison.
+**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. Which parts became editable and which remain raster? For a fully vector result, did the whole work render without the generated files? Which edits did you test? Note resizing or blending that affects the comparison.
 
-**View** — Link the finished artwork and a PNG or WebP preview. For Canvas, link a representative frame and any live controls. Include a production script if useful.
+**View** — Link the selected final artwork and any editable original or other comparison. Record whether the user or the agent selected the cleanup raster or a redraw. For Canvas, link a representative frame and any live controls. Include a production script if useful.
 
 **Observation** — What changed visibly? At which scale? For fine edges, note how the preview was rendered or resized.
 

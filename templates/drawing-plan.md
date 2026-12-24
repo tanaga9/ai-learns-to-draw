@@ -2,13 +2,15 @@
 
 Use only the prompts that affect the work. A short plan can live in the [study notes](study.md) or the working conversation. See [planning examples](../techniques/production-planning.md#same-subject-different-plans).
 
-**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, use 01–12 with MAC + CR by default. For a correction or experiment, name the narrower scope and why.
+**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, plan MAC and review, then choose raster or editable delivery. For a correction or experiment, name the narrower scope and why.
 
 **[Working files](../WORKFLOW.md#working-files)** — Is the work public or private? Which project owns it? Where should each contributor save their outputs? Keep private paths in the local plan.
 
 **[Project State](../library/project_state/README.md) (if used)** — Which goal ID should the next agent open? Which artifact revisions and open questions need to survive the handoff?
 
 **Intent** — Study or artwork? Who is the picture for? What should they notice or feel at delivery size? Which pose, framing or other constraints must survive? Where are you guessing about the audience?
+
+**[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed by the user? If an exact real-world pose is open and references are permitted, which sourced options will you show before building the 3D scene? Which variant and contacts did the user choose?
 
 **[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
 
@@ -37,7 +39,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For original work from scratch, submit the reviewed mean or its locally repaired copy. If using another guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
 
-| Part or group | Guide selected at 05 | Backend and MAC + CR (06–08) or reason for exception | Evidence needed before 09 |
+| Part or group | Guide selected at 05 | Cleanup backend and planned raster or editable output | Evidence needed before assembly or delivery |
 | --- | --- | --- | --- |
 | … | … | … | … |
 
@@ -55,7 +57,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 | --- | --- | --- | --- |
 | … | Lines, flats or lit colour · opaque or transparent | … | … |
 
-**[Code Reconstruction](../techniques/code-reconstruction.md) (required for any generated material you keep)** — Which source version, crop and scale will you use? List all adopted layers and effects to redraw. If stopping at the raster, why is this a standalone experiment with no follow-up? Which neighbouring shapes belong outside the reusable part?
+**[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Which marks need editing, and which source version, crop and scale will you use? List every layer and effect if the deliverable must be entirely vector. What is the candidate raster if a redraw is optional?
 
 **[Fidelity check](../techniques/code-reconstruction.md#locate-a-change)** — Which expression, contact or soft edge is most vulnerable? What may be deliberately simplified? Which crop and wider view will distinguish cleanup changes from redraw losses?
 
@@ -87,4 +89,4 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Final check** — [Judge the whole](../techniques/production-planning.md#review-the-result) at delivery size against the original intent. Did any successful local change weaken the scene? What should you keep, reopen or undo? Which judgments still need human feedback?
 
-**[Delivery](../WORKFLOW.md#working-files)** — Where will you keep the editable work, viewing copy and decision notes? Which references and intermediates must stay private?
+**[Delivery](../WORKFLOW.md#working-files)** — Which raster or editable deliverable was selected and by whom? Where will you keep it, any alternatives and the decision notes? Which references and intermediates must stay private?

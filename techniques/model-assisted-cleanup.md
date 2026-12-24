@@ -77,10 +77,10 @@ In the composite, align the tyres with the road and draw the contact shadows on 
 
 ## When to reconstruct a return
 
-Use placement and masks to test a provisional composite. Plan [Code Reconstruction](code-reconstruction.md#generated-outputs) for every region retained from the generated image before further production. Only a standalone experiment with no follow-up may end at the raster. Clear colour boundaries and separate shadow shapes can make a redraw easier. Preserve expressive detail where the brief needs it. Compare the return to the rough first, then the redraw to the return, so you can locate where a change entered the picture.
+Judge the cleanup at delivery size and compare it with the approved guide at matched bounds. Inspect brief-critical contacts and the surrounding shapes, and check the frame for clipped details. A reviewed raster can be the finished illustration. Use placement and masks for layered assemblies when needed. Use [Code Reconstruction](code-reconstruction.md#generated-outputs) when marks need to be editable or a redraw can solve a specific problem. Clear colour boundaries and separate shadow shapes can make a redraw easier. When a redraw exists, compare it with its cleanup at matched scale to locate any quality loss before choosing the deliverable.
 
 ## Handoff and evidence
 
-Keep the rough, selected model outputs, editable composition, final preview and [study notes](../templates/study.md) together. In shared notes, record the backend, the intended visual constraints, any reused material, visible departures, direct edits and unresolved faults. Preserve private inputs and derivatives within their publication boundary.
+Keep the rough, selected model outputs, final artwork, any editable composition and [study notes](../templates/study.md) together. In shared notes, record the backend, the intended visual constraints, any reused material, visible departures, direct edits and unresolved faults. Preserve private inputs and derivatives within their publication boundary.
 
 State which layers contain generated pixels and which marks remain editable. An [SVG composite](media.md) can expose placement and masks while the linework inside a PNG remains raster. A successful composite supports a claim about integration. Independent anatomy construction, repeatability and human acceptance each need their own evidence.

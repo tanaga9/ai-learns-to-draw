@@ -4,13 +4,15 @@ Use this register to choose a starting point for a [drawing plan](templates/draw
 
 ## Reviewing Direct DaC
 
-The working assumption for original finished illustrations is that unaided direct drawing is unreliable. The lead can also miss serious defects. Treat production and evaluation as separate risks. [MAC + CR](WORKFLOW.md#when-to-reconsider-the-default) still requires an independent check of the finished redraw.
+The working assumption for original finished illustrations is that unaided direct drawing is unreliable. The lead can also miss serious defects. Treat production and evaluation as separate risks. [Review each delivered candidate independently](WORKFLOW.md#visual-quality-first), including any redraw.
 
 For a proposed change, compare both routes on several subjects and poses using the same rough per pair, brief, framing and output size. Show each result on its own before revealing the method. Record human judgments of whether each picture holds up, including failures and disagreements with the agent. Compare style only among passing results. Include the cleanup separately to identify losses in reconstruction. Propose only the scope supported by repeated human acceptance. A single preference or a model release is insufficient.
 
 ## Evidence for assisted work
 
 Record separately whether a backend completed a pass, the cleanup preserved the brief, the redraw retained the important visual cues, and the requested edit worked. A successful render or a reversible edit establishes only the tested operation. To investigate whether one cleanup is easier to reconstruct, compare redraws at a shared quality target and record correction passes, time and unresolved losses. A single pair cannot establish a ranking. See [backend comparisons](techniques/model-assisted-cleanup.md#comparing-backends).
+
+To compare reconstruction by different agents or models, give each the same source, editability requirements, permitted tools and output size. Judge each result independently, then compare against the source and collect human feedback. A preference between a cleanup and one redraw establishes a result for that pair. A model that did not complete the same task remains untested.
 
 When [checking parts of a picture separately](techniques/production-planning.md#hierarchical-goal-decomposition), record who selected each reference and what they endorsed. Reproducing a selected expression gives evidence about reconstruction. Choosing the right expression for an interaction and predicting whether viewers will like the full scene each need separate evidence.
 

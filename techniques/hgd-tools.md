@@ -23,7 +23,7 @@ For a new original under the [standard route](../WORKFLOW.md#route-choices-and-e
 | --- | --- |
 | Decide what applies | Interpret this brief, select relevant evidence, check permission to use and share it, and identify the interaction most at risk. Searching and loading irrelevant references also costs agent time and context. |
 | Establish the scene | Set framing, pose, scale and light. Obtain three independent roughs, render their equal-weight unblurred mean and inspect all four. A stored pose can anchor the brief. The current composition still needs its own guide. |
-| Resolve and redraw | Each cleanup pass requires an approved input, generation and review in context. Every adopted generated region needs [Code Reconstruction](code-reconstruction.md#generated-outputs) and comparison. More passes can add seams, redraws and retries. |
+| Resolve and optionally redraw | Each cleanup pass requires an approved input, generation and review in context. Use [Code Reconstruction](code-reconstruction.md#generated-outputs) for regions that need editable marks. More passes can add seams, redraws and retries. |
 | Judge and deliver | Check the editable assembly, interactions, final size and export. Record unknowns. A human preference claim needs actual feedback. Neither a cached pose nor a passing comparison supplies it. |
 
 Separate **elapsed time**, **agent or human effort**, and **compute or service usage**. Three roughs can run concurrently while still consuming three agents’ work. Local generation still uses hardware time. Track setup, licence and maintenance costs separately from the cost of a drawing.
