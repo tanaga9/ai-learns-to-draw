@@ -39,7 +39,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which guide did the lead verify for submission? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For original work from scratch, submit the reviewed mean, a locally repaired copy or a [layer guide](../techniques/model-assisted-cleanup.md#prepare-layer-guides). How does each input map back to the full mean? If using another guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For Stage 1 of original work from scratch, submit the reviewed mean, a locally repaired copy or a [layer guide](../techniques/model-assisted-cleanup.md#prepare-layer-guides). How does each input map back to the full mean? If using another Stage 1 guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
 
 | Part or group | Guide selected at 05 | Cleanup backend and planned raster or editable output | Evidence needed before assembly or delivery |
 | --- | --- | --- | --- |
@@ -54,6 +54,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 **[Ensemble Rough Sketching](../techniques/ensemble-rough-sketching.md) (if used)** — How many independent passes? What frame, anchors and colour cues are shared? What must vary freely? How will you isolate the passes and combine them equally? Which disagreement would require a structural check? For a study, choose the single control in advance.
 
 **[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (default)** — Which rough and inputs may the model see? What must stay fixed and what may it correct? Which parts stay under direct control?
+
+**[Optional finishing pass](../techniques/model-assisted-cleanup.md#optional-finishing-pass)** — Can the intact Stage 1 image go to final review? If a second pass would help, what should improve, how will the model preserve the selected frame and what would make you keep Stage 1?
 
 | Pass | Return and background | Shared anchors, light and overlap | Reject or repair if… |
 | --- | --- | --- | --- |

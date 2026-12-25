@@ -53,12 +53,17 @@ flowchart TB
     b --> blend
     c --> blend
     blend --> inspect["05 · Check and prepare the mean guide"]
-    inspect --> model["06 · MAC<br/>ImageGen (default)<br/>or Forge Neo"]
+    inspect --> model["06 · MAC · Stage 1<br/>ImageGen (default)<br/>or Forge Neo"]
     model --> judge["07 · Check the cleanup"]
     judge --> compare{"Explore another<br/>base model?"}
     compare -->|Yes| variant["06–07 · Same guide<br/>Review each result"]
-    compare -->|No| output{"Use an editable redraw?"}
-    variant --> output
+    compare -->|No| select["Keep the chosen Stage 1<br/>image intact"]
+    variant --> select
+    select --> polish{"Try a finishing pass?"}
+    polish -->|No| output{"Use an editable redraw?"}
+    polish -->|Yes| second["06 · Stage 2<br/>Use Stage 1 alone<br/>Preserve it closely"]
+    second --> decide["07 · Compare whole images<br/>Choose Stage 1 or 2"]
+    decide --> output
     output -->|Yes| redraw["08 · CR<br/>Redraw the chosen forms"]
     output -->|No| raster["Keep the reviewed cleanup raster"]
     redraw --> layered{"Multiple layers?"}
@@ -70,7 +75,7 @@ flowchart TB
     refine -->|No| review["11 · Judge the whole, then<br/>check the Visual Brief"]
     finish --> review
     review --> consult{"Use a Finish Board?"}
-    consult -->|Yes| choose["Choose with the user<br/>Recheck the mix"]
+    consult -->|Yes| choose["Choose with the user<br/>Recheck the selected image"]
     consult -->|No| save["12 · Export and record decisions"]
     choose --> save
     save --> done([Finish])
@@ -82,20 +87,26 @@ flowchart TB
     classDef cr fill:#f3e8ff,stroke:#9333ea,stroke-width:3px,color:#3b0764
     classDef check fill:#fef9c3,stroke:#ca8a04,color:#713f12
     class start,done,stopBoard terminal
-    class intent,gather,mood,direction,plan,layout,brief,blend,raster,assemble,finish,save lead
+    class intent,gather,mood,direction,plan,layout,brief,blend,select,raster,assemble,finish,save lead
     class a,b,c sub
-    class model,variant modelStep
+    class model,variant,second modelStep
     class redraw cr
-    class needBoard,bridge,offline,route,layoutReview,inspect,judge,compare,output,layered,refine,review,consult,choose check
+    class needBoard,bridge,offline,route,layoutReview,inspect,judge,compare,polish,decide,output,layered,refine,review,consult,choose check
 ```
 
 Green marks the lead's drawing and coordination, blue the independent proposals and orange the specialist pass. Purple marks reconstruction. Yellow marks review. Inspect each render throughout the process.
+
+### Choosing a cleanup
+
+**Keep Stage 1 intact.** For full-image cleanup, choose one passing return and keep the entire frame as generated. Save the original before any editing, masking or mixing. If it meets the brief and delivery requirements, take it straight to 11–12. If none passes, [locate the problem](#where-to-resume) before selecting a finish.
+
+**Stage 2 is optional.** When the user requests further polish or a specific improvement is worth testing, run a [finishing pass](techniques/model-assisted-cleanup.md#optional-finishing-pass) using only the selected Stage 1 image. Preserve its composition and treatment closely. Save a separate candidate, repeat 07 and compare both whole images. Keep Stage 1 if the gain is unclear or a required cue drifts. A request for a regional mix takes the separate assembly route at 09.
 
 ### Optional comparisons after cleanup
 
 At 07 or in response to later feedback, [try another base model](techniques/model-assisted-cleanup.md#another-base-model) when there is a specific question and the route is authorized. Keep A, run a separate 06–07 from the same guide for B and judge each independently. A new generation is unnecessary when existing versions answer the question.
 
-At 07–11, use a [Finish Board](techniques/finish-board.md) when requested or helpful. Follow the [tldraw priority and stop rule](techniques/visual-brief.md#editor-order-and-stop-condition) at the current step. Show whole candidates, matched details and the working mix. Keep the original Mood Board available for comparison after standalone review. Record the user's selection. If it changes the work, repeat the affected steps and final review before export. These options leave direct raster delivery available.
+At 07–11, use a [Finish Board](techniques/finish-board.md) when requested or helpful. Follow the [tldraw priority and stop rule](techniques/visual-brief.md#editor-order-and-stop-condition) at the current step. Show whole candidates, matched details and any working mix. Keep the original Mood Board available for comparison after standalone review. Record the user's selection. If it changes the work, repeat the affected steps and final review before export. These options leave direct raster delivery available.
 
 ## Check parts and relationships throughout
 
@@ -133,8 +144,8 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 | **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the agreed frame, anchors, pose, palette, exclusions and permitted references. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
 | **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. |
 | **05 · Check the guide** | The lead checks the mean and any [layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) against the chosen composition. Preserve the original mean and test any needed local repairs on a separate copy. | Confirm that required relationships read in the guide, including which fingers cross a handle. Check margins around important limbs or props against the agreed crop and the backend's dimensions. Record the visible blocker and repair attempt if a [guide exception](#route-choices-and-exceptions) applies. |
-| **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), define fixed cues, permissible changes, rejection criteria and a fallback using [SMD](techniques/specialist-model-delegation.md). Keep interacting forms together. | Verify the actual guide, frame and sharing permissions before sending it to the selected backend. Save the submitted input and the returned lines, flats or lit image. |
-| **07 · Evaluate** | Judge the requested treatment in context. Compare with the submitted guide at matched bounds, including close views of essential contacts and adjacent forms. Consider a [base model comparison](techniques/model-assisted-cleanup.md#another-base-model) if a question remains. Retain the raster, correct it locally or rebuild the marks that need editing. | Check identity, anatomy, contact, perspective, lighting and the agreed crop, including easily clipped fingertips or toes. Fix required regressions or record the user's explicit acceptance of a changed requirement. |
+| **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), define fixed cues, permissible changes, rejection criteria and a fallback using [SMD](techniques/specialist-model-delegation.md). Keep interacting forms together. | Before each submission, verify the guide, frame and sharing permissions for the selected backend. Use the reviewed rough guide for Stage 1 and only the selected Stage 1 image for optional Stage 2. Save each input and output. |
+| **07 · Evaluate** | Judge each return in context, then compare it with its own guide at matched bounds. [Keep Stage 1 intact](#choosing-a-cleanup). If you try Stage 2, compare the gain and any losses against Stage 1 before choosing. | Check identity, anatomy, contact, perspective, lighting and the agreed crop, including easily clipped fingertips or toes. Inspect essential contacts and adjacent forms up close. Fix required regressions or record the user's explicit acceptance of a changed requirement. |
 | **08 · Reconstruct (optional)** | [Redraw](techniques/code-reconstruction.md#generated-outputs) the regions chosen for editable control. For a fully vector deliverable, include every visible layer and effect. | Compare with the cleanup in matching crops and as a whole. Test and undo a local edit. Verify that reconstructed marks render without the source and disclose any raster that remains. |
 | **09 · Assemble (if layered)** | Save the first assembly. For a [mixed SVG](techniques/finish-board.md#assemble-in-one-svg), stack registered cleanups with editable vector layers and separate clips for selected regions. | Toggle each contribution. Check shared edges, occlusion, cast shadows, scale, light direction and unintended changes elsewhere. |
 | **10 · Refine (if needed)** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare at the same size against the goal from 01. Keep, revise or undo the change and explain what the viewer gains or loses. |
@@ -143,7 +154,7 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 
 ## Route choices and exceptions
 
-- **Cleanup guide.** For an original illustration starting from scratch, use the unblurred equal-weight mean as the actual MAC input, including for ImageGen. When the mean obscures a brief-critical relationship, keep the original and test a local repair on a copy. For separate passes, [prepare layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) from that mean or average the corresponding layers of all three roughs. Use another guide only if the repair still leaves a brief-critical problem or the brief restricts use or preparation of the mean. Record the visible problem, the repair attempted or applicable restriction, and the image actually submitted.
+- **Stage 1 guide.** For an original illustration starting from scratch, use the unblurred equal-weight mean as the actual Stage 1 MAC input, including for ImageGen. When the mean obscures a brief-critical relationship, keep the original and test a local repair on a copy. For separate passes, [prepare layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) from that mean or average the corresponding layers of all three roughs. Use another guide only if the repair still leaves a brief-critical problem or the brief restricts use or preparation of the mean. Record the visible problem, the repair attempted or applicable restriction, and the image actually submitted. For [Stage 2](#choosing-a-cleanup), the selected Stage 1 output is the guide by design.
 
 - **Cleanup backend.** At 01, plan for ImageGen unless Forge Neo is explicitly selected for local img2img. Before 06, follow the [backend selection rules](techniques/model-assisted-cleanup.md#cleanup-backends). Use the [shared img2img client](library/forge_neo/README.md) for Forge Neo. It is unsupported without a usable `private/forge-neo/PROFILE.md`. Preserve the guide and report an unavailable selection. Never switch backends or sharing scope silently.
 
@@ -173,6 +184,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | Anatomy or contact already fails in the guide | 05 | Check the landmarks and supporting structure against permitted evidence. |
 | An img2img pass ignores or crops the guide | 06 | [Check the actual input](techniques/model-assisted-cleanup.md#check-an-img2img-pass), resize mode and frame before tuning the prompt. |
 | Cleanup departs from a sound guide | 06 | Narrow the delegated change or repair the guide. Recheck at 07. |
+| Stage 2 changes a required cue or adds no visible benefit | 07 | Restore the intact Stage 1 image. If the fault was already present there, trace it back to the guide or first cleanup. |
 | A contour aligns but the expression changes in the redraw | 08 | [Compare edge softness](techniques/code-reconstruction.md#preserve-edge-softness) and visible stroke length at matched scale. Keep confirmed landmarks fixed. |
 | The redraw loses a feature or depends on a raster where editable marks are required | 08 | Compare the isolated marks with the source and rebuild missing forms. When the raster already meets the brief and file requirements, it remains a delivery candidate. |
 | The user wants another treatment or a different mix | 07 or 09 | Compare existing options first. Return to 06 for an agreed alternative, 08 for editable marks or 09 for a local swap. Repeat 11 on the result. |
@@ -197,8 +209,8 @@ Choose the project folder before saving board material at 00 or running scripts.
 artworks/<title>/
 ├── visual-brief.md  # When recording a board decision
 ├── plan.md
-├── rough/       # A, B, C, unblurred mean and chosen guide
-├── cleanup/     # Permitted references and provisional composite
+├── rough/       # A, B, C, unblurred mean and Stage 1 guide
+├── cleanup/     # Stage 1 originals, optional Stage 2 and comparisons
 ├── src/         # Optional production scripts
 ├── artwork.svg  # When an editable SVG is part of delivery
 ├── artwork.png

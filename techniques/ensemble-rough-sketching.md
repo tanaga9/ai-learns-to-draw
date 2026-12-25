@@ -24,7 +24,7 @@ Resolve incompatible poses or contacts before blending. A local variant of a sha
 
 ## Design the independent passes
 
-For original work [starting from scratch](production-planning.md#starting-from-scratch), create three independent subagent roughs and save their unblurred equal-weight mean before selecting a guide. Review all four at the same scale. Use the mean as the actual MAC input, including for ImageGen. For separate groups, [prepare layer guides](model-assisted-cleanup.md#prepare-layer-guides) and preserve the full mean. If a required cue is unclear, keep the saved mean and test a local repair on a copy first. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. For a focused study, follow its comparison protocol.
+For original work [starting from scratch](production-planning.md#starting-from-scratch), create three independent subagent roughs and save their unblurred equal-weight mean before selecting a guide. Review all four at the same scale. Use the mean as the actual Stage 1 MAC input, including for ImageGen. For separate groups, [prepare layer guides](model-assisted-cleanup.md#prepare-layer-guides) and preserve the full mean. If a required cue is unclear, keep the saved mean and test a local repair on a copy first. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. For a focused study, follow its comparison protocol.
 
 | Share before drawing | Leave open to each pass |
 | --- | --- |
@@ -63,7 +63,7 @@ Inspect the whole at delivery size, then use the [sensitivity map](perceptual-se
 | A faint accessory or extra seam | Verify the count and attachment against the brief. A minority mark can survive cleanup. |
 | A strong contour shared by every rough | Check it against the pose and reference. Shared construction errors can also reinforce one another. |
 
-For direct drawing, use the mean as a guide and inspect the chosen strokes. For MAC, specify which relationships must survive and where local corrections are welcome. Compare the return with the blend **and** the individual roughs. If [CR](code-reconstruction.md) follows, identify the selected reference and compare the redraw with that version.
+For direct drawing, use the mean as a guide and inspect the chosen strokes. For MAC, specify which relationships must survive and where local corrections are welcome. Compare the Stage 1 return with the blend **and** the individual roughs. Judge an [optional finishing pass](model-assisted-cleanup.md#optional-finishing-pass) against the intact Stage 1 selection. If [CR](code-reconstruction.md) follows, identify the selected reference and compare the redraw with that version.
 
 ## Test whether ERS helped
 

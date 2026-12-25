@@ -20,7 +20,9 @@
 
 **[Matched comparisons](../techniques/model-assisted-cleanup.md#comparing-backends) (if used)** — Identify the guide, cleanup and redraw for each route. Which difference appeared first at each stage? What was deliberately corrected? Note native sizes, common comparison bounds and any coupled changes. Keep private settings and evidence out of shared notes.
 
-**[Finish Board](../techniques/finish-board.md) (if used)** — What prompted the comparison? Identify each return by a shareable ID, its guide and the scope of model evidence. Which settings changed together? Keep private details local. Which board revision and whole mix did the user choose? What differed from the original Mood Board?
+**[Cleanup selection](../techniques/model-assisted-cleanup.md#optional-finishing-pass) (full images)** — Which unmodified Stage 1 image was selected? If you tried Stage 2, identify its exact input, preservation method, intended gain and visible tradeoffs. Who selected which whole image and why? Record later edits separately.
+
+**[Finish Board](../techniques/finish-board.md) (if used)** — What prompted the comparison? Identify each return by a shareable ID, its guide and the scope of model evidence. Which settings changed together? Keep private details local. Which board revision and whole image or mix did the user choose? What differed from the original Mood Board?
 
 | Region | Source and revision | Layer, clip, order and placement | Visible in export? | Decision, reviewer and checks |
 | --- | --- | --- | --- | --- |
