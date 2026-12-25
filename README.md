@@ -10,6 +10,8 @@ An agent draws with code, inspects the result and revises individual marks. We c
 
 Start with a [Visual Brief & Mood Board](techniques/visual-brief.md) when important choices are open. Compare combinations of references together in tldraw and record what to keep, avoid or leave open.
 
+Once the user approves a 3DCG blockout, an [optional cleanup preview](techniques/3d-reference.md#direct-cleanup-preview) can show which details the roughs should clarify.
+
 For original illustrations from scratch, the standard drawing route is **three independent roughs → reviewed blend → model-assisted cleanup → visual review**. Deliver the reviewed raster when it meets the brief. Redraw in code when individual marks need editing or a specific correction warrants it. The [cleanup backend](techniques/model-assisted-cleanup.md#cleanup-backends) defaults to ImageGen. Forge Neo is an option for configured local workflows. [Judge the picture on its own](WORKFLOW.md#visual-quality-first) before assessing its style.
 
 Keep the chosen first cleanup intact. An [optional finishing pass](techniques/model-assisted-cleanup.md#optional-finishing-pass) uses that whole image as its guide and preserves it closely. Compare both versions on a [Finish Board](techniques/finish-board.md) when useful. For a requested mix, a [layered SVG](library/python-svg/drawing/README.md#combine-cleanup-images) can combine one version’s figure, another’s cloth texture and a vector background.

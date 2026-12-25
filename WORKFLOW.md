@@ -16,7 +16,7 @@ A concrete brief can establish the direction directly. When no board was request
 
 If the brief calls for a recognizable real-world pose or technique and leaves the exact choice open, research a few permitted visual references. Show the candidates with their sources and the differences that affect the picture. Confirm the pose and any important contact or variation with the user before building it in 3D. At 00, use existing views or obtain explicit agreement on a limited 3D exploration before creating comparison views. These do not replace the approval at 02.
 
-Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrations, especially when camera, pose, contact or lighting affects the brief. It is optional unless the brief requires it. Once the first blockout is ready for selection, show the user the intended delivery-camera render and explain the choices it establishes. Include a second view when it helps judge a key relationship. Wait for explicit approval of the shown blockout before starting or delegating roughs or moving into cleanup. If feedback calls for a substantial change to the approved setup, show the revised render and obtain approval before resuming.
+Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrations, especially when camera, pose, contact or lighting affects the brief. It is optional unless the brief requires it. Once the first blockout is ready for selection, show the user the intended delivery-camera render and explain the choices it establishes. Include a second view when it helps judge a key relationship. Wait for explicit approval of that render before any cleanup preview, rough work or production cleanup. If feedback calls for a substantial change to the approved setup, show the revised render and obtain approval before resuming.
 
 ### Who decides
 
@@ -45,7 +45,11 @@ flowchart TB
     layout --> route{"Using a 3DCG blockout?"}
     route -->|Yes| layoutReview["Show the chosen render and obtain user approval"]
     route -->|No| brief["03 · Share the brief and anchors"]
-    layoutReview --> brief
+    layoutReview --> needPreview{"Try a cleanup preview<br/>before roughs?"}
+    needPreview -->|No| brief
+    needPreview -->|Yes| preview["02a · Preview cleanup<br/>from the approved 3D render"]
+    preview --> previewCheck["Compare with the render<br/>Record cues for the roughs"]
+    previewCheck --> brief
     brief --> a["Subagent 1<br/>Rough A"]
     brief --> b["Subagent 2<br/>Rough B"]
     brief --> c["Subagent 3<br/>Rough C"]
@@ -89,12 +93,18 @@ flowchart TB
     class start,done,stopBoard terminal
     class intent,gather,mood,direction,plan,layout,brief,blend,select,raster,assemble,finish,save lead
     class a,b,c sub
-    class model,variant,second modelStep
+    class preview,model,variant,second modelStep
     class redraw cr
-    class needBoard,bridge,offline,route,layoutReview,inspect,judge,compare,polish,decide,output,layered,refine,review,consult,choose check
+    class needBoard,bridge,offline,route,layoutReview,needPreview,previewCheck,inspect,judge,compare,polish,decide,output,layered,refine,review,consult,choose check
 ```
 
 Green marks the lead's drawing and coordination, blue the independent proposals and orange the specialist pass. Purple marks reconstruction. Yellow marks review. Inspect each render throughout the process.
+
+### Optional 3DCG preview before roughs
+
+After the user approves the production camera render at 02, go straight to 03 unless the user requests a preview or a quick test would guide the roughs. For example, will the hand still read against the coat once the model adds folds? Skip 02a if the project uses no blockout or the brief excludes model assistance.
+
+At **02a**, [try a direct cleanup preview](techniques/3d-reference.md#direct-cleanup-preview) using only that render. Show the labelled result beside the approved view. Carry useful observations into the brief at 03. Keep the generated image separate from the three independent roughs, their mean and both production cleanup stages. If the proposed direction or setup changes substantially, [renew the relevant approval](#who-decides) before continuing.
 
 ### Choosing a cleanup
 
@@ -141,6 +151,7 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 | **00 · Visual Brief** | Identify the choices that need comparison. [Select the editor](techniques/visual-brief.md#editor-order-and-stop-condition) before preparing a board. Show movable references, proposed combinations and specific cues. | Record the user's chosen mix, required cues, reference-only details, open choices and exclusions. Resolve conflicts before production. |
 | **01 · Plan** | Carry the agreed direction into a [short plan](templates/drawing-plan.md) with the subject, [style](styles/README.md), delivery format, size and reference limits. [Define the goal](techniques/production-planning.md#define-the-goal) for the intended viewer. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
 | **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Recommend a [3DCG blockout](techniques/3d-reference.md) for new illustrations when the brief allows it. | Check the action at thumbnail size. Test weight, perspective and contact before detailing. When using 3DCG, show the chosen camera render and wait for the user's explicit approval before moving to roughs. |
+| **02a · Preview (optional)** | [Test a direct cleanup](#optional-3dcg-preview-before-roughs) of the approved render before drawing or assigning roughs. Verify the backend and sharing scope first. | Check the intended effect, crop, contacts and any changes to the pose or lighting. Record what the roughs should clarify and resolve open user choices before 03. |
 | **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the agreed frame, anchors, pose, palette, exclusions and permitted references. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
 | **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. |
 | **05 · Check the guide** | The lead checks the mean and any [layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) against the chosen composition. Preserve the original mean and test any needed local repairs on a separate copy. | Confirm that required relationships read in the guide, including which fingers cross a handle. Check margins around important limbs or props against the agreed crop and the backend's dimensions. Record the visible blocker and repair attempt if a [guide exception](#route-choices-and-exceptions) applies. |
@@ -179,6 +190,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | The chosen direction is unclear or has changed substantially | 00 | Revisit the affected choices with the user. Preserve unrelated decisions. |
 | The picture fails as a whole | 05, 07, 08 or 11 | Compare the guide, cleanup, redraw and assembly to locate the first failure. If unclear, record the rejection and test one suspected cause. |
 | Composition, camera or pose | 02 | Recheck the silhouette and spatial guide. |
+| Only the 3DCG preview loses a cue | 02a → 03 | Keep the approved setup. Describe the lost cue in the rough brief. If the render itself is at fault, revisit 02. |
 | The roughs lack useful alternatives | 03 | Clarify anchors and reopen the disputed choice for independent passes. |
 | Misregistration or unequal weights | 04 | Check frame, dimensions and the averaging operation. |
 | Anatomy or contact already fails in the guide | 05 | Check the landmarks and supporting structure against permitted evidence. |

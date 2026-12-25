@@ -10,6 +10,8 @@ For original work starting from scratch, submit the [unblurred equal-weight ERS 
 
 Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decide whether to hand off cleanup and how to check it. The lead can retain a rough even after requesting a return. A polished result alone cannot verify the underlying construction.
 
+A [direct 3DCG preview](3d-reference.md#direct-cleanup-preview) at 02a uses only the approved render to inform the rough brief. Apply the backend and submission checks below. Keep this exploratory result separate from Stage 1 and the optional finishing pass.
+
 ## Cleanup backends
 
 **ImageGen is the default.** Use it when the brief allows it and no other backend is specified. Select **Forge Neo** for local img2img when requested or explicitly agreed in the plan. A configured profile alone does not change the default. Resolve sharing restrictions before sending any guide.

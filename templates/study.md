@@ -10,6 +10,8 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
+**[3DCG preview](../techniques/3d-reference.md#direct-cleanup-preview) (if used)** — Identify the approved render and preview where permitted. What survived or drifted? Record user feedback and the lead’s observations separately. What changed in the rough brief?
+
 **[Partial goals](../techniques/production-planning.md#hierarchical-goal-decomposition) (if used)** — What did a reference or check settle, and when? What changed once the parts were seen together? Which choice did you keep or reopen? Record the judgment of the whole separately, including any unresolved effect.
 
 **[Specialist Model Delegation](../techniques/specialist-model-delegation.md) (if used)** — Which decision did the lead delegate, to which backend or specialist and with what visual constraints? What did the lead keep, revise or reject, and why? Identify reference-only use, adopted geometry and retained pixels. Reuse the method notes below where they cover these details.
