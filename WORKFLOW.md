@@ -10,9 +10,11 @@ Use this sequence to take an original illustration from a brief to a finished im
 
 ## From brief to delivery
 
-Agree on the illustration's direction with the user before production. A concrete brief from the user establishes the direction. If the direction is absent or abstract, propose a specific subject, composition and intended impression as needed, then wait for explicit acceptance before making a 3D blockout, drawing roughs, delegating drawing work or submitting a model pass. Silence does not count as acceptance. Reopen the discussion when the direction changes substantially during production.
+Start at **00 · [Visual Brief & Mood Board](techniques/visual-brief.md)**. Identify fixed choices and the desired impression. When key visual choices are open or the user requests a board, use [Reference Board](library/reference_board/README.md) to gather permitted images, compare combinations in tldraw and record the [agreed direction](templates/visual-brief.md). Try [Obsidian Tldraw Bridge](https://github.com/tanaga9/obsidian-tldraw-bridge) first, then tldraw Offline only if unavailable. **If neither is usable, notify the user and stop at 00.** No substitute board or bypass.
 
-If the brief calls for a recognizable real-world pose or technique and leaves the exact choice open, research a few permitted visual references. Show the candidates with their sources and the differences that affect the picture. Confirm the pose and any important contact or variation with the user before building it in 3D.
+A concrete brief can establish the direction directly. When no board was requested, an agreed direction, local edit or restricted study may make one unnecessary. If the direction is unclear, propose a specific subject, composition and mood and wait for explicit agreement before production. Silence does not count. Reopen affected choices if direction changes substantially. No production blockout, roughs, drawing assignments or model submissions before agreement.
+
+If the brief calls for a recognizable real-world pose or technique and leaves the exact choice open, research a few permitted visual references. Show the candidates with their sources and the differences that affect the picture. Confirm the pose and any important contact or variation with the user before building it in 3D. At 00, use existing views or obtain explicit agreement on a limited 3D exploration before creating comparison views. These do not replace the approval at 02.
 
 Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrations, especially when camera, pose, contact or lighting affects the brief. It is optional unless the brief requires it. Once the first blockout is ready for selection, show the user the intended delivery-camera render and explain the choices it establishes. Include a second view when it helps judge a key relationship. Wait for explicit approval of the shown blockout before starting or delegating roughs or moving into cleanup. If feedback calls for a substantial change to the approved setup, show the revised render and obtain approval before resuming.
 
@@ -28,7 +30,16 @@ Read the diagram from top to bottom. The three roughs are parallel attempts. At 
 
 ```mermaid
 flowchart TB
-    start([Start]) --> direction["Agree on the direction with the user"]
+    start([Start]) --> intent["00 · Visual Brief<br/>Identify open choices"]
+    intent --> needBoard{"Mood Board needed?"}
+    needBoard -->|Yes| bridge{"Obsidian Tldraw Bridge<br/>available?"}
+    bridge -->|No| offline{"tldraw Offline<br/>available?"}
+    offline -->|No| stopBoard([Notify user and stop])
+    bridge -->|Yes| gather["Find permitted images<br/>with Reference Board"]
+    offline -->|Yes| gather
+    gather --> mood["Compare combinations<br/>in tldraw with the user"]
+    mood --> direction["Record the agreed direction"]
+    needBoard -->|No| direction
     direction --> plan["01 · Plan the illustration"]
     plan --> layout["02 · Set the camera and composition"]
     layout --> route{"Using a 3DCG blockout?"}
@@ -53,7 +64,7 @@ flowchart TB
     layered -->|No| refine{"Needs refinement?"}
     assemble --> refine
     refine -->|Yes| finish["10 · Refine line, colour and light"]
-    refine -->|No| review["11 · Review the whole and details"]
+    refine -->|No| review["11 · Judge the whole, then<br/>check the Visual Brief"]
     finish --> review
     review --> save["12 · Export and record decisions"]
     save --> done([Finish])
@@ -64,12 +75,12 @@ flowchart TB
     classDef modelStep fill:#ffedd5,stroke:#f97316,color:#431407
     classDef cr fill:#f3e8ff,stroke:#9333ea,stroke-width:3px,color:#3b0764
     classDef check fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    class start,done terminal
-    class direction,plan,layout,brief,blend,raster,assemble,finish,save lead
+    class start,done,stopBoard terminal
+    class intent,gather,mood,direction,plan,layout,brief,blend,raster,assemble,finish,save lead
     class a,b,c sub
     class model modelStep
     class redraw cr
-    class route,layoutReview,inspect,judge,output,layered,refine,review check
+    class needBoard,bridge,offline,route,layoutReview,inspect,judge,output,layered,refine,review check
 ```
 
 Green marks the lead's drawing and coordination, blue the independent proposals and orange the specialist pass. Purple marks reconstruction. Yellow marks review. Inspect each render throughout the process.
@@ -104,9 +115,10 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 
 | Step | Work and output | Before moving on |
 | --- | --- | --- |
-| **01 · Plan** | Write a [short plan](templates/drawing-plan.md) with the subject, [style](styles/README.md), delivery format, size and reference limits. [Define the goal](techniques/production-planning.md#define-the-goal) for the intended viewer. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
+| **00 · Visual Brief** | Identify the choices that need comparison. [Select the editor](techniques/visual-brief.md#editor-order-and-stop-condition) before preparing a board. Show movable references, proposed combinations and specific cues. | Record the user's chosen mix, required cues, reference-only details, open choices and exclusions. Resolve conflicts before production. |
+| **01 · Plan** | Carry the agreed direction into a [short plan](templates/drawing-plan.md) with the subject, [style](styles/README.md), delivery format, size and reference limits. [Define the goal](techniques/production-planning.md#define-the-goal) for the intended viewer. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
 | **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Recommend a [3DCG blockout](techniques/3d-reference.md) for new illustrations when the brief allows it. | Check the action at thumbnail size. Test weight, perspective and contact before detailing. When using 3DCG, show the chosen camera render and wait for the user's explicit approval before moving to roughs. |
-| **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the same frame, anchors, pose and palette. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
+| **03 · Propose** | Give [three isolated subagents](techniques/production-planning.md#starting-from-scratch) the agreed frame, anchors, pose, palette, exclusions and permitted references. Leave local choices open. Save each original rough. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
 | **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Identify disagreements and errors shared by all three. |
 | **05 · Check the guide** | The lead checks the mean and any [layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) against the chosen composition. Preserve the original mean and test any needed local repairs on a separate copy. | Confirm that required relationships read in the guide, including which fingers cross a handle. Check margins around important limbs or props against the agreed crop and the backend's dimensions. Record the visible blocker and repair attempt if a [guide exception](#route-choices-and-exceptions) applies. |
 | **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), define fixed cues, permissible changes, rejection criteria and a fallback using [SMD](techniques/specialist-model-delegation.md). Keep interacting forms together. | Verify the actual guide, frame and sharing permissions before sending it to the selected backend. Save the submitted input and the returned lines, flats or lit image. |
@@ -114,7 +126,7 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 | **08 · Reconstruct (optional)** | [Redraw](techniques/code-reconstruction.md#generated-outputs) the regions chosen for editable control. For a fully vector deliverable, include every visible layer and effect. | Compare with the cleanup in matching crops and as a whole. Test and undo a local edit. Verify that reconstructed marks render without the source and disclose any raster that remains. |
 | **09 · Assemble (if layered)** | Combine the selected layers and save the first assembly for comparison. | Check ownership of shared edges, occlusion, cast shadows, scale and light direction. |
 | **10 · Refine (if needed)** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare at the same size against the goal from 01. Keep, revise or undo the change and explain what the viewer gains or loses. |
-| **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own before checking style. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
+| **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own first. Then compare the combined impression, required cues and exclusions with the Visual Brief and assess style. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
 | **12 · Deliver** | Save the selected final image, any requested editable original and [notes](templates/study.md). Keep the cleanup master and any redraw used for comparison. | Reopen the delivered files. Check the size, visual result, provenance and sharing permissions. For a vector-only work, verify it without the raster references. |
 
 ## Route choices and exceptions
@@ -141,6 +153,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 
 | What failed? | Resume at | First action |
 | --- | --- | --- |
+| The chosen direction is unclear or has changed substantially | 00 | Revisit the affected choices with the user. Preserve unrelated decisions. |
 | The picture fails as a whole | 05, 07, 08 or 11 | Compare the guide, cleanup, redraw and assembly to locate the first failure. If unclear, record the rejection and test one suspected cause. |
 | Composition, camera or pose | 02 | Recheck the silhouette and spatial guide. |
 | The roughs lack useful alternatives | 03 | Clarify anchors and reopen the disputed choice for independent passes. |
@@ -152,7 +165,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | The redraw loses a feature or depends on a raster where editable marks are required | 08 | Compare the isolated marks with the source and rebuild missing forms. When the raster already meets the brief and file requirements, it remains a delivery candidate. |
 | A seam, overlap or contact fails only after assembly | 09 | Inspect stacking order, masks and edge ownership. |
 | The parts match their targets but the interaction reads incorrectly | First affected step | Compare the pair across layout, guide, cleanup, redraw and assembly. Revisit the choice of target if needed. Recheck the interaction and the full scene. |
-| The intended impression is lost | 01, 05, 06, 08 or 10 | Clarify an unclear brief at 01. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |
+| The intended impression is lost | 00, 01, 05, 06, 08 or 10 | Clarify an unclear brief at 00. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |
 | The edit meets the criterion but viewers repeatedly reject the result | 01 | Revisit the criterion against the original brief and feedback. Keep the rejected examples. [Test the revised criterion](CAPABILITIES.md#testing-a-review-criterion) on new work before relying on it. |
 | Line weight, colour or light distracts | 10 | Isolate the treatment and compare it with the previous version. |
 | The export alone differs from the reviewed picture | 12 | Check bounds, fonts, dependencies and renderer settings. Recheck the exported image at 11. |
@@ -165,10 +178,11 @@ If the same fault persists, try a local repair or isolate the affected group whi
 
 ## Working files
 
-Choose the project folder at 01, before assigning roughs or running scripts. At 12, check the saved paths and links. Use `studies/` for experiments and `artworks/` for independent work. For [private work](#private-workspace), place the example below under `private/`. Create folders only when used.
+Choose the project folder before saving board material at 00 or running scripts. Keep a permitted snapshot and the Visual Brief with the project. For a bridge note, keep its editable vault location in local notes. At 12, check the saved paths and links. Use `studies/` for experiments and `artworks/` for independent work. For [private work](#private-workspace), place the example below under `private/`. Create folders only when used.
 
 ```text
 artworks/<title>/
+├── visual-brief.md  # When recording a board decision
 ├── plan.md
 ├── rough/       # A, B, C, unblurred mean and chosen guide
 ├── cleanup/     # Permitted references and provisional composite

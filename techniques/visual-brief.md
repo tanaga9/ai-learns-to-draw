@@ -1,0 +1,64 @@
+# Visual Brief & Mood Board
+
+[Standard workflow](../WORKFLOW.md#from-brief-to-delivery) · 00 · Agree on what the picture should convey before production
+
+The **Mood Board** is an editable tldraw canvas where the user and lead can rearrange images and compare combinations. The **Visual Brief** records the direction they chose, down to the parts of each image that matter. A user might want the loose silhouette of one coat, the colour of another and neither collar.
+
+## 00a · Identify the open choices
+
+Start with the user's words. Name the intended impression and the decisions that could lead to very different pictures. Keep fixed choices visible. Use a board for a new illustration when important visual choices are open or the user asks for one. If no board is requested, carry the brief forward directly for an already settled direction, a local edit that preserves it or a study that rules out visual references. Resolve any remaining uncertainty with the user within the brief's limits.
+
+Choose the [owning project and sharing scope](../WORKFLOW.md#working-files) before saving material. Check the editor before assembling a board. If an existing board belongs to this project, preserve the user's edits and the last agreed version.
+
+### Editor order and stop condition
+
+1. **[Obsidian Tldraw Bridge](https://github.com/tanaga9/obsidian-tldraw-bridge)** first. Follow the installed bridge skill and current CLI help. Resolve the intended vault, then run `doctor` and check support for editing, inserting images, saving and previewing. Resolve ambiguous vaults with the user. Diagnose connection errors before concluding the bridge is unavailable.
+2. **tldraw Offline** only if the bridge is unavailable for this board. Verify that the local app can open or create an editable board, place the images and persist the work. Use a project-owned file.
+3. **If neither is usable, notify the user and stop at 00.** Report what failed for each editor and what is needed to resume. Preserve existing material. Do not substitute a contact sheet, another whiteboard or a text-only brief, or proceed to production.
+
+Check whether the destination can hold the material, including vault sync and sharing. Use only an authorized destination. If a write outcome is uncertain, recover the saved state before retrying or switching editors. Never create a second divergent board to bypass a conflict.
+
+## 00b · Gather references
+
+Use [Reference Board](../library/reference_board/README.md) to search by intended use and destination, one question at a time. For a new project, register permitted sources and crops in [Project State](../library/project_state/README.md#maintain-a-manifest). Start the search goal with the source artifacts available for the decision. Add permitted user material or sourced examples if the results leave a gap. Respect exclusions and recheck revisions before use.
+
+For example, this read-only query finds the hand and shoulder in the public fixture.
+
+```sh
+uv run --locked python -m library.project_state references \
+  library/project_state/example shoulder-contact contact \
+  --destination local --feature shoulder --limit 3
+```
+
+The result identifies `grip` on `pair.svg` at revision 1 for contact only. To prepare this SVG crop as a PNG, use a [working copy](../library/project_state/README.md#run-a-small-example) of the fixture as `$project`. Pass the returned source ID, revision and crop to the [Visual Review Toolkit](../library/visual_review/README.md#inspect-a-registered-image).
+
+```sh
+uv run --locked python -m library.project_state inspect "$project" pair 1 \
+  --bounds 103 56 44 46 --scale 2
+```
+
+Inspect the returned `detail` image before placing it on the board. Keep each reference ID, source revision, crop and intended use with the card. Show the source alongside a crop when context matters and is permitted. A contact sheet helps inspect candidates. Place the selected images individually on the editable board.
+
+Include existing 3D views when useful. Before making a new comparison render, obtain explicit agreement on the limited exploration and settle any required real-world pose and contacts. Label the views as exploratory. Selecting a view here does not approve the production blockout at 02.
+
+## 00c · Arrange the board
+
+Use the user's language for labels and questions. Give the board three areas.
+
+- **Candidates.** Group movable images by the choices that matter, such as character, expression, hair, outfit, pose, setting, light, style and camera. Give each a short stable ID and a source credit. Use callouts to point to the exact curl, grip or shadow under discussion.
+- **Combinations.** Arrange two or three distinct proposals side by side when useful. Repeat thumbnails with the same IDs so the user can compare each combination at a glance. Describe the intended effect and one trade-off per proposal.
+- **Chosen direction.** Leave space for the user's mix, rejected details and open questions. Use text labels even when colour helps distinguish decisions. Keep unselected alternatives separate.
+
+With the bridge, use `create` or `open`, then `observe`. Use `insert-image` for each permitted PNG, WebP or JPEG and `apply` for annotations and layout. Use the actual returned note path, unique request IDs and current revision. The bridge embeds image bytes, so prepare a permitted crop before insertion when only that area may be shared. Reobserve after user edits. With either editor, verify persistence and inspect the rendered board at overview and reading size. Check image IDs, visible crops, labels and connections. Give the user access to the editable board.
+
+## 00d · Agree on the combination
+
+Invite the user to pick, mix, move or annotate cards. Ask about a visible difference. For instance, “A keeps the face in shade. B catches the last light on the cheek. Which feels closer?” Read back the actual selection after edits. A possible mixed choice is “Keep A's quiet pose, use B's light, leave the hair loose and omit the scarf.”
+
+Record the [Visual Brief](../templates/visual-brief.md) with the exact board revision or saved snapshot, source IDs, selected cues and exclusions. Distinguish **required**, **reference only**, **open** and **exclude** for individual cues. Resolve conflicting requirements and wait for explicit agreement on the combination. A clear user selection is sufficient. Board edits alone, an AI recommendation or silence cannot establish acceptance.
+
+## Carry the decision forward
+
+- **01–02.** Transfer accepted constraints into the plan. For registered work, keep a permitted versioned snapshot in the project and use a [dedicated approval goal](../library/project_state/README.md#check-user-approval). Record the user's scope separately from the 3D decision. Keep private board locations and feedback out of public files. On resume, compare the current board with the recorded selection. Resolve edits affecting the agreement before production.
+- **03–07.** Give the independent roughs the same agreed anchors, permitted references and freedoms. Keep rejected proposals out of their instructions except for explicit exclusions. The [ERS mean remains the cleanup input](../WORKFLOW.md#route-choices-and-exceptions). Board access grants no permission to send images to a model.
+- **11–12.** Judge the finished picture on its own first. Then compare it with the agreed combination at delivery size. Check required cues, exclusions, the intended impression and how the open choices worked together. Record deviations and the user's feedback separately. If the direction changes substantially, return to 00 for the affected decisions. Preserve unrelated selections and prior versions.

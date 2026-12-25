@@ -1,6 +1,6 @@
 # Planning a drawing
 
-Use the [standard workflow](../WORKFLOW.md) for the sequence and [return points](../WORKFLOW.md#where-to-resume). Start with what the viewer needs to understand. Separate fixed requirements from choices such as camera height, crop or background detail. For a small edit, keep the existing composition and check the affected marks. Use the [plan template](../templates/drawing-plan.md) when several decisions depend on one another.
+Use the [standard workflow](../WORKFLOW.md) for the sequence and [return points](../WORKFLOW.md#where-to-resume). Start with what the viewer needs to understand. At [00 · Visual Brief & Mood Board](visual-brief.md), compare open choices with the user and carry the agreed combination into the plan. Separate fixed requirements from choices such as camera height, crop or background detail. For a small edit, keep the existing composition and check the affected marks. Use the [plan template](../templates/drawing-plan.md) when several decisions depend on one another.
 
 In [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), connect the visual question to an edit you can make and inspect. If the question is whether a highlight obscures a handle, keep the highlight separate so you can hide it without changing the silhouette. Use a parameter only if varying it helps answer the question.
 

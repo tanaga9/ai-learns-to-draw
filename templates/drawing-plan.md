@@ -10,6 +10,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Intent** — Study or artwork? Who is the picture for? What should they notice or feel at delivery size? Which pose, framing or other constraints must survive? Where are you guessing about the audience?
 
+**[00 · Visual Brief](visual-brief.md)** — What is already agreed? If a [Mood Board](../techniques/visual-brief.md) is needed, which version and combination did the user select? Which required cues, freedoms and exclusions will the roughs share? Which images may contributors see?
+
 **[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed by the user? If an exact real-world pose is open and references are permitted, which sourced options will you show before building the 3D scene? Which variant and contacts did the user choose? For 3D, which render and revision did the user explicitly accept, and for which choices? [Verify approval on resume](../WORKFLOW.md#who-decides).
 
 **[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
@@ -87,6 +89,6 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Fallback](../WORKFLOW.md#where-to-resume)** — Which step will you return to, and which checks must you repeat? If that check fails, what will you change while preserving the intent? Which challenge must remain visible? What new hypothesis justifies a retry, and [when will you stop](../WORKFLOW.md#when-to-stop-retrying)?
 
-**Final check** — [Judge the whole](../techniques/production-planning.md#review-the-result) at delivery size against the original intent. Did any successful local change weaken the scene? What should you keep, reopen or undo? Which judgments still need human feedback?
+**Final check** — [Judge the whole](../techniques/production-planning.md#review-the-result) at delivery size against the original intent. After independent review, does the combined effect still fit the agreed Visual Brief? Did any successful local change weaken the scene? What should you keep, reopen or undo? Which judgments still need human feedback?
 
 **[Delivery](../WORKFLOW.md#working-files)** — Which raster or editable deliverable was selected and by whom? Where will you keep it, any alternatives and the decision notes? Which references and intermediates must stay private?

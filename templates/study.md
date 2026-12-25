@@ -34,6 +34,8 @@
 
 **[Standalone assessment](../WORKFLOW.md#visual-quality-first)** — Record the reviewer, scope and verdict for each cleanup or reconstruction. For finished candidates, how did the agent and human viewers judge the whole picture before any style comparison? Record missing feedback explicitly.
 
+**[Visual Brief](visual-brief.md) (if used)** — After independent review, which agreed choices survived and which changed? Did an excluded feature return? What did the user select, and what remains unconfirmed? Keep private board evidence local.
+
 **[Style check](../styles/README.md) (optional)** — Which combination shaped the impression at delivery size? What changed when one cue varied? What remains specific to this picture?
 
 **[Test a review criterion](../CAPABILITIES.md#testing-a-review-criterion) (optional)** — What did the agent predict on a fresh drawing before feedback? Which versions passed standalone review? For each viewer, separate style fit from preference. Record ties, rejection, uncertainty, missing feedback and disagreements. What would you change about the criterion and test next? Keep private responses in private notes.

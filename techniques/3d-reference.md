@@ -21,6 +21,8 @@ A physical doll is quick to reposition and inspect in the hand. A virtual one ma
 
 ## Production sequence
 
+At [00](visual-brief.md#00b--gather-references), distinguish exploratory renders on the Mood Board from the production setup. Agree on the scope of any new exploratory views first. At 02, present the chosen production view for approval even if it uses the same camera.
+
 1. **Agree on direction.** Follow the [brief and pose checks](../WORKFLOW.md#from-brief-to-delivery) before production. When a real-world technique matters and the variation is open, show permitted sourced options and agree on the variation and contacts before posing. Sketch a thumbnail with the horizon, crop and gaze target. Identify the uncertain connection. Keep the character sheet nearby. Revisit a weak pose with the user.
 2. **Set up a working copy.** Use a trusted local asset. Keep its source, terms, attribution, allowed outputs and any distribution limits with the study. Permission to show an illustration does not establish permission to share a model or a scene that contains it. Keep source scenes, textures and derived guides local unless cleared.
 3. **Block the ground and props.** Match seat height, handle thickness and supporting surfaces. Place the pelvis and rib cage before limbs. Inspect the silhouette, then orbit to check penetration, floating feet, shoulder attachment and whether each hand reaches the object.

@@ -29,6 +29,14 @@ Check the [technique index](../../../techniques/README.md) for a relevant compar
 
 For shared camera, pose and light guides, use the [Blender Scene Builder](../../../library/mannequin/scene-builder.md). Inspect the contact and surrounding forms from a second angle before relying on a point-distance check.
 
+## Visual Brief & Mood Board
+
+Start at [00](../../../techniques/visual-brief.md) before production. Identify what is fixed and what the user needs to see together. A concrete direction or a local correction can proceed without a board when none is requested and no important choices are open. Respect reference restrictions.
+
+When a board is needed or requested, follow the [editor order](../../../techniques/visual-brief.md#editor-order-and-stop-condition). Use Obsidian Tldraw Bridge first with its installed skill, then tldraw Offline only if the bridge is unavailable. If neither works, notify the user and stop at 00. Never replace the board with a contact sheet or another editor.
+
+Use [Reference Board](../../../library/reference_board/README.md) for permitted candidates. Arrange movable images and annotated combinations in tldraw, inspect the saved board and invite edits. Record the chosen mix and exclusions in the [Visual Brief](../../../templates/visual-brief.md). Wait for explicit agreement on proposed directions. Obtain agreement on the scope before making exploratory 3D views. Keep production render approval separate.
+
 ## Choose a production route
 
 If credible evidence suggests direct production has improved, read and record the current date from a clock. From 2030-01-01, use the [review criteria](../../../CAPABILITIES.md#reviewing-direct-dac) to propose a change supported by human comparisons. Keep the [default](../../../WORKFLOW.md#when-to-reconsider-the-default) unless the user approves a revision.
@@ -100,7 +108,7 @@ Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to re
 
 For registered artwork, use the [Visual Review Toolkit](../../../library/visual_review/README.md) to render the whole before inspecting matched detail and context. Treat differences outside the intended edit as locations to check.
 
-[Review the whole first](../../../WORKFLOW.md#visual-quality-first) at delivery size, using a provisional assembly for isolated parts. At 07 check the requested treatment and structure. At 08 check fidelity and editing controls. At 11 and whenever a finished candidate exists, judge the illustration on its own before discussing style or ranking alternatives. Record scope, reviewer and pass, fail or uncertain. On failure, revisit the affected step. If uncertain, seek evidence or present a draft. Preserve human rejection without recasting it as a style preference.
+[Review the whole first](../../../WORKFLOW.md#visual-quality-first) at delivery size, using a provisional assembly for isolated parts. At 07 check the requested treatment and structure. At 08 check fidelity and editing controls. At 11 and whenever a finished candidate exists, judge the illustration on its own before discussing style or ranking alternatives. Then compare it with the required cues, exclusions and overall impression in the Visual Brief. Record scope, reviewer and pass, fail or uncertain. On failure, revisit the affected step. If uncertain, seek evidence or present a draft. Preserve human rejection without recasting it as a style preference.
 
 
 Check the edit against the intended change, then decide whether it helped the whole picture. Keep, revise or undo it. Stop refining once the goal is met. Preserve uncertain alternatives. For a [study of the agent’s judgment](../../../CAPABILITIES.md#testing-a-review-criterion), record its prediction before feedback on a new picture. Compare style fit and personal preference separately, including ties or rejection of both. Keep missing feedback explicit.
