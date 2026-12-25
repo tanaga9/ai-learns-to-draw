@@ -1,5 +1,6 @@
 """Checks for the subset produced by Drawing, before serialization."""
 
+import base64
 import re
 from math import isfinite
 
@@ -55,9 +56,16 @@ def validate(root):
     for el in root.iter():
         for attr, value in el.items():
             if attr == "xlink:href":
+                if el.tag == "image":
+                    prefix = "data:image/png;base64,"
+                    if not value.startswith(prefix) or not base64.b64decode(
+                        value[len(prefix):], validate=True
+                    ).startswith(b"\x89PNG\r\n\x1a\n"):
+                        raise ValueError("Expected an embedded PNG")
+                    continue
                 if not value.startswith("#"):
                     raise ValueError("Use local references")
-                reference(value[1:], {"circle", "rect", "path", "ellipse"})
+                reference(value[1:], {"circle", "rect", "path", "ellipse", "image"})
             elif attr in ("fill", "stroke", "clip-path"):
                 match = re.fullmatch(r"url\(#(.+)\)", value)
                 if match:
@@ -89,5 +97,5 @@ def validate(root):
     return notes + [
         f"Unused definition {key}"
         for key, tag in ids.items()
-        if tag in GRADIENTS | {"clipPath"} and key not in used
+        if tag in GRADIENTS | {"clipPath", "image"} and key not in used
     ]

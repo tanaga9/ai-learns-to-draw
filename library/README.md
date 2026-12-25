@@ -46,7 +46,7 @@ Use [Reference Board](reference_board/README.md) to find registered references b
 
 ## Layered SVG and review
 
-Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, gradients, shared clip geometry, colour adjustments and motif placement. [Compare matched crops](python-svg/drawing/README.md#compare-local-changes) and check changes outside the intended edit.
+Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, gradients, shared clip geometry, colour adjustments and motif placement. [Combine registered raster layers with vector shapes](python-svg/drawing/README.md#combine-cleanup-images) in one SVG. [Compare matched crops](python-svg/drawing/README.md#compare-local-changes) and check changes outside the intended edit.
 
 ## SVG linework
 

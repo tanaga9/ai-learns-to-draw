@@ -37,6 +37,14 @@ Record the backend and the visual decisions in shareable notes. Keep run details
 3. **Branch from the guide.** When testing strength, reuse the original input, model, prompt, seed and framing. Feeding one cleanup into the next tests cumulative change. For an adapter test, keep trigger text fixed or test the trigger separately. If several inputs changed, describe the combined result.
 4. **Handle uncertain outcomes.** Save and inspect each return. If a generation request times out after submission, report the outcome as unknown and check for an existing result before considering another run. Do not automatically resubmit.
 
+### Another base model
+
+At 07, preserve cleanup A. If the user asks for a different treatment or the lead can name a useful comparison, identify the feature, what must stay fixed and when to stop. Try an existing candidate first. If another model is needed, use an authorized selectable base model and a fresh case for B. Recheck the backend, model, destination and permission for all inputs. Obtain agreement for any change outside the approved scope. An open or unknown submission must be reconciled first.
+
+Run 06–07 from the same reviewed guide and frame. Keep prompt, seed, treatment and output size comparable where supported. Record necessary differences privately. Avoid feeding A into B for this comparison. Keep separate originals and record which model was requested, resolved and confirmed, leaving missing evidence unknown. A seed change, adapter change or backend name alone cannot establish a different base model.
+
+For explicitly selected Forge Neo, use a [named profile alternative](../library/forge_neo/README.md#alternative-base-models). If the requested route cannot select or verify a different model, explain the limitation and preserve A. Do not claim a model comparison or silently switch services. Judge each return independently, then compare the whole and matching crops. Choose one, combine regions on a [Finish Board](finish-board.md) or keep the earlier result. Do not generate a series without a new question.
+
 ### Comparing backends
 
 Use the same reviewed guide, framing, target size and visual constraints. Record differences in controls privately. Judge each cleanup separately at delivery size before comparing the returns. When redraws exist, judge those independently, compare like stages and check [each redraw against its own cleanup](code-reconstruction.md#locate-a-change). Keep the original dimensions alongside normalized views. Different prompts, sampling controls or amounts of manual correction limit what a pair can show. Matching seed numbers across backends do not establish equivalent noise.

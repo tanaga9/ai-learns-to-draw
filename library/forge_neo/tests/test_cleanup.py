@@ -84,6 +84,44 @@ class Cleanup(unittest.TestCase):
     def step(self, action="prepare"):
         return run(self.root, action, self.case)
 
+    def test_alternative_uses_own_stack_and_review(self):
+        self.server["sd-models"].append(dict(title="other", hash="87654321"))
+        self.config["base_models"] = {"fabric": dict(
+            checkpoint="other", modules=[], loras=[], steps=8, sampler="sample",
+            scheduler="schedule", cfg_scale=3, strength=.6, model_hash="87654321")}
+        self.write_profile()
+        first = self.step()
+        case = self.case.parent / "alternative"
+        case.mkdir()
+        (case / "input.json").write_text(json.dumps({**self.data, "guide": "../trial/guide.png"}))
+        self.assertEqual(run(self.root, "probe", base_model="fabric")["checkpoint"], "other")
+        second = run(self.root, "prepare", case, base_model="fabric")
+        self.assertEqual(first["guide_sha256"], second["guide_sha256"])
+        self.assertEqual(first["stack"]["checkpoint"], self.model["title"])
+        self.assertEqual(second["base_model"], "fabric")
+        with self.assertRaisesRegex(ValueError, "Request changed"):
+            run(self.root, "generate", case)
+        self.assertFalse(self.posts)
+        run(self.root, "generate", case, base_model="fabric")
+        req, = self.posts
+        self.assertEqual(req["override_settings"], {
+            "sd_model_checkpoint": "other", "forge_additional_modules": []})
+        self.assertEqual(req["steps"], 8)
+        self.assertNotIn("distilled_cfg_scale", req)
+        self.assertNotIn("<lora:", req["prompt"])
+        self.assertFalse((self.case / "POST.started").exists())
+
+    def test_unapproved_or_incomplete_alternative_never_connects(self):
+        self.config["base_models"] = {
+            "broken": {"checkpoint": "other"},
+            "redirect": dict(self.config, routes=["https://elsewhere.invalid"]),
+        }
+        self.write_profile()
+        for alias in ("absent", "", "broken", "redirect"):
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                run(self.root, "prepare", self.case, base_model=alias)
+        self.http.assert_not_called()
+
     def test_review_send_and_save_once(self):
         self.step("probe")
         review = self.step()

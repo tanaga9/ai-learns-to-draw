@@ -33,6 +33,33 @@ print(doc.save("window.svg"))
 - **Placement.** `layer("stamp", translate=(x,y), rotate=30, scale=(2,1))` scales around the local origin, rotates in degrees, then translates. A scalar scales both axes. `mirror_x("other", axis=120)` reflects across x=120. Transforms affect ink widths too. Keep highlights separate if their direction depends on a light source.
 - **Checks.** `doc.validate()` and `doc.save(path)` return notes for empty groups and unused definitions. Duplicate IDs, missing or mistyped references, invalid paint and non-finite coordinates raise before writing. These checks cover the builder's subset. They do not parse arbitrary SVG path syntax or judge the picture. Inspect the render.
 
+## Combine cleanup images
+
+Use a [Finish Board](../../../techniques/finish-board.md) to discuss alternatives and a working SVG to test them. With Pillow installed, `embed_raster` reads one full-frame PNG, JPEG or WebP still, converts its pixels to RGBA and embeds a PNG without the original metadata. Prepare aligned sRGB inputs with stored orientation first. Match the native canvas dimensions and check landmarks separately. Keep the original files.
+
+```python
+from drawing import Drawing
+
+doc = Drawing(800, 1000, "Jacket comparison")
+a = doc.embed_raster("A", "a.png")
+b = doc.embed_raster("B", "b.png")
+doc.layer("sky").as_editor_layer().rect(0, 0, 800, 1000, fill="#aacada")
+
+# Supply closed paths in the shared canvas coordinates from the artwork.
+figure = doc.clip(doc.path(figure_path), "figure").as_editor_layer()
+figure.layer("base-A").as_editor_layer().place_raster(a)
+jacket = figure.clip(figure.path(jacket_path), "jacket-B").as_editor_layer()
+jacket.place_raster(b)
+doc.layer("compare-B").as_editor_layer(visible=False).place_raster(b)
+doc.save("mix.svg")
+jacket.set_visible(False)
+doc.save("without-jacket-swap.svg")
+```
+
+Clips nest. Use a smaller boundary for a seam or cuff. Keep patches as siblings when they should toggle independently. Place a transformed child layer inside a clip to adjust the source without moving the clip. `as_editor_layer()` adds Inkscape layer labels and visibility controls. Ordinary SVG viewers render the saved state. Reusing a raster creates another local reference to the same image. The full pixels remain accessible even when clipped or hidden. Keep a private master and prepare a separate cleared export.
+
+For a runnable example, run `uv run --locked python -B library/python-svg/finish_demo.py` at the repository root. [The demo](../finish_demo.py) uses three rendered variants of the existing lantern as test images. No model is called. Open `scratch/python-svg/finish/mix.svg` and toggle `water-B` or `wing-C`. The landscape starts with A and the surrounding background stays vector. Compare `base.png` with `mix.png`. The full-image comparison layers start hidden.
+
 ## Run the lantern
 
 Use Python 3.10+ in a virtual environment from `library/python-svg/`. The numerical dependencies support pressure and motif placement. Only review needs Pillow and the system command `rsvg-convert` from librsvg.

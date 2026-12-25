@@ -20,12 +20,30 @@ def number(x):
     return type(x) in (int, float) and math.isfinite(x)
 
 
-def read_profile(private):
+def read_profile(private, base_model=None):
     path = private / "forge-neo" / "PROFILE.md"
     check(path.is_file() and not path.is_symlink(), "Forge Neo unavailable: no local profile")
     blocks = re.findall(r"^```json\s*\n(.*?)^```\s*$", path.read_text(encoding="utf-8"), re.S | re.M)
     check(len(blocks) == 1, "Expected one JSON block in PROFILE.md")
     cfg = json.loads(blocks[0])
+    check(isinstance(cfg, dict), "Expected a profile object")
+    alternatives = cfg.pop("base_models", {})
+    check(isinstance(alternatives, dict), "Expected named base models")
+    validate_settings(cfg)
+    if base_model is None:
+        return cfg
+    check(isinstance(base_model, str) and base_model.strip() and base_model in alternatives,
+          "Unknown base model in private profile")
+    selected = alternatives[base_model]
+    check(isinstance(selected, dict) and "routes" not in selected,
+          "Base models must use the profile routes")
+    # A checkpoint may need different modules, adapters and sampling settings.
+    cfg = dict(selected, routes=cfg["routes"])
+    validate_settings(cfg)
+    return cfg
+
+
+def validate_settings(cfg):
     fields(cfg, ["routes", "checkpoint", "modules", "sampler", "scheduler", "steps",
                  "cfg_scale", "strength", "loras"], ["model_hash", "distilled_cfg_scale"])
     check(isinstance(cfg["routes"], list) and cfg["routes"], "Missing approved route")
@@ -46,7 +64,6 @@ def read_profile(private):
         check(isinstance(spec["name"], str) and spec["name"].strip()
               and re.fullmatch(r"[^<>:\r\n,]+", spec["name"]) and number(spec["weight"])
               and isinstance(spec["trigger"], str) and "<" not in spec["trigger"], "Invalid LoRA")
-    return cfg
 
 
 def payload(cfg, stack, size, prompt, negative, seed, strength):
@@ -63,9 +80,9 @@ def payload(cfg, stack, size, prompt, negative, seed, strength):
     return req
 
 
-def run(private, action, case=None, route=0):
+def run(private, action, case=None, route=0, *, base_model=None):
     private = Path(private).resolve()
-    cfg = read_profile(private)
+    cfg = read_profile(private, base_model)
     check(0 <= route < len(cfg["routes"]), "Unconfigured route")
     client = Client(cfg["routes"][route])
     if action == "probe":
@@ -103,6 +120,8 @@ def run(private, action, case=None, route=0):
     client.verify(req.keys() | {"init_images"})
     review = dict(endpoint=client.base + "/sdapi/v1/img2img", guide=str(guide.resolve()),
                   guide_sha256=hashlib.sha256(raw).hexdigest(), stack=stack, request=req)
+    if base_model is not None:
+        review["base_model"] = base_model
     snapshot = json.dumps(review, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
     if action == "prepare":
         with prepared.open("x", encoding="utf-8") as f:

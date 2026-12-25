@@ -35,6 +35,31 @@ These are placeholders. Use exact inventory names or unique filename stems. List
 
 Each optional adapter entry has `name` (unique name or alias), numeric `weight` and string `trigger`. The client inserts these in order before the case prompt. The client rejects missing or blank checkpoint identifiers, module filenames and LoRA names or paths before submission. Inspect the resolved files and actual prompt before generating. For an adapter comparison, plan the trigger text separately.
 
+## Alternative base models
+
+For an agreed [second cleanup](../../techniques/model-assisted-cleanup.md#another-base-model), the optional `base_models` object in the same private profile maps local aliases to complete settings. Each value uses the fields above **except** `routes` and `base_models`. Only the approved route list is shared. Specify modules and adapters explicitly, using empty arrays where appropriate. The default checkpoint, hash, triggers and sampling settings do not carry over. Never guess missing values or edit the profile automatically.
+
+For example, the following fragment illustrates one entry with placeholders.
+
+```json
+{
+  "base_models": {
+    "fabric": {
+      "checkpoint": "alternative-checkpoint",
+      "modules": [],
+      "sampler": "example-sampler",
+      "scheduler": "example-schedule",
+      "steps": 20,
+      "cfg_scale": 4,
+      "strength": 0.5,
+      "loras": []
+    }
+  }
+}
+```
+
+Use a new case with the same reviewed guide. Pass the same `--base-model fabric` to `probe`, `prepare` and, only after review, `generate`. Omit the option for the existing default. Check the resolved checkpoint against A and review any coupled changes before submitting. A different alias may resolve to the same checkpoint. The prepared snapshot binds the chosen alternative and resolved request. Unknown names fail before connection. Keep aliases, settings and reports private.
+
 ## One guide, one case
 
 Create a fresh directory inside `private/artworks/<title>/` or `private/studies/<question>/`. Inspect the guide and put an `input.json` in the case. This example assumes the case is two levels below its project.

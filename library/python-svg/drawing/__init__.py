@@ -1,5 +1,7 @@
 """Small, editable SVG drawings built with the standard library."""
 
+from base64 import b64encode
+from io import BytesIO
 from math import isfinite
 from xml.etree import ElementTree as ET
 
@@ -42,6 +44,28 @@ class Layer:
 
     def mirror_x(self, name, axis):
         return self.layer(name, translate=(2 * axis, 0), scale=(-1, 1))
+
+    def as_editor_layer(self, *, visible=True):
+        """Expose a group (including a clipped one) in Inkscape's layer panel."""
+        if self.element.tag != "g":
+            raise ValueError("Expected a layer group")
+        self.document.element.set("xmlns:inkscape", "http://www.inkscape.org/namespaces/inkscape")
+        self.element.set("inkscape:groupmode", "layer")
+        self.element.set("inkscape:label", self.element.get("id"))
+        self.set_visible(visible)
+        return self
+
+    def set_visible(self, visible):
+        if visible:
+            self.element.attrib.pop("display", None)
+        else:
+            self.element.set("display", "none")
+
+    def place_raster(self, image):
+        """Reuse a raster definition in this layer's coordinates."""
+        if image not in self.document.defs or image.tag != "image":
+            raise ValueError("Expected a raster from this drawing")
+        return ET.SubElement(self.element, "use", {"xlink:href": "#" + image.get("id")})
 
     def _shape(self, tag, coords, *, fill="none", stroke="none", width=1, opacity=1):
         return ET.SubElement(
@@ -107,6 +131,26 @@ class Drawing(Layer):
         )
         super().__init__(self, root)
         self.defs = ET.SubElement(root, "defs")
+
+    def embed_raster(self, name, filename):
+        """Embed a registered full-frame still once. Pillow is optional for vector work."""
+        from PIL import Image
+
+        identifier(name)
+        frame = (float(self.element.get("width")), float(self.element.get("height")))
+        with Image.open(filename, formats=("PNG", "JPEG", "WEBP")) as source:
+            if getattr(source, "is_animated", False) or source.size != frame:
+                raise ValueError("Expected one still matching the drawing frame")
+            if source.getexif().get(274, 1) != 1:
+                raise ValueError("Normalize image orientation before registration")
+            pixels = source.convert("RGBA")
+        pixels.info.clear()
+        data = BytesIO()
+        pixels.save(data, format="PNG")
+        href = "data:image/png;base64," + b64encode(data.getvalue()).decode("ascii")
+        return ET.SubElement(self.defs, "image", {"id": name, "xlink:href": href,
+                                                 "width": str(pixels.width),
+                                                 "height": str(pixels.height)})
 
     def _gradient(self, kind, name, stops, **coords):
         if (

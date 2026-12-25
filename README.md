@@ -12,6 +12,8 @@ Start with a [Visual Brief & Mood Board](techniques/visual-brief.md) when import
 
 For original illustrations from scratch, the standard drawing route is **three independent roughs → reviewed blend → model-assisted cleanup → visual review**. Deliver the reviewed raster when it meets the brief. Redraw in code when individual marks need editing or a specific correction warrants it. The [cleanup backend](techniques/model-assisted-cleanup.md#cleanup-backends) defaults to ImageGen. Forge Neo is an option for configured local workflows. [Judge the picture on its own](WORKFLOW.md#visual-quality-first) before assessing its style.
 
+When the user wants to compare different finishes, use a [Finish Board](techniques/finish-board.md) to review the results together. A [layered SVG](library/python-svg/drawing/README.md#combine-cleanup-images) can combine one version’s figure, another’s cloth texture and a vector background.
+
 ## Selected studies
 
 | [Reeds at dusk](studies/001-reeds/README.md) | [First light](studies/002-ceramic-cup/README.md) | [Faux G-Pen](studies/003-stroke-width/README.md) |

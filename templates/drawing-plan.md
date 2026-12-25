@@ -65,6 +65,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Reconstruction check (if used)** — Can the rebuilt marks render without the source? Which raster regions remain? For fully vector delivery, does the whole work render without raster references? What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
 
+**[Finish options](../techniques/finish-board.md) (if needed)** — What user feedback would prompt a different base model or a local mix? Which guides and models are authorized? Which versions, crops and Mood Board cues will the user compare? Which embedded images must stay in the working file only?
+
 **Assembly (if layered)** — Which contacts stay together? Which layer owns each shared edge? What will you compare between the first composite and the final render?
 
 **[Shape uncertainty](../DRAWING_AS_CODE.md#shape-uncertainty)** — What must stay fixed? Where do you want a softer edge, and where do you need different shapes or positions? Which choice can wait for cleanup? What evidence will settle it?

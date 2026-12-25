@@ -93,6 +93,12 @@ When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanu
 2. Keep dependent contacts together. For separate layers, plan overlap and transparency. Compare each return with the rough before accepting it. Preserve accepted layers. [Retry](../../../WORKFLOW.md#when-to-stop-retrying) only with a new hypothesis or evidence. If blocked, report the remaining defect and preserve the draft.
 3. For layered work, save a provisional composite in code for comparison. Check edges against the background, then refine placement, focus and colour. Compare at matching size and inspect sensitive joins. Save the selected full raster or composite and identify generated pixels, direct edits and remaining limitations in the notes.
 
+## Alternative cleanups and final selection
+
+After evaluating A, a user comment or concrete visual question may call for [another base model](../../../techniques/model-assisted-cleanup.md#another-base-model). Compare existing results first. Use the same reviewed guide in a separate approved case and repeat 06–07. Check actual model selection and report unsupported or unverified choices. Never silently change the backend, model or sharing scope.
+
+At 07–11, use a [Finish Board](../../../techniques/finish-board.md) for user-directed comparisons. Try Obsidian Tldraw Bridge first, then tldraw Offline. If neither works when a board is needed, notify the user and stop there. Preserve the original Mood Board for optional comparison. Record the user's chosen regions. Use [SVG raster layers](../../../library/python-svg/drawing/README.md#combine-cleanup-images) to clip registered sources over editable vectors. Toggle and inspect each region, then judge the whole again. Keep hidden originals out of unauthorized deliveries.
+
 ## Code Reconstruction
 
 Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. Choose the regions that need editable controls and record which areas remain raster. For fully vector delivery, rebuild all visible adopted material. When both a cleanup and a redraw exist, compare them at matching scale and preserve the user's selection. Where the required format permits it, deliver the reviewed raster if it better meets the brief.
