@@ -20,6 +20,12 @@
 
 **[Model-Assisted Cleanup](../techniques/model-assisted-cleanup.md) (if used)** — Link the rough, selected returns and first composite where permitted. For [layer guides](../techniques/model-assisted-cleanup.md#prepare-layer-guides), record how each submitted image maps to the original mean. Record the [cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends), visual intent, deviations, direct corrections and what remains raster. Keep Forge Neo profile contents and run settings private. What changed after assembly at the same viewing size?
 
+**[Stage 1 exploration](../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) (if used)** — Identify the shared guide and the baseline for each comparison. Keep exact settings private. Which observation justified the next trial or the decision to stop?
+
+| Candidate | Change from baseline | Standalone quality at delivery size | Guide fidelity and required cues | Reviewer and decision |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
+
 **[Matched comparisons](../techniques/model-assisted-cleanup.md#comparing-backends) (if used)** — Identify the guide, cleanup and redraw for each route. Which difference appeared first at each stage? What was deliberately corrected? Note native sizes, common comparison bounds and any coupled changes. Keep private settings and evidence out of shared notes.
 
 **[Text-only comparison](../WORKFLOW.md#optional-text-only-comparison) (if used)** — Identify matched and exploratory trials separately. Which stage is the comparator? What settings were shared, changed, inapplicable or unverified? Include every outcome, the selection rule and any differences in trial counts or finishing passes.
@@ -36,9 +42,11 @@
 
 **[Finish Board](../techniques/finish-board.md) (if used)** — What prompted the comparison? Identify each return by a shareable ID, its guide and the scope of model evidence. Which settings changed together? Keep private details local. Record any [badges](../techniques/visual-brief.md#selection-badges) by revision, source and region. Which whole image or mix did the user explicitly choose? What differed from the original Mood Board?
 
-| Region | Source and revision | Layer, clip, order and placement | Visible in export? | Decision, reviewer and checks |
-| --- | --- | --- | --- | --- |
-| … | … | … | … | … |
+**[Candidate use](../techniques/finish-board.md#decide-what-to-keep)** — Record whole image, region, treatment only or unused for each relevant choice, even without a board. For a treatment, distinguish the observed cue from the new marks and identify their actual source.
+
+| Region | Source and revision | Use | Layer, clip, order and placement or new operation | Retained pixels or geometry and export visibility | Decision, reviewer and checks |
+| --- | --- | --- | --- | --- | --- |
+| … | … | … | … | … | … |
 
 **[Interactive finish](../techniques/finish-board.md#apply-the-selection) (if used)** — Identify the master and panel revision. Record the region map above, including which parts kept the base. Preserve the exact returned settings and the mapping to drawing operations. Keep restricted details local. What did the user ask to try, accept or leave unchanged? Did replay restore the same full frame, with changes confined to the intended areas? Link the selected SVG and render.
 

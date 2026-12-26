@@ -24,6 +24,23 @@ For an [optional finishing pass](model-assisted-cleanup.md#optional-finishing-pa
 
 Use the [selection badges](visual-brief.md#selection-badges) on this board too. Label whole images and detail crops with their source versions. A check on whole A and another on B's cuff suggests A as the base with B's cuff. Confirm the scope before mixing. Keep the original Stage 1 intact and show the resulting assembly for review. Leave badges out of the artwork, model inputs and delivery files.
 
+## Decide what to keep
+
+Record the decision for each candidate and region. One image can supply a patch in one area and a lighting idea in another. Preserve the selected whole cleanup before editing. Check the permitted uses of each source, including use as a visual reference. Keep preview-only and text-only comparisons outside the production choices.
+
+| Use | What enters the artwork | Check |
+| --- | --- | --- |
+| Whole image | The intact passing return, either as the finish or the base for later work | Record the stage, revision and reason for the choice. |
+| Region | An aligned raster patch or vector part, including a traced contour | Identify retained pixels or geometry, the mask and shared edges. Test the join with the part on and off. |
+| Treatment only | New marks guided by an observation about colour, light or material, with no pixels or geometry transferred from that candidate | Name the observed effect and the drawing operation. Check the result with the reference closed. |
+| Unused | Nothing from this candidate or region | Keep the reason with the comparison. Leave it out of the delivery. |
+
+### Rebuild a treatment
+
+Suppose A has the right gesture and B has better sleeve highlights, but B bends the elbow differently. Keep A's sleeve and describe what works in B, such as a broad, dim band that breaks at the elbow. Draw the band along A's forearm, clip it to A's sleeve and interrupt it at A's folds. Compare against A alone at the same scale. Keep the change only if the fabric reads better and the gesture, silhouette and hand still hold.
+
+On a board, label B as the reference and the new sleeve as a separate proposal. A user can accept the treatment while declining B's pixels. Record the reference and purpose in [Project State](../library/project_state/README.md#maintain-a-manifest) when used. If pixels or geometry were transferred, identify the actual inputs and any [reconstruction](code-reconstruction.md#reconstruct-a-part). Keep all applicable sharing restrictions.
+
 ## Assemble in one SVG
 
 Keep the original returns and a copy of the first assembly. Use named, independently switchable groups in a [self-contained working SVG](../library/python-svg/drawing/README.md#combine-cleanup-images). Embed each registered raster once. Keep full-image comparison layers hidden when judging the mix. Use the smallest region that achieves the requested effect.
@@ -51,7 +68,7 @@ The board helps discuss the candidates. A [local finish panel](../library/python
 
 ## Tune the effect
 
-Offer direct adjustment when the structure works and the remaining choice concerns the amount, position or extent of an effect. Start with a small number of independent controls. If a highlight crosses a fold, first establish where it should break. Keep the accepted centre strength and let the user vary the width and falloff around it. Keep the silhouette, other materials and contact shadows fixed. A change in structure belongs back at the relevant drawing or assembly step.
+Offer direct adjustment when the structure works and the remaining choice concerns the amount, position or extent of an effect. Start with a small number of independent controls. For [materials and lighting](materials-and-lighting.md), establish how the surface turns and where a highlight should break before tuning its strength. Keep accepted settings, the silhouette, other materials and contact shadows fixed. A change in structure belongs back at the relevant drawing or assembly step.
 
 - Name the effect, affected part, unit, baseline, range and step. Explain the reference for percentages. Omit settled controls when opening a more local question. For procedural marks keep the seed and the reference geometry fixed.
 - Recompute from the saved master on every change. Include a full view, a useful detail, the last accepted appearance and a reversible proposal. Allow a return to the user's mix after comparison. A source preview or crop must never replace the selected full frame on export.

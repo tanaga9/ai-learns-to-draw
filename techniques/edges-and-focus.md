@@ -23,6 +23,8 @@ If a bright mark still draws the eye after softening, try reducing its area or b
 
 When foreground shapes cover the point where an accessory attaches, check the accessory at thumbnail size. If it reads as floating, reveal just enough of the supporting shape to show the contact, such as a sliver of ear at an earring hook. Check the overlap at full size before refining its contour.
 
+When two dark surfaces merge or a highlight obscures a bend, try [separating the materials with light](materials-and-lighting.md#find-the-missing-boundary). Check the contact shadow and focal point again after the change.
+
 ## Try it on the cup
 
 Work on a copy of [First light](../studies/002-ceramic-cup/cup.svg). Keep the rim, handle opening, foot and cast shadow fixed. Change only the light-to-shadow boundary on the bowl. Compare a sharp division with a narrow gradient. Which makes the bowl feel rounder? Which preserves the graphic rhythm of the table stripes?

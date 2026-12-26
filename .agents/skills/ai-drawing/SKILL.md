@@ -115,6 +115,8 @@ When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanu
 
 ## Alternative cleanups and final selection
 
+For an open [Stage 1 choice](../../../techniques/model-assisted-cleanup.md#explore-stage-1-candidates), reuse the same reviewed guide. Where supported, compare strengths at one seed, vary seeds at a promising strength, then refine a single cue. Stop once the question is answered. Record standalone quality first, guide fidelity second and style separately. Keep model settings private.
+
 For a full illustration, keep one passing Stage 1 return exactly as generated. The whole image can go directly to 11–12. If the user asks for polish or a specific gain warrants a [Stage 2 finishing pass](../../../techniques/model-assisted-cleanup.md#optional-finishing-pass), use that intact frame alone as input. Recheck permissions, preserve the input closely and save the result separately. Repeat 07, compare both whole images and matched details, and keep Stage 1 if the benefit is unclear or a required cue changes. Record the selection before any local edits or mixing.
 
 After evaluating A, a user comment or concrete visual question may call for [another base model](../../../techniques/model-assisted-cleanup.md#another-base-model). Compare existing results first. Use the same reviewed guide in a separate approved case and repeat 06–07. Check actual model selection and report unsupported or unverified choices. Never silently change the backend, model or sharing scope.
@@ -122,6 +124,8 @@ After evaluating A, a user comment or concrete visual question may call for [ano
 At 07–11, use a [Finish Board](../../../techniques/finish-board.md) for user-directed comparisons. Try Obsidian Tldraw Bridge first, then tldraw Offline. If neither works when a board is needed, notify the user and stop there. Preserve the original Mood Board for optional comparison. Record the user's choice of whole image or regions. For a mix, use [SVG raster layers](../../../library/python-svg/drawing/README.md#combine-cleanup-images) to clip registered sources over editable vectors. Toggle and inspect each region, then judge the whole again. Keep hidden originals out of unauthorized deliveries.
 
 ### Part selection and sliders
+
+[Record how each candidate contributes](../../../techniques/finish-board.md#decide-what-to-keep) by region. Distinguish a whole image, a registered patch, a treatment used only as reference and an unused option. For [materials and lighting](../../../techniques/materials-and-lighting.md), shape reflected light, sheen and glints separately. Check the turn of the form, interruptions at folds and contact with adjacent surfaces.
 
 At 09, offer the user [per-part switches](../../../techniques/finish-board.md#choose-parts) for a mix. Compare landmarks before assigning sources. Combine dependent parts or leave the base intact when registration fails. At 10, offer [live sliders](../../../techniques/finish-board.md#tune-the-effect) for open visual settings. Provide a local [finish panel](../../../library/python-svg/drawing/README.md#interactive-finish-controls) when useful. It complements a requested board. Keep its hidden sources private.
 

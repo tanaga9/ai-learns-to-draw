@@ -41,6 +41,23 @@ Record the backend and the visual decisions in shareable notes. Keep run details
 3. **Branch from the guide.** For a strength comparison within one stage, reuse its input, model, prompt, seed and framing. A [finishing pass](#optional-finishing-pass) changes the input, so the comparison shows the cumulative effect. For an adapter test, keep trigger text fixed or test the trigger separately. If several inputs changed, describe the combined result.
 4. **Handle uncertain outcomes.** Save and inspect each return. If a generation request times out after submission, report the outcome as unknown and check for an existing result before considering another run. Do not automatically resubmit.
 
+### Explore Stage 1 candidates
+
+Use this optional sequence at 06–07 when the first result leaves a choice open. For example, can stronger cleanup resolve a stiff face and tentative folds while keeping the gaze and a hand resting on a ledge? Define the hoped-for improvement and the relationships that would rule out a candidate. Start with existing returns. Stop as soon as the question is settled.
+
+Keep one reviewed guide and frame throughout. Branch every trial from that guide. Use a separate case for each submission and follow the [backend checks](#cleanup-backends). The useful range depends on the guide, model and intended finish. Skip controls the backend cannot expose and label unverified settings.
+
+| Step | Change | Decision before continuing |
+| --- | --- | --- |
+| Find a useful range | Compare a small spread of denoising strengths. Hold the model, modules, prompt, seed and sampling settings fixed. | Show the whole frames in strength order. Where do the marks look resolved? Where do required features start to drift? |
+| Check variation | At a promising strength, vary only the seed. Keep the first candidate in the comparison. | Does a different return resolve the remaining fault? Note any fault that persists across seeds. |
+| Refine one cue | Pick a baseline and hold its seed. Test one wording change or a smaller strength step. | Compare with that baseline. Identify the visible gain, any loss and whether another trial would answer a new question. |
+| Select | Review the strongest candidates at the same delivery size, then inspect matching details. | If the user wants to choose, wait for their decision. Preserve one passing [whole Stage 1 image](#optional-finishing-pass) before any regional work. |
+
+For each return, record **standalone quality** first. Does the image hold up as an illustration at the intended size? Then record **guide fidelity**. Compare the crop, pose, landmarks, contacts and light against the actual input. Distinguish welcome corrections from lost requirements. A faithful image can still look unfinished. A beautiful image with a different supporting hand can still fail the brief. Check style separately and keep human feedback distinct from the lead's assessment.
+
+If several controls changed together or a key control such as the seed could not be verified, report the observed difference as exploratory. Avoid attributing it to one setting. Keep exact run settings in the [private workspace](../WORKFLOW.md#private-workspace), including for public studies. Preserve rejected trials under their original sharing limits. If the guide already contains a recurring fault, [return to its source](../WORKFLOW.md#where-to-resume). Follow the [stop rule](../WORKFLOW.md#when-to-stop-retrying) throughout.
+
 ### Optional finishing pass
 
 For a full illustration, **Stage 1** is one reviewed output from the rough guide. Several attempts or [base models](#another-base-model) may produce candidates for this stage. Select the entire image that holds up best. Preserve its original file and record the selection before retouching or combining regions. If the picture meets the brief, it can go straight to [final review](../WORKFLOW.md#visual-quality-first).
@@ -59,7 +76,7 @@ At 07, preserve cleanup A. If the user asks for a different treatment or the lea
 
 Run 06–07 from the same reviewed guide and frame. A and B are alternatives within the same stage. Keep prompt, seed, treatment and output size comparable where supported. Record necessary differences privately. Avoid feeding A into B for this comparison. Keep separate originals and record which model was requested, resolved and confirmed, leaving missing evidence unknown. A seed change, adapter change or backend name alone cannot establish a different base model.
 
-For explicitly selected Forge Neo, use a [named profile alternative](../library/forge_neo/README.md#alternative-base-models). If the requested route cannot select or verify a different model, explain the limitation and preserve A. Do not claim a model comparison or silently switch services. Judge each return independently, then compare the whole and matching crops. Choose one, combine regions on a [Finish Board](finish-board.md) or keep the earlier result. Do not generate a series without a new question.
+For explicitly selected Forge Neo, use a [named profile alternative](../library/forge_neo/README.md#alternative-base-models). If the requested route cannot select or verify a different model, explain the limitation and preserve A. Do not claim a model comparison or silently switch services. Judge each return independently, then compare the whole and matching crops. [Decide how to use each candidate](finish-board.md#decide-what-to-keep), including whether a treatment alone is useful. Do not generate a series without a new question.
 
 ### Comparing backends
 

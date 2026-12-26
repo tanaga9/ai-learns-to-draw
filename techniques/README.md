@@ -6,7 +6,9 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 
 | What do you see? | What to try |
 | --- | --- |
-| One cleanup has the right expression, another has better fabric. | [Finish Board](finish-board.md) · Compare actual results with the user and test a local mix. |
+| A close match to the rough still looks unfinished. | [Explore Stage 1 candidates](model-assisted-cleanup.md#explore-stage-1-candidates) · Compare strengths and seeds while checking quality and fidelity separately. |
+| One cleanup has the right expression, another has better fabric. | [Finish Board](finish-board.md#decide-what-to-keep) · Choose a whole image, test a patch or rebuild the fabric treatment on the selected pose. |
+| Dark surfaces merge or highlights run across folds. | [Materials and lighting](materials-and-lighting.md) · Separate reflected light, sheen and glints. Shape them around the form. |
 | Several combinations could fit the same request. | [Visual Brief & Mood Board](visual-brief.md) · Compare images with the user and agree on the cues to carry into production. |
 | You have a reference for one part but no complete target picture. | [Hierarchical Goal Decomposition (HGD)](production-planning.md#hierarchical-goal-decomposition) · Settle what you can and test how the parts work together. |
 | A small detail could change the action or expression. | [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) · Decide what to test early and compare a tight crop with the whole. |

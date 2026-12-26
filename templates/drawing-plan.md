@@ -47,6 +47,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which guide did the lead verify for submission? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
 
+**[Stage 1 exploration](../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) (optional)** — What looks unresolved? Which guide cues must survive? Which strength, seed or wording comparison would answer the next question? When will you stop?
+
 **[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For Stage 1 of original work from scratch, submit the reviewed mean, a locally repaired copy or a [layer guide](../techniques/model-assisted-cleanup.md#prepare-layer-guides). How does each input map back to the full mean? If using another Stage 1 guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
 
 | Part or group | Guide selected at 05 | Cleanup backend and planned raster or editable output | Evidence needed before assembly or delivery |
@@ -75,9 +77,9 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Reconstruction check (if used)** — Can the rebuilt marks render without the source? Which raster regions remain? For fully vector delivery, does the whole work render without raster references? What edit will you try and undo? Which matched views will show the isolated part, its surrounding structure and the complete picture? What would make you redraw a larger area?
 
-**[Finish options](../techniques/finish-board.md) (if needed)** — What user feedback would prompt a different base model or a local mix? Which guides and models are authorized? Which versions, crops and Mood Board cues will the user compare? Which embedded images must stay in the working file only?
+**[Finish options](../techniques/finish-board.md#decide-what-to-keep) (if needed)** — What user feedback would prompt a different base model or a local mix? Which guides and models are authorized? Which versions, crops and Mood Board cues will the user compare? Could a treatment be rebuilt if the parts do not align? Which embedded images must stay in the working file only?
 
-**[Interactive finish](../WORKFLOW.md#choose-parts-and-tune-the-finish) (if useful)** — Which parts can switch independently? Which must stay together? Which effects would benefit from sliders? List fixed choices, units, useful limits and the detail view that will reveal unwanted changes.
+**[Interactive finish](../WORKFLOW.md#choose-parts-and-tune-the-finish) (if useful)** — Which parts can switch independently? Which must stay together? Which effects would benefit from sliders? For [materials and lighting](../techniques/materials-and-lighting.md), where should a highlight turn or break? List fixed choices, units, useful limits and the detail view that will reveal unwanted changes.
 
 **Assembly (if layered)** — Which contacts stay together? Which layer owns each shared edge? What will you compare between the first composite and the final render?
 
