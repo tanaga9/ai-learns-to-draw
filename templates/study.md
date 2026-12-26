@@ -34,7 +34,7 @@
 
 **[Cleanup selection](../techniques/model-assisted-cleanup.md#optional-finishing-pass) (full images)** — Which unmodified Stage 1 image was selected? If you tried Stage 2, identify its exact input, preservation method, intended gain and visible tradeoffs. Who selected which whole image and why? Record later edits separately.
 
-**[Finish Board](../techniques/finish-board.md) (if used)** — What prompted the comparison? Identify each return by a shareable ID, its guide and the scope of model evidence. Which settings changed together? Keep private details local. Which board revision and whole image or mix did the user choose? What differed from the original Mood Board?
+**[Finish Board](../techniques/finish-board.md) (if used)** — What prompted the comparison? Identify each return by a shareable ID, its guide and the scope of model evidence. Which settings changed together? Keep private details local. Record any [badges](../techniques/visual-brief.md#selection-badges) by revision, source and region. Which whole image or mix did the user explicitly choose? What differed from the original Mood Board?
 
 | Region | Source and revision | Layer, clip, order and placement | Visible in export? | Decision, reviewer and checks |
 | --- | --- | --- | --- | --- |

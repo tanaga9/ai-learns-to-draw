@@ -41,6 +41,8 @@ When a board is needed or requested, follow the [editor order](../../../techniqu
 
 Use [Reference Board](../../../library/reference_board/README.md) for permitted candidates. Arrange movable images and annotated combinations in tldraw, inspect the saved board and invite edits. Record the chosen mix and exclusions in the [Visual Brief](../../../templates/visual-brief.md). Wait for explicit agreement on proposed directions. Obtain agreement on the scope before making exploratory 3D views. Keep production render approval separate.
 
+On Mood Boards and Finish Boards, offer [movable selection badges](../../../techniques/visual-brief.md#selection-badges) for use, hold and skip. After the user marks a board, inspect the latest saved page and preview. Read a corner mark within the card's labelled purpose and a detail mark within that region. Preserve earlier choices, leave unmarked options neutral and check consequential ambiguities with the user. Keep marks separate from explicit approval.
+
 ## Choose a production route
 
 If credible evidence suggests direct production has improved, read and record the current date from a clock. From 2030-01-01, use the [review criteria](../../../CAPABILITIES.md#reviewing-direct-dac) to propose a change supported by human comparisons. Keep the [default](../../../WORKFLOW.md#when-to-reconsider-the-default) unless the user approves a revision.

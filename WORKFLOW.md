@@ -26,6 +26,8 @@ Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrati
 
 ### Who decides
 
+At 00 and 07–11, offer [selection badges](techniques/visual-brief.md#selection-badges) on editable boards. Read back the marked cues and any open decisions from the saved revision. Keep the user's explicit agreement separate from the agent's interpretation. A clear answer in chat is enough.
+
 Record the user's direction, any agreed pose and contacts, and the exact 3D render and choices they accepted. On resuming, check the version and scope against the current setup. For registered work, follow [Project State's approval check](library/project_state/README.md#check-user-approval). Otherwise keep the decision with the versioned render in the project notes. Resolve missing evidence before relying on approval.
 
 The lead checks the guide at 05 and judges each return at 07. These checks need no additional user approval unless the brief requires it or a choice reopens the agreed direction or setup. Permission to share inputs is a separate check. Record the lead's final assessment and any user selection separately.

@@ -42,7 +42,7 @@ Use [Visual Review Toolkit](visual_review/README.md) to render registered revisi
 
 ## Reference Board
 
-Use [Reference Board](reference_board/README.md) to find registered references by permitted use and tags and prepare a crop beside its source.
+Use [Reference Board](reference_board/README.md) to find registered references by permitted use and tags and prepare a crop beside its source. Its [badge helpers](reference_board/README.md#selection-badges) prepare movable markers and locate possible targets on a board.
 
 ## Layered SVG and review
 

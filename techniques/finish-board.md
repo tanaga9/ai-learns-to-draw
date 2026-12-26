@@ -22,6 +22,8 @@ For an [optional finishing pass](model-assisted-cleanup.md#optional-finishing-pa
 4. Ask a concrete question in the user's language. “B's weave is clearer, but its folds change the elbow. Keep the whole sleeve, only the cuff, or A throughout?” Let the user rearrange or annotate the options. Inspect their edits before updating the mix. Show the result in the whole picture and record the user's actual choice separately from the lead's recommendation. Wait for the requested selection when a choice is pending.
 5. After standalone review, optionally bring back the agreed Mood Board snapshot beside the selected image or mix. Compare it with the original intent, required cues and exclusions. Identify useful departures and accidental drift. Record accepted changes in a new brief revision. A major change of direction reopens 00 and any affected 3D approval.
 
+Use the [selection badges](visual-brief.md#selection-badges) on this board too. Label whole images and detail crops with their source versions. A check on whole A and another on B's cuff suggests A as the base with B's cuff. Confirm the scope before mixing. Keep the original Stage 1 intact and show the resulting assembly for review. Leave badges out of the artwork, model inputs and delivery files.
+
 ## Assemble in one SVG
 
 Keep the original returns and a copy of the first assembly. Use named, independently switchable groups in a [self-contained working SVG](../library/python-svg/drawing/README.md#combine-cleanup-images). Embed each registered raster once. Keep full-image comparison layers hidden when judging the mix. Use the smallest region that achieves the requested effect.

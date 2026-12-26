@@ -47,9 +47,31 @@ Use the user's language for labels and questions. Give the board three areas.
 
 - **Candidates.** Group movable images by the choices that matter, such as character, expression, hair, outfit, pose, setting, light, style and camera. Give each a short stable ID and a source credit. Use callouts to point to the exact curl, grip or shadow under discussion.
 - **Combinations.** Arrange two or three distinct proposals side by side when useful. Repeat thumbnails with the same IDs so the user can compare each combination at a glance. Describe the intended effect and one trade-off per proposal.
-- **Chosen direction.** Leave space for the user's mix, rejected details and open questions. Use text labels even when colour helps distinguish decisions. Keep unselected alternatives separate.
+- **Chosen direction.** Leave space for the user's mix, rejected details and open questions. Include [movable badges](#selection-badges) in the margin. Keep unselected alternatives separate.
 
 With the bridge, use `create` or `open`, then `observe`. Use `insert-image` for each permitted PNG, WebP or JPEG and `apply` for annotations and layout. Use the actual returned note path, unique request IDs and current revision. The bridge embeds image bytes, so prepare a permitted crop before insertion when only that area may be shared. Reobserve after user edits. With either editor, verify persistence and inspect the rendered board at overview and reading size. Check image IDs, visible crops, labels and connections. Give the user access to the editable board.
+
+### Selection badges
+
+On a new Mood Board or [Finish Board](finish-board.md), put a small tray of movable badges outside the artwork. The user can drag badges, annotate the board or answer in chat. Keep a direct answer sufficient. Adapt the count to the number of choices.
+
+| Badge | Starting count | Meaning within the marked area |
+| --- | ---: | --- |
+| Green ✓ · Use | 6 | Include this cue in the proposed mix |
+| Orange ? · Hold | 3 | Keep this choice open for discussion |
+| Red × · Skip | 3 | Leave this option or detail out of the proposed mix |
+
+Use a labelled key in the user's language. Each badge should be one small, unlocked shape with the symbol inside. Keep it above the images and independent of the card. The [Reference Board helpers](../library/reference_board/README.md#selection-badges) can prepare the shapes and locate possible targets. Check the saved preview after adding or rearranging cards. Preserve existing marks and the previous revision before replacing a marked card.
+
+Give one instruction beside the tray. “Drag a badge to a corner for the labelled choice, or onto a particular detail for just that part.” A badge still in the tray and a card left unmarked express no preference. Leave earlier agreements in force unless the user changes them.
+
+When the user says they have marked the board, read the current page and verify the saved revision. Inspect the matching preview, zooming in where needed. Check the image, caption, crop and nearby notes beneath each mark.
+
+- **Corner.** Read only the card's stated purpose. A check on a reference for hand placement says nothing about its camera angle, clothes or lighting. Label whole compositions explicitly when offering them as a unit.
+- **Detail.** Name the visible feature and its location. A cross on a sleeve pattern can leave the sleeve cut intact. A mark on a crop refers to the corresponding part of its source.
+- **Unclear.** If a badge straddles cards, obscures the detail, conflicts with another mark or has lost its target after a move, describe the ambiguity. Ask only about choices that affect the next step. Never tally badges as votes.
+
+Report the marks separately from the proposed interpretation. Keep the revision, card IDs, scope and unresolved questions with the project. A badge alone grants no permission to share a source, start production, approve a 3D render or deliver a final image.
 
 ## 00d · Agree on the combination
 

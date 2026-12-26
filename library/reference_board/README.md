@@ -33,3 +33,30 @@ The Python entry point is `library.reference_board.references`. Its query argume
 ```sh
 uv run --locked python -B -m unittest discover -s library/reference_board/tests
 ```
+
+## Selection badges
+
+Use the [badge convention](../../techniques/visual-brief.md#selection-badges) on Mood Boards and Finish Boards. The Python helpers prepare plain data offline. They never open a vault, change a board or write a decision.
+
+For an Obsidian Tldraw Bridge board, observe the current page first. Choose a fresh ID prefix and an empty strip in the margin. Create the tray after placing the images so the badges stay visible. The defaults need about 1,120 × 50 page units. Adapt the origin, short labels and counts to the board.
+
+```python
+from library.reference_board.badges import badge_tray
+
+shapes = badge_tray("options", 0, 800, labels=("Use", "Hold", "Skip"), counts=(6, 3, 3))
+operations = [{"op": "createShapes", "shapes": shapes}]
+```
+
+Pass the JSON operations to the bridge's `apply` with the observed page ID and revision. Verify persistence, legibility and stacking in the preview. Reuse an existing tray. On tldraw Offline, use equivalent native movable shapes and inspect the saved canvas directly.
+
+After edits, use an unfiltered `observe` response for the whole page. If paginated, collect all pages of results for the same document, page ID and revision before supplying the combined shapes with offset zero and no next offset.
+
+```python
+from library.reference_board.badges import badge_overlaps
+
+report = badge_overlaps(observation)
+for mark in report["marks"]:
+    print(mark["badge"], mark["symbol"], mark["images"])
+```
+
+The report includes the revision, page, badge bounds and every image shape whose page bounds intersect a matching symbol's bounds. It includes spare badges and duplicate symbols. An empty list can also mean a mark on text. Check the preview for actual overlap, clipping, rotation, stacking and annotations. Resolve each shape ID to its labelled card and source version before reading back a choice. Keep observations and reports in the owning project.

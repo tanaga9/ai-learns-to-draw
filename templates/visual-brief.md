@@ -21,6 +21,12 @@ Give each image a stable card ID. Use one row per relevant cue. The same image c
 | A | … | … | … |
 | B | … | … | … |
 
+**[Board marks](../techniques/visual-brief.md#selection-badges) (if used)** — Record the saved revision above. Keep the observation separate from the interpretation.
+
+| Card and version | Badge and location | Proposed cue or exclusion | Still open |
+| --- | --- | --- | --- |
+| … | … | … | … |
+
 **User's selection** — Which combination or mix did they explicitly choose? What stays open to the artists? Which conflicts remain? Record the decision, evidence and scope for this version.
 
 ## Priorities and checks

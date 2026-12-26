@@ -12,6 +12,8 @@ Follow [Drawing as Code](DRAWING_AS_CODE.md) as the project’s creative practic
 
 Start new illustrations with [00 · Visual Brief & Mood Board](techniques/visual-brief.md). A concrete direction can stand on its own. When important visual choices are open or the user requests a board, use [Reference Board](library/reference_board/README.md) and an editable tldraw board. Try [Obsidian Tldraw Bridge](https://github.com/tanaga9/obsidian-tldraw-bridge) first, then tldraw Offline only if the bridge is unavailable. If neither is usable, notify the user and stop at 00. Do not substitute another format or skip the board because a tool is missing.
 
+Offer movable [selection badges](techniques/visual-brief.md#selection-badges) on Mood Boards and Finish Boards. Inspect the latest saved marks, preserve their scope and read back the proposed choices. Keep unmarked options neutral. Record explicit agreement separately.
+
 When using a board, show combinations and record the user's chosen cues, exclusions and creative freedom in the [Visual Brief](templates/visual-brief.md). For an absent or abstract direction, propose a concrete subject, composition and mood. Wait for explicit agreement on proposed directions before a production blockout, roughs, drawing assignments or model submission. Reopen substantial changes with the user. At 00, use existing 3D views or agree explicitly on a limited exploration before making any comparison renders. The production render still needs approval at 02.
 
 When a recognizable real-world pose or technique matters and the specific version is open, research permitted visual references and show a few sourced options. Agree on the pose, variation and essential contacts with the user before building it in 3D.
