@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Finish</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#f0eee7; background:#101820; font:14px/1.5 system-ui,sans-serif; display:grid; grid-template-columns:minmax(0,1fr) 344px; height:100dvh }
+main { min-height:0; display:flex; flex-direction:column }
+header,nav,.buttons,.heading { display:flex; gap:6px; align-items:center; flex-wrap:wrap }
+header,nav { padding:14px 18px }
+h1 { font:500 18px/1.4 system-ui; margin:0 auto 0 0 }
+h2 { font:500 12px system-ui; letter-spacing:.1em; text-transform:uppercase; color:#9cbbb9; margin:0 0 14px }
+section { border-bottom:1px solid #36434c; padding:20px 0 }
+section:empty { display:none }
+button { font:inherit; color:inherit; background:#30404b; border:0; padding:7px 12px; border-radius:6px; cursor:pointer }
+button:disabled { opacity:.45; cursor:default }
+button:hover:enabled { background:#47606b }
+button[aria-pressed=true],#copy { background:#f0c691; color:#1a2124 }
+button:focus-visible,input:focus-visible { outline:2px solid #a0ece3; outline-offset:2px }
+#stage { flex:1; min-height:0; position:relative; display:grid; place-items:center; background:#0a1017 }
+#window { position:absolute; overflow:hidden }
+img { position:absolute; max-width:none }
+aside { padding:0 20px 18px; background:#192630; overflow:auto }
+.heading { justify-content:space-between }
+.buttons { margin:6px 0 14px }
+.buttons:last-child { margin-bottom:0 }
+.buttons button { flex:auto }
+input { width:100%; margin:9px 0 16px; accent-color:#f0c691 }
+input:last-child { margin-bottom:0 }
+output { font-variant-numeric:tabular-nums; color:#ffd4a2 }
+textarea { display:block; resize:vertical; width:100%; background:#0f1b24; color:#bdd1dd; border:1px solid #36434c; border-radius:6px; padding:10px; font:12px/1.5 ui-monospace,monospace }
+p,#status { font-size:12px; color:#bbcad4 }
+#warning { color:#ffd4a2; margin:0 }
+@media(max-width:800px) {
+ body { grid-template-columns:minmax(0,1fr); height:auto }
+ main { position:sticky; top:0; height:55dvh; z-index:1; background:#101820 }
+ header,nav { padding:6px 10px }
+ h1 { font-size:15px }
+ aside { overflow:visible }
+ button { font-size:13px; padding:6px 10px }
+}
+</style>
+<main>
+  <header><h1></h1><div class="buttons" id="compare"></div></header>
+  <div id="stage"><div id="window"><img id="art"></div></div>
+  <nav id="zoom"></nav>
+</main>
+<aside>
+  <section id="parts"></section>
+  <section id="tune"></section>
+  <section>
+    <div class="buttons"><button id="undo"></button><button id="reset"></button></div>
+    <p id="warning"></p>
+    <p id="help"></p>
+    <textarea id="selection" rows="4" readonly></textarea>
+    <div class="buttons"><button id="copy"></button><button id="save"></button></div>
+    <div id="status" role="status"></div>
+  </section>
+  <p id="privacy"></p>
+</aside>
+<script type="application/json" id="panel-data">/*PANEL*/</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const panel = JSON.parse($("panel-data").textContent);
+const tr = (en, ja) => panel.language === "ja" ? ja : en;
+const entries = Object.entries(panel.controls);
+const initial = entries.map(([, spec]) => spec.choices.indexOf(spec.initial));
+const historyStack = [];
+const controls = [];
+const storageKey = "finish-" + panel.revision;
+let state = initial.slice(), overlay = null, box = panel.frame, url, queued = false;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(saved) && saved.length === entries.length &&
+      saved.every((v,i) => Number.isInteger(v) && v >= 0 && v < entries[i][1].choices.length))
+    state = saved;
+} catch {}
+
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function buttons(parent, options, select) {
+  parent.className = "buttons";
+  const group = options.map(([text, value]) => {
+    const button = add(parent, "button", text);
+    button.onclick = () => select(value);
+    return [button, value];
+  });
+  return current => group.forEach(([el, v]) => el.setAttribute("aria-pressed", v === current));
+}
+function remember() {
+  historyStack.push(state.slice());
+  if (historyStack.length > 80) historyStack.shift();
+}
+function edit(index, value, start) {
+  if (start && state[index] !== value) remember();
+  state[index] = value;
+  overlay = null;
+  update();
+}
+function render(compareLayer = null) {
+  const indexes = Object.fromEntries(entries.map(([key], i) => [key, state[i]]));
+  const result = [panel.chunks[0]];
+  panel.bindings.forEach(([key, table], i) => {
+    const value = key === null ? (compareLayer === table[0] ? "inline" : "none") : table[indexes[key]];
+    result.push(value, panel.chunks[i + 1]);
+  });
+  return result.join("");
+}
+function imageURL(svg) {
+  return URL.createObjectURL(new Blob([svg], {type:"image/svg+xml;charset=utf-8"}));
+}
+function fit() {
+  const [x,y,w,h] = box, [left,top,width,height] = panel.frame;
+  const s = Math.min($("stage").clientWidth / w, $("stage").clientHeight / h);
+  Object.assign($("window").style, {width:w*s+"px", height:h*s+"px"});
+  Object.assign($("art").style, {width:width*s+"px", height:height*s+"px",
+                                 left:(left-x)*s+"px", top:(top-y)*s+"px"});
+}
+function update() {
+  markSource(overlay);
+  $("warning").textContent = overlay ? tr("Comparing a source. Copy and save use your mix.",
+    "原画を比較中です。コピーと保存には選択中の組み合わせを使います。") : "";
+  $("undo").disabled = !historyStack.length;
+  $("status").textContent = "";
+  const values = Object.fromEntries(entries.map(([key, spec], i) => {
+    controls[i](state[i]);
+    return [key, spec.choices[state[i]]];
+  }));
+  $("selection").value = JSON.stringify({revision:panel.revision, values});
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+  if (!queued) {
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      if (url) URL.revokeObjectURL(url);
+      url = imageURL(render(overlay));
+      $("art").src = url;
+    });
+  }
+}
+
+document.documentElement.lang = panel.language;
+document.title = $("art").alt = document.querySelector("h1").textContent = panel.title;
+$("art").onerror = () => $("status").textContent = tr("Cannot display SVG.", "SVGを表示できません。");
+const markSource = buttons($("compare"), [[tr("My mix","組み合わせ"),null], ...Object.entries(panel.comparisons)],
+  layer => { overlay = layer; update(); });
+const markBox = buttons($("zoom"), [[tr("Whole","全体"),panel.frame], ...Object.entries(panel.details)],
+  view => { box = view; markBox(view); fit(); });
+markBox(box);
+new ResizeObserver(fit).observe($("stage"));
+entries.forEach(([, spec], index) => {
+  if (spec.unit === null) {
+    const parent = $("parts");
+    if (!parent.children.length) add(parent, "h2", tr("Parts","パーツ別の採用元"));
+    add(parent, "div", spec.label);
+    const row = add(parent,"div");
+    row.setAttribute("role","group");
+    row.setAttribute("aria-label",spec.label);
+    controls.push(buttons(row, spec.choices.map((s,i) => [s,i]), i => edit(index,i,true)));
+  } else {
+    const parent = $("tune");
+    if (!parent.children.length) add(parent, "h2", tr("Adjust","微調整"));
+    const heading = add(parent,"div");
+    heading.className = "heading";
+    const label = add(heading,"label",spec.label), out = add(heading,"output");
+    const slider = add(parent,"input");
+    slider.type = "range";
+    slider.id = label.htmlFor = "range-" + index;
+    slider.min = 0;
+    slider.max = spec.choices.length - 1;
+    let dragging = false;
+    slider.oninput = () => { edit(index, Number(slider.value), !dragging); dragging = true; };
+    slider.onchange = slider.onblur = () => dragging = false;
+    controls.push(i => {
+      slider.value = i;
+      out.value = spec.choices[i] + spec.unit;
+      slider.setAttribute("aria-valuetext", out.value);
+    });
+  }
+});
+$("undo").textContent = tr("Undo","元に戻す");
+$("undo").onclick = () => { if (historyStack.length) { state = historyStack.pop(); overlay = null; update(); } };
+$("reset").textContent = tr("Reset","初期案に戻す");
+$("reset").onclick = () => { remember(); state = initial.slice(); overlay = null; update(); };
+$("help").textContent = tr("Copy your choices into the next message. Say whether to try them or finish.",
+  "選択内容を次のメッセージに貼り、試作か完成かを伝えてください。");
+$("selection").setAttribute("aria-label",tr("Choices","選択内容"));
+$("selection").onclick = e => e.target.select();
+$("copy").textContent = tr("Copy choices","選択内容をコピー");
+$("copy").onclick = async () => {
+  $("selection").select();
+  try {
+    await navigator.clipboard.writeText($("selection").value);
+    $("status").textContent = tr("Copied.", "コピーしました。");
+  } catch {
+    $("status").textContent = tr("Copy the selected text with Ctrl+C or ⌘C.", "選択した内容を ⌘C または Ctrl+C でコピーしてください。");
+  }
+};
+$("save").textContent = tr("Save working SVG","作業用SVGを保存");
+$("save").onclick = () => {
+  const link = document.createElement("a");
+  link.href = imageURL(render());
+  link.download = "mix-" + panel.revision + ".svg";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+};
+$("privacy").textContent = tr("Keep this page and SVG local. Hidden and clipped sources remain extractable.",
+  "このページとSVGには非表示の素材や切り抜き前の画像も含まれます。共有範囲に注意してください。");
+update();
+</script>
+</html>

@@ -16,6 +16,8 @@ For original illustrations from scratch, the standard drawing route is **three i
 
 Keep the chosen first cleanup intact. An [optional finishing pass](techniques/model-assisted-cleanup.md#optional-finishing-pass) uses that whole image as its guide and preserves it closely. Compare both versions on a [Finish Board](techniques/finish-board.md) when useful. For a requested mix, a [layered SVG](library/python-svg/drawing/README.md#combine-cleanup-images) can combine one version’s figure, another’s cloth texture and a vector background.
 
+At the finish, the user can [choose sources by part and tune light or other effects with sliders](WORKFLOW.md#choose-parts-and-tune-the-finish). The [local lantern demo](library/python-svg/drawing/README.md#interactive-finish-controls) shows how to return the choices in chat and reproduce the mix.
+
 ## Selected studies
 
 | [Reeds at dusk](studies/001-reeds/README.md) | [First light](studies/002-ceramic-cup/README.md) | [Faux G-Pen](studies/003-stroke-width/README.md) |

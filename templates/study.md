@@ -40,6 +40,12 @@
 | --- | --- | --- | --- | --- |
 | … | … | … | … | … |
 
+**[Interactive finish](../techniques/finish-board.md#apply-the-selection) (if used)** — Identify the master and panel revision. Record the region map above, including which parts kept the base. Preserve the exact returned settings and the mapping to drawing operations. Keep restricted details local. What did the user ask to try, accept or leave unchanged? Did replay restore the same full frame, with changes confined to the intended areas? Link the selected SVG and render.
+
+| Effect and scope | Baseline, range, step and units | Selected value | Fixed choices and visual checks |
+| --- | --- | --- | --- |
+| … | … | … | … |
+
 **[Code Reconstruction](../techniques/code-reconstruction.md) (if used)** — Record source frame, crop, scale, measurements, sampling and reused marks. Link the isolated redraw and labelled comparisons at native size and in context where permitted. Which parts became editable and which remain raster? For a fully vector result, did the whole work render without the generated files? Which edits did you test? Note resizing or blending that affects the comparison.
 
 **View** — Link the selected final artwork and any editable original or other comparison. Record whether the user or the agent selected the cleanup raster or a redraw. For Canvas, link a representative frame and any live controls. Include a production script if useful.

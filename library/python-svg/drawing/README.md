@@ -60,6 +60,39 @@ Clips nest. Use a smaller boundary for a seam or cuff. Keep patches as siblings 
 
 For a runnable example, run `uv run --locked python -B library/python-svg/finish_demo.py` at the repository root. [The demo](../finish_demo.py) uses three rendered variants of the existing lantern as test images. No model is called. Open `scratch/python-svg/finish/mix.svg` and toggle `water-B` or `wing-C`. The landscape starts with A and the surrounding background stays vector. Compare `base.png` with `mix.png`. The full-image comparison layers start hidden.
 
+## Interactive finish controls
+
+Run `uv run --locked python -B library/python-svg/finish_demo.py --language ja` at the repository root. Omit the language flag for English. Open `scratch/python-svg/finish/choose.html` locally. Switch the water and wing independently, adjust the light and compare the whole sources at the same zoom. Undo reverses a change. Reset restores the initial proposal. A browser may remember a draft for that revision.
+
+Copy the choices into the conversation and say whether to try the result or finish. To replay the example, assign the copied JSON to the shell variable `selection` and run `uv run --locked python -B library/python-svg/finish_demo.py --language ja --apply "$selection"` with the original language. Inspect `selected.svg` and `selected.png` beside the unchanged `mix.svg`. Both replay and the browser's SVG download use the full mix even while inspecting a detail or a comparison.
+
+### Build a panel for an artwork
+
+Use [FinishPanel](finish.py) with a trusted, self-contained static SVG. Prepare a matching canvas and `viewBox`, named groups, local references and embedded PNGs. Set controlled attributes directly on elements. Avoid stylesheets, inline overrides, scripts and animation. The builder assumes trusted input and provides no general SVG sanitization. Keep the page and downloaded master local because both include hidden sources.
+
+This smaller panel uses the demo master. Parts and sliders also work separately.
+
+```python
+from pathlib import Path
+from drawing.finish import FinishPanel
+
+panel = FinishPanel("mix.svg", "River at dusk")
+panel.part("water", "Water", {"A": None, "B": "water-B"}, initial="B")
+panel.slider("halo", "Halo strength", values=range(101), initial=17, unit="%",
+             targets={("lamplight", "opacity"): lambda percent: percent / 100})
+panel.detail("Water", (110, 208, 420, 146))
+panel.compare("A", "compare-A")
+panel.save("water.html")
+
+# For a direct request to keep water A and try 30% light.
+trial = panel.selection(water="A", halo=30)
+Path("trial.svg").write_text(panel.render(trial), encoding="utf-8")
+```
+
+- Each part maps a user-facing option to a group ID. Use `None` to show the underlying base. A group can contain clipped raster, vector marks or both. Keep independent switches on separate branches with visible ancestors. Combine dependent changes into one option. Place each comparison in an opaque full-frame group above the mix. The panel rejects nested switches and sliders on a comparison group, its ancestors or its descendants. Check shared definitions such as gradients and filters separately so adjusting the mix leaves the original unchanged. Detail boxes use `(x, y, width, height)` in canvas units.
+- A slider samples an increasing sequence of numbers. Give each target attribute one owner. A single control can drive multiple attributes, such as two ellipse radii. Supported targets include opacity, fill and stroke opacity, stop opacity, coordinates, radii, dimensions, stroke width and blur deviation. The browser and Python use the same sampled strings. Check the starting values against the saved master and inspect both extremes.
+- Keep the master, panel definition and returned selection together. Pass the decoded JSON to `panel.render(selection)` to check the revision, every key and each value. For a partial change, use `updated = panel.revise(selection, halo=30)`. It validates the last agreed selection and preserves all unnamed choices. Use `panel.selection()` only when starting from the initial proposal. Follow the [selection and review steps](../../../techniques/finish-board.md#apply-the-selection) before delivery.
+
 ## Run the lantern
 
 Use Python 3.10+ in a virtual environment from `library/python-svg/`. The numerical dependencies support pressure and motif placement. Only review needs Pillow and the system command `rsvg-convert` from librsvg.

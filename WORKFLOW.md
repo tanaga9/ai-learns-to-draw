@@ -92,10 +92,10 @@ flowchart TB
     output -->|No| raster["Keep the reviewed cleanup raster"]
     redraw --> layered{"Multiple layers?"}
     raster --> layered
-    layered -->|Yes| assemble["09 · Assemble the layers<br/>in a working SVG if useful"]
+    layered -->|Yes| assemble["09 · Assemble the layers<br/>Offer per-part choices for a mix"]
     layered -->|No| refine{"Needs refinement?"}
     assemble --> refine
-    refine -->|Yes| finish["10 · Refine line, colour and light"]
+    refine -->|Yes| finish["10 · Refine line, colour and light<br/>Offer sliders for open settings"]
     refine -->|No| review["11 · Judge the whole, then<br/>check the Visual Brief"]
     finish --> review
     review --> consult{"Use a Finish Board?"}
@@ -150,6 +150,12 @@ At 07 or in response to later feedback, [try another base model](techniques/mode
 
 At 07–11, use a [Finish Board](techniques/finish-board.md) when requested or helpful. Follow the [tldraw priority and stop rule](techniques/visual-brief.md#editor-order-and-stop-condition) at the current step. Show whole candidates, matched details and any working mix. Keep the original Mood Board available for comparison after standalone review. Record the user's selection. If it changes the work, repeat the affected steps and final review before export. These options leave direct raster delivery available.
 
+### Choose parts and tune the finish
+
+At **09**, offer [per-part choices](techniques/finish-board.md#choose-parts) when the user wants a mix. At **10**, offer [sliders](techniques/finish-board.md#tune-the-effect) when the user wants direct control or the remaining question is a matter of degree. Either can be useful alone. Use the [local SVG controls](library/python-svg/drawing/README.md#interactive-finish-controls) for immediate feedback on the working master. A requested board still requires tldraw. A precise direction in chat is enough to make the edit directly.
+
+At **11–12**, [replay the user's choices](techniques/finish-board.md#apply-the-selection) on the matching revision. Recheck the whole and the affected boundaries. Preserve the selected state separately. When the user calls it finished, export that exact result and record any remaining reservations. End refinement there.
+
 ## Check parts and relationships throughout
 
 Use [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition) within the existing steps. At 01–02, state the intended effect of the whole and identify any part or interaction that needs its own evidence. Add a reference or refine a tentative goal when the need becomes clear. Keep the original brief visible.
@@ -192,8 +198,8 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 | **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), define fixed cues, permissible changes, rejection criteria and a fallback using [SMD](techniques/specialist-model-delegation.md). Keep interacting forms together. | Before each submission, verify the guide, frame and sharing permissions for the selected backend. Use the reviewed rough guide for Stage 1 and only the selected Stage 1 image for optional Stage 2. Save each input and output. |
 | **07 · Evaluate** | Judge each return in context, then compare it with its own guide at matched bounds. [Keep Stage 1 intact](#choosing-a-cleanup). If you try Stage 2, compare the gain and any losses against Stage 1 before choosing. | Repeat the visible tests for this pass. Check identity, action, structure, perspective, lighting and the agreed crop as applicable. Inspect essential contacts, anatomy and adjacent forms up close. Fix required regressions or record the user's explicit acceptance of a changed requirement. |
 | **08 · Reconstruct (optional)** | [Redraw](techniques/code-reconstruction.md#generated-outputs) the regions chosen for editable control. For a fully vector deliverable, include every visible layer and effect. | Compare with the cleanup in matching crops and as a whole. Test and undo a local edit. Verify that reconstructed marks render without the source and disclose any raster that remains. |
-| **09 · Assemble (if layered)** | Save the first assembly. For a [mixed SVG](techniques/finish-board.md#assemble-in-one-svg), stack registered cleanups with editable vector layers and separate clips for selected regions. | Toggle each contribution. Check shared edges, occlusion, cast shadows, scale, light direction and unintended changes elsewhere. |
-| **10 · Refine (if needed)** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. | Compare at the same size against the goal from 01. Keep, revise or undo the change and explain what the viewer gains or loses. |
+| **09 · Assemble (if layered)** | Save the first assembly. For a [mixed SVG](techniques/finish-board.md#assemble-in-one-svg), assign each region a source, including the option to keep the base. Offer switches for viable alternatives. | Toggle each contribution. Check shared edges, occlusion, cast shadows, scale, light direction and unintended changes elsewhere. |
+| **10 · Refine (if needed)** | Adjust focus, [line weight](techniques/linework.md), colour and highlights one decision at a time. Expose open settings as bounded sliders. | Compare at the same size against the goal from 01. Check both limits, reset and the proposed values. Keep accepted settings fixed. |
 | **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own first. Then compare the combined impression, required cues and exclusions with the Visual Brief and assess style. Use the [Finish Board](techniques/finish-board.md) for open choices and recheck any revised mix. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
 | **12 · Deliver** | Save the selected final image, any requested editable original and [notes](templates/study.md). Keep source versions and working layers separate from cleared exports. Check even hidden images for restricted content. | Reopen the delivered files. Check the size, visual result, provenance and sharing permissions. For a vector-only work, verify it without the raster references. Record [what the steps contributed](CAPABILITIES.md#evidence-for-assisted-work) and what remains uncertain. |
 

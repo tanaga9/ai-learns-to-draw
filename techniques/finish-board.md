@@ -40,8 +40,33 @@ Match the camera, crop, scale and landmarks before clipping. Equal pixel dimensi
 
 Toggle each change off and on. Compare identical bounds, surrounding forms and the whole. Inspect halos, doubled contours, shadows and texture scale. Check for changes outside the intended area and verify that undo restores the prior view. Review the resulting composite again at 11 even when all parts passed separately.
 
+## Choose parts
+
+The board helps discuss the candidates. A [local finish panel](../library/python-svg/drawing/README.md#interactive-finish-controls) lets the user try combinations on the actual SVG. These are separate files. Board marks and panel settings do not synchronize. Keep the selection and source revisions together. If the two disagree, resolve the affected choice with the user.
+
+1. Start from the last accepted whole image. Preserve the intact cleanup and the first assembly. Name the parts in the user's language. Include only useful alternatives, such as the base, a registered patch or a vector redraw. A region may be as small as a highlight.
+2. Test whether the parts can move independently. Check the silhouette, landmarks on both sides of each join, overlaps and contact shadows. If two versions turn the head differently, try face and hair together. A change in sleeve length may require the whole arm and hand. If neither substitution works, keep the accepted region and use the other treatment as a reference for a local redraw when permitted.
+3. Put each viable alternative behind a switch. Explain what showing the base means and label any derived vector version. Check every switch at matching bounds and in context. Make the current mix easy to recover after viewing a whole source. A user's explicit list of exceptions to a named default can settle all parts at once.
+4. If a switch brings in an unwanted strip of the previous setting, inspect the mask at native size. Shared contour geometry can protect a background. Test a small feather only where the edges agree. Fix significant registration errors before offering finer controls.
+
+## Tune the effect
+
+Offer direct adjustment when the structure works and the remaining choice concerns the amount, position or extent of an effect. Start with a small number of independent controls. If a highlight crosses a fold, first establish where it should break. Keep the accepted centre strength and let the user vary the width and falloff around it. Keep the silhouette, other materials and contact shadows fixed. A change in structure belongs back at the relevant drawing or assembly step.
+
+- Name the effect, affected part, unit, baseline, range and step. Explain the reference for percentages. Omit settled controls when opening a more local question. For procedural marks keep the seed and the reference geometry fixed.
+- Recompute from the saved master on every change. Include a full view, a useful detail, the last accepted appearance and a reversible proposal. Allow a return to the user's mix after comparison. A source preview or crop must never replace the selected full frame on export.
+- Try the low and high ends, intermediate values, interacting limits and a return to the start. Check the result at delivery size. If a range produces seams or implausible changes, narrow it or rework the affected marks.
+
+## Apply the selection
+
+Give the user the local page and a short explanation of what to adjust. Provide a copyable selection with the revision, region choices and exact numbers for their next message. A clear chat instruction is sufficient. A copied state, stored browser draft or downloaded file alone does not establish approval.
+
+Replay the confirmed choices using the same source, control definitions and mapping as the preview. For a partial instruction, start from the last agreed state and change only the named settings. For a different revision, recover the matching files or resolve changed choices before applying them. Never silently clamp an unsupported value, substitute a preset or transfer an old adjustment to a new mask.
+
+Preserve the selected SVG and a fresh full-frame render. Compare it with the intended preview and the prior version, check for changes outside the target and repeat 11. Record what the user chose, which choices remain open and whether they want to stop. Keep a request for a trial distinct from a decision to finish.
+
 ## Record and deliver
 
 Record the selected image, its source revision and the user's choice in the [finish record](../templates/study.md). For a mix, include regions, SVG layer and boundary IDs, order, registration and visibility. In Project State, include all embedded inputs in the working SVG's dependencies. Keep the board revision and chosen result identifiable across sessions.
 
-A clipped or hidden source remains extractable in full. Keep the working master within the strictest input permissions. Prepare a separate cleared deliverable. Remove unused assets and inspect embedded content, metadata and linked files. If only the visible pixels may be shared, export a permitted flattened preview. For editable mixed media disclose which areas remain raster. For [vector-only delivery](code-reconstruction.md#generated-outputs), rebuild every adopted raster region and remove all bitmap data, including hidden alternatives.
+A clipped or hidden source remains extractable in full. Keep the working master, interactive HTML, copied settings and downloaded SVG within the strictest input permissions. Prepare a separate cleared deliverable. Remove unused assets and inspect embedded content, metadata and linked files. If only the visible pixels may be shared, export a permitted flattened preview. For editable mixed media disclose which areas remain raster. For [vector-only delivery](code-reconstruction.md#generated-outputs), rebuild every adopted raster region and remove all bitmap data, including hidden alternatives.

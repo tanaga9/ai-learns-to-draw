@@ -121,6 +121,12 @@ After evaluating A, a user comment or concrete visual question may call for [ano
 
 At 07–11, use a [Finish Board](../../../techniques/finish-board.md) for user-directed comparisons. Try Obsidian Tldraw Bridge first, then tldraw Offline. If neither works when a board is needed, notify the user and stop there. Preserve the original Mood Board for optional comparison. Record the user's choice of whole image or regions. For a mix, use [SVG raster layers](../../../library/python-svg/drawing/README.md#combine-cleanup-images) to clip registered sources over editable vectors. Toggle and inspect each region, then judge the whole again. Keep hidden originals out of unauthorized deliveries.
 
+### Part selection and sliders
+
+At 09, offer the user [per-part switches](../../../techniques/finish-board.md#choose-parts) for a mix. Compare landmarks before assigning sources. Combine dependent parts or leave the base intact when registration fails. At 10, offer [live sliders](../../../techniques/finish-board.md#tune-the-effect) for open visual settings. Provide a local [finish panel](../../../library/python-svg/drawing/README.md#interactive-finish-controls) when useful. It complements a requested board. Keep its hidden sources private.
+
+Show the whole and matching details. Test each choice, the slider limits and reset. Give the user an easy way to copy the region map and values into chat. Apply a clear reply directly to the matching master, keeping other decisions fixed. Check the replay against the preview at 11 and record the scope at 12. A preview is a trial until selected. When the user ends refinement, save that exact finish.
+
 ## Code Reconstruction
 
 Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. Choose the regions that need editable controls and record which areas remain raster. For fully vector delivery, rebuild all visible adopted material. When both a cleanup and a redraw exist, compare them at matching scale and preserve the user's selection. Where the required format permits it, deliver the reviewed raster if it better meets the brief.

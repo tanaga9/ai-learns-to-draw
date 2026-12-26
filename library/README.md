@@ -48,6 +48,8 @@ Use [Reference Board](reference_board/README.md) to find registered references b
 
 Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, gradients, shared clip geometry, colour adjustments and motif placement. [Combine registered raster layers with vector shapes](python-svg/drawing/README.md#combine-cleanup-images) in one SVG. [Compare matched crops](python-svg/drawing/README.md#compare-local-changes) and check changes outside the intended edit.
 
+Use [interactive finish controls](python-svg/drawing/README.md#interactive-finish-controls) for local part selection, sliders and replay of a user's choices.
+
 ## SVG linework
 
 Start with [D, selective line weight](../techniques/linework.md). The [linework package](python-svg/linework/README.md) fits Adaptive French Curves, converts them to editable cubic chains and draws uniform or Faux G-Pen strokes.
