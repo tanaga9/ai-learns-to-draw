@@ -1,14 +1,13 @@
-# Forge Neo cleanup
+# Forge Neo cleanup and comparisons
 
-An optional client for [Model-Assisted Cleanup](../../techniques/model-assisted-cleanup.md#cleanup-backends). It sends one approved PNG to the selected Forge Neo img2img endpoint. ImageGen remains the default. The client never discovers servers, changes routes automatically or starts a server.
+An optional client for [Model-Assisted Cleanup](../../techniques/model-assisted-cleanup.md#cleanup-backends). ImageGen remains the default for production. The Forge Neo client defaults to img2img with one approved PNG. Select [text-only comparisons](#text-only-comparisons) explicitly. The client never discovers servers, changes routes automatically or starts a server.
 
 ## Setup
 
 Run from the repository root with Python 3.10+ and Pillow with WebP support.
 
 ```sh
-python3 -m pip install -r library/forge_neo/requirements.txt
-python3 -B -m unittest discover -s library/forge_neo/tests -v
+uv run --locked python -B -m unittest discover -s library/forge_neo/tests -v
 ```
 
 Tests use synthetic images, a temporary profile and a simulated HTTP transport. They need no running backend. Actual cleanup needs a configured Forge Neo server. Only use trusted origins that can accept the intended guide. The client connects directly without proxies, redirects or authentication headers.
@@ -34,6 +33,17 @@ Create `private/forge-neo/PROFILE.md` locally only when setting up an approved b
 These are placeholders. Use exact inventory names or unique filename stems. List external modules in server order. Supply an empty array for a fully integrated checkpoint. Optional `model_hash` pins the server's checkpoint hash. Optional `distilled_cfg_scale` sets the model's shift. Set steps from 1 to 150 and scales above zero through 30.
 
 Each optional adapter entry has `name` (unique name or alias), numeric `weight` and string `trigger`. The client inserts these in order before the case prompt. The client rejects missing or blank checkpoint identifiers, module filenames and LoRA names or paths before submission. Inspect the resolved files and actual prompt before generating. For an adapter comparison, plan the trigger text separately.
+
+An optional `role` describes why the adapter is used. Choose a lowercase label starting with a letter, using letters, digits, underscores or hyphens. For example, a profile might contain these entries in `loras`.
+
+```json
+[
+  {"name": "example-a", "trigger": "ink", "weight": 0.5, "role": "style"},
+  {"name": "example-b", "trigger": "turn", "weight": 0.4, "role": "pose"}
+]
+```
+
+To omit only the second role, pass `--exclude-role pose` to `probe`, `prepare` and `generate`. Repeat the option for additional roles. Filtering requires a role on every adapter in the selected stack and rejects unknown roles. It removes the corresponding generated trigger lines. Check for repeated triggers in the case text yourself. Without filtering all entries remain active. Never infer a role from a filename or change a local profile automatically.
 
 ## Alternative base models
 
@@ -77,16 +87,16 @@ The guide path resolves relative to the case or can be absolute inside the priva
 
 ```sh
 casepath=private/artworks/example/cleanup/forge-01
-python3 -B -m library.forge_neo probe
-python3 -B -m library.forge_neo prepare "$casepath"
+uv run --locked python -B -m library.forge_neo probe
+uv run --locked python -B -m library.forge_neo prepare "$casepath"
 ```
 
 Both commands use GET only. The probe checks the model stack and img2img schema. Preparation also validates the guide and writes `prepared.json` once, including its digest and the resolved settings without the encoded image. Review the endpoint, guide, resolution, prompt, adapters and settings. To select a different approved route before submission, use a new case and pass the same zero-based `--route` index to each command.
 
-Only after review, run once:
+Run once after review.
 
 ```sh
-python3 -B -m library.forge_neo generate "$casepath"
+uv run --locked python -B -m library.forge_neo generate "$casepath"
 ```
 
 Generation rebuilds the request, checks it against the reviewed snapshot and creates `POST.started` exclusively before submitting. The request asks Forge to restore previous model settings and return the image without saving it on the server. A timeout can leave the outcome unknown. Keep the marker and check server state. Never automatically retry.
@@ -94,3 +104,52 @@ Generation rebuilds the request, checks it against the reviewed snapshot and cre
 If a complete response arrives but decoding, image validation or saving fails, look for `recovery-*.bin` in the case. It contains the original response body, which may include private images and prompts. Inspect it locally and keep it separate from validated outputs. No copy can be guaranteed after a transport failure or if the case storage itself is unavailable.
 
 The case receives one original `result.png`, `result.jpg` or `result.webp` after shape and size checks. Preserve it privately. The report includes the actual seed when available and adapter hash evidence from PNG parameters or EXIF UserComment. The client accepts one unsigned 32-bit seed in the API list, falls back to a valid seed in the image metadata and otherwise reports `null`. A recorded adapter hash without an inventory hash remains unverified. Malformed hashes yield `unknown` without invalidating the image. Inspect the result independently and compare it with the submitted guide. Keep a reviewed raster if it meets the brief. Use [reconstruction](../../techniques/code-reconstruction.md#generated-outputs) for the required editable marks.
+
+## Text-only comparisons
+
+Use this mode only for an agreed [comparison](../../WORKFLOW.md#optional-text-only-comparison). The same profile, sharing limits and review rules apply. Use a fresh case. Specify dimensions in pixels within the same limits as a guide. The client rejects a guide, mask or strength in this input. It sends no image and requests a single pass without high-resolution processing. A failed cleanup never selects this mode.
+
+```json
+{
+  "width": 1024,
+  "height": 768,
+  "prompt": "A violinist with short hair and a dark jacket, looking towards the conductor while playing.",
+  "negative_prompt": "",
+  "seed": 42
+}
+```
+
+```sh
+trial=private/studies/example/text-01
+uv run --locked python -B -m library.forge_neo probe --mode txt2img
+uv run --locked python -B -m library.forge_neo prepare "$trial" --mode txt2img
+```
+
+Review the resolved endpoint, frame, prompts, model stack and sampling settings. Check any differences from the planned comparator. Pass the same model, route and role options throughout.
+
+```sh
+uv run --locked python -B -m library.forge_neo generate "$trial" --mode txt2img
+```
+
+## Seed series and offline comparison
+
+For either mode, omit `seed` from a fresh parent case's `input.json` and specify distinct unsigned 32-bit seeds on the command line. Each seed gets a separate reviewed case. For a prompt change, use another parent with the revised wording. Pair corresponding seeds and record the change as exploration.
+
+```sh
+trial=private/studies/example/text-series
+uv run --locked python -B -m library.forge_neo prepare "$trial" --mode txt2img --seeds 42 73
+uv run --locked python -B -m library.forge_neo compare "$trial/seed-42" "$trial/seed-73"
+```
+
+Review every prepared request before generating. The client checks all selected snapshots before the first POST and submits sequentially. A failure stops the series. Reconcile any unknown submission before continuing. Select only remaining unattempted seeds.
+
+```sh
+uv run --locked python -B -m library.forge_neo generate "$trial" --mode txt2img --seeds 42 73
+uv run --locked python -B -m library.forge_neo compare "$trial/seed-42" "$trial/seed-73" --sheet
+```
+
+`compare` reads two or more prepared cases in one private project without a server or profile. It shows differences from the first request, including the endpoint, guide digest, effective prompts and resolved stack. Generation saves `generation.json` beside each original result. Compare requested and reported seeds and check adapter evidence separately. Missing evidence stays unknown. Keep the report private.
+
+With `--sheet`, each case needs one result of the same dimensions. The first case receives a new `comparison.png` with numbered full frames at a common scale. Labels show the reported seed or `?` when unavailable. An amber `!` flags a mismatch with an explicit seed. Existing sheets are never overwritten. Inspect the originals independently at delivery size before drawing conclusions.
+
+The generation report records digests of the reviewed settings and the original image. Comparison stops if the settings have changed. Sheet creation also checks the image bytes before labelling a panel. Older cases without a report can still be compared with unknown seed and unverified provenance.

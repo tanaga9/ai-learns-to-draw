@@ -60,77 +60,155 @@ def validate_settings(cfg):
         if key in cfg:
             check(number(cfg[key]) and 0 < cfg[key] <= (1 if key == "strength" else 30), key)
     for spec in cfg["loras"]:
-        fields(spec, ["name", "weight", "trigger"])
+        fields(spec, ["name", "weight", "trigger"], ["role"])
+        if "role" in spec:
+            check(isinstance(spec["role"], str) and re.fullmatch(r"[a-z][a-z0-9_-]*", spec["role"]),
+                  "Invalid LoRA role")
         check(isinstance(spec["name"], str) and spec["name"].strip()
               and re.fullmatch(r"[^<>:\r\n,]+", spec["name"]) and number(spec["weight"])
               and isinstance(spec["trigger"], str) and "<" not in spec["trigger"], "Invalid LoRA")
 
 
-def payload(cfg, stack, size, prompt, negative, seed, strength):
+def select_loras(cfg, excluded):
+    if not excluded:
+        return cfg
+    roles = {a.get("role") for a in cfg["loras"]}
+    check(None not in roles, "Label every LoRA before filtering by role")
+    check(set(excluded) <= roles, "Unknown LoRA role in this profile")
+    return dict(cfg, loras=[a for a in cfg["loras"] if a["role"] not in excluded])
+
+
+def payload(cfg, stack, size, prompt, negative, seed, strength, *, mode="img2img"):
     lines = [f'<lora:{a["name"]}:{a["weight"]}>, {a["trigger"]},' for a in cfg["loras"]]
     req = dict(prompt="\n".join([*lines, prompt.strip()]) + "\n", negative_prompt=negative.strip(),
                seed=seed, width=size[0], height=size[1], steps=cfg["steps"], cfg_scale=cfg["cfg_scale"],
-               sampler_name=cfg["sampler"], scheduler=stack["scheduler"], denoising_strength=strength,
-               batch_size=1, n_iter=1, restore_faces=False, resize_mode=0, include_init_images=False,
+               sampler_name=cfg["sampler"], scheduler=stack["scheduler"],
+               batch_size=1, n_iter=1, restore_faces=False,
                send_images=True, save_images=False, override_settings_restore_afterwards=True,
                override_settings={"sd_model_checkpoint": stack["checkpoint"],
                                   "forge_additional_modules": stack["modules"]})
+    if mode == "img2img":
+        req.update(denoising_strength=strength, resize_mode=0, include_init_images=False)
+    else:
+        check(mode == "txt2img", "Unknown mode")
+        req.update(enable_hr=False, styles=[], alwayson_scripts={},
+                   disable_extra_networks=not cfg["loras"])
     if "distilled_cfg_scale" in cfg:
         req["distilled_cfg_scale"] = cfg["distilled_cfg_scale"]
     return req
 
 
-def run(private, action, case=None, route=0, *, base_model=None):
-    private = Path(private).resolve()
-    cfg = read_profile(private, base_model)
-    check(0 <= route < len(cfg["routes"]), "Unconfigured route")
-    client = Client(cfg["routes"][route])
-    if action == "probe":
-        stack = resolve_stack(client, cfg)
-        keys = payload(cfg, stack, (0, 0), "", "", -1, cfg["strength"]).keys()
-        client.verify(keys | {"init_images"})
-        return stack
-
-    check(action in ("prepare", "generate") and case, "Expected prepare or generate and a case folder")
-    case = Path(case).resolve()
+def project_case(private, path):
+    case = Path(path).resolve()
     check(case.is_relative_to(private) and len(case.relative_to(private).parts) >= 3
           and case.relative_to(private).parts[0] in ("artworks", "studies"), "Use a private project case")
-    prepared = case / "prepared.json"
-    marker = case / "POST.started"
-    if action == "generate":
-        check(prepared.is_file() and not prepared.is_symlink(), "Prepare this case first")
-        check(not marker.exists(), "Submission already attempted")
-    data = json.loads((case / "input.json").read_text(encoding="utf-8"))
-    fields(data, ["guide", "prompt", "negative_prompt", "seed"], ["strength"])
-    seed = data["seed"]
-    check(type(seed) is int and -1 <= seed < 2**32, "Invalid seed")
-    strength = data.get("strength", cfg["strength"])
-    check(number(strength) and 0 < strength <= 1, "Invalid denoising strength")
-    prompt, negative = data["prompt"], data["negative_prompt"]
-    check(isinstance(prompt, str) and prompt.strip() and isinstance(negative, str)
-          and "<lora:" not in (prompt + negative).lower(), "Set LoRAs only in the profile")
+    return case
+
+
+def review_digest(review):
+    data = json.dumps(review, sort_keys=True, allow_nan=False).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_inputs(private, case, mode, seeds):
+    path = case / "input.json"
+    check(path.is_file() and not path.is_symlink(), "Expected a regular input.json")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    required = ["prompt", "negative_prompt"]
+    if seeds is None:
+        required.append("seed")
+    if mode == "txt2img":
+        fields(data, required + ["width", "height"])
+        size = data["width"], data["height"]
+        check(all(type(n) is int and 256 <= n <= 2048 and n % 8 == 0 for n in size),
+              "Use dimensions divisible by eight from 256 through 2048")
+        return data, size, None, {}
+    fields(data, required + ["guide"], ["strength"])
+    if "strength" in data:
+        check(number(data["strength"]) and 0 < data["strength"] <= 1, "Invalid denoising strength")
     check(isinstance(data["guide"], str) and data["guide"], "Expected a guide path")
     guide = case / data["guide"]
     check(guide.is_file() and not guide.is_symlink() and guide.resolve().is_relative_to(private),
           "Expected a private, regular PNG guide")
     raw = guide.read_bytes()
     size, _ = inspect_image(raw)
-    stack = resolve_stack(client, cfg)
-    req = payload(cfg, stack, size, prompt, negative, seed, strength)
-    client.verify(req.keys() | {"init_images"})
-    review = dict(endpoint=client.base + "/sdapi/v1/img2img", guide=str(guide.resolve()),
-                  guide_sha256=hashlib.sha256(raw).hexdigest(), stack=stack, request=req)
-    if base_model is not None:
-        review["base_model"] = base_model
-    snapshot = json.dumps(review, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
-    if action == "prepare":
-        with prepared.open("x", encoding="utf-8") as f:
-            f.write(snapshot)
-        return review
+    return data, size, raw, dict(guide=str(guide.resolve()), guide_sha256=hashlib.sha256(raw).hexdigest())
 
-    check(prepared.read_text(encoding="utf-8") == snapshot, "Request changed. Review a fresh case.")
-    check(not list(case.glob("result.*")), "An output already exists")
-    req["init_images"] = [base64.b64encode(raw).decode("ascii")]
+
+def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
+        exclude_roles=(), seeds=None):
+    private = Path(private).resolve()
+    cfg = select_loras(read_profile(private, base_model), exclude_roles)
+    check(0 <= route < len(cfg["routes"]), "Unconfigured route")
+    client = Client(cfg["routes"][route], mode)
+    guide_keys = {"init_images"} if mode == "img2img" else set()
+    if action == "probe":
+        check(seeds is None, "Probe takes no seeds")
+        stack = resolve_stack(client, cfg)
+        keys = payload(cfg, stack, (0, 0), "", "", -1, cfg["strength"], mode=mode).keys()
+        client.verify(keys | guide_keys)
+        return stack
+
+    check(action in ("prepare", "generate") and case, "Expected prepare or generate and a case folder")
+    case = project_case(private, case)
+    if seeds is not None:
+        check(seeds and all(type(s) is int and 0 <= s < 2**32 for s in seeds)
+              and len(set(seeds)) == len(seeds), "Use distinct explicit seeds")
+    paths = [case] if seeds is None else [case / f"seed-{s}" for s in seeds]
+    for folder in paths:
+        check(not folder.is_symlink(), "Unexpected case link")
+        prepared = folder / "prepared.json"
+        if action == "generate":
+            check(prepared.is_file() and not prepared.is_symlink(), "Prepare this case first")
+        else:
+            check(not prepared.exists(), "Case already prepared")
+        check(not (folder / "POST.started").exists(), "Submission already attempted")
+        check(not list(folder.glob("result.*")) and not (folder / "generation.json").exists(),
+              "An output already exists")
+
+    data, size, raw, source = read_inputs(private, case, mode, seeds)
+    if seeds is None:
+        check(type(data["seed"]) is int and -1 <= data["seed"] < 2**32, "Invalid seed")
+    prompt, negative = data["prompt"], data["negative_prompt"]
+    check(isinstance(prompt, str) and prompt.strip() and isinstance(negative, str)
+          and "<lora:" not in (prompt + negative).lower(), "Set LoRAs only in the profile")
+    stack = resolve_stack(client, cfg)
+    req = payload(cfg, stack, size, prompt, negative, data.get("seed", -1),
+                  data.get("strength", cfg["strength"]), mode=mode)
+    client.verify(req.keys() | guide_keys)
+    common = dict(endpoint=client.base + client.path, stack=stack, **source)
+    if base_model is not None:
+        common["base_model"] = base_model
+    if exclude_roles:
+        common["excluded_roles"] = sorted(set(exclude_roles))
+
+    # Check every selected snapshot before the first POST. Never skip an attempted case.
+    reviews = []
+    for folder, seed in zip(paths, seeds if seeds is not None else [req["seed"]]):
+        review = dict(common, request=dict(req, seed=seed))
+        snapshot = json.dumps(review, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
+        prepared = folder / "prepared.json"
+        if action == "prepare":
+            folder.mkdir(exist_ok=True)
+            with prepared.open("x", encoding="utf-8") as f:
+                f.write(snapshot)
+        else:
+            check(prepared.read_text(encoding="utf-8") == snapshot, "Request changed. Review a fresh case.")
+        reviews.append(review)
+    if action == "generate":
+        reports = []
+        for folder, review in zip(paths, reviews):
+            report = submit_case(client, folder, review, raw, size)
+            reports.append(report)
+        return reports[0] if seeds is None else reports
+    return reviews[0] if seeds is None else reviews
+
+
+def submit_case(client, case, review, raw, size):
+    req = review["request"].copy()
+    if raw is not None:
+        req["init_images"] = [base64.b64encode(raw).decode("ascii")]
+    marker = case / "POST.started"
     marker.touch(exist_ok=False)
     try:
         body = client.submit(req)
@@ -152,4 +230,9 @@ def run(private, action, case=None, route=0, *, base_model=None):
             archive.write(body)
         raise RuntimeError(f"Result validation or save failed. Private response: {archive.name}. "
                            "Keep POST.started and do not resubmit.") from exc
-    return {"image": str(target), **evidence(target, response.get("info"), stack["loras"])}
+    report = {"image": str(target), "image_sha256": hashlib.sha256(result).hexdigest(),
+              "review_sha256": review_digest(review),
+              **evidence(target, response.get("info"), review["stack"]["loras"])}
+    with (case / "generation.json").open("x", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    return report

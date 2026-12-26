@@ -12,9 +12,13 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[00 · Visual Brief](visual-brief.md)** — What is already agreed? If a [Mood Board](../techniques/visual-brief.md) is needed, which version and combination did the user select? Which required cues, freedoms and exclusions will the roughs share? Which images may contributors see?
 
+**[Priorities](../techniques/visual-brief.md#priorities-and-visible-evidence)** — Start with the figure defaults. Which cues preserve the face, sound anatomy, hairstyle and outfit? What distinguishes the requested pose or action from a similar one? When can each first be checked? Record the intended palette, flexible background details and any exceptions.
+
 **[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed by the user? If an exact real-world pose is open and references are permitted, which sourced options will you show before building the 3D scene? Which variant and contacts did the user choose? For 3D, which render and revision did the user explicitly accept, and for which choices? [Verify approval on resume](../WORKFLOW.md#who-decides).
 
 **[02a · Direct 3DCG preview](../techniques/3d-reference.md#direct-cleanup-preview) (optional)** — What would a preview clarify before the roughs? Which approved camera render may the selected backend receive? What must stay fixed, and which decision could change?
+
+**[Text-only comparison](../WORKFLOW.md#optional-text-only-comparison) (optional)** — Which question warrants a separate run? Matched settings or exploration? Record the permitted tool, shared controls, allowed changes, trial limit and stopping condition. Keep these results out of the independent roughs.
 
 **[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
 

@@ -57,6 +57,29 @@ Invite the user to pick, mix, move or annotate cards. Ask about a visible differ
 
 Record the [Visual Brief](../templates/visual-brief.md) with the exact board revision or saved snapshot, source IDs, selected cues and exclusions. Distinguish **required**, **reference only**, **open** and **exclude** for individual cues. Resolve conflicting requirements and wait for explicit agreement on the combination. A clear user selection is sufficient. Board edits alone, an AI recommendation or silence cannot establish acceptance.
 
+## Priorities and visible evidence
+
+Assume a person is the main subject unless the brief says otherwise. Use these defaults with or without a board. Record the choices that distinguish this character, expression and action. Ask **what could change the meaning of this picture even if it still looks convincing?**
+
+- **Must — the person.** In descending priority, protect the face, sound anatomy, hair and clothing. Each applicable requirement must pass. A beautiful face cannot compensate for a broken joint. Use this order to direct refinement among viable candidates.
+- **Should — colour palette.** Preserve the agreed colour relationships and mood where possible. Explain any visible trade-off.
+- **May — background details.** Allow minor props, patterns and textures to vary. Preserve the composition, support and other cues the figure depends on.
+
+| Priority | What to preserve | Visible evidence to check |
+| --- | --- | --- |
+| Must 1 · Face | Character identity and expression | Do the eyes, gaze and mouth agree with the head turn and intended expression? |
+| Must 2 · Anatomy | Coherent skeletal structure, pose and support | Trace each limb through its joints. Does the body carry its weight on the intended contacts? |
+| Must 3 · Hair | Recognisable hairstyle and volume | Does the hair sit on the skull and keep the chosen silhouette around the face? |
+| Must 4 · Clothing | Outfit design and fit | Do the collar, sleeves and folds follow the body and its movement? |
+| Should · Palette | Colour balance and mood | Do the figure and surroundings retain the agreed warm and cool relationships? |
+| May · Background details | Freedom in incidental details | Could a shelf ornament change without affecting the figure or the scene's meaning? |
+
+Apply the checks to the agreed view. A back view may leave the face out of scope. An obscured or untested **required** cue stays uncertain. Recheck it or present a draft. Add specific requirements and hard exclusions from the brief. For example, if a musician must be playing, a visible gap between bow and strings changes the action. A specified colour or a significant background object can also be a Must.
+
+For an occasional landscape or another subject without a figure, replace the figure checks with the relationships that define that subject. Keep the same three priority levels. If the user revises a priority, preserve the earlier brief and reopen only the affected decisions.
+
+Keep source permissions and reference roles separate. A reference-only detail creates no requirement. A [sensitivity prediction](perceptual-sensitivity-map.md) guides when to inspect a cue. The priority order expresses project preferences. Viewer attention remains a hypothesis.
+
 ## Carry the decision forward
 
 - **01–02.** Transfer accepted constraints into the plan. For registered work, keep a permitted versioned snapshot in the project and use a [dedicated approval goal](../library/project_state/README.md#check-user-approval). Record the user's scope separately from the 3D decision. Keep private board locations and feedback out of public files. On resume, compare the current board with the recorded selection. Resolve edits affecting the agreement before production.

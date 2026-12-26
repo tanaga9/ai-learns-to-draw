@@ -19,7 +19,7 @@ For independent drawing, construct the composition and forms yourself. Do not pr
 
 For new illustrations, read the default [Refined Anime guide](../../../styles/refined-anime/README.md) unless the brief sets another [direction](../../../styles/README.md). Preserve the existing style in local edits. Focused studies may omit a style. [Carry the intended impression](../../../WORKFLOW.md#carry-the-style-through-production) through the shared rough brief, any model instructions, reconstruction and final review. For Refined Anime, specify how composure and understated charm will coexist.
 
-At planning time, use the [Perceptual Sensitivity Map](../../../techniques/perceptual-sensitivity-map.md). For the intended task and size, identify likely attention, a change someone might notice and the consequence for the brief. Include easily overlooked contacts if the action depends on them. Pick an early test, permitted support and a fallback for the most consequential uncertainty. Keep predictions tentative and avoid fixed rankings by body part.
+At planning time, use the [Perceptual Sensitivity Map](../../../techniques/perceptual-sensitivity-map.md). For the intended task and size, identify likely attention, a change someone might notice and the consequence for the brief. Include easily overlooked contacts if the action depends on them. Pick an early test, permitted support and a fallback for the most consequential uncertainty. Predict attention for each picture independently of the project's priority order.
 
 For a new drawing, identify the brief's fixed requirements and check [capabilities](../../../CAPABILITIES.md) for comparable evidence. In a study, isolate the skill being tested and keep it visible. For artwork, choose a supported composition and a fallback that preserves the requested action. If the subject is open, pick any [study idea](../../../IDEAS.md) that fits the brief. Stars are recommendations and the order is flexible.
 
@@ -32,6 +32,10 @@ For shared camera, pose and light guides, use the [Blender Scene Builder](../../
 ## Visual Brief & Mood Board
 
 Start at [00](../../../techniques/visual-brief.md) before production. Identify what is fixed and what the user needs to see together. A concrete direction or a local correction can proceed without a board when none is requested and no important choices are open. Respect reference restrictions.
+
+With or without a board, start with the [figure illustration defaults](../../../techniques/visual-brief.md#priorities-and-visible-evidence). Preserve the face, sound anatomy, hair and clothing in descending priority (Must). Aim to keep the colour palette (Should) and allow background details to vary (May). Apply the user's specific requirements and adapt the checks for other subjects.
+
+Name the visible relationships that distinguish the intended reading from a plausible alternative. Judge the picture independently first, then check fidelity. A failed Must blocks selection. Recheck an uncertain Must or label the result a draft. Record what each step contributed and the limits of the evidence.
 
 When a board is needed or requested, follow the [editor order](../../../techniques/visual-brief.md#editor-order-and-stop-condition). Use Obsidian Tldraw Bridge first with its installed skill, then tldraw Offline only if the bridge is unavailable. If neither works, notify the user and stop at 00. Never replace the board with a contact sheet or another editor.
 
@@ -85,7 +89,9 @@ Use [Ensemble Rough Sketching (ERS)](../../../techniques/ensemble-rough-sketchin
 
 Select the [cleanup backend](../../../techniques/model-assisted-cleanup.md#cleanup-backends) at planning time. Default to ImageGen. For explicitly selected Forge Neo, use only the repository’s `private/forge-neo/PROFILE.md` for connection instructions, model recommendations and prompts. If missing or inadequate, report Forge Neo as unsupported without probing. If blocked, preserve the guide and stop before sending it elsewhere. Keep profile contents and run settings private.
 
-For Forge Neo use the [repository client](../../../library/forge_neo/README.md). Read the local profile and inspect the guide. Run `probe` and `prepare` before `generate`. Review the resolved stack and the single guide, then submit at most once per case. No external skill or notebook is required.
+For Forge Neo use the [repository client](../../../library/forge_neo/README.md). Read the local profile and inspect the single guide for cleanup. Run `probe` and `prepare` before `generate`. Review each resolved request, including adapter roles and triggers, then submit at most once per case. No external skill or notebook is required.
+
+For an agreed [text-only comparison](../../../WORKFLOW.md#optional-text-only-comparison), select `--mode txt2img` explicitly in Forge Neo. Separate matched trials from exploration. Keep comparison outputs out of production and never use this route as a fallback.
 
 For [img2img](../../../techniques/model-assisted-cleanup.md#check-an-img2img-pass), check the actual guide, frame and selected model before submission. Compare trials within a stage from the same guide. Separate requested settings, returned metadata and observed effects. Keep personal presets private. Never automatically repeat a submission with an unknown outcome.
 

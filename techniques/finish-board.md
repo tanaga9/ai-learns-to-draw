@@ -12,6 +12,8 @@ A single satisfactory image can go straight to review and delivery. A model comp
 
 ## Compare with the user
 
+After independent review, label consequential [brief checks](visual-brief.md#priorities-and-visible-evidence) beside the candidates. For figures, compare the face, anatomy and pose, hair and clothing in that order. Keep unresolved or failed requirements visible even when a version is appealing. Compare the palette among passing candidates. Leave incidental background details free. If showing a text-only comparison, label its mode and keep it outside the production choices and layer sources.
+
 For an [optional finishing pass](model-assisted-cleanup.md#optional-finishing-pass), place the intact Stage 1 selection beside its Stage 2 candidate. Label the source and the proposed improvement. Use the same display scale and crop bounds for both columns. Include the intended change and a sensitive detail that should stay fixed. Ask which whole image to keep. Record the selected revision separately from any later request to mix regions.
 
 1. Judge each candidate independently at delivery size. Check it against its submitted guide. Keep rejected whole images out of the final choices. A usable detail from one still needs a separate check in context.

@@ -22,6 +22,16 @@
 
 **[Matched comparisons](../techniques/model-assisted-cleanup.md#comparing-backends) (if used)** — Identify the guide, cleanup and redraw for each route. Which difference appeared first at each stage? What was deliberately corrected? Note native sizes, common comparison bounds and any coupled changes. Keep private settings and evidence out of shared notes.
 
+**[Text-only comparison](../WORKFLOW.md#optional-text-only-comparison) (if used)** — Identify matched and exploratory trials separately. Which stage is the comparator? What settings were shared, changed, inapplicable or unverified? Include every outcome, the selection rule and any differences in trial counts or finishing passes.
+
+**[Brief review](../techniques/visual-brief.md#priorities-and-visible-evidence)** — After standalone review, check the face, anatomy and pose, hair and clothing in priority order. Record evidence for each applicable Must and any other requirements in the brief. Note palette trade-offs and leave incidental background details free.
+
+| Candidate and stage | Priority and cue | Visible evidence | Pass / Fail / Uncertain | Reviewer and next decision |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
+
+**[What each step contributed](../CAPABILITIES.md#evidence-for-assisted-work)** — For each step worth evaluating, record the intended benefit, input and output, decision it informed, visible gain or loss, extra work and limits on attribution. What would justify repeating, changing or omitting that step in another study?
+
 **[Cleanup selection](../techniques/model-assisted-cleanup.md#optional-finishing-pass) (full images)** — Which unmodified Stage 1 image was selected? If you tried Stage 2, identify its exact input, preservation method, intended gain and visible tradeoffs. Who selected which whole image and why? Record later edits separately.
 
 **[Finish Board](../techniques/finish-board.md) (if used)** — What prompted the comparison? Identify each return by a shareable ID, its guide and the scope of model evidence. Which settings changed together? Keep private details local. Which board revision and whole image or mix did the user choose? What differed from the original Mood Board?

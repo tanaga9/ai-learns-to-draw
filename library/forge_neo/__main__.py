@@ -4,20 +4,35 @@ import json
 import os
 from pathlib import Path
 
+from .comparison import compare
 from .workflow import run
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("probe", "prepare", "generate"))
-    parser.add_argument("case", nargs="?", type=Path)
-    parser.add_argument("--route", type=int, default=0, help="Zero-based private route index")
-    parser.add_argument("--base-model", help="Named alternative from the private profile")
-    args = parser.parse_args()
+    commands = parser.add_subparsers(dest="action", required=True)
+    for action in ("probe", "prepare", "generate"):
+        cmd = commands.add_parser(action)
+        cmd.add_argument("--route", type=int, default=0, help="Zero-based private route index")
+        cmd.add_argument("--base-model", help="Named alternative from the private profile")
+        cmd.add_argument("--mode", choices=("img2img", "txt2img"), default="img2img")
+        cmd.add_argument("--exclude-role", action="append", dest="exclude_roles", default=[],
+                         help="Omit LoRAs with this explicit profile role and their trigger lines")
+        if action != "probe":
+            cmd.add_argument("case", type=Path)
+            cmd.add_argument("--seeds", type=int, nargs="+", help="One child case per explicit seed")
+    cmd = commands.add_parser("compare", help="Diff prepared cases locally, optionally render outputs")
+    cmd.add_argument("cases", type=Path, nargs="+")
+    cmd.add_argument("--sheet", action="store_true", help="Save comparison.png in the first case")
+    args = vars(parser.parse_args())
     os.umask(0o077)
+    private = Path(__file__).resolve().parents[2] / "private"
     try:
-        result = run(Path(__file__).resolve().parents[2] / "private", args.action,
-                     args.case, args.route, base_model=args.base_model)
+        action = args.pop("action")
+        if action == "compare":
+            result = compare(private, **args)
+        else:
+            result = run(private, action, **args)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
         parser.exit(1, f"Stopped: {exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))

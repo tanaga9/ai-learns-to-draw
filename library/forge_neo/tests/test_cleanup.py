@@ -11,6 +11,7 @@ from PIL import Image, PngImagePlugin
 
 from library.forge_neo.client import Client, NoRedirect
 from library.forge_neo.images import evidence
+from library.forge_neo.comparison import compare
 from library.forge_neo.workflow import run
 
 
@@ -22,7 +23,9 @@ def picture(color="white", size=(256, 320)):
     return data.getvalue()
 
 
-class Cleanup(unittest.TestCase):
+class ForgeFixture(unittest.TestCase):
+    endpoint = "img2img"
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -72,7 +75,7 @@ class Cleanup(unittest.TestCase):
         if isinstance(request, str):
             result = self.server[request.rsplit("/", 1)[1]]
         else:
-            self.assertEqual(request.full_url, "https://example.invalid/sdapi/v1/img2img")
+            self.assertEqual(request.full_url, "https://example.invalid/sdapi/v1/" + self.endpoint)
             self.posts.append(json.loads(request.data))
             if self.response is None:
                 raise TimeoutError()
@@ -83,6 +86,19 @@ class Cleanup(unittest.TestCase):
 
     def step(self, action="prepare"):
         return run(self.root, action, self.case)
+
+
+class Cleanup(ForgeFixture):
+    def test_guided_series_preserves_the_same_guide(self):
+        del self.data["seed"]
+        self.write_input()
+        seeds = [0, 2**32 - 1]
+        run(self.root, "prepare", self.case, seeds=seeds)
+        run(self.root, "generate", self.case, seeds=seeds)
+        self.assertEqual([p["seed"] for p in self.posts], seeds)
+        for post in self.posts:
+            guide, = post["init_images"]
+            self.assertEqual(base64.b64decode(guide), self.guide.read_bytes())
 
     def test_alternative_uses_own_stack_and_review(self):
         self.server["sd-models"].append(dict(title="other", hash="87654321"))
@@ -360,3 +376,211 @@ class Cleanup(unittest.TestCase):
         self.assertEqual(Path(result["image"]).read_bytes(), picture("red"))
         self.assertEqual(result["seed"], 77)
         self.assertEqual(len(self.posts), 1)
+
+
+class Comparison(ForgeFixture):
+    endpoint = "txt2img"
+
+    def setUp(self):
+        super().setUp()
+        self.data = dict(prompt="a tree", negative_prompt="fog", width=256, height=320, seed=77)
+        self.write_input()
+        names = self.keys.keys() - {"init_images", "include_init_images", "resize_mode", "denoising_strength"}
+        self.txt = dict.fromkeys(names | {"enable_hr", "styles", "alwayson_scripts", "disable_extra_networks"})
+        api = self.server["openapi.json"]
+        api["paths"]["/sdapi/v1/txt2img"] = {"post": {"requestBody": {"content": {
+            "application/json": {"schema": {"$ref": "#/components/schemas/TextRequest"}}}}}}
+        api["components"]["schemas"]["TextRequest"] = {"properties": self.txt}
+
+    def text(self, action="prepare", **kwargs):
+        return run(self.root, action, self.case, mode="txt2img", **kwargs)
+
+    def test_text_only_is_explicit_and_has_no_guide_fields(self):
+        self.guide.unlink()
+        with self.assertRaises(ValueError):
+            self.step()
+        self.http.assert_not_called()
+        self.text("probe")
+        review = self.text()
+        self.assertNotIn("guide", review)
+        self.assertFalse(self.posts)
+        self.text("generate")
+        req, = self.posts
+        self.assertEqual(req, review["request"])
+        self.assertEqual(set(req), set(self.txt))
+        self.assertFalse(req["enable_hr"] or req["alwayson_scripts"] or req["styles"])
+        self.assertFalse(req["disable_extra_networks"])
+        self.assertEqual(req["prompt"], "<lora:test:0.4>, style,\na tree\n")
+        self.assertTrue((self.case / "generation.json").is_file())
+
+    def test_bad_text_cases_do_not_connect(self):
+        for changes in (dict(strength=.4), dict(guide="guide.png"), dict(width=257),
+                        dict(height=0), dict(width=2056), dict(width=True),
+                        dict(prompt="<LoRA:test:1>"), dict(init_images=[])):
+            (self.case / "input.json").write_text(json.dumps({**self.data, **changes}))
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.text()
+        self.http.assert_not_called()
+
+    def test_missing_text_endpoint_and_fields_never_fall_back(self):
+        del self.txt["enable_hr"]
+        with self.assertRaisesRegex(ValueError, "Unsupported txt2img"):
+            self.text()
+        del self.server["openapi.json"]["paths"]["/sdapi/v1/txt2img"]
+        with self.assertRaisesRegex(ValueError, "Missing txt2img"):
+            self.text()
+        self.assertFalse(self.posts)
+
+    def test_mode_is_bound_to_review(self):
+        self.text()
+        del self.data["width"], self.data["height"]
+        self.data["guide"] = "guide.png"
+        self.write_input()
+        with self.assertRaisesRegex(ValueError, "Request changed"):
+            self.step("generate")
+        self.assertFalse(self.posts)
+
+    def test_exclusions_keep_other_adapters_and_remove_trigger_lines(self):
+        self.config["loras"][0]["role"] = "style"
+        self.config["loras"].append(dict(name="other", weight=1, trigger="tilt", role="pose"))
+        self.server["loras"].append(dict(name="other", path="other.safetensors"))
+        self.write_profile()
+        r = self.text(exclude_roles=["pose"])
+        self.assertEqual(r["request"]["prompt"], "<lora:test:0.4>, style,\na tree\n")
+        self.assertEqual([x["name"] for x in r["stack"]["loras"]], ["test"])
+        self.assertEqual(r["stack"]["loras"][0]["role"], "style")
+        with self.assertRaisesRegex(ValueError, "Request changed"):
+            self.text("generate")
+        self.assertFalse(self.posts)
+        self.text("generate", exclude_roles=["pose"])
+        self.assertEqual(len(self.posts), 1)
+
+    def test_unlabelled_or_unknown_role_cannot_silently_filter(self):
+        for role in (None, "", "style", 4):
+            if role is not None:
+                self.config["loras"][0]["role"] = role
+                self.write_profile()
+            with self.subTest(role=role), self.assertRaises(ValueError):
+                self.text(exclude_roles=["custom"])
+        self.http.assert_not_called()
+        self.config["loras"][0]["role"] = "custom"
+        self.write_profile()
+        r = self.text(exclude_roles=["custom"])
+        self.assertTrue(r["request"]["disable_extra_networks"])
+        self.assertEqual(r["request"]["prompt"], "a tree\n")
+
+    def test_multi_seed_diffs_and_unedited_sheet(self):
+        del self.data["seed"]
+        self.write_input()
+        seeds = [77, 82]
+        self.text(seeds=seeds)
+        children = [self.case / f"seed-{n}" for n in seeds]
+        self.assertFalse(self.posts)
+        with patch("library.forge_neo.workflow.read_profile", side_effect=AssertionError):
+            delta = compare(self.root, children)["cases"][1]
+        self.assertEqual(delta["differences"], {"seed": seeds})
+        self.assertIsNone(delta["returned_seed"])
+        self.assertEqual(delta["seed_status"], "unknown")
+        self.text("generate", seeds=seeds)
+        self.assertEqual([p["seed"] for p in self.posts], seeds)
+        result = compare(self.root, children, sheet=True)
+        # This server deliberately reports 77 in the image even for the request for 82.
+        self.assertEqual(result["cases"][1]["returned_seed"], 77)
+        self.assertEqual([r["seed_status"] for r in result["cases"]], ["match", "mismatch"])
+        with Image.open(result["sheet"]) as sheet:
+            self.assertEqual(sheet.getpixel((45, 140)), (255, 0, 0))
+            self.assertEqual(sheet.getpixel((310, 140)), (255, 0, 0))
+            self.assertNotIn("parameters", sheet.info)
+        with self.assertRaises(FileExistsError):
+            compare(self.root, children, sheet=True)
+        with self.assertRaisesRegex(ValueError, "already attempted"):
+            self.text("generate", seeds=seeds)
+        self.assertEqual(len(self.posts), 2)
+
+    def test_sheet_rejects_replaced_image_and_comparison_rejects_edited_request(self):
+        del self.data["seed"]
+        self.write_input()
+        seeds = [77, 82]
+        self.text(seeds=seeds)
+        self.text("generate", seeds=seeds)
+        cases = [self.case / f"seed-{s}" for s in seeds]
+        (cases[0] / "result.png").write_bytes(picture("blue"))
+        with self.assertRaisesRegex(ValueError, "Result changed"):
+            compare(self.root, cases, sheet=True)
+        self.assertFalse((cases[0] / "comparison.png").exists())
+        path = cases[1] / "prepared.json"
+        edited = json.loads(path.read_text())
+        edited["request"]["prompt"] = "different prompt"
+        path.write_text(json.dumps(edited))
+        with self.assertRaisesRegex(ValueError, "Prepared request changed"):
+            compare(self.root, cases)
+
+    def test_older_result_without_report_keeps_seed_unknown(self):
+        del self.data["seed"]
+        self.write_input()
+        self.text(seeds=[77, 82])
+        cases = [self.case / f"seed-{s}" for s in (77, 82)]
+        for case in cases:
+            (case / "result.png").write_bytes(picture())
+        result = compare(self.root, cases, sheet=True)
+        self.assertTrue(Path(result["sheet"]).is_file())
+        for row in result["cases"]:
+            self.assertEqual(row["seed_status"], "unknown")
+            self.assertIsNone(row["returned_seed"])
+
+    def test_comparison_allows_different_sizes_only_without_sheet(self):
+        self.data["seed"] = -1
+        self.write_input()
+        self.text()
+        self.text("generate")
+        other = self.case.parent / "landscape"
+        other.mkdir()
+        (other / "input.json").write_text(json.dumps({**self.data, "width": 512}))
+        run(self.root, "prepare", other, mode="txt2img")
+        cases = [self.case, other]
+        first, second = compare(self.root, cases)["cases"]
+        self.assertEqual(first["seed_status"], "random")
+        self.assertEqual(second["differences"], {"width": [256, 512]})
+        with self.assertRaisesRegex(ValueError, "equal frame sizes"):
+            compare(self.root, cases, sheet=True)
+        self.assertFalse((self.case / "comparison.png").exists())
+
+    def test_one_changed_snapshot_stops_entire_series(self):
+        del self.data["seed"]
+        self.write_input()
+        self.text(seeds=[8, 9])
+        (self.case / "seed-9/prepared.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Request changed"):
+            self.text("generate", seeds=[8, 9])
+        self.assertFalse(self.posts)
+
+    def test_series_stops_on_uncertain_submission(self):
+        del self.data["seed"]
+        self.write_input()
+        for seeds in ([], [2, 2], [-1], [True], [2**32]):
+            with self.assertRaises(ValueError):
+                self.text(seeds=seeds)
+        self.http.assert_not_called()
+        self.text(seeds=[8, 9])
+        self.response = None
+        with self.assertRaises(RuntimeError):
+            self.text("generate", seeds=[8, 9])
+        self.assertTrue((self.case / "seed-8/POST.started").exists())
+        self.assertFalse((self.case / "seed-9/POST.started").exists())
+        self.assertEqual(len(self.posts), 1)
+
+    def test_text_and_guide_comparison_records_both_prompts(self):
+        self.text()
+        other = self.case.parent / "guided"
+        other.mkdir()
+        data = dict(guide="../trial/guide.png", seed=77, prompt="a pine", negative_prompt="")
+        (other / "input.json").write_text(json.dumps(data))
+        run(self.root, "prepare", other)
+        changes = compare(self.root, [self.case, other])["cases"][1]["differences"]
+        self.assertTrue({"prompt", "negative_prompt", "endpoint", "guide_sha256",
+                         "denoising_strength"} <= changes.keys())
+        self.assertNotIn("seed", changes)
+        self.assertNotIn("stack", changes)
+        with self.assertRaisesRegex(ValueError, "one project"):
+            compare(self.root, [self.case, self.root / "studies/other/case"])
+        self.assertFalse(self.posts)

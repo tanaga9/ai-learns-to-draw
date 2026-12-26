@@ -1,4 +1,4 @@
-"""Read-only inventory resolution and single-attempt img2img transport."""
+"""Read-only inventory resolution and single-attempt Forge Neo transport."""
 import json
 import re
 import urllib.request
@@ -16,7 +16,10 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Client:
-    def __init__(self, route):
+    def __init__(self, route, mode="img2img"):
+        check(mode in ("img2img", "txt2img"), "Unknown Forge Neo mode")
+        self.mode = mode
+        self.path = "/sdapi/v1/" + mode
         url = urlsplit(route)
         check(url.scheme in ("http", "https") and url.hostname and not url.username
               and url.password is None and not url.query and not url.fragment
@@ -36,14 +39,22 @@ class Client:
 
     def verify(self, keys):
         schema = self.get("/openapi.json")
-        check("post" in schema["paths"]["/sdapi/v1/img2img"], "Missing img2img POST")
-        properties = schema["components"]["schemas"]["StableDiffusionProcessingImg2Img"]["properties"]
+        endpoint = schema["paths"].get(self.path, {})
+        check("post" in endpoint, f"Missing {self.mode} POST")
+        post = endpoint["post"]
+        if "requestBody" not in post and self.mode == "img2img":
+            name = "StableDiffusionProcessingImg2Img"
+        else:
+            ref = post["requestBody"]["content"]["application/json"]["schema"]["$ref"]
+            check(ref.startswith("#/components/schemas/"), "Expected local request schema")
+            name = ref.split("/")[-1]
+        properties = schema["components"]["schemas"][name]["properties"]
         missing = set(keys) - properties.keys()
-        check(not missing, f"Unsupported img2img fields: {sorted(missing)}")
+        check(not missing, f"Unsupported {self.mode} fields: {sorted(missing)}")
 
     def submit(self, request):
         body = json.dumps(request, allow_nan=False).encode()
-        post = urllib.request.Request(self.base + "/sdapi/v1/img2img", data=body,
+        post = urllib.request.Request(self.base + self.path, data=body,
                                       headers={"Content-Type": "application/json"})
         with self.http.open(post, timeout=1800) as response:
             return response.read()
@@ -91,7 +102,10 @@ def resolve_stack(client, settings):
         check(all(a["path"] != path for a in adapters), "Duplicate LoRA file")
         metadata = item.get("metadata")
         digest = metadata.get("sshs_model_hash") if isinstance(metadata, dict) else None
-        adapters.append(dict(name=spec["name"], registered=registered, alias=item.get("alias"),
-                             path=path, hash=digest))
+        adapter = dict(name=spec["name"], registered=registered, alias=item.get("alias"),
+                       path=path, hash=digest)
+        if "role" in spec:
+            adapter["role"] = spec["role"]
+        adapters.append(adapter)
     return dict(checkpoint=checkpoint, hash=model.get("hash"),
                 modules=files, scheduler=schedules[0]["name"], loras=adapters)

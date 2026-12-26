@@ -10,6 +10,10 @@ For a proposed change, compare both routes on several subjects and poses using t
 
 ## Evidence for assisted work
 
+Assess the usefulness of a step separately from the finished picture. A layout can settle occlusion without being a finished image. A preview can reveal a risk even when every return is rejected. In the [study](templates/study.md), link the evidence for each decision and state what would remain unknown without a matched alternative. An accepted final alone cannot establish that every step was necessary.
+
+For [text-only comparisons](WORKFLOW.md#optional-text-only-comparison), distinguish a single successful example from repeatability. Record the full set of attempts, how the example was chosen and any changes to the search budget. Track the ability to detect a changed action, structure or effect separately from the ability to draw it. Follow the [register rules](#maintaining-the-register) before generalising beyond the study.
+
 Record separately whether a backend completed a pass, the cleanup preserved the brief, the redraw retained the important visual cues, and the requested edit worked. A successful render or a reversible edit establishes only the tested operation. To investigate whether one cleanup is easier to reconstruct, compare redraws at a shared quality target and record correction passes, time and unresolved losses. A single pair cannot establish a ranking. See [backend comparisons](techniques/model-assisted-cleanup.md#comparing-backends).
 
 To compare reconstruction by different agents or models, give each the same source, editability requirements, permitted tools and output size. Judge each result independently, then compare against the source and collect human feedback. A preference between a cleanup and one redraw establishes a result for that pair. A model that did not complete the same task remains untested.
