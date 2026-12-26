@@ -2,6 +2,8 @@
 
 Phase 2 provides a headless entry point for choosing a pose, cameras and lighting for a shared scene. It exports construction guides for decisions such as reach, scale and occlusion. Start with the two-figure example or point it at a trusted Blender scene with named bones, meshes and anchors.
 
+For outputs in `artworks/<title>` or `private/artworks/<title>`, the builder runs the [layout gate](../project_state/README.md#check-user-approval) before resetting Blender or creating output. Registered studies with a manifest also run this check. Make `uv` available on Blender's PATH. In custom Blender scripts, call `scene_builder.require_layout_approval(project_root)` before creating or changing a scene. Keep production outputs inside their project. The standalone scratch demo needs no project.
+
 ## Run the example
 
 From the repository root, choose a fresh output directory. Set `blender_path` to your Blender executable.

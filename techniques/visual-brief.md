@@ -79,6 +79,12 @@ Invite the user to pick, mix, move or annotate cards. Ask about a visible differ
 
 Record the [Visual Brief](../templates/visual-brief.md) with the exact board revision or saved snapshot, source IDs, selected cues and exclusions. Distinguish **required**, **reference only**, **open** and **exclude** for individual cues. Resolve conflicting requirements and wait for explicit agreement on the combination. A clear user selection is sufficient. Board edits alone, an AI recommendation or silence cannot establish acceptance.
 
+### Confirm the direction
+
+With or without a board, show a short readback of what will be drawn. Cover the subject and distinctive appearance, pose and support, composition and crop, lighting and mood, exclusions and the next step. Identify decisions left to the artist. Omit irrelevant details. For example, “An adult runner pauses with both hands on the rail. Full figure from the side, soft evening light, no crowd. I'll choose the distant buildings. Does that work for the 3D layout?”
+
+One clear instruction accepting that combination is enough. A request to test one pose or a comment that a colour might work leaves the other choices open. If the user changes the figure, action, framing or lighting in a way that changes the picture, pause, preserve the settled choices and read back the revised combination. Record the new decision before resuming. Changes within delegated details need no further round.
+
 ## Priorities and visible evidence
 
 Assume a person is the main subject unless the brief says otherwise. Use these defaults with or without a board. Record the choices that distinguish this character, expression and action. Ask **what could change the meaning of this picture even if it still looks convincing?**
@@ -104,6 +110,6 @@ Keep source permissions and reference roles separate. A reference-only detail cr
 
 ## Carry the decision forward
 
-- **01–02.** Transfer accepted constraints into the plan. For registered work, keep a permitted versioned snapshot in the project and use a [dedicated approval goal](../library/project_state/README.md#check-user-approval). Record the user's scope separately from the 3D decision. Keep private board locations and feedback out of public files. On resume, compare the current board with the recorded selection. Resolve edits affecting the agreement before production.
+- **01–02.** Transfer accepted constraints into the plan. Keep a permitted versioned snapshot when using a board. Run the [approval gate](../library/project_state/README.md#check-user-approval). Record the user's scope separately from the 3D decision. Keep private board locations and feedback out of public files. On resume, compare the current board with the recorded selection. Resolve edits affecting the agreement before production.
 - **03–07.** Give the independent roughs the same agreed anchors, permitted references and freedoms. Keep rejected proposals out of their instructions except for explicit exclusions. The [ERS mean remains the cleanup input](../WORKFLOW.md#route-choices-and-exceptions). Board access grants no permission to send images to a model.
 - **11–12.** Preserve the agreed board for optional side-by-side review on the [Finish Board](finish-board.md). Judge the finished picture on its own first. Then compare it with the agreed combination at delivery size. Check required cues, exclusions, the intended impression and how the open choices worked together. Record deviations and the user's feedback separately. If the direction changes substantially, return to 00 for the affected decisions. Preserve unrelated selections and prior versions.

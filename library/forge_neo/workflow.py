@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import tempfile
 
+from library.project_state import StateError, gate
+
 from .client import Client, check, resolve_stack
 from .images import evidence, inspect_image, unpack
 
@@ -105,6 +107,28 @@ def project_case(private, path):
     return case
 
 
+def production_approvals(private, case, mode, guide):
+    """A study may use a guide owned by a separate artwork project."""
+    approvals = {}
+    projects = {"case": private.joinpath(*case.relative_to(private).parts[:2])}
+    if guide:
+        parts = Path(guide).relative_to(private).parts
+        if len(parts) >= 3 and parts[0] in ("artworks", "studies"):
+            owner = private.joinpath(*parts[:2])
+            if owner != projects["case"]:
+                projects["guide"] = owner
+    for role, project in projects.items():
+        manifest = project / "project-state.json"
+        if project.parent.name == "studies" and not (manifest.exists() or manifest.is_symlink()):
+            continue
+        try:
+            stage = "comparison" if mode == "txt2img" else "cleanup"
+            approvals[role] = gate(project, stage)["approvals"]
+        except StateError as exc:
+            raise ValueError(str(exc)) from exc
+    return approvals
+
+
 def review_digest(review):
     data = json.dumps(review, sort_keys=True, allow_nan=False).encode("utf-8")
     return hashlib.sha256(data).hexdigest()
@@ -167,6 +191,7 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
               "An output already exists")
 
     data, size, raw, source = read_inputs(private, case, mode, seeds)
+    approvals = production_approvals(private, case, mode, source.get("guide"))
     if seeds is None:
         check(type(data["seed"]) is int and -1 <= data["seed"] < 2**32, "Invalid seed")
     prompt, negative = data["prompt"], data["negative_prompt"]
@@ -177,6 +202,8 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
                   data.get("strength", cfg["strength"]), mode=mode)
     client.verify(req.keys() | guide_keys)
     common = dict(endpoint=client.base + client.path, stack=stack, **source)
+    if approvals:
+        common["approvals"] = approvals
     if base_model is not None:
         common["base_model"] = base_model
     if exclude_roles:
@@ -198,6 +225,8 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
     if action == "generate":
         reports = []
         for folder, review in zip(paths, reviews):
+            check(production_approvals(private, case, mode, source.get("guide")) == approvals,
+                  "Approval changed. Review a fresh case.")
             report = submit_case(client, folder, review, raw, size)
             reports.append(report)
         return reports[0] if seeds is None else reports

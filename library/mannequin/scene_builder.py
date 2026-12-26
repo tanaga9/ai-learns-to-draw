@@ -12,6 +12,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guides
+from approval import require_layout_approval
 from scene_fixture import figures
 
 
@@ -122,6 +123,7 @@ def contact_checks(config, points):
 
 
 def build(config, args):
+    require_layout_approval(args.out)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     if args.blend:
         if args.addon:

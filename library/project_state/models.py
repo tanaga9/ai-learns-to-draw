@@ -11,6 +11,7 @@ from pydantic import (
 ID = Annotated[str, StringConstraints(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$")]
 Text = Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
 Revision = PositiveInt
+Digest = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 Sharing = Literal["local", "public"]
 Reviewer = Literal["agent", "human", "automated"]
 Verdict = Literal["keep", "revise", "reject", "uncertain"]
@@ -33,7 +34,7 @@ class Crop(Frame):
 class Artifact(Model):
     revision: Revision
     path: Text
-    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    sha256: Digest
     inputs: dict[ID, Revision]
     operation: Text
     settings: dict[str, JsonValue]
@@ -76,7 +77,7 @@ class Goal(Model):
     revision: Revision
     scope: Literal["local", "relational", "global"]
     effect: Text
-    parts: list[ID] = Field(min_length=1)
+    parts: list[ID]
     references: dict[ID, ID] = Field(default_factory=dict)  # reference ID -> intended use
     check: Text
     reopen_if: Text
@@ -100,8 +101,9 @@ class Attempt(Model):
 class RecordRequest(Model):
     request_id: ID
     expected_revision: Revision
+    expected_approval_digest: Digest | None = None
     goal: ID
-    evidence: list[ID] = Field(min_length=1)
+    evidence: list[ID]
     reviewer: Reviewer
     observation: Text
     decision: Verdict
@@ -110,6 +112,8 @@ class RecordRequest(Model):
 
     @model_validator(mode="after")
     def check_request(self):
+        if not self.evidence and self.goal != "direction":
+            raise ValueError("Cite evidence for this goal")
         if len(set(self.evidence)) != len(self.evidence):
             raise ValueError("Duplicate evidence ID")
         if self.decision == "uncertain" and not self.question:
@@ -122,13 +126,22 @@ class Decision(Model):
     goal_revision: Revision
     artifacts: dict[ID, Revision]
     revision: Revision
+    approval_digest: Digest | None = None
+
+
+class Production(Model):
+    use_3d: bool
+    exploration_only: bool = False
+    open_questions: list[Text]
+    render: ID | None = None
 
 
 class Project(Model):
     version: int = Field(ge=1, le=1)
     revision: Revision
     goals: dict[ID, Goal] = Field(min_length=1)
-    artifacts: dict[ID, Artifact] = Field(min_length=1)
+    artifacts: dict[ID, Artifact]
+    production: Production | None = None
     references: dict[ID, Reference] = Field(default_factory=dict)
     attempts: dict[ID, Attempt] = Field(default_factory=dict)
     decisions: list[Decision] = Field(default_factory=list)
@@ -163,7 +176,9 @@ class Project(Model):
             frame, crop = source.frame, ref.crop
             if crop and (crop.x + crop.width > frame.width or crop.y + crop.height > frame.height):
                 raise ValueError("Crop exceeds source frame")
-        for goal in self.goals.values():
+        for key, goal in self.goals.items():
+            if not goal.parts and not (self.production and key == "direction"):
+                raise ValueError("Only a production direction can use a written brief alone")
             if len(goal.parts) != len(set(goal.parts)):
                 raise ValueError("Duplicate goal part")
             if set(goal.parts) - self.artifacts.keys() or goal.references.keys() - self.references.keys():
@@ -222,6 +237,7 @@ class Status(Model):
     blocked: list[ID]
     last_decision: Decision | None
     current_decisions: dict[Reviewer, Decision]
+    approval_digest: Digest | None = None
     unresolved_human_rejection: Decision | None
     external_requests: Literal[0] = 0
 

@@ -4,7 +4,9 @@ An optional client for [Model-Assisted Cleanup](../../techniques/model-assisted-
 
 ## Setup
 
-Run from the repository root with Python 3.10+ and Pillow with WebP support.
+Run from the repository root with Python 3.10+, Pydantic 2 and Pillow with WebP support.
+
+For artwork cases and studies with a project manifest, `prepare` and `generate` run the [approval gate](../project_state/README.md#check-user-approval) before connecting. Artwork cases require a manifest. If the guide comes from a different artwork or registered study, the client checks that project too. The client binds the reviewed request to the current approvals and checks again before each submission, including each seed. Renewed approval requires a fresh case. A probe or local comparison of saved files does not generate images.
 
 ```sh
 uv run --locked python -B -m unittest discover -s library/forge_neo/tests -v

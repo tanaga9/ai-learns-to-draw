@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - 'library/forge_neo/**'
+      - 'library/project_state/**'
       - '.github/workflows/forge-neo.yml'
   pull_request:
     paths:
       - 'library/forge_neo/**'
+      - 'library/project_state/**'
       - '.github/workflows/forge-neo.yml'
 
 permissions:

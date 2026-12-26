@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'library/project_state/**'
+      - 'library/mannequin/approval.py'
       - 'library/visual_review/**'
       - 'library/reference_board/**'
       - 'library/python-svg/review.py'
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - 'library/project_state/**'
+      - 'library/mannequin/approval.py'
       - 'library/visual_review/**'
       - 'library/reference_board/**'
       - 'library/python-svg/review.py'

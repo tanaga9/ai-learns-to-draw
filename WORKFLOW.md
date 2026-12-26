@@ -28,7 +28,9 @@ Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrati
 
 At 00 and 07–11, offer [selection badges](techniques/visual-brief.md#selection-badges) on editable boards. Read back the marked cues and any open decisions from the saved revision. Keep the user's explicit agreement separate from the agent's interpretation. A clear answer in chat is enough.
 
-Record the user's direction, any agreed pose and contacts, and the exact 3D render and choices they accepted. On resuming, check the version and scope against the current setup. For registered work, follow [Project State's approval check](library/project_state/README.md#check-user-approval). Otherwise keep the decision with the versioned render in the project notes. Resolve missing evidence before relying on approval.
+For each new illustration, [summarize the direction](techniques/visual-brief.md#confirm-the-direction) in one message. Confirm the consequential choices together and leave minor details to the artist. An explicit instruction covering the whole direction suffices. A provisional choice of one element covers only that element. Record the actual user decision and run [Project State's approval gate](library/project_state/README.md#check-user-approval) before 01 and before each affected production step, including on resume. A failed check stops production. Research and discussion can continue.
+
+If the user changes a key condition, pause affected work immediately. Preserve earlier versions, revise the brief and reopen the direction decision. Confirm the revised combination before continuing. If only the chosen camera render changes within the agreed scope, reopen 02 alone.
 
 The lead checks the guide at 05 and judges each return at 07. These checks need no additional user approval unless the brief requires it or a choice reopens the agreed direction or setup. Permission to share inputs is a separate check. Record the lead's final assessment and any user selection separately.
 
@@ -46,16 +48,20 @@ flowchart TB
     bridge -->|Yes| gather["Find permitted images<br/>with Reference Board"]
     offline -->|Yes| gather
     gather --> mood["Compare combinations<br/>in tldraw with the user"]
-    mood --> direction["Record priorities and visible tests"]
+    mood --> direction["Summarize the proposed direction"]
     needBoard -->|No| direction
-    direction -. Optional comparison .-> textOnly["txt2img from the brief<br/>No image input"]
+    direction --> agreed{"User agreed to the<br/>current combination?"}
+    agreed -->|No| pauseBrief([Pause and clarify the brief])
+    agreed -->|Yes| accepted["Record agreement and check the gate"]
+    accepted -. Optional comparison .-> textOnly["txt2img from the brief<br/>No image input"]
     textOnly --> assessText["Review against the brief<br/>Keep separate from production"]
-    direction --> plan["01 · Plan the illustration"]
+    accepted --> plan["01 · Plan the illustration"]
     plan --> layout["02 · Set the camera and composition"]
     layout --> route{"Using a 3DCG blockout?"}
-    route -->|Yes| layoutReview["Show the chosen render and obtain user approval"]
+    route -->|Yes| layoutReview{"User approved the<br/>chosen render?"}
     route -->|No| brief["03 · Share the brief and anchors"]
-    layoutReview --> needPreview{"Try a cleanup preview<br/>before roughs?"}
+    layoutReview -->|No| pauseLayout([Pause for layout review])
+    layoutReview -->|Yes| needPreview{"Try a cleanup preview<br/>before roughs?"}
     needPreview -->|No| brief
     needPreview -->|Yes| preview["02a · Preview cleanup<br/>from the approved 3D render"]
     preview --> previewCheck["Compare with the render<br/>Record cues for the roughs"]
@@ -100,11 +106,11 @@ flowchart TB
     classDef modelStep fill:#ffedd5,stroke:#f97316,color:#431407
     classDef cr fill:#f3e8ff,stroke:#9333ea,stroke-width:3px,color:#3b0764
     classDef check fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    class start,done,stopBoard terminal
-    class intent,gather,mood,direction,plan,layout,brief,blend,select,raster,assemble,finish,save lead
+    class start,done,stopBoard,pauseBrief,pauseLayout terminal
+    class intent,gather,mood,direction,accepted,plan,layout,brief,blend,select,raster,assemble,finish,save lead
     class a,b,c sub
     class preview,model,variant,second,textOnly modelStep
-    class assessText check
+    class assessText,agreed check
     class redraw cr
     class needBoard,bridge,offline,route,layoutReview,needPreview,previewCheck,inspect,judge,compare,polish,decide,output,layered,refine,review,consult,choose check
 ```
@@ -172,7 +178,7 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 
 | Step | Work and output | Before moving on |
 | --- | --- | --- |
-| **00 · Visual Brief** | Identify the choices that need comparison. [Select the editor](techniques/visual-brief.md#editor-order-and-stop-condition) before preparing a board. Show movable references, proposed combinations and specific cues. | Record the user's chosen mix, [priorities and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence), reference-only details, open choices and exclusions. Resolve conflicts before production. |
+| **00 · Visual Brief** | Identify the choices that need comparison. [Select the editor](techniques/visual-brief.md#editor-order-and-stop-condition) before preparing a board. Show movable references, proposed combinations and specific cues. | Record the user's chosen mix, [priorities and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence), reference-only details, open choices and exclusions. Check the recorded agreement with `gate ROOT direction` before 01. |
 | **01 · Plan** | Carry the agreed direction into a [short plan](templates/drawing-plan.md) with the subject, [style](styles/README.md), delivery format, size and reference limits. [Define the goal](techniques/production-planning.md#define-the-goal) for the intended viewer. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
 | **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Recommend a [3DCG blockout](techniques/3d-reference.md) for new illustrations when the brief allows it. | Check the action at thumbnail size. Test weight, perspective and contact before detailing. When using 3DCG, show the chosen camera render and wait for the user's explicit approval before moving to roughs. |
 | **02a · Preview (optional)** | [Test a direct cleanup](#optional-3dcg-preview-before-roughs) of the approved render before drawing or assigning roughs. Verify the backend and sharing scope first. | Check the intended effect, crop, contacts and any changes to the pose or lighting. Record what the roughs should clarify and resolve open user choices before 03. |

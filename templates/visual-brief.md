@@ -6,6 +6,12 @@
 
 **Board** — Editor, editable location, revision or saved snapshot and permitted audience. If a board was unnecessary, cite the concrete direction or applicable restriction instead.
 
+## Direction for confirmation
+
+**Read back together** — Subject and appearance, pose and contacts, camera and crop, lighting and mood, exclusions, choices left to the artist and the next step. Omit inapplicable items.
+
+**Before production** — Save the proposed combination in `visual-brief.md`. Track blocking questions, the actual user decision and the separate render approval in [Project State](../library/project_state/README.md#check-user-approval). Keep alternatives, later reviews and approval receipts outside the frozen brief.
+
 ## Candidates
 
 Give each image a stable card ID. Use one row per relevant cue. The same image can supply a required silhouette and an excluded colour.

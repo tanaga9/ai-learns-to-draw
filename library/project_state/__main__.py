@@ -4,7 +4,7 @@ import json
 import sys
 
 from .models import Decision, Impact, Project, RecordRequest, Status
-from .state import StateError, parse, plan, record, status
+from .state import STAGES, StateError, gate, parse, plan, record, status
 
 SCHEMAS = {"manifest": Project, "record": RecordRequest, "decision": Decision,
            "status": Status, "plan": Impact}
@@ -21,6 +21,9 @@ def run():
     schema = actions.add_parser("schema", help="Print JSON Schema")
     schema.add_argument("name", choices=SCHEMAS)
     show = actions.add_parser("status", help="Inspect a goal and its evidence")
+    check = actions.add_parser("gate", help="Require current user approval before production")
+    check.add_argument("root")
+    check.add_argument("stage", choices=STAGES)
     preview = actions.add_parser("plan", help="Preview a change to one input")
     write = actions.add_parser("record", help="Read one decision request from stdin")
     find = actions.add_parser("references", help="Find references for a goal and intended use")
@@ -54,6 +57,8 @@ def run():
         return SCHEMAS[args.name].model_json_schema()
     if args.command == "status":
         return status(args.root, args.goal)
+    if args.command == "gate":
+        return gate(args.root, args.stage)
     if args.command == "plan":
         return plan(args.root, args.artifact, args.revision)
     if args.command == "references":

@@ -13,6 +13,7 @@ from library.forge_neo.client import Client, NoRedirect
 from library.forge_neo.images import evidence
 from library.forge_neo.comparison import compare
 from library.forge_neo.workflow import run
+from library.project_state import RecordRequest, record, status
 
 
 def picture(color="white", size=(256, 320)):
@@ -89,6 +90,79 @@ class ForgeFixture(unittest.TestCase):
 
 
 class Cleanup(ForgeFixture):
+    def artwork(self):
+        self.case = self.root / "artworks" / "example" / "trial"
+        self.case.mkdir(parents=True)
+        (self.case / "guide.png").write_bytes(picture())
+        self.write_input()
+        return self.case.parent
+
+    def approve(self, project):
+        (project / "visual-brief.md").write_text("A tree, front view, daylight.")
+        direction = dict(revision=1, scope="global", effect="A tree", parts=[],
+                         check="Direction agreed?", reopen_if="View changes.")
+        state = dict(version=1, revision=1, goals={"direction": direction}, artifacts={},
+                     production=dict(use_3d=False, open_questions=[]))
+        (project / "project-state.json").write_text(json.dumps(state))
+        record(project, RecordRequest(request_id="accept", expected_revision=1, goal="direction",
+                                      expected_approval_digest=status(project, "direction")["approval_digest"],
+                                      reviewer="human", evidence=[], decision="keep",
+                                      observation="Agreed.", reason="Start production."))
+
+    def test_artwork_requires_current_agreement_before_connection(self):
+        project = self.artwork()
+        for mode in ("img2img", "txt2img"):
+            if mode == "txt2img":
+                data = dict(width=256, height=320, prompt="a tree", negative_prompt="", seed=-1)
+                (self.case / "input.json").write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "unreadable_manifest"):
+                run(self.root, "prepare", self.case, mode=mode)
+        self.http.assert_not_called()
+        self.write_input()
+        self.approve(project)
+        self.assertEqual(self.step()["approvals"]["case"]["direction"], 2)
+        self.http.reset_mock()
+        (project / "visual-brief.md").write_text("A tree under moonlight.")
+        with self.assertRaisesRegex(ValueError, "approval_required"):
+            self.step("generate")
+        self.http.assert_not_called()
+        self.assertFalse((self.case / "POST.started").exists())
+
+    def test_study_cannot_bypass_approval_of_an_artwork_guide(self):
+        study = self.case
+        project = self.artwork()
+        self.case = study
+        self.data["guide"] = str(project / "trial" / "guide.png")
+        self.write_input()
+        with self.assertRaisesRegex(ValueError, "unreadable_manifest"):
+            self.step()
+        self.http.assert_not_called()
+        self.approve(project)
+        self.step()
+        (project / "visual-brief.md").write_text("A different scene.")
+        with self.assertRaisesRegex(ValueError, "approval_required"):
+            self.step("generate")
+        self.assertFalse(self.posts)
+
+    def test_recheck_between_artwork_seeds(self):
+        project = self.artwork()
+        self.approve(project)
+        del self.data["seed"]
+        self.write_input()
+        run(self.root, "prepare", self.case, seeds=[4, 5])
+
+        def revise_after_first(request, timeout):
+            response = self.handle(request, timeout)
+            if self.posts:
+                (project / "visual-brief.md").write_text("Different scene")
+            return response
+
+        self.http.side_effect = revise_after_first
+        with self.assertRaisesRegex(ValueError, "approval_required"):
+            run(self.root, "generate", self.case, seeds=[4, 5])
+        self.assertEqual(len(self.posts), 1)
+        self.assertFalse((self.case / "seed-5/POST.started").exists())
+
     def test_guided_series_preserves_the_same_guide(self):
         del self.data["seed"]
         self.write_input()

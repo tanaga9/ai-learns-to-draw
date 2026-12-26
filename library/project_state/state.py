@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from .models import Decision, Impact, Project, RecordRequest, Status
 
 MANIFEST = "project-state.json"
+STAGES = ("direction", "layout", "preview", "rough", "cleanup", "comparison")
 
 
 class StateError(Exception):
@@ -98,7 +99,39 @@ def _check_file(root, key, asset):
     return None
 
 
-def _reviews(project, key, snapshot):
+def _approval_digest(root, project, key, snapshot, issues):
+    """Bind a decision to the brief and the exact scope shown to the user."""
+    production = project.production
+    if not production or key not in ("direction", "layout-approval"):
+        return None
+    path = root / "visual-brief.md"
+    try:
+        if path.is_symlink() or not path.is_file():
+            raise ValueError
+        brief = path.read_text(encoding="utf-8").strip()
+        if not brief:
+            raise ValueError
+    except (OSError, ValueError):
+        issues["visual-brief"] = "missing_or_invalid"
+        return None
+    goal = project.goals[key]
+    scope = {
+        "brief": brief,
+        # Clearing a question cannot change the proposal the user saw.
+        "production": production.model_dump(exclude={"render", "open_questions"}),
+        "goal": goal.model_dump(),
+        "assets": {k: project.artifacts[k].model_dump() for k in snapshot},
+        "references": {k: project.references[k].model_dump(exclude={"reviewer", "feedback"})
+                       for k in goal.references},
+    }
+    if key == "layout-approval":
+        scope["render"] = production.render
+        scope["direction"] = next((d.revision for d in reversed(project.decisions)
+                                   if d.request.goal == "direction" and d.request.reviewer == "human"), None)
+    return hashlib.sha256(json.dumps(scope, sort_keys=True).encode()).hexdigest()
+
+
+def _reviews(project, key, snapshot, digest):
     """Separate chronological history from judgments on this exact goal and its inputs."""
     last = rejection = None
     current = {}
@@ -107,7 +140,11 @@ def _reviews(project, key, snapshot):
         if request.goal != key:
             continue
         last = entry
-        if entry.goal_revision != project.goals[key].revision or entry.artifacts != snapshot:
+        if (entry.goal_revision != project.goals[key].revision or entry.artifacts != snapshot
+                or entry.approval_digest != digest):
+            # Restoring an older proposal must not revive a superseded approval.
+            if digest and request.reviewer == "human":
+                current.pop("human", None)
             continue
         current[request.reviewer] = entry
         if request.reviewer == "human":
@@ -123,7 +160,8 @@ def _inspect(root, project, key):
     snapshot = _dependencies(project, goal)
     issues, local = _verify_artifacts(root, project, snapshot)
 
-    return _goal_status(project, key, snapshot, issues, local)
+    digest = _approval_digest(root, project, key, snapshot, issues)
+    return _goal_status(project, key, snapshot, issues, local, digest)
 
 
 def _verify_artifacts(root, project, snapshot):
@@ -145,7 +183,7 @@ def _verify_artifacts(root, project, snapshot):
     return issues, local
 
 
-def _goal_status(project, key, snapshot, issues, local):
+def _goal_status(project, key, snapshot, issues, local, digest):
     goal = _goal(project, key)
     refs = {}
     for name, use in goal.references.items():
@@ -159,7 +197,7 @@ def _goal_status(project, key, snapshot, issues, local):
 
     attempts = {name: a for name, a in project.attempts.items() if a.goal == key}
     blocked = sorted(k for k, a in attempts.items() if a.state in ("submitted", "unknown"))
-    last, current, rejection = _reviews(project, key, snapshot)
+    last, current, rejection = _reviews(project, key, snapshot, digest)
     visual = rejection or current.get("human") or current.get("agent")
     changed = set(issues)
     if last:
@@ -184,7 +222,7 @@ def _goal_status(project, key, snapshot, issues, local):
                           "sharing": "local" if k in local else "public"}
                       for k, rev in snapshot.items()},
         "references": refs, "attempts": attempts, "blocked": blocked,
-        "last_decision": last, "current_decisions": current,
+        "last_decision": last, "current_decisions": current, "approval_digest": digest,
         "unresolved_human_rejection": rejection,
     })
 
@@ -193,6 +231,54 @@ def status(root, goal):
     """Read one goal and verify only the files that support it."""
     info = _inspect(Path(root).resolve(), load(root), goal)
     return info.model_dump(mode="json")
+
+
+def _require_scope(project):
+    production = project.production
+    if not production or "direction" not in project.goals:
+        raise StateError("missing_brief", "direction", "Register production and the direction goal.")
+    if production.open_questions:
+        raise StateError("open_questions", "direction", "Resolve the blocking choices with the user.")
+    return production
+
+
+def _require_human(root, project, key):
+    info = _inspect(root, project, key)
+    human = info.current_decisions.get("human")
+    if info.state != "keep" or not human or human.request.decision != "keep" or human.request.question:
+        raise StateError("approval_required", key,
+                         "Check status and obtain explicit user agreement on the current version.")
+    return human
+
+
+def _require_render(project, evidence):
+    render = project.production.render
+    goal = project.goals.get("layout-approval")
+    if not goal or not render or render not in goal.parts or render not in evidence:
+        raise StateError("render_required", "layout-approval",
+                         "Show the selected camera render and cite it in the user's decision.")
+
+
+def gate(root, stage):
+    """Read only. Return the approval identities for this stage or stop production."""
+    if stage not in STAGES:
+        raise StateError("unknown_stage", stage, "Choose a production stage.")
+    root = Path(root).resolve()
+    project = load(root)
+    production = _require_scope(project)
+    if production.exploration_only and stage != "layout":
+        raise StateError("exploration_only", stage, "Agree on the production brief first.")
+    if stage in ("layout", "preview") and not production.use_3d:
+        raise StateError("wrong_route", stage, "Agree on a 3D route first.")
+    direction = _require_human(root, project, "direction")
+    approvals = {"direction": direction.revision, "brief_digest": direction.approval_digest}
+    if production.use_3d and stage in ("preview", "rough", "cleanup"):
+        if "layout-approval" not in project.goals:
+            raise StateError("approval_required", "layout-approval", "Show the chosen 3D render.")
+        layout = _require_human(root, project, "layout-approval")
+        _require_render(project, layout.request.evidence)
+        approvals.update(layout=layout.revision, layout_digest=layout.approval_digest)
+    return {"stage": stage, "approvals": approvals, "external_requests": 0}
 
 
 def plan(root, artifact, revision):
@@ -256,11 +342,26 @@ def record(root, request: RecordRequest):
                 raise StateError("unverified_artifact", next(iter(info.issues)),
                                  "Read status and restore or update the evidence.")
             snapshot = {k: a.revision for k, a in info.artifacts.items()}
-            if set(request.evidence) - snapshot.keys():
+            if (set(request.evidence) - snapshot.keys()
+                    or not request.evidence and (snapshot or not project.production)):
                 raise StateError("invalid_evidence", request.goal, "Cite artifacts in this goal.")
+            if (project.production and request.goal in ("direction", "layout-approval")
+                    and request.reviewer == "human" and request.decision == "keep"):
+                if request.question:
+                    raise StateError("open_questions", request.goal, "Resolve the question first.")
+                production = _require_scope(project)
+                if request.expected_approval_digest != info.approval_digest:
+                    raise StateError("stale_approval", request.goal,
+                                     "Use the digest of the exact proposal shown to the user.")
+                if request.goal == "layout-approval":
+                    if not production.use_3d or production.exploration_only:
+                        raise StateError("wrong_route", request.goal, "Agree on a production layout first.")
+                    _require_human(root, project, "direction")
+                    _require_render(project, request.evidence)
             project.revision += 1
             entry = Decision(request=request, goal_revision=info.goal_revision,
-                             artifacts=snapshot, revision=project.revision)
+                             artifacts=snapshot, revision=project.revision,
+                             approval_digest=info.approval_digest)
             project.decisions.append(entry)
             _save(root, project)
             return entry.model_dump()

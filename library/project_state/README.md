@@ -32,7 +32,8 @@ Each successful invocation prints one JSON value on stdout. A rejected operation
 | --- | --- |
 | `status ROOT GOAL` | Read-only. Inspect the goal, current project revision, selected references, evidence files, last decision, unresolved attempts and next step. Inspect the whole image before judging details. |
 | `plan ROOT ARTIFACT REVISION` | Read-only. Supply the current **artifact** revision. Preview a change without touching assets. `rebuild` lists dependent artifacts in input order. `recheck` lists goals that depend on the changed context, including via a reference. `unaffected` is relative to this edit alone. |
-| `record ROOT` | Read one request on stdin. Use the **project** revision from status as `expected_revision`. Cite one or more relevant artifact IDs as evidence. The receipt includes every supporting revision and the new project revision. |
+| `record ROOT` | Read one request on stdin. Use the **project** revision from status as `expected_revision`. Cite relevant artifacts, or an empty list for a written direction alone. For production approvals, also supply the digest described below. |
+| [`gate ROOT STAGE`](#check-user-approval) | Read-only. Require current user approval for the next step and return the decision revisions and digests. |
 | [`inspect ROOT ARTIFACT REVISION`](../visual_review/README.md#inspect-a-registered-image) | Render whole and matched local previews against an optional earlier artifact. |
 | [`references ROOT GOAL USE`](../reference_board/README.md#search-for-a-reference) | Search by permitted use, destination and optional tags. Render a sheet on request. |
 | `schema NAME` | Print a schema without opening a project. |
@@ -75,12 +76,50 @@ The writer locks the project directory, checks the request ID and revision again
 
 ### Check user approval
 
-For a [required user decision](../../WORKFLOW.md#who-decides) about an artifact, give the decision its own goal. For a 3D blockout, include the actual render shown to the user in `parts`. State which camera, crop, pose, contacts and lighting choices it establishes in `check` and what would reopen them in `reopen_if`. Keep unrelated downstream artwork out of this goal.
+Use this gate for [new illustrations](../../WORKFLOW.md#who-decides), with or without a board. Reference gathering, discussion and recording decisions stay available while production is paused.
 
-The lead records explicit user acceptance with `record` using `reviewer: "human"`, `decision: "keep"` and the shown render ID in `evidence`. Describe the accepted scope in `observation` and `reason`. Preserve any conditions and keep private feedback private. Record an agent's assessment separately.
+1. Save the proposed [combination](../../techniques/visual-brief.md#confirm-the-direction) as a nonempty UTF-8 `visual-brief.md` in the project root. Keep working notes and feedback separate. Create or update `project-state.json`. This minimal example starts **paused**.
 
-On resume, run `status` for that goal and resolve blocked attempts or missing evidence first. Check that `current_decisions.human.request.decision` is `keep` and that the evidence, file path, artifact revision and scope match the setup in use. A bare `state: "keep"` can come from an agent. A historical `last_decision` can concern an earlier version. Neither proves current user approval.
+```json
+{
+  "version": 1, "revision": 1,
+  "production": {
+    "use_3d": true,
+    "open_questions": ["Does the user accept this combination?"],
+    "render": null
+  },
+  "goals": {
+    "direction": {
+      "revision": 1, "scope": "global", "parts": [],
+      "effect": "Two friends waiting at dusk, framed from the side.",
+      "check": "Has the user agreed to the figures, framing and lighting together?",
+      "reopen_if": "The figures, action, camera direction or mood changes."
+    }
+  },
+  "artifacts": {}
+}
+```
 
-If the record is missing, recover and record explicit evidence for this version or wait for the user's decision. Show a substantially changed setup for fresh approval. The lead performs this check before continuing. The tool does not enforce user approval.
+2. Register the saved board and other visual evidence in `artifacts` and `direction.parts` when used. List only blocking questions. Leave delegated choices in the brief. Run `status ROOT direction` and retain the `approval_digest` of the proposal shown to the user. Once the user settles the combination, clear `open_questions` and advance the manifest revision. Clearing questions alone leaves this digest unchanged. If the proposal changed, confirm the revised version.
+
+   Use [record](#operations) with the current project revision, `expected_approval_digest` set to the retained digest, `goal` set to `direction`, `reviewer` set to `human` and `decision` set to `keep`. Cite the actual user instruction and scope in `observation` and `reason`. A board mark, previous version or agent's judgment cannot supply consent.
+3. Run the read-only check from the repository root. Replace `ROOT` with the project directory and choose the next stage.
+
+```sh
+uv run --locked python -B -m library.project_state gate ROOT direction
+```
+
+| Stage | Required current human decision |
+| --- | --- |
+| `direction` before 01 | Agreed brief |
+| `layout` before building 3D | Agreed brief with `use_3d` enabled. For a limited exploration at 00, set `production.exploration_only` to `true` and agree on that scope. Only this stage can pass until a production brief is agreed. |
+| `comparison` before a separately requested txt2img study | Agreed brief. Check permission for the study separately. |
+| `preview` before 02a | Agreed brief and approved 3D render |
+| `rough` before drawing or delegation, `cleanup` before production model work | Agreed brief and, if using 3D, approved render |
+
+4. For 3D, register the chosen camera render as an artifact and set `production.render` to its ID. Create a separate `layout-approval` goal with that ID in `parts`. Specify the camera, crop, pose, contacts and lighting in the goal. Retain the digest from `status ROOT layout-approval` when showing that version. Record explicit human approval with this `expected_approval_digest` and the render ID in `evidence`. Changing the selection leaves the direction intact. A new direction decision requires a new layout decision.
+5. Recheck before each stage and on resume. Exit 2 means stop. Inspect the named goal and resolve the issue with the user. For a material change, immediately reopen the affected question, update the brief and advance the goal and project revisions. Preserve history. The tool fingerprints the brief, route, goal and supporting files and checks their revisions. Editing the brief can invalidate approval even if a revision bump was missed. Unrelated goals do not invalidate it.
+
+The [scene builder](../mannequin/scene-builder.md) and [Forge Neo client](../forge_neo/README.md) run checks automatically for artwork projects. The lead must run the gate before other tools, including ImageGen, and verify that the recorded decision matches the user's actual words and the planned action. The tool cannot authenticate a conversation or authorize sharing.
 
 Run the [offline tests](tests/test_state.py) with `uv run --locked python -B -m unittest discover -s library/project_state/tests -v`.

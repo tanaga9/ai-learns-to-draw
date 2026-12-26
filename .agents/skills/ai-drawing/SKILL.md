@@ -43,6 +43,12 @@ Use [Reference Board](../../../library/reference_board/README.md) for permitted 
 
 On Mood Boards and Finish Boards, offer [movable selection badges](../../../techniques/visual-brief.md#selection-badges) for use, hold and skip. After the user marks a board, inspect the latest saved page and preview. Read a corner mark within the card's labelled purpose and a detail mark within that region. Preserve earlier choices, leave unmarked options neutral and check consequential ambiguities with the user. Keep marks separate from explicit approval.
 
+### Require agreement before production
+
+For each new illustration, show one short summary of the subject and appearance, pose and contacts, framing, lighting and mood, exclusions and creative freedom. Ask only about consequential gaps. A clear user instruction settling the whole combination suffices. Otherwise wait for an explicit answer. Keep provisional choices within their stated scope.
+
+Use the [approval gate](../../../library/project_state/README.md#check-user-approval) even without a board. The lead records the user's actual decision. Run `uv run --locked python -B -m library.project_state gate ROOT STAGE` for `direction` at 00, then for `layout`, `preview`, `rough`, `cleanup` or `comparison` before that work, including assignments, ImageGen and resumed work. Stop on failure. On a material change, pause affected work immediately, update the brief and revision, show the revised combination and wait for agreement. Keep other details in place.
+
 ## Choose a production route
 
 If credible evidence suggests direct production has improved, read and record the current date from a clock. From 2030-01-01, use the [review criteria](../../../CAPABILITIES.md#reviewing-direct-dac) to propose a change supported by human comparisons. Keep the [default](../../../WORKFLOW.md#when-to-reconsider-the-default) unless the user approves a revision.
