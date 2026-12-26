@@ -44,10 +44,25 @@ For illustration work, use `--render` and [obtain user approval of the chosen vi
 
 The current presets apply explicit transformations. IK fitting, rig retargeting, separate masks, depth maps and shadow passes can be added when a scene needs them.
 
+## Check a saved camera edit
+
+For a [manual camera handoff](../../techniques/3d-reference.md#user-adjusted-blender-camera), keep a baseline copy before the user edits the working scene. Run this read-only check on the two trusted files in a fresh background process. Replace the example paths with those in the project.
+
+```sh
+"$blender_path" -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  -P library/mannequin/check_camera.py -- before.blend working.blend --viewpoint
+```
+
+Use `--viewpoint` for a reported change in camera angle or position. Omit it for framing edits such as lens shift or a render crop. The check compares the evaluated active camera's world transform, projection and render border (including Crop to Render Region) for perspective and orthographic views. It prints both views and which fields changed. Check the reported scene, frame and camera against the intended selection.
+
+An unchanged view, missing file or absent requested viewpoint change stops the check. Ask the user to save if an expected edit is missing. If the user confirms saving, check the chosen path and whether navigation actually moved the render camera. A change in projection alone can reflect a shift or aspect change.
+
+The check cannot see unsaved changes in another process or establish approval. Render the verified saved scene directly. The preset builder above replaces the scene camera and lighting for its own guides.
+
 ## Check changes
 
 ```sh
 uv run --locked python -B library/mannequin/check_scene.py "$blender_path"
 ```
 
-The check builds the two poses, verifies the PNG/SVG/JSON frames and the changed projection, exercises occlusion and a missing joint, and loads a saved test rig.
+The check compares saved camera edits, builds the two poses, verifies the PNG/SVG/JSON frames and the changed projection, exercises occlusion and a missing joint, and loads a saved test rig.

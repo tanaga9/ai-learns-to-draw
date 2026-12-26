@@ -19,6 +19,52 @@ def run(blender, *args, error=None):
         assert result.returncode and error in result.stdout + result.stderr, result
     else:
         assert result.returncode == 0, result.stdout + result.stderr
+    return result.stdout
+
+
+def check_camera(blender, root):
+    paths = [root / (name + ".blend")
+             for name in ("before", "same", "moved", "shifted", "border", "crop")]
+    before, same, moved, shifted, border, crop = paths
+    run(blender, "--python-expr", """
+import bpy, sys
+before, same, moved, shifted, border, crop = sys.argv[-6:]
+cam = bpy.context.scene.camera
+bpy.ops.wm.save_as_mainfile(filepath=before)
+cam.name = "Renamed only"
+bpy.ops.wm.save_as_mainfile(filepath=same)
+cam.location.z += 1
+bpy.ops.wm.save_as_mainfile(filepath=moved)
+cam.data.shift_x += .05
+bpy.ops.wm.save_as_mainfile(filepath=shifted)
+render = bpy.context.scene.render
+render.use_border = True
+render.border_max_x = .8
+render.use_crop_to_border = False
+bpy.ops.wm.save_as_mainfile(filepath=border)
+render.use_crop_to_border = True
+bpy.ops.wm.save_as_mainfile(filepath=crop)
+""", "--", *map(str, paths))
+
+    def compare(first, second, error=None, *, viewpoint=False):
+        options = ["--viewpoint"] if viewpoint else []
+        return run(blender, "-P", str(HERE / "check_camera.py"), "--",
+                   str(first), str(second), *options, error=error)
+
+    compare(before, same, "Saved camera unchanged")
+    compare(before, root / "missing.blend", "Ask the user to save")
+    compare(before, root / "file_autosave.blend", "recovery data")
+    assert '"changed": ["transform"]' in compare(before, moved, viewpoint=True)
+    assert '"changed": ["projection"]' in compare(moved, shifted)
+    compare(moved, shifted, "Saved viewpoint unchanged", viewpoint=True)
+    assert '"changed": ["border"]' in compare(shifted, border)
+    assert '"changed": ["border"]' in compare(border, crop)
+    compare(border, crop, "Saved viewpoint unchanged", viewpoint=True)
+    backup = root / "scene.blend1"
+    backup.write_bytes(moved.read_bytes())
+    alias = root / "working.blend"
+    alias.symlink_to(backup)
+    compare(before, alias, "recovery data")
 
 
 def build(blender, out, *args, pose="shoulder-touch", light="window-left", error=None, source=None):
@@ -110,5 +156,6 @@ bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
+        check_camera(sys.argv[1], Path(tmp))
         check(sys.argv[1], Path(tmp))
     print("Scene Builder integration checks passed.")

@@ -24,6 +24,8 @@ If the brief calls for a recognizable real-world pose or technique and leaves th
 
 Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrations, especially when camera, pose, contact or lighting affects the brief. It is optional unless the brief requires it. Once the first blockout is ready for selection, show the user the intended delivery-camera render and explain the choices it establishes. Include a second view when it helps judge a key relationship. Wait for explicit approval of that render before any cleanup preview, rough work or production cleanup. If feedback calls for a substantial change to the approved setup, show the revised render and obtain approval before resuming.
 
+If the user [adjusts the camera in Blender](techniques/3d-reference.md#user-adjusted-blender-camera), verify the saved view at 02. If the edit is unsaved or missing, ask the user to save and pause before rendering. Preserve the selected perspective and check the entire frame for clipped features. Show any reframing as a separate option for approval.
+
 ### Who decides
 
 At 00 and 07–11, offer [selection badges](techniques/visual-brief.md#selection-badges) on editable boards. Read back the marked cues and any open decisions from the saved revision. Keep the user's explicit agreement separate from the agent's interpretation. A clear answer in chat is enough.

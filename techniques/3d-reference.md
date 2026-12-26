@@ -19,6 +19,8 @@ The gold centre line connects selected surface points. A missing segment means o
 
 A physical doll is quick to reposition and inspect in the hand. A virtual one makes it practical to save the camera, revisit a pose, hide clothing and compare projections. Both can show a physically unsupported stance. Check contacts from the side.
 
+For recurring figure work, start with a reusable base mesh when body proportions or the fit of clothing matter. Check the clothed silhouette from the front, side and an oblique view before committing to a demanding pose. A garment can bridge adjacent forms while retaining their volume. Recheck the silhouette after posing, especially where the torso bends or a limb bears weight. Keep a neutral source and save project-specific proportions on a copy. Record the source version, usage terms and any adaptations for third-party assets.
+
 ## Production sequence
 
 At [00](visual-brief.md#00b--gather-references), distinguish exploratory renders on the Mood Board from the production setup. Agree on the scope of any new exploratory views first. At 02, present the chosen production view for approval even if it uses the same camera.
@@ -35,6 +37,14 @@ At [00](visual-brief.md#00b--gather-references), distinguish exploratory renders
 10. **Validate the drawing.** Show the image at use size. Check the face without hair ornaments and the grip without cast shadows. Have a viewer describe the action before offering a diagnosis. Record changes and unresolved concerns. Use the [same review standard](production-planning.md#review-the-result) for assisted and unaided work.
 
 For a documented example, [ハラケン's Blender demonstration as reported by いちあっぷ](https://ichi-up.net/2021/25) changes apparent head size after projection. [Feliwinl's community tutorial](https://tips.clip-studio.com/ja-jp/articles/16801) illustrates switching views and hiding the 3D layer. These are examples of decisions an artist can make, not fixed proportions.
+
+## User-adjusted Blender camera
+
+1. **Prepare a working copy.** Preserve the starting `.blend` and render. Give the user an independent active camera, including its own camera data. Open in camera view with **Camera to View** enabled for navigation. Tell the user which file to save after adjusting the view.
+2. **Verify the save before rendering.** If the user reports an adjustment, [compare the saved active camera](../library/mannequin/scene-builder.md#check-a-saved-camera-edit) against the last handoff. Use `--viewpoint` for angle or position changes. Check the intended file, scene, camera and frame. A changed timestamp or viewport alone cannot establish the edit. A separate Blender process sees only saved data. If the latest edit might still be unsaved, verify the live save state or ask the user to save before relying on an intermediate version.
+3. **Pause for missing edits.** If Blender shows unsaved changes, the file is missing or the reported camera adjustment is absent, ask the user to save the working scene and wait. For example, “Please save in Blender with Cmd+S on Mac or Ctrl+S on Windows or Linux, then let me know. If you used Save As, which file did you choose?” Never take over the save or use a recovery file, backup or earlier view as the selection. If the saved camera still looks unchanged, check the active camera and Camera to View with the user. Skip the change check when the user explicitly keeps the original view.
+4. **Review the exact frame.** Preserve a copy of the user's saved scene. Render its active camera at delivery aspect ratio with the saved shift and crop. Check all four edges, especially fingers, toes and props, along with support and overlaps. For a position-only correction within the picture, try lens shift on a separate copy while keeping camera position, rotation and focal length fixed. Verify the opposite edge too.
+5. **Record the user's choice.** Distinguish selecting a viewpoint from accepting the final crop. Show the saved view and any proposed adjustment, then [record approval](../library/project_state/README.md#check-user-approval) against the chosen render. Preserve its matching scene, camera settings and render together.
 
 ## Direct cleanup preview
 
