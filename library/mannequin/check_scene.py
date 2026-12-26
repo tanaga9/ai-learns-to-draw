@@ -23,31 +23,62 @@ def run(blender, *args, error=None):
 
 
 def check_camera(blender, root):
-    paths = [root / (name + ".blend")
-             for name in ("before", "same", "moved", "shifted", "border", "crop")]
-    before, same, moved, shifted, border, crop = paths
+    def path(name):
+        return root / (name + ".blend")
+
+    before, same, moved, shifted, border, crop = map(path, ("before", "same", "moved", "shifted", "border", "crop"))
     run(blender, "--python-expr", """
 import bpy, sys
-before, same, moved, shifted, border, crop = sys.argv[-6:]
+from pathlib import Path
+
+def save(name):
+    bpy.ops.wm.save_as_mainfile(filepath=str(Path(sys.argv[-1]) / (name + ".blend")))
+
 cam = bpy.context.scene.camera
-bpy.ops.wm.save_as_mainfile(filepath=before)
+save("before")
 cam.name = "Renamed only"
-bpy.ops.wm.save_as_mainfile(filepath=same)
+save("same")
 cam.location.z += 1
-bpy.ops.wm.save_as_mainfile(filepath=moved)
+save("moved")
 cam.data.shift_x += .05
-bpy.ops.wm.save_as_mainfile(filepath=shifted)
+save("shifted")
 render = bpy.context.scene.render
 render.use_border = True
 render.border_max_x = .8
 render.use_crop_to_border = False
-bpy.ops.wm.save_as_mainfile(filepath=border)
+save("border")
 render.use_crop_to_border = True
-bpy.ops.wm.save_as_mainfile(filepath=crop)
-""", "--", *map(str, paths))
+save("crop")
+bpy.data.objects["Cube"].location.z += .5
+save("figure")
+render.resolution_percentage = 50
+save("resized")
+bpy.data.objects["Light"].data.energy *= .5
+save("relit")
+tree = bpy.context.scene.world.node_tree
+strength = tree.nodes["Background"].inputs["Strength"]
+strength.default_value += .3
+save("world")
+bpy.context.scene.view_settings.exposure += .5
+save("exposure")
+override = bpy.context.scene.world.copy()
+override.node_tree.nodes["Background"].inputs["Strength"].default_value += 1
+bpy.context.view_layer.world_override = override
+save("layer-world")
+bpy.context.view_layer.world_override = None
+render.image_settings.color_management = "OVERRIDE"
+save("override")
+render.image_settings.view_settings.exposure += 1
+save("output-exposure")
+render.image_settings.color_management = "FOLLOW_SCENE"
+bpy.data.objects["Light"].users_collection[0].hide_render = True
+save("hidden")
+tree.links.new(tree.nodes.new("ShaderNodeValue").outputs[0], strength)
+save("custom")
+""", "--", str(root))
 
-    def compare(first, second, error=None, *, viewpoint=False):
-        options = ["--viewpoint"] if viewpoint else []
+    def compare(first, second, error=None, *, viewpoint=False, match=False):
+        options = ["--viewpoint"] if viewpoint else ["--match-setup"] if match else []
         return run(blender, "-P", str(HERE / "check_camera.py"), "--",
                    str(first), str(second), *options, error=error)
 
@@ -60,6 +91,15 @@ bpy.ops.wm.save_as_mainfile(filepath=crop)
     assert '"changed": ["border"]' in compare(shifted, border)
     assert '"changed": ["border"]' in compare(border, crop)
     compare(border, crop, "Saved viewpoint unchanged", viewpoint=True)
+    assert '"changed": []' in compare(crop, path("figure"), match=True)
+    for first, second, field in (
+        ("before", "moved", "transform"), ("moved", "shifted", "projection"), ("border", "crop", "border"),
+        ("figure", "resized", "output"), ("resized", "relit", "lights"), ("relit", "world", "world"),
+        ("world", "exposure", "display"), ("exposure", "layer-world", "world"),
+        ("override", "output-exposure", "display"), ("exposure", "hidden", "lights"),
+    ):
+        compare(path(first), path(second), "Saved setup differs in " + field, match=True)
+    compare(before, path("custom"), "Inspect the custom world lighting manually", match=True)
     backup = root / "scene.blend1"
     backup.write_bytes(moved.read_bytes())
     alias = root / "working.blend"

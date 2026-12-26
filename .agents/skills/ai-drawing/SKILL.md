@@ -29,6 +29,8 @@ Check the [technique index](../../../techniques/README.md) for a relevant compar
 
 For shared camera, pose and light guides, use the [Blender Scene Builder](../../../library/mannequin/scene-builder.md). Inspect the contact and surrounding forms from a second angle before relying on a point-distance check.
 
+For a [figure blockout](../../../techniques/3d-reference.md#decide-what-the-figure-establishes), distinguish fixed structure and contacts from contours left to drawing. Resolve a user-reported shape issue or record their explicit decision to defer it. Check the affected area again in the rough mean and cleanup. When replacing the figure, [compare the saved setups](../../../library/mannequin/scene-builder.md#compare-a-figure-revision), show the revised render and renew approval at 02. Check later instructions for superseded cues.
+
 For a [user-adjusted Blender camera](../../../techniques/3d-reference.md#user-adjusted-blender-camera), preserve the starting scene and [compare the saved camera](../../../library/mannequin/scene-builder.md#check-a-saved-camera-edit). If the edit is unsaved or missing from the saved view, stop and ask the user to save in Blender and tell you when ready. Do not save on their behalf or use an autosave. After saving, reopen the intended file, verify the active camera and show the render. Preserve the user's angle when proposing a framing correction and confirm the exact crop separately.
 
 ## Visual Brief & Mood Board

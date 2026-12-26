@@ -21,6 +21,22 @@ A physical doll is quick to reposition and inspect in the hand. A virtual one ma
 
 For recurring figure work, start with a reusable base mesh when body proportions or the fit of clothing matter. Check the clothed silhouette from the front, side and an oblique view before committing to a demanding pose. A garment can bridge adjacent forms while retaining their volume. Recheck the silhouette after posing, especially where the torso bends or a limb bears weight. Keep a neutral source and save project-specific proportions on a copy. Record the source version, usage terms and any adaptations for third-party assets.
 
+## Decide what the figure establishes
+
+At 02, state which cues the roughs must preserve and which they should redraw. A useful test is to ask what would go wrong if all three artists copied the same contour.
+
+| Decision | Establish in the blockout | Leave open when the brief allows |
+| --- | --- | --- |
+| Head and gaze | Head turn, eye line and enough hair mass to test what it hides. Add simple eye or mouth cues if direction is ambiguous. | Facial details, expression nuances and individual locks |
+| Clothed figure | Rib cage, pelvis, bend and enough volume to read the silhouette through the garment. Check the side view for exaggerated projection or pinching. | Soft contours, seams, folds and shading |
+| Support | Which surface bears weight, its orientation and the space around it. Check how the hand or foot joins the limb. | Fine detail that does not change the contact |
+
+Test the hardest bend on the intended rig early. Inspect the deformed surface from a second angle. A wrist near a table can still leave the palm floating. If a simplified extremity hides a required contact, refine it locally or try a better suited rig. Record separate parts, disabled controls and pose-specific corrections. Recheck their joins after any pose edit.
+
+**When the user flags a shape**, preserve their observation and check the surrounding structure before adding detail. If the fault is visible in 3D, correct it there and show the revised view. If the user wants the final contour decided in drawing, agree on a plausible provisional shape and name the later check. Carry that distinction into the rough brief and cleanup instructions. A camera choice alone leaves a disputed shape open.
+
+**When replacing a figure**, work on a copy of the selected scene. Keep the agreed camera, crop, lighting and supports fixed unless the user wants those changed. [Compare the saved setups](../library/mannequin/scene-builder.md#compare-a-figure-revision), then compare both renders at matched scale. Check the new silhouette, contacts and margins even when the camera matches. Within the same direction, [reopen 02](../WORKFLOW.md#who-decides) and register the new render for approval. Keep earlier roughs and cleanups attached to their original guide.
+
 ## Production sequence
 
 At [00](visual-brief.md#00b--gather-references), distinguish exploratory renders on the Mood Board from the production setup. Agree on the scope of any new exploratory views first. At 02, present the chosen production view for approval even if it uses the same camera.
@@ -52,8 +68,8 @@ For a documented example, [ハラケン's Blender demonstration as reported by �
 
 1. **Name the question.** Identify what must survive and what the model can suggest. For example, check whether the hand stays distinct from a dark coat or whether the intended light still draws attention to the face.
 2. **Check the input.** Verify [approval of the exact production view](../WORKFLOW.md#who-decides) and separately check [backend and sharing permissions](model-assisted-cleanup.md#cleanup-backends). Submit only the approved camera render in its original frame. Keep the scene, reference sheets and other views out of the request. If a requested preview is blocked, explain why and preserve the render.
-3. **Run a separate preview.** Use the intended treatment and label the result as a preview. For [img2img](model-assisted-cleanup.md#check-an-img2img-pass), check the actual guide and frame. If comparing strengths, hold the render, prompt, model, seed and framing fixed where supported. Strong preservation may carry over mannequin joints. A freer pass may move a hand or change the gaze. Keep each trial separate. Record the input revision and settings privately.
-4. **Inspect and show the comparison.** Judge the preview alone, then place it beside the approved render at matched scale. Check the whole silhouette, face, pose, contact points, light and crop. Look for simplified mannequin shapes that survived and details invented by the model. Show the user what changed. If their choice is pending, wait for it.
+3. **Run a separate preview.** Use the intended treatment and label the result as a preview. For [img2img](model-assisted-cleanup.md#check-an-img2img-pass), check the actual guide and frame. When comparing strengths, start each trial from the same approved render. Hold prompt, model, seed and framing fixed where supported. If one trial preserves the pose and another improves the drawing, an intermediate strength can test that trade-off. Record the input revision and settings privately.
+4. **Inspect and show the comparison.** Judge each preview alone. Show the approved render and labelled results at matched scale, ordered by strength when comparing strengths. Check the silhouette, light and crop, including any mannequin shapes that carried through. For figures, compare matching crops of the face and critical contacts. Include enough of the limb, support and frame edge to see a change in weight or lost margin. Report pose fidelity and drawing quality separately. A more convincing face can accompany a changed action. If the user's choice is pending, wait for it.
 5. **Return to the rough brief.** Translate useful evidence into concrete instructions such as “leave a sliver of lit fabric between the fingers and the cuff.” Keep the preview out of the independent drawing sessions and the production guides. Preserve the approved setup when only the preview drifted. For a substantial setup change, show the revised render and regain approval before proceeding.
 
 Save the preview and observations with the project. For a later comparison with Stage 1, match the model, prompt, seed, strength and frame where possible so that only the guide changes. Note any remaining differences. Record user feedback separately from the lead's judgment. Continue with the [three roughs and their mean](production-planning.md#starting-from-scratch). Stage 1 uses the reviewed rough guide. Optional Stage 2 uses the intact Stage 1 selection.

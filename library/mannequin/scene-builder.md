@@ -59,10 +59,23 @@ An unchanged view, missing file or absent requested viewpoint change stops the c
 
 The check cannot see unsaved changes in another process or establish approval. Render the verified saved scene directly. The preset builder above replaces the scene camera and lighting for its own guides.
 
+## Compare a figure revision
+
+When changing the [figure](../../techniques/3d-reference.md#decide-what-the-figure-establishes) in an otherwise fixed scene, compare the saved original and the revised copy before evaluating the pose.
+
+```sh
+"$blender_path" -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  -P library/mannequin/check_camera.py -- selected.blend revised.blend --match-setup
+```
+
+This mode expects the same camera transform, projection, render border, render engine, output dimensions, scale and pixel aspect. It compares named light objects, their transforms, basic settings and render visibility in the active view layer. It checks the plain world background used by that layer, including a world override. It compares view transform, look, exposure, gamma and white balance for the scene and any image output override. A difference stops the check. Inspect the reported groups and the two saved values. A custom world shader requires manual review.
+
+Check the intended scene and frame yourself. Light nodes, instancing, emissive materials, compositing and changes in occlusion can affect the result independently of these settings. Inspect both renders at the same scale for lighting, silhouette, contacts and margins. Obtain approval of the new render before using it.
+
 ## Check changes
 
 ```sh
 uv run --locked python -B library/mannequin/check_scene.py "$blender_path"
 ```
 
-The check compares saved camera edits, builds the two poses, verifies the PNG/SVG/JSON frames and the changed projection, exercises occlusion and a missing joint, and loads a saved test rig.
+The check compares saved camera edits and fixed setups, builds the two poses, verifies the PNG/SVG/JSON frames and the changed projection, exercises occlusion and a missing joint, and loads a saved test rig.

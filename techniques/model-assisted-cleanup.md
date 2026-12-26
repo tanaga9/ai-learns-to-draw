@@ -73,6 +73,8 @@ Tell the model which alternatives it may resolve and which relationships to pres
 
 Record key cues supplied in text as well as in the image. A match with a rough can also follow from the prompt. The return alone cannot show whether the model selected a candidate line or drew a new one.
 
+After a figure revision, check the new guide against the current brief and any reused instructions. Remove superseded descriptions of proportions or expression. If the guide already conveys a trait at the desired strength, describe what should stay stable instead of asking for more emphasis. When both the figure and wording changed, report their combined effect.
+
 | Pass | Give the model | Ask it to resolve | Keep under direct control |
 | --- | --- | --- | --- |
 | Model-Assisted Inking | Searching lines, optionally with colour cues | A clean line through competing marks | Landmarks, intentional breaks and where contours meet |

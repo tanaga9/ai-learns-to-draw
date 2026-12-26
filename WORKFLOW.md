@@ -26,6 +26,8 @@ Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrati
 
 If the user [adjusts the camera in Blender](techniques/3d-reference.md#user-adjusted-blender-camera), verify the saved view at 02. If the edit is unsaved or missing, ask the user to save and pause before rendering. Preserve the selected perspective and check the entire frame for clipped features. Show any reframing as a separate option for approval.
 
+For figures, [identify what the mannequin establishes](techniques/3d-reference.md#decide-what-the-figure-establishes). Distinguish fixed structure and contacts from provisional contours. If the user flags a shape, revisit it before carrying the guide forward. Record what changed or what the user explicitly left to drawing. Recheck that area in the rough mean and the cleanup.
+
 ### Who decides
 
 At 00 and 07–11, offer [selection badges](techniques/visual-brief.md#selection-badges) on editable boards. Read back the marked cues and any open decisions from the saved revision. Keep the user's explicit agreement separate from the agent's interpretation. A clear answer in chat is enough.
@@ -223,6 +225,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | The picture fails as a whole | 05, 07, 08 or 11 | Compare the guide, cleanup, redraw and assembly to locate the first failure. If unclear, record the rejection and test one suspected cause. |
 | A convincing picture depicts a different action, structure or effect | First affected step | Identify the failed Must and trace its visible evidence back through the versions. Restore the last sound relationship and recheck the whole. If only a text-only comparison fails, record the result there. |
 | Composition, camera or pose | 02 | Recheck the silhouette and spatial guide. |
+| A disputed proportion or contact already appears in the mannequin | 02 | Correct the form or replace the figure in a copy of the selected setup. Compare both views and obtain approval of the revised render. Remove superseded cues from later instructions. |
 | Only the 3DCG preview loses a cue | 02a → 03 | Keep the approved setup. Describe the lost cue in the rough brief. If the render itself is at fault, revisit 02. |
 | The roughs lack useful alternatives | 03 | Clarify anchors and reopen the disputed choice for independent passes. |
 | Misregistration or unequal weights | 04 | Check frame, dimensions and the averaging operation. |
