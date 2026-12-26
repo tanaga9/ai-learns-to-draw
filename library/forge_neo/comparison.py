@@ -6,6 +6,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from library.visual_review.candidates import Candidate, CandidateReview
+
 from .client import check
 from .images import inspect_image
 from .workflow import project_case, review_digest
@@ -30,13 +32,20 @@ def seed_status(requested, returned):
     return "match" if requested == returned else "mismatch"
 
 
-def compare(private, cases, *, sheet=False):
+def compare(private, cases, *, sheet=False, viewer=None, choices=None, ids=None,
+            detail=(), language="en", pair=None):
     """Compare each case to the first one. No profile, server or inferred visual verdict."""
     private = Path(private).resolve()
     folders = [project_case(private, p) for p in cases]
     check(len(set(folders)) == len(folders) >= 2, "Choose at least two distinct cases")
     project = private.joinpath(*folders[0].relative_to(private).parts[:2])
     check(all(p.is_relative_to(project) for p in folders), "Use cases from one project")
+    interactive = viewer is not None or choices is not None
+    check(sum([sheet, viewer is not None, choices is not None]) <= 1, "Choose one comparison output")
+    check(interactive or ids is None, "IDs require a viewer or returned choices")
+    check(viewer is not None or (not detail and pair is None), "Details and initial pair require a viewer")
+    check(ids is None or len(ids) == len(folders), "Provide one ID per case")
+    candidates = []
     rows = []
     for i, folder in enumerate(folders):
         review = read_json(folder / "prepared.json")
@@ -58,12 +67,50 @@ def compare(private, cases, *, sheet=False):
                          seed_status=seed_status(values["seed"], returned),
                          lora_hashes=evidence.get("lora_hashes"), image_sha256=evidence.get("image_sha256"),
                          size=[values["width"], values["height"]]))
+        if interactive:
+            check(evidence, "Interactive review requires a generation report for each result")
+            check(values["guide_sha256"] and values["guide_sha256"] == baseline["guide_sha256"]
+                  and "denoising_strength" in values, "Compare cleanups from one guide")
+            model = review["stack"]["checkpoint"].replace("\\", "/").split("/")[-1]
+            candidates.append(Candidate(
+                ids[i] if ids is not None else f"{i + 1:02}", result_bytes(folder, rows[-1]),
+                model=model, strength=values["denoising_strength"], seed=returned,
+                requested_seed=values["seed"], source=(rows[-1]["case"] + ":" + review_digest(review))))
+    if interactive:
+        panel = CandidateReview(candidates)
+        result = {"revision": panel.revision, "cases": {
+            c.key: row["case"] for c, row in zip(candidates, rows)}}
+        if choices is not None:
+            result["choices"] = panel.validate(json.loads(choices))
+            return result
+        check(Path(viewer).name == viewer and viewer.endswith(".html"), "Give a local .html filename")
+        scratch = project / "scratch"
+        check(not scratch.is_symlink(), "Unsafe scratch directory")
+        scratch.mkdir(exist_ok=True)
+        out = scratch / viewer
+        boxes = [(name, *map(int, coords)) for name, *coords in detail]
+        panel.save(out, title="清書候補" if language == "ja" else "Cleanup candidates",
+                   language=language, details=boxes, pair=pair)
+        result["viewer"] = str(out)
+        return result
     result = {"cases": rows}
     if sheet:
         out = folders[0] / "comparison.png"
         render_sheet(folders, rows, out)
         result["sheet"] = str(out)
     return result
+
+
+def result_bytes(case, row):
+    files = list(case.glob("result.*"))
+    check(len(files) == 1 and files[0].is_file() and not files[0].is_symlink(),
+          f"Expected one regular image for panel {row['panel']}")
+    raw = files[0].read_bytes()
+    if row["image_sha256"] is not None:
+        check(hashlib.sha256(raw).hexdigest() == row["image_sha256"],
+              f"Result changed after generation for panel {row['panel']}")
+    inspect_image(raw, tuple(row["size"]))
+    return raw
 
 
 def render_sheet(folders, rows, out):
@@ -79,14 +126,7 @@ def render_sheet(folders, rows, out):
     draw = ImageDraw.Draw(canvas)
     font = ImageFont.load_default(size=19)
     for i, (case, row) in enumerate(zip(folders, rows)):
-        files = list(case.glob("result.*"))
-        check(len(files) == 1 and files[0].is_file() and not files[0].is_symlink(),
-              f"Expected one regular image for panel {i + 1}")
-        raw = files[0].read_bytes()
-        if row["image_sha256"] is not None:
-            check(hashlib.sha256(raw).hexdigest() == row["image_sha256"],
-                  f"Result changed after generation for panel {i + 1}")
-        inspect_image(raw, (width, height))
+        raw = result_bytes(case, row)
         x, y = 8 + i % 2 * (cell + 8), 8 + i // 2 * (h + 44)
         seed = row["returned_seed"]
         label = f"{i + 1:02}    Seed {seed if seed is not None else '?'}"

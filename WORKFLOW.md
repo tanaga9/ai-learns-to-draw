@@ -142,6 +142,8 @@ Prefer to run after the independent roughs are saved. Keep prompts derived from 
 
 At 06–07, [explore Stage 1 candidates](techniques/model-assisted-cleanup.md#explore-stage-1-candidates) if a visual question remains. Where supported, compare strengths with a fixed seed, try other seeds at a promising strength and refine one cue at a time. Judge each picture on its own before comparing it with the guide. Record quality and fidelity separately. Stop when the choice is settled.
 
+At 07, offer the [interactive candidate viewer](library/visual_review/README.md#compare-cleanup-candidates) when the user wants to compare returns or a batch is hard to review on a single sheet. Use one stage and guide per set. Give each candidate a stable ID and prepare matched views of the critical details. [Check the returned marks](techniques/model-assisted-cleanup.md#shortlist-with-the-user) before acting. A requested Finish Board still follows the tldraw procedure.
+
 **Keep Stage 1 intact.** For full-image cleanup, choose one passing return and keep the entire frame as generated. Save the original before any editing, masking or mixing. If it meets the brief and delivery requirements, take it straight to 11–12. If none passes, [locate the problem](#where-to-resume) before selecting a finish.
 
 **Stage 2 is optional.** When the user requests further polish or a specific improvement is worth testing, run a [finishing pass](techniques/model-assisted-cleanup.md#optional-finishing-pass) using only the selected Stage 1 image. Preserve its composition and treatment closely. Save a separate candidate, repeat 07 and compare both whole images. Keep Stage 1 if the gain is unclear or a required cue drifts. A request for a regional mix takes the separate assembly route at 09.

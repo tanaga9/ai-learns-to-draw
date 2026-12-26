@@ -23,7 +23,15 @@ def main():
             cmd.add_argument("--seeds", type=int, nargs="+", help="One child case per explicit seed")
     cmd = commands.add_parser("compare", help="Diff prepared cases locally, optionally render outputs")
     cmd.add_argument("cases", type=Path, nargs="+")
-    cmd.add_argument("--sheet", action="store_true", help="Save comparison.png in the first case")
+    output = cmd.add_mutually_exclusive_group()
+    output.add_argument("--sheet", action="store_true", help="Save comparison.png in the first case")
+    output.add_argument("--viewer", metavar="NAME.html", help="Write a local viewer in the project's scratch/")
+    output.add_argument("--choices", metavar="JSON", help="Validate copied viewer choices against these cases")
+    cmd.add_argument("--ids", nargs="+", help="Viewer candidate labels, in case order (default 01, 02, …)")
+    cmd.add_argument("--language", choices=("en", "ja"), default="en")
+    cmd.add_argument("--pair", nargs=2, metavar=("A", "B"), help="Initial pair of viewer IDs")
+    cmd.add_argument("--detail", action="append", nargs=5, default=[],
+                     metavar=("LABEL", "X", "Y", "W", "H"), help="Named viewer crop in native pixels")
     args = vars(parser.parse_args())
     os.umask(0o077)
     private = Path(__file__).resolve().parents[2] / "private"

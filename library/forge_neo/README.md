@@ -155,3 +155,27 @@ uv run --locked python -B -m library.forge_neo compare "$trial/seed-42" "$trial/
 With `--sheet`, each case needs one result of the same dimensions. The first case receives a new `comparison.png` with numbered full frames at a common scale. Labels show the reported seed or `?` when unavailable. An amber `!` flags a mismatch with an explicit seed. Existing sheets are never overwritten. Inspect the originals independently at delivery size before drawing conclusions.
 
 The generation report records digests of the reviewed settings and the original image. Comparison stops if the settings have changed. Sheet creation also checks the image bytes before labelling a panel. Older cases without a report can still be compared with unknown seed and unverified provenance.
+
+## Interactive cleanup comparison
+
+Use `compare --viewer` for two or more completed img2img cases from the same stage in one project. The offline reader requires the same guide digest, matching image dimensions and a generation report for every case. It checks each prepared request and result against the report. Keep direct previews, production passes and text-only experiments separate. Use `--sheet` for older results without reports or for text-only comparisons.
+
+For example, adapt the paths and detail rectangles to the artwork. Put the case paths before the options. Each `--detail` takes a label and native pixel bounds in `x y width height` order.
+
+```sh
+root=private/artworks/example/cleanup
+uv run --locked python -B -m library.forge_neo compare "$root/first" "$root/second" "$root/third" \
+  --viewer round-1.html --language ja --ids A1 A2 B1 --pair A2 B1 \
+  --detail 顔 90 12 116 124 --detail 手 45 142 120 90
+```
+
+Open the new `scratch/round-1.html` in the owning project. Existing pages are protected. Keep the printed case map and revision privately. Default IDs are 01, 02 and so on. Assign explicit IDs to preserve labels across batches. The [viewer](../visual_review/README.md#use-the-viewer) displays the prepared checkpoint and strength. Seed comes from the generation report. A question mark indicates missing evidence and a warning flags disagreement with an explicit request. Filtering by model uses the prepared label and cannot establish which model actually ran.
+
+To validate the copied JSON, put it in the shell variable `reply` and pass the same ordered cases and IDs. No server, profile or generation is involved.
+
+```sh
+uv run --locked python -B -m library.forge_neo compare "$root/first" "$root/second" "$root/third" \
+  --ids A1 A2 B1 --choices "$reply"
+```
+
+The result maps the checked IDs back to case folders. If validation fails, recover the matching set or ask which candidates the user meant. Follow the [shortlist procedure](../../techniques/model-assisted-cleanup.md#shortlist-with-the-user) before using an original. The HTML contains all full frames and comparison settings. Keep it private.

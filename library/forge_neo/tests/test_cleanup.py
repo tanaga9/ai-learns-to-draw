@@ -89,6 +89,60 @@ class ForgeFixture(unittest.TestCase):
         return run(self.root, action, self.case)
 
 
+class InteractiveComparison(ForgeFixture):
+    def series(self):
+        del self.data["seed"]
+        self.write_input()
+        for action in ("prepare", "generate"):
+            run(self.root, action, self.case, seeds=[77, 82])
+        return [self.case / f"seed-{n}" for n in (77, 82)]
+
+    def test_local_viewer_and_checked_reply(self):
+        cases = self.series()
+        ids = ["left", "right"]
+        self.http.reset_mock()
+        with patch("library.forge_neo.workflow.read_profile", side_effect=AssertionError):
+            out = compare(self.root, cases, viewer="compare.html", language="ja", ids=ids,
+                          detail=[["edge", "0", "15", "100", "60"]])
+            page = Path(out["viewer"])
+            self.assertEqual(page.parent, self.case.parent.resolve() / "scratch")
+            html = page.read_text(encoding="utf-8")
+            for private in ("a tree", "example.invalid", str(self.root), "seed-77", "style,"):
+                self.assertNotIn(private, html)
+            data = json.loads(html.split('id="data">')[1].split("</script>")[0])
+            row = data["rows"][1]
+            self.assertEqual((row["id"], row["model"], row["strength"]), ("right", self.model["title"], .5))
+            self.assertEqual((row["seed"], row["requested"]), (77, 82))
+            reply = json.dumps(dict(revision=data["revision"], pair=ids, favorite=["right"], hold=[], skip=[]))
+            result = compare(self.root, cases, ids=ids, choices=reply)
+            self.assertEqual(result["choices"]["favorite"], ["right"])
+            self.assertEqual(result["cases"]["right"], "trial/seed-82")
+            with self.assertRaisesRegex(ValueError, "revision"):
+                compare(self.root, cases[::-1], ids=ids, choices=reply)
+            (cases[0] / "result.png").write_bytes(picture("blue"))
+            with self.assertRaisesRegex(ValueError, "Result changed"):
+                compare(self.root, cases, ids=ids, choices=reply)
+        self.http.assert_not_called()
+
+    def test_viewer_requires_matching_guide_evidence_and_safe_destination(self):
+        cases = self.series()
+        with self.assertRaises(ValueError):
+            compare(self.root, cases, viewer="../bad.html")
+        with self.assertRaises(ValueError):
+            compare(self.root, cases, viewer="a.html", ids=["A"])
+        (self.case.parent / "scratch").symlink_to(self.case)
+        with self.assertRaisesRegex(ValueError, "Unsafe scratch"):
+            compare(self.root, cases, viewer="a.html")
+        self.guide.write_bytes(picture("blue"))
+        for action in ("prepare", "generate"):
+            run(self.root, action, self.case, seeds=[96])
+        with self.assertRaisesRegex(ValueError, "one guide"):
+            compare(self.root, [cases[0], self.case / "seed-96"], viewer="a.html")
+        (cases[0] / "generation.json").unlink()
+        with self.assertRaisesRegex(ValueError, "generation report"):
+            compare(self.root, cases, viewer="a.html")
+
+
 class Cleanup(ForgeFixture):
     def artwork(self):
         self.case = self.root / "artworks" / "example" / "trial"

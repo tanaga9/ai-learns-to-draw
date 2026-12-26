@@ -38,6 +38,8 @@
 
 **[What each step contributed](../CAPABILITIES.md#evidence-for-assisted-work)** — For each step worth evaluating, record the intended benefit, input and output, decision it informed, visible gain or loss, extra work and limits on attribution. What would justify repeating, changing or omitting that step in another study?
 
+**[Candidate shortlist](../techniques/model-assisted-cleanup.md#shortlist-with-the-user) (if used)** — Keep the ordered case map, set revision, detail bounds and checked reply in the private project. Which candidates were favourites, on hold or excluded? What remains undecided?
+
 **[Cleanup selection](../techniques/model-assisted-cleanup.md#optional-finishing-pass) (full images)** — Which unmodified Stage 1 image was selected? If you tried Stage 2, identify its exact input, preservation method, intended gain and visible tradeoffs. Who selected which whole image and why? Record later edits separately.
 
 **[Finish Board](../techniques/finish-board.md) (if used)** — What prompted the comparison? Identify each return by a shareable ID, its guide and the scope of model evidence. Which settings changed together? Keep private details local. Record any [badges](../techniques/visual-brief.md#selection-badges) by revision, source and region. Which whole image or mix did the user explicitly choose? What differed from the original Mood Board?

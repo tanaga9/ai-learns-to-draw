@@ -58,6 +58,13 @@ For each return, record **standalone quality** first. Does the image hold up as 
 
 If several controls changed together or a key control such as the seed could not be verified, report the observed difference as exploratory. Avoid attributing it to one setting. Keep exact run settings in the [private workspace](../WORKFLOW.md#private-workspace), including for public studies. Preserve rejected trials under their original sharing limits. If the guide already contains a recurring fault, [return to its source](../WORKFLOW.md#where-to-resume). Follow the [stop rule](../WORKFLOW.md#when-to-stop-retrying) throughout.
 
+### Shortlist with the user
+
+1. Review each whole image on its own first. Group comparable returns from the same stage, guide and frame. Preserve any existing candidate IDs. Keep preview and text-only experiments outside the production set.
+2. Offer the [offline viewer](../library/visual_review/README.md#compare-cleanup-candidates) for a large set or a direct comparison. For [Forge Neo](../library/forge_neo/README.md#interactive-cleanup-comparison), use the reviewed cases. Save the ordered case list, IDs and revision with the private project. Include useful detail jumps such as face, hand and support, foot and ground, or clothing. Check those areas in the most divergent candidates. A common crop can miss a landmark that moved.
+3. Show the user how to assign A and B, filter candidates and return their marks. Validate the copied choices against the same set. Report the favourites, holds and exclusions by ID. Leave unmarked images neutral. The displayed pair, a filter and saved browser state carry no approval. Resolve conflicting or stale choices before acting.
+4. A clear selection in chat settles its stated scope. For an open choice, take the relevant candidates and matched details to a [Finish Board](finish-board.md#compare-with-the-user) when requested or useful. Record the actual decision separately. Preserve the chosen original before any finishing or regional edits. Never send the comparison page or thumbnail to a cleanup backend.
+
 ### Optional finishing pass
 
 For a full illustration, **Stage 1** is one reviewed output from the rough guide. Several attempts or [base models](#another-base-model) may produce candidates for this stage. Select the entire image that holds up best. Preserve its original file and record the selection before retouching or combining regions. If the picture meets the brief, it can go straight to [final review](../WORKFLOW.md#visual-quality-first).
