@@ -12,7 +12,7 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 | --- | --- | --- | --- |
 | … | … | … | … |
 
-**Character** — Use a permitted [design sheet](character-design.md) or summarize the fixed cues, view-dependent changes and freedoms here. State the face turn and gaze, hair attachment and fall, garment construction and layering. Identify which mannequin contours and colours to replace. Use the character's left and right for body parts. Mark screen directions explicitly.
+**Character** — Share the selected design images where permitted. Name the cues for face turn and gaze, hair attachment and fall, garment construction and layering. Identify which mannequin contours and colours to replace. Add a [design sheet](character-design.md) if useful. Distinguish projected landmarks from estimates. Use the character's left and right for body parts. Mark screen directions explicitly.
 
 **Independent decisions** — Name the curves, folds, strand grouping, marks and minor colour boundaries each artist designs. Share [construction methods](../techniques/figure-drawing.md#carry-a-design-into-the-roughs) and landmarks. Keep each artist's paths and revisions private to their pass. Disclose any required common geometry.
 

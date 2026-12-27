@@ -70,7 +70,9 @@ An unsolicited finding, agreement after a hint and agreement after a diagram ans
 
 ## Carry a design into the roughs
 
-At 03, translate the selected references into a few visible tests for the approved view. Use a [Character Design Sheet](../templates/character-design.md) for a recurring character or a combination of sources. For a simple design put the cues in the [common rough brief](../templates/rough-brief.md). Separate what identifies the character from what changes with the pose. State which mannequin details to replace. Use only permitted material and keep any direct preview out of the artists' inputs.
+At 03, give all three artists the selected face, hair and clothing references where available and permitted. In the [common rough brief](../templates/rough-brief.md), name what each image establishes, what changes with the pose and which mannequin details to replace. If a source cannot be shared, pass on only the permitted observations. Keep any direct preview out of the artists' inputs.
+
+For a simple design, a few visible tests in the brief suffice. Add a [Character Design Sheet](../templates/character-design.md) when combining sources or maintaining a recurring character. Where placement matters, share a few landmarks in the approved view. Label projected points and estimates separately. Leave the contours between them to each artist. At 05, inspect the originals and mean for common errors even where the landmarks agree.
 
 For example, a blouse may always have a pointed collar, a gathered sleeve and a two-button cuff. With the wrist turned away, one button may disappear. Share which side faces the viewer and how much of the hand must show. Each artist chooses the curve of the cuff and where the cloth gathers.
 

@@ -51,7 +51,7 @@ If a choice belongs to the user, [plan the comparison or control](../techniques/
 
 **[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which guide did the lead verify for submission? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
 
-**[Stage 1 exploration](../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) (optional)** — What looks unresolved? Which guide cues must survive? Which strength, seed or wording comparison would answer the next question? When will you stop?
+**[Stage 1 exploration](../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) (optional)** — What may be redrawn? What must survive? Where supported, how will you vary seeds at the starting strength? Which loss would justify a lower strength with matched seeds? How will the user compare whole images? When will you stop?
 
 **[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For Stage 1 of original work from scratch, submit the reviewed mean, a locally repaired copy or a [layer guide](../techniques/model-assisted-cleanup.md#prepare-layer-guides). How does each input map back to the full mean? If using another Stage 1 guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
 

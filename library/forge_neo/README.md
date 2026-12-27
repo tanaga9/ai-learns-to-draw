@@ -87,6 +87,8 @@ Create a fresh directory inside `private/artworks/<title>/` or `private/studies/
 
 The guide path resolves relative to the case or can be absolute inside the private tree. Use one still PNG with dimensions divisible by eight, each from 256 through 2048 pixels. The original file, including any metadata, is sent at its native size. Check it before sharing. Set seed to -1 or an integer from 0 through 4294967295. Optional `strength` overrides the profile for this case (greater than zero and at most one). Put LoRA tags in the profile only.
 
+For [Stage 1 comparisons](../../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) from an agent rough, omit `strength` to use the selected profile's starting value. Verify it in the prepared request. Give each seed its own case. To test for drift, reuse those explicit seeds in new cases with a lower `strength`. For a random seed, use the verified returned value when pairing cases.
+
 ```sh
 casepath=private/artworks/example/cleanup/forge-01
 uv run --locked python -B -m library.forge_neo probe

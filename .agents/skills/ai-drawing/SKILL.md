@@ -125,7 +125,7 @@ When the brief permits a model to resolve a rough, follow [Model-Assisted Cleanu
 
 ## Alternative cleanups and final selection
 
-For an open [Stage 1 choice](../../../techniques/model-assisted-cleanup.md#explore-stage-1-candidates), reuse the same reviewed guide. Where supported, compare strengths at one seed, vary seeds at a promising strength, then refine a single cue. Stop once the question is answered. Record standalone quality first, guide fidelity second and style separately. Keep model settings private.
+For [Stage 1 from agent roughs](../../../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) in Forge Neo, check the selected profile's rough strength and any comparison guidance in `private/README.md`. Respect explicit overrides. For an open choice, vary seeds first on the same reviewed guide. If a required cue drifts, compare lower strength with matched seeds. Close preservation can retain flaws the agent missed. Show whole candidates to the user and flag lost requirements separately. Record quality first, fidelity second and style separately. Keep settings private. Stop once the question is answered.
 
 At 07, offer the [interactive viewer](../../../library/visual_review/README.md#compare-cleanup-candidates) for a batch or a requested comparison. Use the [offline Forge Neo command](../../../library/forge_neo/README.md#interactive-cleanup-comparison) for its cases. Keep one stage and guide per set, stable IDs and matched details. [Validate the returned marks](../../../techniques/model-assisted-cleanup.md#shortlist-with-the-user) against the same revision. Use the shortlist to inform discussion. Keep the actual user decision separate and honour a requested Finish Board.
 

@@ -43,20 +43,31 @@ Record the backend and the visual decisions in shareable notes. Keep run details
 
 ### Explore Stage 1 candidates
 
-Use this optional sequence at 06–07 when the first result leaves a choice open. For example, can stronger cleanup resolve a stiff face and tentative folds while keeping the gaze and a hand resting on a ledge? Define the hoped-for improvement and the relationships that would rule out a candidate. Start with existing returns. Stop as soon as the question is settled.
+At 05, distinguish the decisions the rough establishes from marks the model may redraw. For example, keep the gaze and a hand resting on a ledge while allowing the face and folds to be redrawn. Resolve contradictory anatomy or support in the guide first. A readable pose and aligned landmarks leave drawing quality unproven. Close preservation can reproduce weak drawing even when the agent sees no fault.
 
-Keep one reviewed guide and frame throughout. Branch every trial from that guide. Use a separate case for each submission and follow the [backend checks](#cleanup-backends). The useful range depends on the guide, model and intended finish. Skip controls the backend cannot expose and label unverified settings.
+For Forge Neo, use the starting strength for roughs in the selected model's [profile](#forge-neo-profile) unless the user specifies otherwise. Check the local comparison guidance in `private/README.md` when available. Apply overrides to individual cases. Keep the settings for other models, direct 3D previews and [Stage 2](#optional-finishing-pass) separate.
+
+For an open choice, use existing returns first and stay within the agreed scope. Branch each trial from the same reviewed guide and frame. Use a separate case for each submission and follow the [backend checks](#cleanup-backends). Skip unavailable controls and label unverified settings. Stop when the question is settled.
 
 | Step | Change | Decision before continuing |
 | --- | --- | --- |
-| Find a useful range | Compare a small spread of denoising strengths. Hold the model, modules, prompt, seed and sampling settings fixed. | Show the whole frames in strength order. Where do the marks look resolved? Where do required features start to drift? |
-| Check variation | At a promising strength, vary only the seed. Keep the first candidate in the comparison. | Does a different return resolve the remaining fault? Note any fault that persists across seeds. |
+| Check variation | Try a small set of seeds at the starting strength. Keep the guide, model, modules, prompt and other sampling settings fixed. | Which whole images hold up? Which faults or losses recur across seeds? |
+| Diagnose drift | If a required cue changes, test a lower strength with the same seeds. Change only strength within each pair. | Does the cue return? Does the finish also inherit weak lines, stiff forms or other flaws? Check both outcomes across the pairs. |
 | Refine one cue | Pick a baseline and hold its seed. Test one wording change or a smaller strength step. | Compare with that baseline. Identify the visible gain, any loss and whether another trial would answer a new question. |
-| Select | Review the strongest candidates at the same delivery size, then inspect matching details. | If the user wants to choose, wait for their decision. Preserve one passing [whole Stage 1 image](#optional-finishing-pass) before any regional work. |
+| Select | Show all candidates at the same delivery size, then inspect matching details. | If the user wants to choose, wait for their decision. Preserve one passing [whole Stage 1 image](#optional-finishing-pass) before any regional work. |
 
-For each return, record **standalone quality** first. Does the image hold up as an illustration at the intended size? Then record **guide fidelity**. Compare the crop, pose, landmarks, contacts and light against the actual input. Distinguish welcome corrections from lost requirements. A faithful image can still look unfinished. A beautiful image with a different supporting hand can still fail the brief. Check style separately and keep human feedback distinct from the lead's assessment.
+Record **standalone quality** at delivery size before checking **guide fidelity**. Compare the crop, pose, landmarks, contacts and light against the actual input. Check which limb passes in front and where clothing sits relative to the body. A shirt can stay tucked while the waistline moves. Flag lost Musts separately. When [shortlisting with the user](#shortlist-with-the-user), keep the agent's assessment, style fit and the user's verdict distinct.
 
 If several controls changed together or a key control such as the seed could not be verified, report the observed difference as exploratory. Avoid attributing it to one setting. Keep exact run settings in the [private workspace](../WORKFLOW.md#private-workspace), including for public studies. Preserve rejected trials under their original sharing limits. If the guide already contains a recurring fault, [return to its source](../WORKFLOW.md#where-to-resume). Follow the [stop rule](../WORKFLOW.md#when-to-stop-retrying) throughout.
+
+#### When to start closer to the rough
+
+An individual brief can call for close preservation. Before recommending a lower starting strength as routine practice, check [two capabilities](../CAPABILITIES.md#production-and-evaluation) on several new, comparable works.
+
+1. **Drawing.** Do users find the roughs worth preserving? In matched comparisons, do the closer cleanups hold up as finished illustrations?
+2. **Evaluation.** Can the agent independently spot the quality problems that matter to users? [Record its assessment before feedback](../CAPABILITIES.md#testing-a-review-criterion) and retain missed faults and disagreements.
+
+Keep the current starting point until both have human evidence. Time elapsed, agent confidence and higher fidelity scores alone cannot settle either question.
 
 ### Shortlist with the user
 
