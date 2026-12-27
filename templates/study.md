@@ -84,6 +84,16 @@
 
 **Next test** — Change one variable and name what should stay fixed. For a correction, specify how you will tell whether it worked at the same viewing size.
 
+## User decisions
+
+For [consequential feedback](../WORKFLOW.md#record-the-users-judgment), use one line per issue or refer to an existing review entry. Keep personal feedback in private notes. Preserve the original review even when the user decides to stop.
+
+| Version and feature | Observation and agent verdict | User's decision and stated reason, if given | Next action or remaining issue |
+| --- | --- | --- | --- |
+| … | … | Accepted variation, known defect left in place, end of refinement, or other explicit feedback | … |
+
+If the user chose only the whole image, record that scope. Leave any unexpressed judgment open. For an interactive choice, link the comparison or settings above and record what the agent verified independently.
+
 ## Drawing decision (optional)
 
 For a useful [Drawing as Code](../DRAWING_AS_CODE.md) comparison, pick one edit. Reuse the observations and review above where they already answer these questions.

@@ -78,6 +78,8 @@ Use [HGD](../../../techniques/production-planning.md#hierarchical-goal-decomposi
 2. Identify the relationship most at risk. Check both sides together as soon as rough placeholders exist. Repeat after cleanup, reconstruction and assembly. If the relationship fails, preserve the previous version and revisit the earliest affected decision.
 3. Inspect the whole at delivery size. Keep, revise or undo the local choice based on the scene. If the intended effect is still uncertain, keep alternatives and say what remains unknown. Never infer global success or human preference from local matches.
 
+When a preference depends on seeing the alternatives, [make the comparison or control an intermediate goal](../../../techniques/production-planning.md#help-the-user-decide). Check that it isolates the intended choice and preserves the user's selection. Review the resulting picture separately.
+
 ## Specialist Model Delegation
 
 Use [Specialist Model Delegation (SMD)](../../../techniques/specialist-model-delegation.md) for a specific drawing decision when the brief permits it. Decide separately whether the selected rough needs specialist help.
@@ -178,6 +180,8 @@ For local SVG revisions, [compare matching crops](../../../library/python-svg/dr
 For affected interactive gallery pieces, check that the drawing loads and controls visibly respond. If rendering is unavailable, say exactly what remains unchecked.
 
 When [reviewing the result](../../../techniques/production-planning.md#review-the-result), lead with any visible failure and its effect on the brief. Never invent intent or use style to dismiss a flaw. Give no allowance for difficulty, effort, AI involvement or SVG constraints. Keep uncertain findings open. Separate possible causes from observations, propose a specific correction and recheck the affected feature after any edit.
+
+When the user keeps a version, [distinguish an accepted variation, a known defect left in place and a decision to stop refining](../../../WORKFLOW.md#record-the-users-judgment). Record only the stated scope in the [study notes](../../../templates/study.md#user-decisions). Respect a request to stop and preserve the original verdict on any unmet requirement.
 
 For a new study, save the selected finished work, a viewing image and a [study note](../../../templates/study.md) together. When the work is an SVG, keep the final SVG including manual edits. For Canvas, capture a representative frame. Retain useful scripts as optional records. Capture the most useful visible change and one unresolved question. When a comparison explains a choice, use the optional [drawing decision](../../../templates/study.md#drawing-decision-optional) to connect intent, edit, result and decision. Record failures even when the cause or remedy is unknown.
 

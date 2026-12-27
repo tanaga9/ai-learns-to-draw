@@ -22,6 +22,18 @@ For a musician watching a conductor, a short plan is enough. “At reading size,
 
 These are scopes of judgment. Move between them as evidence becomes available. Decide **what needs to hold** before using [SMD](specialist-model-delegation.md) to decide **who could help**. For each consequential choice, note the source, what it can establish, when to check it and what would reopen the choice. A short note on the rough can suffice.
 
+### Help the user decide
+
+When a choice depends on seeing the alternatives, define an intermediate goal as **something the user can inspect or adjust**. Name the decision, what must stay fixed and how the agent will verify the result. Use the simplest option that makes the difference visible. A matched pair may be enough.
+
+| User decision | Intermediate output | What the agent can check |
+| --- | --- | --- |
+| Which framing keeps the gesture clear? | Two views of the same [3D layout](3d-reference.md) | Only the camera changes. Both views show the relevant contact at the intended crop. |
+| Which cleanup works as a whole? | [Comparable candidates](../library/visual_review/README.md#compare-cleanup-candidates) with matching detail views | Switching candidates preserves the view and the returned ID identifies the image shown. |
+| How bright should the window reflection be? | A [reversible control](finish-board.md#apply-the-selection) with a full-scene preview | The control changes the reflection alone. Replaying the value restores the chosen appearance. |
+
+The lead still reviews the artwork and points out known faults. Keep the tool check, the user's actual choice and the assessment of the resulting picture separate. If none of the options works, keep the decision open and identify what to change. Follow the existing [approval rules](../WORKFLOW.md#who-decides).
+
 ### Worked plan for a group scene
 
 The lead character has just come off stage. One friend rests a hand on the lead’s shoulder. Another waits in the doorway. The viewer should notice a quiet moment of relief amid the backstage bustle.

@@ -24,6 +24,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
 
+If a choice belongs to the user, [plan the comparison or control](../techniques/production-planning.md#help-the-user-decide) that would help them decide. What can the agent verify before asking? What stays fixed while the user explores?
+
 | Scope | What should hold? | Source and limits | When and how to check | Reopen if… |
 | --- | --- | --- | --- | --- |
 | Local · one feature | … | … | … | … |

@@ -38,6 +38,8 @@ If the user changes a key condition, pause affected work immediately. Preserve e
 
 The lead checks the guide at 05 and judges each return at 07. These checks need no additional user approval unless the brief requires it or a choice reopens the agreed direction or setup. Permission to share inputs is a separate check. Record the lead's final assessment and any user selection separately.
 
+When the user needs to see the options to decide, [make a comparison or an adjustable preview the intermediate goal](techniques/production-planning.md#help-the-user-decide). Verify that the user can judge the intended difference and recover the chosen result. Keep delegated choices with the lead.
+
 ### Standard route
 
 Read the diagram from top to bottom. The three roughs are parallel attempts. At 05, confirm the cleanup groups and which relationships must remain intact. The dotted branch shows a separate comparison using the agreed brief. It can run later and ends in a review only.
@@ -184,6 +186,20 @@ At 10–11, distinguish [a successful edit from a better picture](PHILOSOPHY.md#
 
 When both a cleanup and a redraw exist, compare them at matching size and review brief-critical details in matching crops. Keep the stronger candidate that meets the delivery requirements and record the user's choice separately from the agent's judgment. Once the user selects a reviewed result that meets the brief, save that version and stop optional generation and redraw. A raster selection still needs delivery review. If an editable deliverable is required and the redraw falls short, report the quality gap and address it within that requirement.
 
+### Record the user's judgment
+
+At selection and final review, keep the agent's original observation and verdict. For each consequential difference the user addresses, [record](templates/study.md#user-decisions) the version, the feature, what the user said and what to do next. The same picture can have several different outcomes.
+
+| User judgment | Example | How to proceed |
+| --- | --- | --- |
+| **Accepted variation** | The brief calls for a relaxed grip. The user says two fingers on the handle convey it well enough. | Record what satisfied the intent in this view. Keep the variation within that scope. |
+| **Known defect left in place** | The user notices an extra button but decides against fixing it. | Preserve the chosen version and report the defect. Skip that repair unless the user reopens it. |
+| **End of refinement** | The user could keep adjusting the light but calls this version finished. | Save the current settings and stop optional edits. The user may still see room for improvement. |
+
+Apply these distinctions only where the user's words support them. A choice of the whole image tells us little about unmentioned details. Preserve earlier feedback and leave unstated reasons open. Do not turn a local decision into a preference for future work.
+
+Respect a request to stop. A known failure or an unchecked requirement keeps its review status. If a Must remains unmet, retain the selected version as a [draft](#when-to-stop-retrying) and record the user's decision to end work separately. A material change to the brief follows [Who decides](#who-decides).
+
 ## Carry the style through production
 
 - **01–05 · Plan and roughs.** Choose a clear silhouette, a focal point and a quieter cue for warmth. For example, give all three subagents the same upright stance and a glance toward a friend. Let each decide the exact lid curves. Check that the gesture survives the blend.
@@ -206,7 +222,7 @@ When both a cleanup and a redraw exist, compare them at matching size and review
 | **08 · Reconstruct (optional)** | [Redraw](techniques/code-reconstruction.md#generated-outputs) the regions chosen for editable control. For a fully vector deliverable, include every visible layer and effect. | Compare with the cleanup in matching crops and as a whole. Test and undo a local edit. Verify that reconstructed marks render without the source and disclose any raster that remains. |
 | **09 · Assemble (if layered)** | Save the first assembly. For a [mixed SVG](techniques/finish-board.md#assemble-in-one-svg), assign each region a source, including the option to keep the base. Offer switches for viable alternatives. | Toggle each contribution. Check shared edges, occlusion, cast shadows, scale, light direction and unintended changes elsewhere. |
 | **10 · Refine (if needed)** | Adjust focus, [line weight](techniques/linework.md), colour and [material response to light](techniques/materials-and-lighting.md) one decision at a time. Expose open settings as bounded sliders. | Compare at the same size against the goal from 01. Check separation, contacts and highlights across folds. Test both limits, reset and the proposed values. Keep accepted settings fixed. |
-| **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own first. Then compare the combined impression, required cues and exclusions with the Visual Brief and assess style. Use the [Finish Board](techniques/finish-board.md) for open choices and recheck any revised mix. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. Distinguish agent review from human acceptance. |
+| **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own first. Then compare the combined impression, required cues and exclusions with the Visual Brief and assess style. Use the [Finish Board](techniques/finish-board.md) for open choices and recheck any revised mix. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. [Record the user's judgment](#record-the-users-judgment) separately from the agent's review. |
 | **12 · Deliver** | Save the selected final image, any requested editable original and [notes](templates/study.md). Keep source versions and working layers separate from cleared exports. Check even hidden images for restricted content. | Reopen the delivered files. Check the size, visual result, provenance and sharing permissions. For a vector-only work, verify it without the raster references. Record [what the steps contributed](CAPABILITIES.md#evidence-for-assisted-work) and what remains uncertain. |
 
 ## Route choices and exceptions

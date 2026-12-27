@@ -36,6 +36,10 @@ A 3D pose can show where a hand meets a shoulder. A viewer might pick a drawing 
 
 We call this way of planning [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition). We can test a part, its relationships and the whole picture at different times. Whether those smaller decisions help us anticipate the audience’s response remains an open question. A tally of successful checks cannot answer it.
 
+**When the agent cannot tell which result the user wants, its goal can be to [give the user a way to decide](techniques/production-planning.md#help-the-user-decide).** A user who cannot specify the right amount of light in advance may recognise it as soon as they see it. The agent can check that adjusting the light on a face leaves the rest of the scene intact. The user can then judge the effect in context.
+
+What the user keeps and what they consider correct are separate questions. They may welcome a variation, live with a known mistake or simply decide that further polish is unnecessary. [Preserve that distinction](WORKFLOW.md#record-the-users-judgment) before drawing lessons for another picture.
+
 ## How we test a goal
 
 The central research problem is to define criteria an agent can use to decide **what to keep, what to revise and when to stop**. A useful criterion should help the agent choose on a new picture, before anyone tells it the answer.
