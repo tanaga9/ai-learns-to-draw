@@ -9,6 +9,7 @@ from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from contacts import ENDS, fit_contacts
 from pose_assets import CATEGORY, IDENTIFIER, apply_full, category_filter
 from pose_tools import MARK, PROFILE, START, Pose, restore, snapshot
 
@@ -16,6 +17,15 @@ SIDES = ("R.", "L.")
 CORE = {"hips": "骨盤", "spine": "背中", "chest": "胸郭", "neck": "首", "head": "頭"}
 LIMBS = {"hand": "手", "elbow": "肘の向き", "foot": "足", "knee": "膝の向き"}
 ROTATE = {"head", "neck", "chest", "spine"}
+TOUCH = {
+    "none": (),
+    "hands": ("L.hand", "R.hand"),
+    "feet": ("L.foot", "R.foot"),
+    "left": ("L.hand", "L.foot"),
+    "right": ("R.hand", "R.foot"),
+    "cross_l": ("L.hand", "R.foot"),
+    "cross_r": ("R.hand", "L.foot"),
+}
 OPTIONS = {
     "hand": [
         ("hand", "手全体", "手の最下点"),
@@ -30,6 +40,10 @@ OPTIONS = {
         ("instep", "足の甲", "足の甲を下に向けてから使用"),
     ],
 }
+
+
+def floor_prop(key):
+    return "dp_floor_" + key.replace(".", "_")
 
 
 def key_for(context, controls):
@@ -149,6 +163,19 @@ class DRAWPOSE_OT_action(bpy.types.Operator):
                     delta = Vector((0, 0, 0))
                     delta["XYZ".index(self.key)] = self.amount * scene.dp_step / pose.mm
                     pose.move({key: pose.position(key) + delta})
+            elif self.action == "batch":
+                pair = TOUCH[scene.dp_touch]
+                report = fit_contacts(
+                    pose,
+                    [k for k in ENDS if k not in pair and getattr(scene, floor_prop(k))],
+                    seat_mm=scene.dp_seat_height if scene.dp_seated else None,
+                    pair=pair,
+                )
+                errors = report["contact_error_mm"]
+                worst = max(errors, key=lambda k: abs(errors[k]))
+                part = {"touch": "身体同士", "seat": "座面"}.get(worst) or label(worst)
+                level = "WARNING" if abs(errors[worst]) > 2 else "INFO"
+                self.report({level}, f"最大のずれ  {part}  {abs(errors[worst]):.1f} mm")
             elif self.action == "fit":
                 if self.key == "both":
                     regions = [s + "foot" for s in SIDES]
@@ -399,6 +426,34 @@ class DRAWPOSE_PT_panel(bpy.types.Panel):
         root.label(text="G 移動   R 回転   Ctrl Z 取消")
 
 
+class DRAWPOSE_PT_contacts(bpy.types.Panel):
+    bl_label = "接触をまとめて補正"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Pose"
+    bl_parent_id = "DRAWPOSE_PT_panel"
+    bl_options = {"DEFAULT_CLOSED"}  # noqa: RUF012
+
+    def draw(self, context):
+        scene, root = context.scene, self.layout
+        root.label(text="床に合わせる部位（Z = 0）")
+        pair = TOUCH[scene.dp_touch]
+        for part in ("hand", "foot"):
+            row = root.row(align=True)
+            for side in SIDES:
+                key = side + part
+                if key in pair:
+                    row.label(text=label(key) + "（接触）")
+                else:
+                    row.prop(scene, floor_prop(key), text=label(key), toggle=True)
+        row = root.row(align=True)
+        row.prop(scene, "dp_seated")
+        if scene.dp_seated:
+            row.prop(scene, "dp_seat_height")
+        root.prop(scene, "dp_touch")
+        button(root, "一括補正", "batch", tip="手足の最下点と座面を合わせ、指定した2部位を近づけます")
+
+
 def reveal():
     for win in bpy.context.window_manager.windows:
         obj = win.view_layer.objects.active
@@ -415,10 +470,22 @@ def reveal():
 
 
 def register():
-    for cls in (DRAWPOSE_OT_action, DRAWPOSE_OT_category, DRAWPOSE_PT_library, DRAWPOSE_PT_panel):
+    for cls in (
+        DRAWPOSE_OT_action,
+        DRAWPOSE_OT_category,
+        DRAWPOSE_PT_library,
+        DRAWPOSE_PT_panel,
+        DRAWPOSE_PT_contacts,
+    ):
         bpy.utils.register_class(cls)
     bpy.types.WindowManager.dp_pose_filter = StringProperty(options={"SKIP_SAVE"})
     scene = bpy.types.Scene
+    for key in ENDS:
+        setattr(scene, floor_prop(key), BoolProperty(name=label(key)))
+    scene.dp_seated = BoolProperty(name="座面")
+    scene.dp_seat_height = FloatProperty(name="座面高 (mm)", min=0, soft_max=800)
+    items = [(key, "と".join(map(label, pair)) or "なし", "") for key, pair in TOUCH.items()]
+    scene.dp_touch = EnumProperty(name="近づける", items=items)
     scene.dp_height = FloatProperty(name="高さ (mm)", default=0, soft_min=-500, soft_max=1500)
     scene.dp_gap = FloatProperty(name="隙間 (mm)", min=0, soft_max=10, default=0.5)
     scene.dp_tilt = BoolProperty(name="傾きも補正 (最大20°)", default=False)

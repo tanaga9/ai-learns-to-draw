@@ -20,6 +20,14 @@ uv run --locked python -B -m library.project_state gate "${root:?Set the project
 4. Check **距離** for signed gaps and IK errors. **自己交差** also samples intersections within the evaluated body. Inspect the support from another angle. **操作枠** hides the controls. The view buttons change the viewport. Check the actual saved camera separately.
 5. Save manually. Reopen the saved pose and verify the intended edit and contacts before relying on it. If the edit is missing or unsaved, pause and ask for a save. Show the [delivery-camera render for approval](../../techniques/3d-reference.md#production-sequence) as usual.
 
+### Fit several contacts together
+
+Use **記録** before a trial. Expand **接触をまとめて補正**, select the hands and feet that should touch the floor (world Z = 0), and enable **座面** for a seated pose. Set the seat height in millimetres, using zero for sitting on the floor. Optionally choose one pair under **近づける**. The pair takes precedence over its floor switches. Click **一括補正** to apply once and read the largest remaining error.
+
+The solver can move the whole figure, slide a limb within reach and swing a seated knee clear of the floor. Moving the whole figure requires the standard editor's unlocked `CTRL_Root` bone. If a required control is locked, the operation restores the previous pose. It aims for 0.5 mm clearance at each selected region's lowest point. The pair uses the nearest sampled vertices. Check both views for bent limbs, intersections, sole angle and actual finger placement. Use **復元** if the silhouette suffers, or refine individual patches with **合わせる**.
+
+In Blender Python, `contacts.fit_contacts(pose, supports=("R.hand", "R.foot"), pair=("L.hand", "L.foot"))` returns a pose report with `contact_error_mm`. Plane errors are signed and the pair distance is unsigned. Pass `seat_mm=0` for floor sitting. Run [check_contacts.py](check_contacts.py) on a standard editor copy using the background command for [pose transfer](#estimate-a-pose-from-one-image).
+
 ## Choose a pose from thumbnails
 
 For a fresh layout, copy a compatible library template from the local reference index after the layout gate passes. Keep an existing working scene intact. Use the closest support pattern as a starting point. Check the agreed variation and contacts before refining the camera.
@@ -85,7 +93,7 @@ This resets the rig to its prepared starting pose, applies the candidate, and wr
 
 - [estimate_pose.py](estimate_pose.py) stores image and model hashes, normalized image coordinates from the upper left, and hip-centred 3D points with X right, Y up and Z towards the viewer. MediaPipe supplies world landmarks. RTMW3D treats the full image as one padded person box. Its [SimCC decoding convention](https://github.com/Tau-J/rtmlib/blob/main/rtmlib/tools/pose_estimation/rtmpose3d.py) supplies relative depth. Typical limb lengths give an approximate image scale under weak perspective. Neither route measures the subject's actual dimensions.
 - [transfer_pose.py](transfer_pose.py) uses the standard editor's named bones and neutral snapshot. It estimates torso orientation, limits head rotation and fits limb directions to the rig's lengths using hand, foot and pole controls. It places the lowest body point 0.5 mm above world Z = 0. Inspect the clearance report, flagged joints and overlapping ankles. A small IK residual only confirms that the rig reached its targets.
-- Inspect the input view and a second angle. Correct depth, hand and foot orientation, overlaps and agreed supports with the [pose panel](#start-a-session). Never infer approval from a detection. Save the adjusted scene separately and verify the saved pose.
+- Inspect the input view and a second angle. [Fit agreed contacts together](#fit-several-contacts-together) if useful. Correct depth, hand and foot orientation, overlaps and remaining gaps with the [pose panel](#start-a-session). Never infer approval from a detection. Save the adjusted scene separately and verify the saved pose.
 
 Run `uv run --locked python -B -m unittest discover -s library/mannequin/tests` to test landmark decoding without weights. To test the transfer, run `"$blender_path" -b --factory-startup --disable-autoexec --python-exit-code 1 "$root/layout/working.blend" -P library/mannequin/check_transfer.py` on an approved standard editor copy. It checks two camera frames, limb directions, IK reach, floor clearance and rollback on invalid input or failed saves.
 
