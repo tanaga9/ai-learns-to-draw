@@ -11,6 +11,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pose_assets as assets
 from check_pose import fixture, reject
+from pose_panel import pose_assets, pose_categories
 from pose_tools import restore, snapshot
 
 
@@ -60,7 +61,14 @@ def check(folder):
 
     def extract(sha):
         return assets.extract(
-            rig, path, identifier="test", title="Reach", tags=["hand"], url="test", sha256=sha
+            rig,
+            path,
+            identifier="test",
+            title="Reach",
+            tags=["hand"],
+            url="test",
+            sha256=sha,
+            category="立ち姿",
         )
 
     reject(p, lambda: extract("invalid"))
@@ -76,7 +84,9 @@ def check(folder):
     image.filepath_raw = str(folder / "01.png")
     image.file_format = "PNG"
     image.save()
-    assets.save(folder / "02.json", dict(record, id="other", title="Other"))
+    legacy = dict(record, id="other", title="Other")
+    del legacy["category"]
+    assets.save(folder / "02.json", legacy)
     try:
         assets.install(rig, folder)
     except FileNotFoundError:
@@ -86,7 +96,14 @@ def check(folder):
     (folder / "02.png").write_bytes(b"broken preview")
     reject(p, lambda: assets.install(rig, folder))
     assert not bpy.data.actions
-    for invalid in (dict(record, id=""), dict(record, title=" ")):
+    # Blender 5.3 stores 63 usable bytes, including the two delimiters.
+    assert len(assets.category_filter("姿" * 19).encode("utf-8")) == 63
+    for invalid in (
+        dict(record, id=""),
+        dict(record, title=" "),
+        dict(record, category="【bad】"),
+        dict(record, category="姿" * 20),
+    ):
         reject(p, lambda item=invalid: assets.make_asset(rig, item, folder / "01.png"))
         assert not bpy.data.actions
     # Blender caches failed thumbnail reads by path and modification time.
@@ -94,6 +111,11 @@ def check(folder):
     image.filepath_raw = str(folder / "03.png")
     image.save()
     action, other = assets.install(rig, folder)
+    assert action.name == "Reach 【立ち姿】" and "立ち姿" in action.asset_data.tags
+    assert other.name == "Other" and assets.CATEGORY not in other
+    assert pose_categories(pose_assets()) == ["立ち姿"]
+    assert pose_assets("立ち姿") == [action] and pose_assets("立ち") == []
+    assert pose_assets() == [other, action]
     assert action.preview.image_size[0] > 0 and "hand" in action.asset_data.tags
     assert other.asset_data and snapshot(rig) == start
     reject(p, lambda: assets.install(rig, folder))

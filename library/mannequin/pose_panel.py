@@ -9,7 +9,7 @@ from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pose_assets import IDENTIFIER, apply_full
+from pose_assets import CATEGORY, IDENTIFIER, apply_full, category_filter
 from pose_tools import MARK, PROFILE, START, Pose, restore, snapshot
 
 SIDES = ("R.", "L.")
@@ -181,27 +181,91 @@ def button(row, text, action, key="", tip="", active=False, amount=0.0, icon="NO
     op.action, op.key, op.tip, op.amount = action, key, tip, amount
 
 
-def pose_assets():
+def pose_assets(category=""):
     return sorted(
-        (a for a in bpy.data.actions if a.asset_data and a.get(IDENTIFIER) and not a.library),
+        (
+            a
+            for a in bpy.data.actions
+            if a.asset_data
+            and a.get(IDENTIFIER)
+            and not a.library
+            and (not category or a.get(CATEGORY) == category)
+        ),
         key=lambda a: a.name,
     )
+
+
+def pose_categories(assets):
+    return list(dict.fromkeys(a[CATEGORY] for a in assets if a.get(CATEGORY)))
+
+
+def pose_shelf(context):
+    for region in context.area.regions:
+        if region.type == "ASSET_SHELF":
+            with context.temp_override(region=region):
+                shelf = getattr(context, "asset_shelf", None)
+                if shelf and shelf.bl_idname == "VIEW3D_AST_pose_library":
+                    return shelf
+    return None
+
+
+def current_category(context, categories):
+    if context.mode != "POSE" or not categories:
+        return ""
+    shelf = pose_shelf(context)
+    query = shelf.search_filter if shelf else context.window_manager.dp_pose_filter
+    return next((c for c in categories if category_filter(c) == query), "")
+
+
+class DRAWPOSE_OT_category(bpy.types.Operator):
+    bl_idname = "drawing.pose_category"
+    bl_label = "ポーズを絞り込む"
+    bl_description = "下のサムネイルと全身ポーズの一覧を切り替えます"
+    category: StringProperty()
+
+    @classmethod
+    def poll(cls, context):
+        return (
+            context.area is not None
+            and context.area.type == "VIEW_3D"
+            and context.mode == "POSE"
+            and context.object is not None
+            and PROFILE in context.object
+        )
+
+    def execute(self, context):
+        query = category_filter(self.category)
+        context.window_manager.dp_pose_filter = query
+        context.space_data.show_region_asset_shelf = True
+        shelf = pose_shelf(context)
+        if shelf:
+            shelf.search_filter = query
+        context.area.tag_redraw()
+        return {"FINISHED"}
 
 
 class DRAWPOSE_PT_library(bpy.types.Panel):
     bl_label = "全身ポーズ"
     bl_space_type = "VIEW_3D"
     bl_region_type = "HEADER"
-    bl_ui_units_x = 36
+    bl_ui_units_x = 40
 
     def draw(self, context):
         root = self.layout
+        assets = pose_assets()
+        category = current_category(context, pose_categories(assets))
+        if category:
+            assets = pose_assets(category)
         root.label(text="名前をクリックして全身に適用  ·  部位の選択は維持します")
-        grid = root.grid_flow(row_major=True, columns=5, even_columns=True, even_rows=True)
-        for asset in pose_assets():
+        columns, scale = (6, 2.7) if len(assets) > 18 else (5, 5.5)
+        if category and len(assets) <= 6:
+            columns, scale = 3, 8.5
+        grid = root.grid_flow(row_major=True, columns=columns, even_columns=True, even_rows=True)
+        for asset in assets:
             col = grid.column(align=True)
-            col.template_icon(icon_value=asset.preview_ensure().icon_id, scale=5.5)
-            button(col, asset.name, "asset", asset.name, asset.asset_data.description)
+            col.template_icon(icon_value=asset.preview_ensure().icon_id, scale=scale)
+            title = asset.name.removesuffix(" " + category_filter(asset.get(CATEGORY, "")))
+            button(col, title, "asset", asset.name, asset.asset_data.description)
 
 
 class DRAWPOSE_PT_panel(bpy.types.Panel):
@@ -220,8 +284,24 @@ class DRAWPOSE_PT_panel(bpy.types.Panel):
         rig, scene, space = context.object, context.scene, context.space_data
         root = self.layout
         key = key_for(context, json.loads(rig[PROFILE])["controls"])
-        if pose_assets():
-            root.popover(panel="DRAWPOSE_PT_library", text="全身ポーズ", icon="ASSET_MANAGER")
+        assets = pose_assets()
+        if assets:
+            categories = pose_categories(assets)
+            active = current_category(context, categories)
+            if categories and context.mode != "POSE":
+                root.label(text="カテゴリ選択はポーズモードで", icon="INFO")
+            elif categories:
+                grid = root.grid_flow(row_major=True, columns=3, even_columns=True, align=True)
+                for name in ["", *categories]:
+                    grid.operator(
+                        "drawing.pose_category", text=name or "すべて", depress=name == active
+                    ).category = name
+            count = len(pose_assets(active)) if active else len(assets)
+            root.popover(
+                panel="DRAWPOSE_PT_library",
+                text=f"全身ポーズ  ·  {active or '一覧'}  {count}",
+                icon="ASSET_MANAGER",
+            )
         row = root.row(align=True)
         button(
             row,
@@ -335,8 +415,9 @@ def reveal():
 
 
 def register():
-    for cls in (DRAWPOSE_OT_action, DRAWPOSE_PT_library, DRAWPOSE_PT_panel):
+    for cls in (DRAWPOSE_OT_action, DRAWPOSE_OT_category, DRAWPOSE_PT_library, DRAWPOSE_PT_panel):
         bpy.utils.register_class(cls)
+    bpy.types.WindowManager.dp_pose_filter = StringProperty(options={"SKIP_SAVE"})
     scene = bpy.types.Scene
     scene.dp_height = FloatProperty(name="高さ (mm)", default=0, soft_min=-500, soft_max=1500)
     scene.dp_gap = FloatProperty(name="隙間 (mm)", min=0, soft_max=10, default=0.5)

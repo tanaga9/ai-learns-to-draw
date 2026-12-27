@@ -24,6 +24,7 @@ uv run --locked python -B -m library.project_state gate "${root:?Set the project
 
 For a fresh layout, copy a compatible library template from the local reference index after the layout gate passes. Keep an existing working scene intact. Use the closest support pattern as a starting point. Check the agreed variation and contacts before refining the camera.
 
+- In **Pose Mode**, open **N → Pose** and choose a category to filter the thumbnails in the current viewport and the **全身ポーズ** picker. **すべて** clears the shelf search. The buttons appear when the template contains categorized poses. Filtering leaves the current pose and bone selection intact.
 - In **Pose Mode**, deselect all bones with **Alt A** in the viewport, then click a thumbnail in the **Asset Shelf**. Show the shelf from **View** if needed. With bones selected, Blender can apply only part of a pose.
 - With the session panel, use **N → Pose → 全身ポーズ** and click the name below a thumbnail to switch the whole body while keeping the selected controls. Use **記録** before switching if you want to retrieve an edit later.
 - The pose changes local bone transforms, including the root control. The camera, lights, object placement and materials stay in the scene. A preview can use a different view. Recheck support height, intersections, framing and the saved camera. A shelf selection grants no approval.
@@ -39,7 +40,7 @@ Use [pose_assets.py](pose_assets.py) in Blender's Python after the same layout c
 ```python
 import pose_assets as assets
 
-record = assets.capture(rig, identifier="reach-01", title="Reach",
+record = assets.capture(rig, identifier="reach-01", title="Reach", category="Standing",
                         tags=["standing", "reach"], source={"origin": "local study"},
                         contacts=["L.foot", "R.foot"], notes="Both feet on the floor")
 assets.save(folder / "reach-01.json", record)
@@ -48,7 +49,9 @@ assets.apply(rig, assets.read(folder / "reach-01.json"))
 actions = assets.install(rig, folder)
 ```
 
-The installer rejects blank or duplicate IDs and titles, checks that Blender decoded each preview and rolls back additions on failure. To test pose exchange, rollback, previews and full application without downloaded assets, run the background command at the end of this page with [check_pose_assets.py](check_pose_assets.py).
+Use one short optional `category` per record with either `capture` or `extract`. Keep secondary descriptions in `tags`. The installer adds a category tag and appends a searchable token such as `【Standing】` to the Blender action name. In Blender 5.3 the category can use up to 57 UTF-8 bytes, leaving six bytes for the brackets. Use `assets.asset_name(record)` to look up that action. Older records keep their original names and appear under **すべて**. The shelf also works without the panel script by searching for the token in Pose Mode.
+
+The installer rejects blank or duplicate IDs and action names, checks that Blender decoded each preview and rolls back additions on failure. To test pose exchange, categories, rollback, previews and full application without downloaded assets, run the background command at the end of this page with [check_pose_assets.py](check_pose_assets.py).
 
 ## Scripted adjustments
 

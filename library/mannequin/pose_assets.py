@@ -12,6 +12,7 @@ from pose_tools import restore, snapshot
 SCHEMA = "drawing-pose/1"
 IDENTIFIER = "drawing_pose_id"
 SIGNATURE = "drawing_pose_rig"
+CATEGORY = "drawing_pose_category"
 
 
 def skeleton(rig):
@@ -36,15 +37,38 @@ def _check_identity(identifier, title):
         raise ValueError("Supply a non-empty pose ID and title")
 
 
-def capture(rig, *, identifier, title, tags, source, contacts=(), notes=""):
+def category_filter(category):
+    """Use a delimited token because the Blender shelf searches action names."""
+    if (
+        not isinstance(category, str)
+        or any(c in category for c in "【】\n\r\x00")
+        or category != category.strip()
+    ):
+        raise ValueError("Invalid pose category")
+    token = f"【{category}】" if category else ""
+    # The shelf's fixed UTF-8 buffer includes its terminating NUL.
+    limit = bpy.types.AssetShelf.bl_rna.properties["search_filter"].length_max
+    if limit and len(token.encode("utf-8")) >= limit:
+        raise ValueError("Pose category is too long for the Blender shelf search")
+    return token
+
+
+def asset_name(record):
+    token = category_filter(record.get("category", ""))
+    return record["title"] + (f" {token}" if token else "")
+
+
+def capture(rig, *, identifier, title, tags, source, contacts=(), notes="", category=""):
     """Capture the full static pose. Camera, materials and rig placement stay local."""
     _check_identity(identifier, title)
+    category_filter(category)
     if isinstance(tags, str):
         raise TypeError("Supply a list of tags")
     return {
         "schema": SCHEMA,
         "id": identifier,
         "title": title,
+        "category": category,
         "tags": list(tags),
         "source": source,
         "contacts": list(contacts),
@@ -74,7 +98,7 @@ def apply(rig, record):
     restore(rig, record["bones"])
 
 
-def extract(rig, path, *, identifier, title, tags, url, sha256, person=0):
+def extract(rig, path, *, identifier, title, tags, url, sha256, person=0, category=""):
     """Read embedded PoseLoom rig.json only. Validate before returning a pose."""
     path = Path(path).resolve()
     if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
@@ -132,6 +156,7 @@ def extract(rig, path, *, identifier, title, tags, url, sha256, person=0):
             rig,
             identifier=identifier,
             title=title,
+            category=category,
             tags=tags,
             source={
                 "url": url,
@@ -149,7 +174,7 @@ def extract(rig, path, *, identifier, title, tags, url, sha256, person=0):
 def make_asset(rig, record, preview):
     """Create a pose action with a custom thumbnail, without binding it to the rig."""
     _check_identity(record.get("id"), record.get("title"))
-    title = record["title"]
+    title = asset_name(record)
     preview = Path(preview).resolve(strict=True)
     if bpy.data.actions.get(title) or any(a.get(IDENTIFIER) == record["id"] for a in bpy.data.actions):
         raise ValueError(f"Duplicate pose: {title}")
@@ -177,7 +202,12 @@ def make_asset(rig, record, preview):
         action.asset_mark()
         info = action.asset_data
         info.description = record["notes"]
-        for tag in record["tags"]:
+        tags = list(record["tags"])
+        if category := record.get("category"):
+            action[CATEGORY] = category
+            if category not in tags:
+                tags.append(category)
+        for tag in tags:
             info.tags.new(tag)
         with bpy.context.temp_override(id=action):
             result = bpy.ops.ed.lib_id_load_custom_preview(filepath=str(preview))
