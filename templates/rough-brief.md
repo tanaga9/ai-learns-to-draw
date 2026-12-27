@@ -1,0 +1,19 @@
+# Common rough brief · [work / revision]
+
+Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md#design-the-independent-passes). Keep only applicable prompts. Give each artist their own destination separately. The lead checks the [rough gate](../library/project_state/README.md#check-user-approval) before drawing or delegation and owns project state and blending.
+
+**Goal** — State the intended action, focus, style and one reason to reject a pass at delivery size. List Must, Should, May and exclusions from the agreed brief.
+
+**Inputs** — List the permitted files and the question each answers. Identify the approved layout version and scope if used. Carry written observations from any direct preview. Exclude preview images, peer work, previous cleanups and unapproved sources. Respect each source's limits on sharing and tracing.
+
+**Frame** — Width × height in pixels, crop, camera, lighting, palette and background. Name the main supports, front-to-back order and required negative spaces. Keep this frame unchanged.
+
+| Landmark | Canvas x, y from top left | Source and visibility | What must line up |
+| --- | --- | --- | --- |
+| … | … | … | … |
+
+**Character** — Use a permitted [design sheet](character-design.md) or summarize the fixed cues, view-dependent changes and freedoms here. State the face turn and gaze, hair attachment and fall, garment construction and layering. Identify which mannequin contours and colours to replace. Use the character's left and right for body parts. Mark screen directions explicitly.
+
+**Independent decisions** — Name the curves, folds, strand grouping, marks and minor colour boundaries each artist designs. Share [construction methods](../techniques/figure-drawing.md#carry-a-design-into-the-roughs) and landmarks. Keep each artist's paths and revisions private to their pass. Disclose any required common geometry.
+
+**Return** — Save your source and full-frame opaque sRGB rough at the agreed size. Inspect the whole image, then the critical overlap and identifying detail. Report any uncertain feature. Keep annotations and overlays separate from the submitted pixels.

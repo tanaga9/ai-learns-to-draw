@@ -33,6 +33,37 @@ print(doc.save("window.svg"))
 - **Placement.** `layer("stamp", translate=(x,y), rotate=30, scale=(2,1))` scales around the local origin, rotates in degrees, then translates. A scalar scales both axes. `mirror_x("other", axis=120)` reflects across x=120. Transforms affect ink widths too. Keep highlights separate if their direction depends on a light source.
 - **Checks.** `doc.validate()` and `doc.save(path)` return notes for empty groups and unused definitions. Duplicate IDs, missing or mistyped references, invalid paint and non-finite coordinates raise before writing. These checks cover the builder's subset. They do not parse arbitrary SVG path syntax or judge the picture. Inspect the render.
 
+## Place marks from anchors
+
+Use [drawing.anchors](anchors.py) with canvas points picked by eye or projected by [Scene Builder](../../mannequin/scene-builder.md#run-the-example). Run the first Scene Builder demo, then run this snippet from the repository root with `PYTHONPATH=library/python-svg` and `uv run --locked python -B`. This registration check draws a cuff and a head guide over the demo. Keep guides and embedded references out of production roughs.
+
+```python
+from pathlib import Path
+from drawing import Drawing
+from drawing.anchors import Frame, load_landmarks
+
+view = Path("scratch/shoulder-contact/views/01-front")
+doc = Drawing(720, 500, "Check the cuff and head guides")
+doc.layer("reference").place_raster(doc.embed_raster("layout", view / "render.png"))
+p = load_landmarks(doc, view / "landmarks.json", camera="front", pose="shoulder-touch",
+                   unchecked=["friend-elbow", "friend-wrist", "friend-temple-a", "friend-temple-b"])
+
+arm = Frame(p["friend-elbow"], p["friend-wrist"])
+arm.layer(doc, "cuff").path("M .78 -.14 L .96 -.14 Q 1 0 .96 .14 L .78 .14 Q .82 0 .78 -.14 Z",
+                            fill="#f6de96", stroke="#21353a", width=.018)
+head = Frame.head(p["friend-temple-a"], p["friend-temple-b"])
+head.layer(doc, "guides").path("M -1 0 Q 0 .24 1 0 M 0 -1.2 Q .22 0 0 1.23",
+                               stroke="#24354e", width=.06)
+x, y = head.point(-.94, -.32)
+doc.layer("tie").circle(x, y, 3, fill="#f6de96", stroke="#24354e")
+print(doc.save(view / "placement.svg"))
+```
+
+- **Body.** `Frame(elbow, wrist)` maps local (0, 0) to the elbow and (1, 0) to the wrist. One unit is the projected forearm length. Positive local y is 90° clockwise from the axis. Use separate frames on opposite sides of a bend.
+- **Head.** `Frame.head(left, right)` maps (−1, 0) and (1, 0) to two guides in screen order. The midpoint is the origin. Use stable construction points. Redraw perspective and hidden features for the actual turn. If a span collapses, pick another pair or draw in canvas coordinates.
+- **Hair and layers.** `point(along, across)` returns canvas coordinates. Attach a tie to the head, then draw the hanging length in the scene's gravity direction. `layer(doc, name)` applies the frame to all local marks including ink width. Use the document or an untransformed parent.
+- **Registration.** Manual anchors are ordinary pixel pairs with y down. The loader checks canvas size, camera and pose names. Verify the exact approved render, crop and revision separately. It returns clear points and explicitly listed unchecked points such as internal joints. Occluded and outside points are omitted and cannot be enabled via `unchecked`. Confirm visibility and overlap in the rendered scene.
+
 ## Combine cleanup images
 
 Use a [Finish Board](../../../techniques/finish-board.md) to discuss alternatives and a working SVG to test them. With Pillow installed, `embed_raster` reads one full-frame PNG, JPEG or WebP still, converts its pixels to RGBA and embeds a PNG without the original metadata. Prepare aligned sRGB inputs with stored orientation first. Match the native canvas dimensions and check landmarks separately. Keep the original files.

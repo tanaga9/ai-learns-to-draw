@@ -24,6 +24,8 @@ Open the root `index.json` for the relative output paths. Each view has its own 
 
 Inspect contact in more than one view. The named check reports the distance between two anchors in scene units and compares it with the named tolerance. A `within_tolerance` result describes the registered points. It cannot establish that surrounding surfaces meet without gaps or intersections. A link remains visible when two visible anchors separate, so consult the reported distance before interpreting the link.
 
+The demo also exports the friend's elbow, wrist and two temple guides for the [SVG placement example](../python-svg/drawing/README.md#place-marks-from-anchors). These are unchecked construction points. Supply equivalent anchors on a production rig using its own bone, object or vertex names.
+
 ## Prepare a scene and presets
 
 Use [scene_presets.json](scene_presets.json) as a starting point. Select a saved scene with `--blend scene.blend --config presets.json`. Use a trusted saved rig with assets already loaded, and add `--addon` when its VRM extension is needed. To start from a standalone VRM file, import it in Blender and save the intended scene. The builder reads saved scenes with scripts disabled and confines changes to the working process.

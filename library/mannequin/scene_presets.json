@@ -19,6 +19,10 @@
     }
   },
   "points": {
+    "friend-elbow": {"object": "Friend elbow"},
+    "friend-wrist": {"object": "Friend wrist"},
+    "friend-temple-a": {"object": "Friend temple A"},
+    "friend-temple-b": {"object": "Friend temple B"},
     "friend-palm": {"object": "Friend palm contact", "surface": true},
     "lead-shoulder": {"object": "Lead shoulder contact", "surface": true},
     "friend-crown": {"object": "Friend crown"},

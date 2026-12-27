@@ -34,7 +34,9 @@ For original work [starting from scratch](production-planning.md#starting-from-s
 
 Use the same permitted references for every pass. A shared [3D guide](3d-reference.md) can constrain the viewpoint. Label the guided features when interpreting agreement. Sharing final contours would remove the choice under study.
 
-Freeze the brief before the first pass. For independent agent drawings, use separate sessions without inherited conversation, peer files or critiques. Assign distinct output paths. Each artist may inspect their own drawing. Collect the results before showing anyone the other versions. Record shared models, guides or other dependencies. If earlier drawings were visible, label the results as informed variations. Jittering or blurring one drawing does not produce independent proposals.
+Freeze the [common rough brief](../templates/rough-brief.md) before the first pass. For figures, [separate fixed design cues from pose-dependent changes](figure-drawing.md#carry-a-design-into-the-roughs). Share attachment points and required overlaps while leaving the exact contours to each artist.
+
+For independent agent drawings, use separate sessions without inherited conversation, peer files or critiques. Assign distinct output paths. Each artist may inspect their own drawing. Collect the results before showing anyone the other versions. Record shared models, guides or other dependencies. If earlier drawings were visible, label the results as informed variations. Jittering or blurring one drawing does not produce independent proposals.
 
 ## Blend without losing the originals
 

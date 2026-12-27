@@ -2,7 +2,7 @@
 
 A viewer should be able to tell what the person is doing, where the weight rests and what they are looking at. Try those questions on a small rough before spending time on eyelashes or fabric. Ask them again with the picture at its delivery size.
 
-[Professional practice](#what-artists-actually-do) · [Working checklist](#from-brief-to-review) · [Repairs](#when-a-drawing-looks-wrong) · [3D to rough](3d-reference.md) · [Drawing plan](../templates/drawing-plan.md)
+[Professional practice](#what-artists-actually-do) · [Working checklist](#from-brief-to-review) · [Character design](#carry-a-design-into-the-roughs) · [Repairs](#when-a-drawing-looks-wrong) · [3D to rough](3d-reference.md) · [Drawing plan](../templates/drawing-plan.md)
 
 ## What artists actually do
 
@@ -67,6 +67,38 @@ Hide the construction. Draw a clean rough with the intended expression, shape rh
 Show the image alone first. Ask “What are they doing?”, “Where are they looking?” and “What looks off, if anything?” Record the answer before naming a suspect region. Ask the viewer to mark the spot. Compare a revision at equal size with labels hidden. If possible change one relationship at a time.
 
 An unsolicited finding, agreement after a hint and agreement after a diagram answer different questions. Record them separately. AI agreement alone cannot certify anatomy. Preserve human objections, the proposed cause and the outcome of the edit in the [study record](../templates/study.md). Use the [review criteria](production-planning.md#review-the-result) even if the drawing was difficult.
+
+## Carry a design into the roughs
+
+At 03, translate the selected references into a few visible tests for the approved view. Use a [Character Design Sheet](../templates/character-design.md) for a recurring character or a combination of sources. For a simple design put the cues in the [common rough brief](../templates/rough-brief.md). Separate what identifies the character from what changes with the pose. State which mannequin details to replace. Use only permitted material and keep any direct preview out of the artists' inputs.
+
+For example, a blouse may always have a pointed collar, a gathered sleeve and a two-button cuff. With the wrist turned away, one button may disappear. Share which side faces the viewer and how much of the hand must show. Each artist chooses the curve of the cuff and where the cloth gathers.
+
+### Place the face on the turned head
+
+1. Establish the skull, centre line and eye line in the approved view. Locate the ear, near cheek and chin. Check how much of the far cheek and eye remains visible. Use [head-relative coordinates](../library/python-svg/drawing/README.md#place-marks-from-anchors) for scale and roll. Draw the foreshortening for the actual turn.
+2. Transfer only the identifying relationships from the design, such as brow-to-lid distance, upper lid slope and jaw taper. Keep gaze and expression separate from head direction. Check both pupils against the intended target.
+3. Compare at equal head height with hairstyle and accessories hidden. Restore them and check the [expression](../styles/refined-anime/face.md) at delivery size. If the face reads as another person, isolate a change to the brow, lids or jaw before shading.
+
+References for [drawing a turned head](https://www.clipstudio.net/oekaki/archives/176083) and [distinguishing faces](https://medibangpaint.com/use/2019/08/face-character/).
+
+### Place the hair around the head and shoulders
+
+Block the crown, part, fringe and tie on the skull. Split the hair where it leaves the head. Draw the free length from that point towards gravity in the scene, adjusted for motion and contact with the shoulder, clothing or floor. A tilted head moves the tie. A hanging tail can still fall vertically in a level view. Put rear masses behind the torso and any crossing locks on their own front layer. Check the silhouette, visible eye and tie before adding [strand groups](strand-groups.md) or [reflections](../styles/refined-anime/hair.md).
+
+See the [hair construction lesson](https://www.clipstudio.net/oekaki/archives/160962) and [Anime Character Creator's local coordinates](https://github.com/rhedak/anime-character-creator/blob/main/docs/architecture.md) for two ways to separate skull volume and free length.
+
+### Construct the clothes over the pose
+
+- **Blouse.** Follow the torso centre line with the placket. Wrap the collar around the neck and the armhole around the shoulder. Keep room between cloth and body where fabric bridges a gap. Draw the upper arm and forearm through the sleeve before placing the cuff across the wrist. At a bent elbow, bunch short folds on the inside and stretch the outside. Check that the cuff leaves the intended hand contact visible.
+- **Pleated skirt.** Mark the waistband, supporting thighs and visible hem. For a seated pose, sketch where the cloth rests on the lap, meets the seat and hangs free. Establish the hem turns first, then connect folds back towards the waist. Narrow their apparent spacing around the side and hide returns behind nearer panels. Follow the leg beneath the cloth to check the knee position.
+- **Trim.** Attach buttons, pins and ribbons to their supporting seams. Check the visible count and the side they belong to. Use [motifs](../library/python-svg/drawing/motifs.py) for repeated surface marks. Draw folds that turn away or hide one another as separate shapes.
+
+See [shirt construction](https://www.clipstudio.net/oekaki/archives/151991), [pleat construction](https://medibangpaint.com/use/2020/03/how-to-draw-pleated-skirts/) and [GarmentCode's component breakdown](https://github.com/maria-korosteleva/GarmentCode/tree/main/assets/garment_programs).
+
+### Check the design across passes
+
+At 04–05, compare each rough and the unblurred equal mean at the same crop. Inspect the face and anatomy first, then hair and clothing. A softened fold may be acceptable. A doubled collar, missing tie or reversed overlap can change the design. Check shared errors against the approved inputs. If the brief gave conflicting directions, correct it before repeating the affected passes. For a localized ambiguity, preserve the original mean and [test a repair on a copy](ensemble-rough-sketching.md#design-the-independent-passes). Recheck identifying cues at 07 after cleanup.
 
 ## When a drawing looks wrong
 

@@ -163,7 +163,11 @@ def check(blender, root):
     view = read(view_file(lift, "oblique", "points"))
     assert view["lighting"] == "window-right"
     assert view["contacts"]["palm-to-shoulder"]["state"] == "separated"
-    assert view["points"]["friend-palm"]["xyz"] != oblique["points"]["friend-palm"]["xyz"]
+    for key in ("friend-palm", "friend-elbow", "friend-wrist"):
+        assert view["points"][key]["xyz"] != oblique["points"][key]["xyz"]
+    for key in ("friend-temple-a", "friend-temple-b"):
+        assert view["points"][key] == oblique["points"][key]
+        assert front["points"][key]["xy"] != oblique["points"][key]["xy"]
     assert view["points"]["lead-shoulder"] == oblique["points"]["lead-shoulder"]
     assert set(read(lift / "index.json")["views"]) == {"oblique"}
     build(blender, lift, error="Choose a new output directory")

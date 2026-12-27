@@ -50,6 +50,6 @@ Start with the [figure defaults](../techniques/visual-brief.md#priorities-and-vi
 
 **3D (if used)** — Which exploratory views were requested? What did they settle? Keep the [production render approval](../WORKFLOW.md#who-decides) separate.
 
-**Handoff** — Which anchors, contacts, crop and exclusions belong in the shared rough brief? Which sources may each contributor or backend see? What changes would reopen the choice?
+**Handoff** — Which anchors, contacts, crop and exclusions belong in the [common rough brief](rough-brief.md)? For a figure, which selected features should follow the character across poses? Use a [design sheet](character-design.md) if useful. Which sources may each contributor or backend see? What changes would reopen the choice?
 
 **Review at 11** — After judging the whole independently, check each Must against the visible evidence. Record pass, fail or uncertain, the trade-offs on Should cues and any user-approved changes. Keep the initial impression and the user's decision separate.
