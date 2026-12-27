@@ -20,6 +20,36 @@ uv run --locked python -B -m library.project_state gate "${root:?Set the project
 4. Check **距離** for signed gaps and IK errors. **自己交差** also samples intersections within the evaluated body. Inspect the support from another angle. **操作枠** hides the controls. The view buttons change the viewport. Check the actual saved camera separately.
 5. Save manually. Reopen the saved pose and verify the intended edit and contacts before relying on it. If the edit is missing or unsaved, pause and ask for a save. Show the [delivery-camera render for approval](../../techniques/3d-reference.md#production-sequence) as usual.
 
+## Choose a pose from thumbnails
+
+For a fresh layout, copy a compatible library template from the local reference index after the layout gate passes. Keep an existing working scene intact. Use the closest support pattern as a starting point. Check the agreed variation and contacts before refining the camera.
+
+- In **Pose Mode**, deselect all bones with **Alt A** in the viewport, then click a thumbnail in the **Asset Shelf**. Show the shelf from **View** if needed. With bones selected, Blender can apply only part of a pose.
+- With the session panel, use **N → Pose → 全身ポーズ** and click the name below a thumbnail to switch the whole body while keeping the selected controls. Use **記録** before switching if you want to retrieve an edit later.
+- The pose changes local bone transforms, including the root control. The camera, lights, object placement and materials stay in the scene. A preview can use a different view. Recheck support height, intersections, framing and the saved camera. A shelf selection grants no approval.
+
+### Build a library
+
+Use [pose_assets.py](pose_assets.py) in Blender's Python after the same layout check. Use trusted local files and keep sources, licence notices, records, previews and derived scenes together in their permitted workspace. Run with automatic scripts disabled. Use a static, unkeyed rig with matching rest skeleton, constraints and rotation modes.
+
+1. To import a compatible PoseLoom v2 pose, call `extract(rig, path, identifier=code, title=name, tags=tags, url=url, sha256=digest)`. Supply the expected source hash. This reads only the embedded `rig.json` text, checks the skeleton and evaluated pose, then restores the prior transforms. Use `apply(rig, record)` to try it. Refit contact patches on the actual mesh.
+2. Capture the adjusted result with a distinct ID for each variant. Keep the source record and record any changes. For a local pose, supply its own provenance. Contact labels describe intended supports. Verify them with `Pose.inspect()` and another view.
+3. Save a square PNG of that pose on the target figure in a separate preview session. Give it the JSON file's stem. Keep one pair per pose in a dedicated folder. Install the assets into a fresh template copy, enable the shelf in Pose Mode and save under a new name. Each action contains one frame and a custom preview. The working file needs no external asset path.
+
+```python
+import pose_assets as assets
+
+record = assets.capture(rig, identifier="reach-01", title="Reach",
+                        tags=["standing", "reach"], source={"origin": "local study"},
+                        contacts=["L.foot", "R.foot"], notes="Both feet on the floor")
+assets.save(folder / "reach-01.json", record)
+assets.apply(rig, assets.read(folder / "reach-01.json"))
+# After rendering reach-01.png, in the template copy
+actions = assets.install(rig, folder)
+```
+
+The installer rejects blank or duplicate IDs and titles, checks that Blender decoded each preview and rolls back additions on failure. To test pose exchange, rollback, previews and full application without downloaded assets, run the background command at the end of this page with [check_pose_assets.py](check_pose_assets.py).
+
 ## Scripted adjustments
 
 In a fresh Blender process, check the project gate before editing. For a custom production script use `require_layout_approval(project_root)` from [approval.py](approval.py). Add this module directory to the Python path. Example for a working figure already close to the support plane:

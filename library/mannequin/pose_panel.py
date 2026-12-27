@@ -9,6 +9,7 @@ from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pose_assets import IDENTIFIER, apply_full
 from pose_tools import MARK, PROFILE, START, Pose, restore, snapshot
 
 SIDES = ("R.", "L.")
@@ -119,6 +120,9 @@ class DRAWPOSE_OT_action(bpy.types.Operator):
             z = scene.dp_height / pose.mm
             if self.action == "pick":
                 pick(context, pose, self.key)
+            elif self.action == "asset":
+                apply_full(rig, bpy.data.actions[self.key])
+                self.report({"INFO"}, self.key)
             elif self.action == "view":
                 region = next(r for r in context.area.regions if r.type == "WINDOW")
                 with context.temp_override(region=region):
@@ -177,6 +181,29 @@ def button(row, text, action, key="", tip="", active=False, amount=0.0, icon="NO
     op.action, op.key, op.tip, op.amount = action, key, tip, amount
 
 
+def pose_assets():
+    return sorted(
+        (a for a in bpy.data.actions if a.asset_data and a.get(IDENTIFIER) and not a.library),
+        key=lambda a: a.name,
+    )
+
+
+class DRAWPOSE_PT_library(bpy.types.Panel):
+    bl_label = "全身ポーズ"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "HEADER"
+    bl_ui_units_x = 36
+
+    def draw(self, context):
+        root = self.layout
+        root.label(text="名前をクリックして全身に適用  ·  部位の選択は維持します")
+        grid = root.grid_flow(row_major=True, columns=5, even_columns=True, even_rows=True)
+        for asset in pose_assets():
+            col = grid.column(align=True)
+            col.template_icon(icon_value=asset.preview_ensure().icon_id, scale=5.5)
+            button(col, asset.name, "asset", asset.name, asset.asset_data.description)
+
+
 class DRAWPOSE_PT_panel(bpy.types.Panel):
     bl_label = "ポーズ調整"
     bl_idname = "DRAWPOSE_PT_panel"
@@ -193,6 +220,8 @@ class DRAWPOSE_PT_panel(bpy.types.Panel):
         rig, scene, space = context.object, context.scene, context.space_data
         root = self.layout
         key = key_for(context, json.loads(rig[PROFILE])["controls"])
+        if pose_assets():
+            root.popover(panel="DRAWPOSE_PT_library", text="全身ポーズ", icon="ASSET_MANAGER")
         row = root.row(align=True)
         button(
             row,
@@ -306,7 +335,7 @@ def reveal():
 
 
 def register():
-    for cls in (DRAWPOSE_OT_action, DRAWPOSE_PT_panel):
+    for cls in (DRAWPOSE_OT_action, DRAWPOSE_PT_library, DRAWPOSE_PT_panel):
         bpy.utils.register_class(cls)
     scene = bpy.types.Scene
     scene.dp_height = FloatProperty(name="高さ (mm)", default=0, soft_min=-500, soft_max=1500)
