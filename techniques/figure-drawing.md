@@ -86,7 +86,7 @@ Aim for **moderate detail** in each figure colour rough going to [model-assisted
 | Body, hands and feet | Limb order, joints, weight, hand and foot orientation, finger groups and contact points | Knuckle creases, nails and shoe stitching |
 | Hair | Hairline, part, attachment points, major locks, direction of fall and overlap with the face | Individual strands and fine reflections |
 | Clothing | Layer order, openings, cuffs, waist, hem, major folds and the spacing of pleats | Minor wrinkles, stitching, decorative fasteners and fabric texture |
-| [Light](materials-and-lighting.md#shadows-in-the-rough) | Broad form shadows, major cast shadows and visible contacts. Deepen recesses selectively. | Fine gradients, reflected glints and surface grain |
+| [Light](materials-and-lighting.md#shadows-in-the-rough) | Broad form shadows, major cast shadows on the figure and its surroundings, and contact shadows at visible supports | Ambient occlusion, second shadow values, fine gradients, reflected glints and surface grain |
 
 **Stop adding detail when the expression, action, support and design read clearly at delivery size.** Add detail locally wherever omitting it would change a required cue. For example, separate the fingers that make a sign or draw a distinctive clasp in its correct position. Check that cue again in the mean and after cleanup. A line-only pass, a flat-colour brief or a focused study can set its own level of detail.
 

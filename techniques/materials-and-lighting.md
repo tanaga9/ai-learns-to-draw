@@ -4,7 +4,9 @@
 
 ## Shadows in the rough
 
-For a [moderately detailed colour rough](figure-drawing.md#default-detail-for-colour-roughs), first group the lit and shaded sides of the figure. Place the major cast shadows and anchor the visible contacts. Add smaller darks only where they clarify an overlap, a change of plane or a required design cue.
+**Default for lit figure roughs.** Keep [moderate drawing detail](figure-drawing.md#default-detail-for-colour-roughs). In each pass, draw broad **form shadows**, the main **cast shadows** and narrow **contact shadows** at visible points of support. Carry the light across the figure and onto the surrounding surfaces. For example, shade the turn of a sleeve, show where it casts onto a desk and darken the spot where the wrist rests. Where the wrist lifts, end the contact accent even if the cast shadow continues.
+
+**Stop when the volume, light direction and support read at delivery size.** Leave ambient occlusion (AO) and a second shadow value to cleanup by default. Add either locally if an important overlap is still ambiguous or the brief calls for it. Follow the agreed treatment for line art, flat colours and focused studies.
 
 | Cue | What to look for | What to draw |
 | --- | --- | --- |
@@ -20,8 +22,8 @@ In a cel treatment, **first, second and third shadow** (1影・2影・3影) desc
 
 1. **02 · Locate the light.** Note the key direction in the image, edge softness and major supporting planes. Optional [Blender guides](../library/mannequin/scene-builder.md#lighting-guides) help distinguish a dark material from a shadow. Verify their frame against the approved render.
 2. **03 · Share the relationships.** Put the same light, essential caster–receiver pairs and contact locations in the [rough brief](../templates/rough-brief.md). Each artist draws their own boundaries. Reconsider the light when replacing mannequin hair or clothing. A new skirt can cast onto the legs, while the old shadow of the torso may disappear.
-3. **04–05 · Inspect all three and the mean.** At thumbnail size, check the main value groups and direction. At native size, look for doubled cast edges, lost contacts and AO that reads as a seam. Repair misplaced geometry before darkening it. Keep the raw mean and test necessary repairs on a copy. Exclude construction passes from the blend and model input.
-4. **07 · Check the return.** Compare the same supports and overlaps with the submitted guide. Flag a changed light direction, a planted foot that now floats or a new shadow that changes the face. Allow surface detail to vary within the brief.
+3. **04–05 · Inspect all three and the mean.** At thumbnail size, check the main value groups and the direction of the cast shadows. At native size, look for doubled edges, lost contacts and dark marks bridging intended gaps. Repair misplaced geometry before darkening it. Keep the raw mean and test necessary repairs on a copy. Exclude construction passes from the blend and model input.
+4. **07 · Check the return.** Cleanup can invent a plausible shadow even where the guide left the surface blank. Compare where each important shadow starts, which way it falls and which surface receives it. Check the pose and points of support separately. Allow changes in edge softness, length and small folds within the brief.
 
 For SVG, [clip independent shadow groups to each receiver](../library/python-svg/drawing/README.md#editable-shadows). Toggle one group at a time before judging the whole.
 
