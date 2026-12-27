@@ -2,6 +2,8 @@
 
 For a prepared figure, use [interactive posing and surface contact](posing.md) to adjust IK targets and check the deformed mesh. For a shared scene with named pose, camera and lighting presets, use the [Blender Scene Builder](scene-builder.md).
 
+For lit roughs, [export lighting guides](scene-builder.md#lighting-guides) from the saved Cycles camera or a Scene Builder preset. Inspect value, direct diffuse light, occlusion, depth, normals and selected parts in the same frame.
+
 Project a few chosen points into transparent SVGs and JSON. Optionally render a PNG from each camera. Start with the [drawing decisions](../../techniques/3d-reference.md) if you are deciding which parts of a pose to keep.
 
 [![Editable projection demo](preview.svg)](preview.svg)

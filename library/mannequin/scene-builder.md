@@ -44,7 +44,48 @@ Visibility is `clear` or `occluded` only with a ray test against the listed mesh
 
 For illustration work, use `--render` and [obtain user approval of the chosen view](../../techniques/3d-reference.md#production-sequence) before roughs or cleanup. [Check the decision on resume](../project_state/README.md#check-user-approval). When recording it in [Project State](../project_state/README.md), keep its frame, actual inputs and chosen presets with the artifact revision. Use [Visual Review Toolkit](../visual_review/README.md) to compare registered guides that share the same camera and frame. Preserve private assets and derived views inside the owning private project.
 
-The current presets apply explicit transformations. IK fitting, rig retargeting, separate masks, depth maps and shadow passes can be added when a scene needs them.
+## Lighting guides
+
+Use these construction references to [plan the shadows](../../techniques/materials-and-lighting.md#shadows-in-the-rough) for a lit rough. Tested in background Blender 5.3.1 with Cycles, NumPy and the bundled OpenEXR Python module. Use a fresh directory inside the project. For the two-figure demo, run the helper above with `--lighting-guides` (includes `--render`).
+
+```sh
+scene_guide --demo --pose shoulder-touch --light window-left \
+  --out scratch/shoulder-light --lighting-guides
+```
+
+For a posed mannequin with a [verified saved camera](#check-a-saved-camera-edit), preserve the saved scene setup. Run the standalone exporter on the trusted working file in a fresh process. It uses the saved active camera, frame, view layer and Cycles settings, skips compositing, stamps and sequencing, and never saves the scene. Disable multiview. Omit `--config` if no masks are needed.
+
+```sh
+"$blender_path" -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  -P library/mannequin/lighting_guides.py -- --blend "$scene" \
+  --config "$mask_file" --out "$project/scratch/lighting-v1"
+```
+
+Use actual mesh and material names in the preset or a standalone JSON file. For example, two fabrics can share a mesh.
+
+```json
+{
+  "shadow_masks": {
+    "sleeves": {"objects": ["Left sleeve", "Right sleeve"]},
+    "skirt": {"objects": ["Outfit"], "materials": ["Skirt cloth"]}
+  }
+}
+```
+
+Each list matches any listed name. When both lists are present, a pixel must match both. Unknown names stop export. A fully hidden selection produces an empty mask. The exporter assigns temporary pass indices in memory. Omit masks if shaders depend on those indices. Check the uncomposited render against the approved setup before sharing the guides. A changed layout needs fresh approval.
+
+Each view's `lighting.json` lists the camera, frame, layer, size, files, depth range and visible pixel counts. All PNGs come from one render. The temporary multilayer EXR is discarded.
+
+| File | Use |
+| --- | --- |
+| `render.png`, `value.png` | Compare the scene with a greyscale reading of combined linear light. The guide uses its own tone curve and can differ from the displayed render. |
+| `direct.png` | Inspect direct diffuse lighting before surface colour. Includes all contributing lights. Both the surface angle and blockers affect the result. |
+| `ao.png` | Locate occluded recesses. Open areas are bright. Low sample counts can leave grain. |
+| `depth.png` | Check overlap. Near is bright, distant is dark, empty is black. Inverse depth is stretched per view between the 1st and 99th percentiles when distinct. |
+| `normal.png` | Inspect surface turns. World X, Y and Z map to red, green and blue, with zero at mid-grey. |
+| `mask-*.png` | Locate the visible part in white. Index passes have hard pixel edges. Redraw the final silhouette. |
+
+Treat these as visual aids. Keep them out of the three-pass mean and cleanup input.
 
 ## Check a saved camera edit
 
@@ -80,4 +121,4 @@ Check the intended scene and frame yourself. Light nodes, instancing, emissive m
 uv run --locked python -B library/mannequin/check_scene.py "$blender_path"
 ```
 
-The check compares saved camera edits and fixed setups, builds the two poses, verifies the PNG/SVG/JSON frames and the changed projection, exercises occlusion and a missing joint, and loads a saved test rig.
+The check compares saved camera edits and fixed setups, builds the two poses, verifies the PNG/SVG/JSON frames and the changed projection, exercises occlusion and a missing joint, and loads a saved test rig. It also checks the lighting passes, masks and saved-camera export.

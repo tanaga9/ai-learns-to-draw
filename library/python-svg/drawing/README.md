@@ -33,6 +33,27 @@ print(doc.save("window.svg"))
 - **Placement.** `layer("stamp", translate=(x,y), rotate=30, scale=(2,1))` scales around the local origin, rotates in degrees, then translates. A scalar scales both axes. `mirror_x("other", axis=120)` reflects across x=120. Transforms affect ink widths too. Keep highlights separate if their direction depends on a light source.
 - **Checks.** `doc.validate()` and `doc.save(path)` return notes for empty groups and unused definitions. Duplicate IDs, missing or mistyped references, invalid paint and non-finite coordinates raise before writing. These checks cover the builder's subset. They do not parse arbitrary SVG path syntax or judge the picture. Inspect the render.
 
+## Editable shadows
+
+Use [Shadows](shadows.py) on a painted sibling shape. Choose the [receiving surface](../../../techniques/materials-and-lighting.md#shadows-in-the-rough) for each mark. A sleeve's form shadow belongs on the sleeve. Its cast shadow on a desk belongs on the desk.
+
+```python
+from drawing import Drawing
+from drawing.shadows import Shadows
+
+doc = Drawing(240, 120)
+desk = doc.rect(0, 40, 240, 80, fill="#e4d7bb")
+shade = Shadows(doc, desk, "desk-light", ink="#293550")
+shade.shape("cast", "M35 88 L99 52 Q160 42 185 70 L108 98 Q52 102 35 88Z")
+shade.set_strength("cast", .25)
+shade.soft("contact", 72, 91, 44, 7, angle=4, opacity=.65)
+doc.save("desk.svg")
+```
+
+The first use of each kind (`form`, `cast`, `contact`, `ao`) creates an Inkscape layer in drawing order under one shared clip. Draw the projected shape yourself. Use `shape` for a path, `soft` for a fading ellipse or `layer(kind)` for custom marks. Group strength runs from 0 to 1 and preserves each mark's own opacity. Adjust `desk-light-cast` independently of `desk-light-contact` in the editor or with [finish controls](#interactive-finish-controls).
+
+Run `uv run --locked python -B library/python-svg/shadow_demo.py scratch/shadows.svg` from the repository root with a fresh filename in an existing directory. Open the adjacent `shadows.html`. The first two cylinders show flat colour and form alone. The four controls affect the last cylinder and its floor. The example values are local to this demo.
+
 ## Place marks from anchors
 
 Use [drawing.anchors](anchors.py) with canvas points picked by eye or projected by [Scene Builder](../../mannequin/scene-builder.md#run-the-example). Run the first Scene Builder demo, then run this snippet from the repository root with `PYTHONPATH=library/python-svg` and `uv run --locked python -B`. This registration check draws a cuff and a head guide over the demo. Keep guides and embedded references out of production roughs.

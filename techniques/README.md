@@ -10,6 +10,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 | The diagram shows the current setting, but the reader may miss what can change. | [Drawing a concept diagram](concept-diagrams.md) · Try another valid setting and one forbidden move on the rough. |
 | A close match to the rough still looks unfinished. | [Explore Stage 1 candidates](model-assisted-cleanup.md#explore-stage-1-candidates) · Compare strengths and seeds while checking quality and fidelity separately. |
 | One cleanup has the right expression, another has better fabric. | [Finish Board](finish-board.md#decide-what-to-keep) · Choose a whole image, test a patch or rebuild the fabric treatment on the selected pose. |
+| A figure looks flat or floats above its support. | [Shadows in the rough](materials-and-lighting.md#shadows-in-the-rough) · Locate the light, the receiving planes and the actual contacts. |
 | Dark surfaces merge or highlights run across folds. | [Materials and lighting](materials-and-lighting.md) · Separate reflected light, sheen and glints. Shape them around the form. |
 | Several combinations could fit the same request. | [Visual Brief & Mood Board](visual-brief.md) · Compare images with the user and agree on the cues to carry into production. |
 | You have a reference for one part but no complete target picture. | [Hierarchical Goal Decomposition (HGD)](production-planning.md#hierarchical-goal-decomposition) · Settle what you can and test how the parts work together. |

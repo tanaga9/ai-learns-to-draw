@@ -76,6 +76,20 @@ For a simple design, a few visible tests in the brief suffice. Add a [Character 
 
 For example, a blouse may always have a pointed collar, a gathered sleeve and a two-button cuff. With the wrist turned away, one button may disappear. Share which side faces the viewer and how much of the hand must show. Each artist chooses the curve of the cuff and where the cloth gathers.
 
+### Default detail for colour roughs
+
+Aim for **moderate detail** in each figure colour rough going to [model-assisted cleanup](model-assisted-cleanup.md). Draw the main contours, overlaps and internal shapes that explain the pose and design. Block in local colours and broad shadows that show how forms turn. A silhouette alone can leave the gaze, grip or cut of a garment ambiguous.
+
+| Area | Establish in the rough | Usually leave to cleanup |
+| --- | --- | --- |
+| Face | Head turn, jaw, brow and eye shapes, gaze, nose and mouth placement, expression | Individual lashes, iris texture and tiny highlights |
+| Body, hands and feet | Limb order, joints, weight, hand and foot orientation, finger groups and contact points | Knuckle creases, nails and shoe stitching |
+| Hair | Hairline, part, attachment points, major locks, direction of fall and overlap with the face | Individual strands and fine reflections |
+| Clothing | Layer order, openings, cuffs, waist, hem, major folds and the spacing of pleats | Minor wrinkles, stitching, decorative fasteners and fabric texture |
+| [Light](materials-and-lighting.md#shadows-in-the-rough) | Broad form shadows, major cast shadows and visible contacts. Deepen recesses selectively. | Fine gradients, reflected glints and surface grain |
+
+**Stop adding detail when the expression, action, support and design read clearly at delivery size.** Add detail locally wherever omitting it would change a required cue. For example, separate the fingers that make a sign or draw a distinctive clasp in its correct position. Check that cue again in the mean and after cleanup. A line-only pass, a flat-colour brief or a focused study can set its own level of detail.
+
 ### Place the face on the turned head
 
 1. Establish the skull, centre line and eye line in the approved view. Locate the ear, near cheek and chin. Check how much of the far cheek and eye remains visible. Use [head-relative coordinates](../library/python-svg/drawing/README.md#place-marks-from-anchors) for scale and roll. Draw the foreshortening for the actual turn.
@@ -94,7 +108,7 @@ See the [hair construction lesson](https://www.clipstudio.net/oekaki/archives/16
 
 - **Blouse.** Follow the torso centre line with the placket. Wrap the collar around the neck and the armhole around the shoulder. Keep room between cloth and body where fabric bridges a gap. Draw the upper arm and forearm through the sleeve before placing the cuff across the wrist. At a bent elbow, bunch short folds on the inside and stretch the outside. Check that the cuff leaves the intended hand contact visible.
 - **Pleated skirt.** Mark the waistband, supporting thighs and visible hem. For a seated pose, sketch where the cloth rests on the lap, meets the seat and hangs free. Establish the hem turns first, then connect folds back towards the waist. Narrow their apparent spacing around the side and hide returns behind nearer panels. Follow the leg beneath the cloth to check the knee position.
-- **Trim.** Attach buttons, pins and ribbons to their supporting seams. Check the visible count and the side they belong to. Use [motifs](../library/python-svg/drawing/motifs.py) for repeated surface marks. Draw folds that turn away or hide one another as separate shapes.
+- **Trim.** When trim identifies the design, attach buttons, pins and ribbons to their supporting seams. Check the visible count and the side they belong to. Use [motifs](../library/python-svg/drawing/motifs.py) for repeated surface marks. Draw folds that turn away or hide one another as separate shapes.
 
 See [shirt construction](https://www.clipstudio.net/oekaki/archives/151991), [pleat construction](https://medibangpaint.com/use/2020/03/how-to-draw-pleated-skirts/) and [GarmentCode's component breakdown](https://github.com/maria-korosteleva/GarmentCode/tree/main/assets/garment_programs).
 

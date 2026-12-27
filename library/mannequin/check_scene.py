@@ -6,6 +6,8 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
+from PIL import Image
+
 HERE = Path(__file__).resolve().parent
 PRESETS = HERE / "scene_presets.json"
 
@@ -120,6 +122,29 @@ def view_file(folder, camera, kind):
     return folder / read(folder / "index.json")["views"][camera][kind]
 
 
+def check_lighting(path, size, masks):
+    meta = read(path)
+    assert meta["size"] == size
+    assert set(meta["passes"]) == {"render", "value", "direct", "ao", "depth", "normal"}
+    assert set(meta["masks"]) == set(masks)
+    for key, name in meta["passes"].items():
+        with Image.open(path.parent / name) as image:
+            assert image.size == tuple(size)
+            lo, hi = image.convert("L").getextrema()
+            assert hi > lo, key
+            if key in ("value", "ao", "depth"):
+                assert image.getchannel("R").tobytes() == image.getchannel("G").tobytes()
+    for key, data in meta["masks"].items():
+        with Image.open(path.parent / data["file"]) as image:
+            assert image.size == tuple(size)
+            counts = image.convert("L").histogram()
+            assert counts[255] == data["visible_pixels"] > 0
+            assert counts[0] + counts[255] == size[0] * size[1]
+            if key == "heads":
+                assert image.getbbox()[3] < size[1] / 2
+    assert not list(path.parent.rglob("*.exr"))
+
+
 def check(blender, root):
     config = read(PRESETS)
     config["size"] = [240, 160]
@@ -156,6 +181,16 @@ def check(blender, root):
         assert int.from_bytes(png[20:24], "big") == 160
     assert front["points"]["lead-shoulder"]["xyz"] == oblique["points"]["lead-shoulder"]["xyz"]
     assert front["points"]["lead-shoulder"]["xy"] != oblique["points"]["lead-shoulder"]["xy"]
+    assert "lighting" not in read(touch / "index.json")["views"]["front"]
+    lit = root / "lit"
+    build(blender, lit, "--config", preset, "--lighting-guides")
+    for camera in ("front", "oblique"):
+        check_lighting(view_file(lit, camera, "lighting"), config["size"], config["shadow_masks"])
+    wrong = root / "wrong-mask"
+    preset.write_text(json.dumps(dict(config, shadow_masks={"shoe": {"objects": ["Missing"]}})))
+    build(blender, wrong, "--config", preset, "--lighting-guides", error="Missing objects entry")
+    assert not wrong.exists()
+    preset.write_text(json.dumps(config))
 
     lift = root / "lift"
     build(blender, lift, "--config", preset, "--camera", "oblique",
@@ -184,6 +219,19 @@ import bpy, sys
 bpy.ops.object.armature_add()
 rig = bpy.context.object
 rig.name = "FixtureRig"
+s = bpy.context.scene
+s.render.engine = "CYCLES"
+s.cycles.samples = 2
+s.render.resolution_x, s.render.resolution_y = 120, 88
+s.render.resolution_percentage = 100
+s.camera.name = "Saved view"
+bpy.context.window.view_layer = s.view_layers.new("Saved lighting")
+mesh = bpy.data.objects["Cube"].data
+mesh.materials.clear()
+for name in ("Sides", "Top"):
+    mesh.materials.append(bpy.data.materials.new(name))
+for face in mesh.polygons:
+    face.material_index = int(face.normal.z > .9)
 bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
 """, "--", str(scene))
     config["points"] = {"joint": {"object": "FixtureRig", "bone": "Bone"}}
@@ -195,6 +243,18 @@ bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
     output = root / "rig"
     build(blender, output, "--config", preset, "--camera", "front", source=("--blend", str(scene)))
     assert read(view_file(output, "front", "points"))["points"]["joint"]["state"] == "unchecked"
+    saved = root / "saved"
+    masks = {"whole": {"objects": ["Cube"]}, "top": {"materials": ["Top"]},
+             "sides": {"objects": ["Cube"], "materials": ["Sides"]}}
+    preset.write_text(json.dumps({"shadow_masks": masks}))
+    run(blender, "-P", str(HERE / "lighting_guides.py"), "--", "--blend", str(scene),
+        "--config", str(preset), "--out", str(saved))
+    check_lighting(saved / "lighting.json", [120, 88], masks)
+    meta = read(saved / "lighting.json")
+    assert meta["camera"] == "Saved view"
+    assert meta["layer"] == "Saved lighting"
+    pixels = {key: data["visible_pixels"] for key, data in meta["masks"].items()}
+    assert pixels["top"] + pixels["sides"] == pixels["whole"]
     assert scene.read_bytes() == prior
 
 

@@ -31,6 +31,8 @@ For original work [starting from scratch](production-planning.md#starting-from-s
 | Canvas, crop, pose, camera, approximate bounds and a few landmarks | Local proportions, curves and how the forms turn between anchors |
 | Intended expression, action, required objects and [style](../styles/README.md) | Exact eyelid shape, hair grouping, folds and line breaks |
 | Background, approximate stroke weight and palette if using flats | Minor colour boundaries and the placement of exploratory strokes |
+| [Moderate detail for figure colour roughs](figure-drawing.md#default-detail-for-colour-roughs) and any required small features, shared across all three passes | How to describe each form with contours, colour and broad shadows |
+| [Key direction, softness, essential cast shadows and supports](materials-and-lighting.md#shadows-in-the-rough) | Shape the light around the drawn hair, clothing and face. Choose local edges and accents. |
 
 Use the same permitted references for every pass. A shared [3D guide](3d-reference.md) can constrain the viewpoint. Label the guided features when interpreting agreement. Sharing final contours would remove the choice under study.
 

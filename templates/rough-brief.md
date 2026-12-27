@@ -8,11 +8,15 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 
 **Frame** — Width × height in pixels, crop, camera, lighting, palette and background. Name the main supports, front-to-back order and required negative spaces. Keep this frame unchanged.
 
+**[Shadows](../techniques/materials-and-lighting.md#shadows-in-the-rough) (lit roughs)** — Where is the key light in the frame? How soft are the edges? Name the main shaded planes, what casts onto what and where contact begins and ends. Which shadows change with the designed hair or clothes? List permitted construction guides separately. Draw the shadow shapes independently.
+
 | Landmark | Canvas x, y from top left | Source and visibility | What must line up |
 | --- | --- | --- | --- |
 | … | … | … | … |
 
 **Character** — Share the selected design images where permitted. Name the cues for face turn and gaze, hair attachment and fall, garment construction and layering. Identify which mannequin contours and colours to replace. Add a [design sheet](character-design.md) if useful. Distinguish projected landmarks from estimates. Use the character's left and right for body parts. Mark screen directions explicitly.
+
+**[Level of detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs)** — Default to moderate detail in every figure colour rough. Draw the main contours, overlaps, facial features, major hair and clothing shapes, local colours and broad shadows. Name any small detail needed for identity, gesture or contact. Which finer marks can cleanup resolve?
 
 **Independent decisions** — Name the curves, folds, strand grouping, marks and minor colour boundaries each artist designs. Share [construction methods](../techniques/figure-drawing.md#carry-a-design-into-the-roughs) and landmarks. Keep each artist's paths and revisions private to their pass. Disclose any required common geometry.
 

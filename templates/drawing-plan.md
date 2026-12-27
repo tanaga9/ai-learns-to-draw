@@ -45,7 +45,9 @@ If a choice belongs to the user, [plan the comparison or control](../techniques/
 
 **[Drawing as Code](../DRAWING_AS_CODE.md)** — Which mark, shape or relationship should you be able to change independently? What would you look for in the render to decide whether to keep the edit?
 
-**[03 · Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — What goes into the [common rough brief](rough-brief.md)? For a figure, which design cues and landmarks must survive the pose? Link a [Character Design Sheet](character-design.md) if useful. What choices remain open to three independent artists? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
+**[02–05 · Shadows](../techniques/materials-and-lighting.md#shadows-in-the-rough) (lit roughs)** — Which surfaces turn away from the key light? Which cast shadows and contact points must survive the blend? Would a [Blender pass](../library/mannequin/scene-builder.md#lighting-guides) clarify a specific overlap?
+
+**[03 · Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — What goes into the [common rough brief](rough-brief.md)? For a figure, which design cues and landmarks must survive the pose? Where does the brief call for more or less than [moderate detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs)? Link a [Character Design Sheet](character-design.md) if useful. What choices remain open to three independent artists? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
 
 **[Cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends)** — For each pass, ImageGen (default) or explicitly selected Forge Neo? May this backend receive the guide and all visible context? For Forge Neo, is the private profile usable? If unavailable, record the blocker and keep the guide. Omit connection details, model settings and prompts.
 

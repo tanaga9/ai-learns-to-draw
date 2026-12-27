@@ -31,5 +31,11 @@
   "contacts": {
     "palm-to-shoulder": {"anchors": ["friend-palm", "lead-shoulder"], "tolerance": 0.045}
   },
+  "shadow_masks": {
+    "friend-arm": {"objects": ["Friend upper sleeve", "Friend forearm", "Friend palm"]},
+    "lead-torso": {"objects": ["Lead torso"]},
+    "heads": {"materials": ["Warm clay"], "objects": ["Friend head", "Lead head"]},
+    "floor": {"materials": ["Stage"]}
+  },
   "occluders": ["Friend upper sleeve", "Friend forearm", "Lead torso"]
 }

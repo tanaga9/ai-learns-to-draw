@@ -149,6 +149,10 @@ def build(config, args):
         scene.cycles.samples = 8
         scene.cycles.use_denoising = True
         scene.render.film_transparent = False
+    if args.lighting_guides:
+        from lighting_guides import mask_indices, render_guides
+        masks = config.get("shadow_masks", {})
+        indices = mask_indices(scene, masks)
     config = {**config, "links": [entry["anchors"] for entry in checks.values()]}
     ray_tolerance = number(config.get("ray_tolerance", .002), "ray tolerance", .000001)
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -178,8 +182,12 @@ def build(config, args):
                      "overlay": overlay_path.relative_to(output).as_posix()}
             if args.render:
                 render_path = view_dir / "render.png"
-                scene.render.filepath = str(render_path)
-                bpy.ops.render.render(write_still=True)
+                if args.lighting_guides:
+                    render_guides(scene, view_dir, masks, indices)
+                    files["lighting"] = (view_dir / "lighting.json").relative_to(output).as_posix()
+                else:
+                    scene.render.filepath = str(render_path)
+                    bpy.ops.render.render(write_still=True)
                 files["render"] = render_path.relative_to(output).as_posix()
             catalog[name] = files
         (output / "index.json").write_text(json.dumps({"views": catalog}, indent=2) + "\n")
@@ -201,7 +209,10 @@ def main():
     parser.add_argument("--light", required=True)
     parser.add_argument("--camera", action="append")
     parser.add_argument("--render", action="store_true")
+    parser.add_argument("--lighting-guides", action="store_true",
+                        help="Include a render, lighting passes and configured part masks")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    args.render = args.render or args.lighting_guides
     if not bpy.app.background:
         parser.error("Use a fresh background Blender process")
     if args.blend and not args.config:

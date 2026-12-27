@@ -62,7 +62,8 @@ def saved_view(path, match_setup=False):
             raise ValueError("Use an explicitly saved .blend file, not recovery data.")
     if not resolved.is_file():
         raise ValueError("Missing scene. Ask the user to save or identify the saved file.")
-    result = bpy.ops.wm.open_mainfile(filepath=str(resolved), use_scripts=False, load_ui=False)
+    # The saved window carries the active scene and view layer, even in background mode.
+    result = bpy.ops.wm.open_mainfile(filepath=str(resolved), use_scripts=False, load_ui=True)
     if "FINISHED" not in result:
         raise ValueError("Could not open the saved scene.")
     scene = bpy.context.scene
