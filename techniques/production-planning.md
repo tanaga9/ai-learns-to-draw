@@ -8,6 +8,8 @@ In [Drawing as Code (DaC)](../DRAWING_AS_CODE.md), connect the visual question t
 
 Use the brief to name the viewer, the intended effect and a reason to undo a change. Keep any guess about the audience tentative. When the means are open, let the agent propose different ways to achieve the effect.
 
+For a [concept diagram](concept-diagrams.md), write down the action and its limits. Try a second valid arrangement on the rough and look for a forbidden one that the picture might accidentally suggest.
+
 For a musician watching a conductor, a short plan is enough. “At reading size, the musician should look more at ease while still following the conductor. Undo a change that makes the gaze wander.” This gives the agent a [decision to test](../PHILOSOPHY.md#what-counts-as-improvement) while leaving expression, gesture and lighting open.
 
 ## Hierarchical Goal Decomposition

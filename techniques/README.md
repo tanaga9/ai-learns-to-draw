@@ -6,6 +6,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 
 | What do you see? | What to try |
 | --- | --- |
+| The diagram shows the current setting, but the reader may miss what can change. | [Drawing a concept diagram](concept-diagrams.md) · Try another valid setting and one forbidden move on the rough. |
 | A close match to the rough still looks unfinished. | [Explore Stage 1 candidates](model-assisted-cleanup.md#explore-stage-1-candidates) · Compare strengths and seeds while checking quality and fidelity separately. |
 | One cleanup has the right expression, another has better fabric. | [Finish Board](finish-board.md#decide-what-to-keep) · Choose a whole image, test a patch or rebuild the fabric treatment on the selected pose. |
 | Dark surfaces merge or highlights run across folds. | [Materials and lighting](materials-and-lighting.md) · Separate reflected light, sheen and glints. Shape them around the form. |
