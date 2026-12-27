@@ -1,6 +1,6 @@
 ---
 name: ai-drawing
-description: Plan, draw or revise illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, original artwork, Specialist Model Delegation, Ensemble Rough Sketching, Model-Assisted Cleanup, Code Reconstruction, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
+description: Plan, draw or revise illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, concept diagrams, visual metaphors, original artwork, Specialist Model Delegation, Ensemble Rough Sketching, Model-Assisted Cleanup, Code Reconstruction, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
 ---
 
 # AI drawing practice
@@ -67,6 +67,12 @@ At [02a](../../../techniques/3d-reference.md#direct-cleanup-preview), optionally
 For an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Use the mean as the actual input image for Stage 1 of MAC, including ImageGen. For separate passes, [prepare layer guides](../../../techniques/model-assisted-cleanup.md#prepare-layer-guides) and record how each maps to the original mean. If a structural conflict obscures a required relationship, preserve the original mean and test a local repair on a copy first. Follow the [guide exceptions](../../../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Respect delegation limits, fixed designs and solo tests. Record any skipped step and which image was submitted.
 
 Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Use MAC and visual review by default. A reviewed raster can be the final artwork. Use CR when a deliverable requires editable marks or a redraw has a specific purpose. Record a [specific exception](../../../WORKFLOW.md#route-choices-and-exceptions) for a direct pass. Inspect each handoff and return to the first stage where a required relationship changed.
+
+## Concept diagrams
+
+For a [concept diagram](../../../techniques/concept-diagrams.md), identify the action, what stays fixed and one forbidden move. When the explanation is open, [explore visual metaphors](../../../techniques/visual-metaphor.md) within the agreed scope. For independent invention, keep worked examples out of the artist's inputs and record any ideas supplied by the brief.
+
+[Compare concepts separately](../../../techniques/production-planning.md#compare-concepts-before-roughs) before applying ERS to one composition. Preserve rejected ideas and their failure tests. Check the selected rule at delivery and narrow widths. Separate what the parts can do, what a new reader understood and what the user accepted. Leave [untested capabilities](../../../CAPABILITIES.md#evaluating-concept-diagrams) open.
 
 ## Hierarchical Goal Decomposition
 

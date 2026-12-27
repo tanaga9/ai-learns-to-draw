@@ -36,6 +36,18 @@ Assess two capabilities separately for each important drawing decision.
 
 “Supported” depends on the task and its consequences. An observed effect may justify a rough trial while a critical contact still needs independent evidence. Missing evidence leaves a capability unverified.
 
+## Evaluating concept diagrams
+
+For a [concept diagram](techniques/concept-diagrams.md), specify the behaviour, the artist's inputs, the production route and the viewing size. Separate three questions when planning a study.
+
+| Capability | Test | Limit of the evidence |
+| --- | --- | --- |
+| Invent an explanation | Compare [candidate mechanisms](techniques/visual-metaphor.md#look-for-different-mechanisms) and record which ideas the brief or examples supplied. | Several finishes can represent one idea. A repeated choice alone cannot establish why it recurred. |
+| Draw the rule accurately | Use the visible parts to demonstrate a change and check for a forbidden action. Repeat at delivery size. | A construction check can establish physical feasibility. How a reader interprets it remains open. |
+| Predict a reader's interpretation | Record the agent's prediction before collecting [first readings](techniques/concept-diagrams.md#read-it-at-the-size-people-will-see). Compare predicted successes and errors with the actual responses. | A reviewer who knows the rule can miss an ambiguity. Approval and visual appeal answer separate questions. |
+
+Record evidence for each capability separately. Keep untested claims [Unverified](#how-much-can-a-plan-rely-on). Before extending a finding to new subjects, repeat the test on a different relationship with comparable input restrictions and viewing conditions.
+
 ## Testing a review criterion
 
 Use this optional study to test [whether an agent can recognise an improvement](PHILOSOPHY.md#how-we-test-a-goal). A criterion should describe an effect a viewer can judge. A measurement can help locate a change, but it cannot establish that the change helped.

@@ -10,6 +10,16 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
+**[Concept exploration](../techniques/visual-metaphor.md#test-the-effect-of-examples) (if used)** — What did the brief already decide? Which examples, instructions and previous attempts could each artist see, and when? Record the search budget and any limits on independence. Include rejected proposals.
+
+| Artist or trial | Proposed mechanism and source | What moves and what stays fixed | Allowed change and tempting error | Decision and reason |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
+
+How many distinct mechanisms were proposed and how many were selected? State how you grouped them. Which differences affected only composition or treatment? What else might explain convergence?
+
+**[Concept diagram review](../techniques/concept-diagrams.md#review-the-explanation-and-the-illustration) (if used)** — Record the version, viewing width and order of presentation. What could you demonstrate with the visible parts? What did a new reader infer unaided, after prompting and after seeing the caption? Record appeal, any delayed recall and the commissioning user's decision separately. Which readings remain untested?
+
 **[3DCG preview](../techniques/3d-reference.md#direct-cleanup-preview) (if used)** — Identify the approved render and preview where permitted. What survived or drifted? Record user feedback and the lead’s observations separately. What changed in the rough brief?
 
 **[Partial goals](../techniques/production-planning.md#hierarchical-goal-decomposition) (if used)** — What did a reference or check settle, and when? What changed once the parts were seen together? Which choice did you keep or reopen? Record the judgment of the whole separately, including any unresolved effect.
@@ -30,7 +40,7 @@
 
 **[Text-only comparison](../WORKFLOW.md#optional-text-only-comparison) (if used)** — Identify matched and exploratory trials separately. Which stage is the comparator? What settings were shared, changed, inapplicable or unverified? Include every outcome, the selection rule and any differences in trial counts or finishing passes.
 
-**[Brief review](../techniques/visual-brief.md#priorities-and-visible-evidence)** — After standalone review, check the face, anatomy and pose, hair and clothing in priority order. Record evidence for each applicable Must and any other requirements in the brief. Note palette trade-offs and leave incidental background details free.
+**[Brief review](../techniques/visual-brief.md#priorities-and-visible-evidence)** — After standalone review, check the agreed priorities. For figures, check the face, anatomy and pose, hair and clothing in priority order. For diagrams, check the relationships essential to the explanation. Record evidence for each applicable Must and any other requirements in the brief. Note palette trade-offs and leave incidental background details free.
 
 | Candidate and stage | Priority and cue | Visible evidence | Pass / Fail / Uncertain | Reviewer and next decision |
 | --- | --- | --- | --- | --- |

@@ -6,6 +6,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 
 | What do you see? | What to try |
 | --- | --- |
+| Several ideas look different but explain the action the same way. | [Inventing a visual metaphor](visual-metaphor.md) · Change which parts move and what limits them. Keep [worked examples](visual-metaphor-examples.md) separate for independent studies. |
 | The diagram shows the current setting, but the reader may miss what can change. | [Drawing a concept diagram](concept-diagrams.md) · Try another valid setting and one forbidden move on the rough. |
 | A close match to the rough still looks unfinished. | [Explore Stage 1 candidates](model-assisted-cleanup.md#explore-stage-1-candidates) · Compare strengths and seeds while checking quality and fidelity separately. |
 | One cleanup has the right expression, another has better fabric. | [Finish Board](finish-board.md#decide-what-to-keep) · Choose a whole image, test a patch or rebuild the fabric treatment on the selected pose. |

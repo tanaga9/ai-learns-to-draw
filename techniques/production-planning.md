@@ -12,6 +12,19 @@ For a [concept diagram](concept-diagrams.md), write down the action and its limi
 
 For a musician watching a conductor, a short plan is enough. “At reading size, the musician should look more at ease while still following the conductor. Undo a change that makes the gaze wander.” This gives the agent a [decision to test](../PHILOSOPHY.md#what-counts-as-improvement) while leaving expression, gesture and lighting open.
 
+## Compare concepts before roughs
+
+For an open explanation, separate the choice of **how the picture explains the action** from the choice of **how to draw the selected composition**.
+
+| Decision | Hold fixed | Vary | Result |
+| --- | --- | --- | --- |
+| [Explore visual metaphors](visual-metaphor.md) | Viewer, behaviour, constraints and viewing conditions | What represents each role, what moves and how | Separate candidates with a reason to keep or reject each |
+| [Explore shapes with ERS](ensemble-rough-sketching.md) | Chosen mechanism, frame, pose and anchors | Uncertain shapes within the same composition | Compatible roughs and their equal-weight mean |
+
+At 00, discuss the action in words and agree on what the artist may explore. Follow the usual [board and approval steps](../WORKFLOW.md#who-decides). After approval and the relevant gates, use small layout studies at 02 if seeing the alternatives would settle the choice. Judge each on its own, then compare them at equal width. Keep distinct mechanisms separate. Averaging them can erase the very relationship under review.
+
+Carry the selected mechanism, essential contacts and one misleading reading to guard against into [the shared rough brief](#starting-from-scratch). If the choice changes the agreed direction, reopen it before proceeding. A study comparing independent finished solutions can end with a comparison under its own agreed protocol.
+
 ## Hierarchical Goal Decomposition
 
 **Hierarchical Goal Decomposition (HGD)** is a planning strategy for drawings where we know some of the answers before others. Start with the intended effect, however tentative. Break out only the decisions that benefit from their own target or check. A goal can span several layers or cover a single mark.
