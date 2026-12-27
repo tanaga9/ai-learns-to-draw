@@ -53,6 +53,42 @@ Use one short optional `category` per record with either `capture` or `extract`.
 
 The installer rejects blank or duplicate IDs and action names, checks that Blender decoded each preview and rolls back additions on failure. To test pose exchange, categories, rollback, previews and full application without downloaded assets, run the background command at the end of this page with [check_pose_assets.py](check_pose_assets.py).
 
+## Estimate a pose from one image
+
+Use this optional route after the layout gate when the agreed reference permits local pose estimation. Use a tightly framed image of one person with the whole body visible. Keep the image, overlay, landmarks and resulting assets in the permitted workspace. The overlay contains the source image. The estimator accepts local model files and runs outside Blender. Check the model's provenance and terms before use.
+
+Set `root` and `blender_path` as above. The example uses a fresh working copy of the standard static editor with the rig active, a permitted `reference.png`, and either a [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) Heavy task in `heavy` or an [RTMW3D-x](https://huggingface.co/Soykaf/RTMW3D-x) 384 × 288 ONNX file in `rtmw`. Choose one or run both. The optional dependencies were tested with Python 3.12.
+
+```sh
+uv run --locked python -B -m library.project_state gate "${root:?Set the project root}" layout || exit 1
+out="$root/layout/estimates"
+input="$root/layout/reference.png"
+uv run --locked --with mediapipe==0.10.35 python -B -m library.mannequin.estimate_pose \
+  mediapipe "$heavy" "$out" "$input" --overlay
+uv run --locked --with onnxruntime==1.23.2 python -B -m library.mannequin.estimate_pose \
+  rtmw3d "$rtmw" "$out" "$input" --overlay
+```
+
+Inspect the matching JPEG before transfer. Turquoise marks the person's left, orange their right. White points have a score below 0.5. Scores are model-specific. RTMW3D assumes the crop contains a person. As a guard against empty crops, the decoder requires at least six of the twelve shoulder, elbow, wrist, hip, knee and ankle points to score 0.5 or higher. This heuristic can reject occluded figures and cannot verify that a person is present.
+
+Check for two limbs assigned to one visible limb, even at high scores. Use a different crop or a library pose when detection fails. Choose fresh output names for retries. For repeatable comparisons, keep the same runtime and OpenCV versions. Changes in image resampling can shift the predicted coordinates.
+
+```sh
+method=mediapipe  # or rtmw3d
+uv run --locked python -B -m library.project_state gate "$root" layout &&
+  "$blender_path" --factory-startup --disable-autoexec --python-exit-code 1 \
+    "$root/layout/working.blend" -P library/mannequin/transfer_pose.py \
+    -P library/mannequin/pose_panel.py -- "$out/reference-$method.json" "$out/pose-$method.json"
+```
+
+This resets the rig to its prepared starting pose, applies the candidate, and writes a new [pose record](pose_assets.py). The scene remains unsaved. Use a fresh copy for each candidate. To write only the record, add `-b` before the scene path and omit the panel script. The default view looks along Blender +Y with +Z up. Append `--camera` only when the active camera rotation matches the source. No focal length or camera position is recovered.
+
+- [estimate_pose.py](estimate_pose.py) stores image and model hashes, normalized image coordinates from the upper left, and hip-centred 3D points with X right, Y up and Z towards the viewer. MediaPipe supplies world landmarks. RTMW3D treats the full image as one padded person box. Its [SimCC decoding convention](https://github.com/Tau-J/rtmlib/blob/main/rtmlib/tools/pose_estimation/rtmpose3d.py) supplies relative depth. Typical limb lengths give an approximate image scale under weak perspective. Neither route measures the subject's actual dimensions.
+- [transfer_pose.py](transfer_pose.py) uses the standard editor's named bones and neutral snapshot. It estimates torso orientation, limits head rotation and fits limb directions to the rig's lengths using hand, foot and pole controls. It places the lowest body point 0.5 mm above world Z = 0. Inspect the clearance report, flagged joints and overlapping ankles. A small IK residual only confirms that the rig reached its targets.
+- Inspect the input view and a second angle. Correct depth, hand and foot orientation, overlaps and agreed supports with the [pose panel](#start-a-session). Never infer approval from a detection. Save the adjusted scene separately and verify the saved pose.
+
+Run `uv run --locked python -B -m unittest discover -s library/mannequin/tests` to test landmark decoding without weights. To test the transfer, run `"$blender_path" -b --factory-startup --disable-autoexec --python-exit-code 1 "$root/layout/working.blend" -P library/mannequin/check_transfer.py` on an approved standard editor copy. It checks two camera frames, limb directions, IK reach, floor clearance and rollback on invalid input or failed saves.
+
 ## Scripted adjustments
 
 In a fresh Blender process, check the project gate before editing. For a custom production script use `require_layout_approval(project_root)` from [approval.py](approval.py). Add this module directory to the Python path. Example for a working figure already close to the support plane:
