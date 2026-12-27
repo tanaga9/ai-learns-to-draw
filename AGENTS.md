@@ -22,6 +22,8 @@ When a recognizable real-world pose or technique matters and the specific versio
 
 Recommend a 3DCG blockout for new illustrations, especially for camera, pose, contact or lighting decisions. It is optional unless the brief requires it. When using 3DCG, show the user the chosen camera render of the blockout as soon as it is ready, describe the choices it establishes and wait for explicit approval before previewing a cleanup, starting or delegating roughs, or running production cleanup. Record the version and scope of approval. Show a revised render for approval if those choices change substantially. [Verify the decision on resume](WORKFLOW.md#who-decides).
 
+For a new 3D figure, use a copy of the [standard mannequin](techniques/3d-reference.md#start-from-the-standard-mannequin) listed in `private/README.md` when available and suitable. Resume from the project's saved scene. Tell rough artists which mannequin features and colours are provisional.
+
 When the user adjusts a [Blender camera](techniques/3d-reference.md#user-adjusted-blender-camera), verify the saved active camera before using it. If changes are unsaved or the requested edit cannot be found on disk, pause and ask the user to save the working `.blend`. Never silently save for them, use recovery data or revert to the old view. Keep the chosen angle separate from approval of the rendered crop.
 
 After approval at 02, use an [optional 3DCG cleanup preview](techniques/3d-reference.md#direct-cleanup-preview) before roughs when requested or when it answers a specific visual question. Check input permissions and use only the approved camera render. Compare it with the labelled preview and pass observations into 03. Keep the preview out of the rough sessions, blend and production cleanups.

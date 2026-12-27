@@ -16,6 +16,8 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed by the user? If an exact real-world pose is open and references are permitted, which sourced options will you show before building the 3D scene? Which variant and contacts did the user choose? For 3D, which render and revision did the user explicitly accept, and for which choices? [Verify approval on resume](../WORKFLOW.md#who-decides).
 
+**[02 · Mannequin setup](../techniques/3d-reference.md#start-from-the-standard-mannequin) (if used)** — Which base, version and project copy? Which controls and second view will test the hardest contact? Which face, hair, clothing and colour cues should the roughs replace?
+
 **[02 · Figure blockout](../techniques/3d-reference.md#decide-what-the-figure-establishes) (if used)** — Which contours and contacts must survive? Which shapes will be resolved in drawing? For a revision, what did the user flag, what changed in the same camera and where will you check it again?
 
 **[02a · Direct 3DCG preview](../techniques/3d-reference.md#direct-cleanup-preview) (optional)** — What would a preview clarify before the roughs? Which approved camera render may the selected backend receive? Which matched crops would reveal a change in support or expression? What should the roughs clarify?

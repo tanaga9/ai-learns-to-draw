@@ -27,6 +27,8 @@ For uncertain poses, reference choices or interacting risks, use [Planning a dra
 
 Check the [technique index](../../../techniques/README.md) for a relevant comparison. For figures, check head landmarks, joint connections and object contact before detailing. Test explanations such as tilt or occlusion against visible landmarks. Flag unresolved concerns even when AI reviews agree.
 
+For new 3D figures, check the [standard mannequin](../../../techniques/3d-reference.md#start-from-the-standard-mannequin) in the local reference index first. Use a project copy when it fits. Keep the saved scene on resume. Carry the intended character design and palette into the rough brief even when the mannequin uses temporary guides.
+
 For shared camera, pose and light guides, use the [Blender Scene Builder](../../../library/mannequin/scene-builder.md). Inspect the contact and surrounding forms from a second angle before relying on a point-distance check.
 
 For a [figure blockout](../../../techniques/3d-reference.md#decide-what-the-figure-establishes), distinguish fixed structure and contacts from contours left to drawing. Resolve a user-reported shape issue or record their explicit decision to defer it. Check the affected area again in the rough mean and cleanup. When replacing the figure, [compare the saved setups](../../../library/mannequin/scene-builder.md#compare-a-figure-revision), show the revised render and renew approval at 02. Check later instructions for superseded cues.
