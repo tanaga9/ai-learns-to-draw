@@ -164,6 +164,8 @@ At 07–10, [decide what to keep](techniques/finish-board.md#decide-what-to-keep
 
 At **09**, offer [per-part choices](techniques/finish-board.md#choose-parts) when the user wants a mix. At **10**, offer [sliders](techniques/finish-board.md#tune-the-effect) when the user wants direct control or the remaining question is a matter of degree. Either can be useful alone. Use the [local SVG controls](library/python-svg/drawing/README.md#interactive-finish-controls) for immediate feedback on the working master. A requested board still requires tldraw. A precise direction in chat is enough to make the edit directly.
 
+For interactive refinement at **09–10**, start with [Finish Studio](library/python-svg/drawing/STUDIO.md) on a copy of the selected SVG or PNG. Reuse existing masks and paint groups. Compare named versions at matching scale, adjust color and texture, and use a local mask or review pin where needed. Add artwork-specific controls only for decisions the common tools cannot express.
+
 At **11–12**, [replay the user's choices](techniques/finish-board.md#apply-the-selection) on the matching revision. Recheck the whole and the affected boundaries. Preserve the selected state separately. When the user calls it finished, export that exact result and record any remaining reservations. End refinement there.
 
 ## Check parts and relationships throughout

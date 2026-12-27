@@ -60,7 +60,7 @@ How many distinct mechanisms were proposed and how many were selected? State how
 | --- | --- | --- | --- | --- | --- |
 | … | … | … | … | … | … |
 
-**[Interactive finish](../techniques/finish-board.md#apply-the-selection) (if used)** — Identify the master and panel revision. Record the region map above, including which parts kept the base. Preserve the exact returned settings and the mapping to drawing operations. Keep restricted details local. What did the user ask to try, accept or leave unchanged? Did replay restore the same full frame, with changes confined to the intended areas? Link the selected SVG and render.
+**[Interactive finish](../techniques/finish-board.md#apply-the-selection) (if used)** — Identify the master and panel revision. Record the region map above, including which parts kept the base. Preserve the exact returned settings and the mapping to drawing operations. For a studio session, link the page and JSON, name the selected version and separate review pins from agreed edits. Keep restricted details local. What did the user ask to try, accept or leave unchanged? Did replay restore the same full frame, with changes confined to the intended areas? Link the selected SVG and render.
 
 | Effect and scope | Baseline, range, step and units | Selected value | Fixed choices and visual checks |
 | --- | --- | --- | --- |

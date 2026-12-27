@@ -85,7 +85,7 @@ If a choice belongs to the user, [plan the comparison or control](../techniques/
 
 **[Finish options](../techniques/finish-board.md#decide-what-to-keep) (if needed)** — What user feedback would prompt a different base model or a local mix? Which guides and models are authorized? Which versions, crops and Mood Board cues will the user compare? Could a treatment be rebuilt if the parts do not align? Which embedded images must stay in the working file only?
 
-**[Interactive finish](../WORKFLOW.md#choose-parts-and-tune-the-finish) (if useful)** — Which parts can switch independently? Which must stay together? Which effects would benefit from sliders? For [materials and lighting](../techniques/materials-and-lighting.md), where should a highlight turn or break? List fixed choices, units, useful limits and the detail view that will reveal unwanted changes.
+**[Interactive finish](../WORKFLOW.md#choose-parts-and-tune-the-finish) (if useful)** — Which parts can switch independently? Which must stay together? Which effects would benefit from sliders? For [materials and lighting](../techniques/materials-and-lighting.md), where should a highlight turn or break? List fixed choices, units, useful limits and the detail view that will reveal unwanted changes. Which canvas masks and paint groups can [Finish Studio](../library/python-svg/drawing/STUDIO.md) reuse?
 
 **Assembly (if layered)** — Which contacts stay together? Which layer owns each shared edge? What will you compare between the first composite and the final render?
 

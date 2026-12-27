@@ -136,6 +136,34 @@ class FinishPanel:
         for (target, attr), table in samples.items():
             self._bind(target, attr, key, table)
 
+    def opacity_mix(self, key, label, groups, *, initial, exclude=()):
+        """Scale existing paint opacities from a known, nonzero percentage."""
+        if type(initial) is not int or not 1 <= initial <= 100:
+            raise ValueError("Expected an initial percentage from 1 to 100")
+        targets = {}
+
+        def collect(node):
+            if node.getAttribute("id") in exclude:
+                return
+            if node.hasAttribute("opacity"):
+                name = node.getAttribute("id")
+                if not name:
+                    name = f"finish-mark-{len(self.nodes)}"
+                    while name in self.nodes:
+                        name += "_"
+                    node.setAttribute("id", name)
+                    self.nodes[name] = node
+                base = float(node.getAttribute("opacity"))
+                targets[name, "opacity"] = lambda n, b=base: b if n == initial else min(1, round(b*n/initial, 7))
+                return
+            for child in node.childNodes:
+                if child.nodeType == child.ELEMENT_NODE:
+                    collect(child)
+
+        for group in groups:
+            collect(self.nodes[group])
+        self.slider(key, label, values=range(101), initial=initial, unit="%", targets=targets)
+
     def compare(self, label, layer):
         """Show one full-frame overlay for inspection only. Never include it visibly."""
         self._target(layer, "display")
@@ -173,8 +201,8 @@ class FinishPanel:
                         raise ValueError(f"Switch {key} requires visible, unswitched ancestors")
                 node = node.parentNode
 
-    def _data(self):
-        if not self.controls:
+    def _data(self, *, allow_empty=False):
+        if not self.controls and not allow_empty:
             raise ValueError("Provide at least one part or slider")
         self._check_layers()
         xml = self.root.toxml()
@@ -233,3 +261,8 @@ class FinishPanel:
         template = Path(__file__).with_name("finish.html").read_text(encoding="utf-8")
         payload = _json(self._data()).replace("<", "\\u003c")
         dest.write_text(template.replace("/*PANEL*/", payload), encoding="utf-8")
+
+    def studio(self, *, regions=None, layers=None):
+        """Freeze this panel and add reusable adjustment, masking and review tools."""
+        from .studio import FinishStudio
+        return FinishStudio(self, regions or {}, layers or {})

@@ -114,6 +114,8 @@ For a runnable example, run `uv run --locked python -B library/python-svg/finish
 
 ## Interactive finish controls
 
+Start with [Finish Studio](STUDIO.md) for a standalone SVG or PNG adjustment page. Use `panel.studio().save("adjust.html")` to add version comparison, color and texture tools, masks and pins to an existing setup. The smaller picker below handles part switches and sliders alone.
+
 Run `uv run --locked python -B library/python-svg/finish_demo.py --language ja` at the repository root. Omit the language flag for English. Open `scratch/python-svg/finish/choose.html` locally. Switch the water and wing independently, adjust the light and compare the whole sources at the same zoom. Undo reverses a change. Reset restores the initial proposal. A browser may remember a draft for that revision.
 
 Copy the choices into the conversation and say whether to try the result or finish. To replay the example, assign the copied JSON to the shell variable `selection` and run `uv run --locked python -B library/python-svg/finish_demo.py --language ja --apply "$selection"` with the original language. Inspect `selected.svg` and `selected.png` beside the unchanged `mix.svg`. Both replay and the browser's SVG download use the full mix even while inspecting a detail or a comparison.

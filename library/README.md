@@ -50,7 +50,7 @@ Use [Reference Board](reference_board/README.md) to find registered references b
 
 Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, gradients, shared clip geometry, colour adjustments and motif placement. [Combine registered raster layers with vector shapes](python-svg/drawing/README.md#combine-cleanup-images) in one SVG. [Compare matched crops](python-svg/drawing/README.md#compare-local-changes) and check changes outside the intended edit.
 
-Use [interactive finish controls](python-svg/drawing/README.md#interactive-finish-controls) for local part selection, sliders and replay of a user's choices.
+Use [Finish Studio](python-svg/drawing/STUDIO.md) for offline A/B review, color, texture, masks and pins on an SVG or PNG. The [panel API](python-svg/drawing/README.md#interactive-finish-controls) adds artwork-specific part switches and sliders.
 
 ## SVG linework
 

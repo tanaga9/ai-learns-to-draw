@@ -76,6 +76,16 @@ Offer direct adjustment when the structure works and the remaining choice concer
 - Recompute from the saved master on every change. Include a full view, a useful detail, the last accepted appearance and a reversible proposal. Allow a return to the user's mix after comparison. A source preview or crop must never replace the selected full frame on export.
 - Try the low and high ends, intermediate values, interacting limits and a return to the start. Check the result at delivery size. If a range produces seams or implausible changes, narrow it or rework the affected marks.
 
+### Reuse the adjustment page
+
+Generate [Finish Studio](../library/python-svg/drawing/STUDIO.md) from the current master. Keep the initial view available as A. Give the user a full view and a useful detail at the same scale for both versions.
+
+- For alternatives, save named versions of B and compare with a hold or split view. Keep one change per trial when diagnosing its effect.
+- For tone and texture, choose the whole frame or an existing region. Check the effect with its switch off and on. Test overlapping selections together.
+- For placement, paint or erase the mask, move an ellipse or gradient, or pin a change for discussion. To reduce an existing highlight, mask its paint group. Check that the base material survives. A pin records a request and makes no edit.
+
+Preserve the page and session JSON together. A saved mask can be reused on that revision. Restore the proposed version to B and check it without the tint or pins before asking for a decision.
+
 ## Apply the selection
 
 Give the user the local page and a short explanation of what to adjust. Provide a copyable selection with the revision, region choices and exact numbers for their next message. A clear chat instruction is sufficient. A copied state, stored browser draft or downloaded file alone does not establish approval.

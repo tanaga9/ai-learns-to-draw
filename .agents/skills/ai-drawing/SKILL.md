@@ -145,6 +145,8 @@ At 07–11, use a [Finish Board](../../../techniques/finish-board.md) for user-d
 
 At 09, offer the user [per-part switches](../../../techniques/finish-board.md#choose-parts) for a mix. Compare landmarks before assigning sources. Combine dependent parts or leave the base intact when registration fails. At 10, offer [live sliders](../../../techniques/finish-board.md#tune-the-effect) for open visual settings. Provide a local [finish panel](../../../library/python-svg/drawing/README.md#interactive-finish-controls) when useful. It complements a requested board. Keep its hidden sources private.
 
+For version comparisons, tone, texture or local corrections, generate [Finish Studio](../../../library/python-svg/drawing/STUDIO.md) from the master. Reuse its masks and paint groups before writing custom controls. Preserve named alternatives and the session JSON. Pins and mask overlays belong to review only.
+
 Show the whole and matching details. Test each choice, the slider limits and reset. Give the user an easy way to copy the region map and values into chat. Apply a clear reply directly to the matching master, keeping other decisions fixed. Check the replay against the preview at 11 and record the scope at 12. A preview is a trial until selected. When the user ends refinement, save that exact finish.
 
 ## Code Reconstruction
