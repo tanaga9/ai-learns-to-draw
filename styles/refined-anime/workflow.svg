@@ -6,6 +6,8 @@
 <path d="M494 136V166" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 180) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="board" data-type="step" data-inputs="" data-entry="true">
+<desc>MUST NOT Treat an unmarked option as rejection or a selection as approval of the full brief.
+Done when The user can identify what carries into the brief and what remains open.</desc>
 <rect x="24" y="180" width="940" height="486" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 248) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="9" height="11" rx="1.3"/><rect x="15" y="3" width="7" height="6" rx="1.3"/><rect x="2" y="18" width="9" height="3" rx="1.3"/><path d="M15 13H22V21H15Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="224" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When visual choices are open or a board is requested</text>
@@ -38,7 +40,10 @@
 <path d="M494 698V738" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 752) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="direction" data-type="step" data-inputs="board" data-entry="true">
-<desc>Gate direction</desc>
+<desc>Gate direction
+MUST Include pose, contacts, framing, lighting, exclusions and choices left open.
+MUST Register the agreed brief and verify the direction gate before 01.
+Done when The user has approved the full current brief and the decision is recorded.</desc>
 <rect x="24" y="752" width="940" height="494" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 784) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="813" text-anchor="start" font-size="44" font-weight="700" fill="white">00 · Pair poise with warmth</text>
@@ -64,7 +69,9 @@
 <path d="M494 1246V1286" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 1300) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="emphasis" data-type="step" data-inputs="direction">
-<desc>Requires approval at direction</desc>
+<desc>Requires approval at direction
+SHOULD Test the most uncertain high-impact relationship first.
+Done when The focal cue and the competing accents to restrain are named.</desc>
 <rect x="24" y="1300" width="940" height="190" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 1332) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H3V22H21V4H18M7 11H9M13 11H17M7 16H9M13 16H17"/><rect x="8" y="2" width="8" height="4" rx="1.3"/></g>
 <text x="156" y="1361" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01 · Choose the focal point</text>
@@ -74,7 +81,8 @@
 <path d="M494 1490V1530" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 1544) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="silhouette" data-type="step" data-inputs="emphasis">
-<desc>Is the intended action clear before adding facial detail?</desc>
+<desc>Is the intended action clear before adding facial detail?
+Done when The action and support read at thumbnail size.</desc>
 <rect x="24" y="1544" width="940" height="344" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 1576) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H7L9 4H15L17 7H22V20H2Z" fill="currentColor" fill-opacity=".10"/><circle cx="12" cy="13" r="4"/><path d="M18 10H19"/></g>
 <text x="156" y="1605" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">02 · Stage the gesture</text>
@@ -92,7 +100,10 @@
 <path d="M494 1920V1950" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 1964) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="blockout" data-type="step" data-inputs="silhouette">
-<desc>Gate layout</desc>
+<desc>Gate layout
+MUST Show the chosen render and wait for approval before previews or roughs.
+MUST NOT Treat a chosen camera angle as approval of the crop.
+Done when The user has approved the exact camera render and its scope is recorded.</desc>
 <rect x="24" y="1964" width="940" height="530" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 2032) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 7L12 2L21.2 7V17L12 22L2.8 17ZM2.8 7L12 12L21.2 7"/><path d="M12 12L21.2 7V17L12 22Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="2008" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When using a 3D blockout</text>
@@ -126,7 +137,11 @@
 <path d="M494 2526V2566" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 2580) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="roughs" data-type="step" data-inputs="silhouette blockout">
-<desc>Gate rough. Requires approval at direction</desc>
+<desc>Gate rough
+Requires approval at direction
+MUST Verify current approval of the camera render when using 3D.
+MUST Keep the three passes isolated and save each original.
+Done when Three independent originals share the intended anchors.</desc>
 <rect x="24" y="2580" width="940" height="384" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 2612) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1.3"/><path d="M12 7V16M4 16V11H20V16"/><rect x="1.5" y="16" width="5" height="5" rx="1.3"/><rect x="9.5" y="16" width="5" height="5" rx="1.3"/><rect x="17.5" y="16" width="5" height="5" rx="1.3"/></g>
 <text x="156" y="2641" text-anchor="start" font-size="44" font-weight="700" fill="white">03 · Direct all three roughs</text>
@@ -146,7 +161,10 @@
 <path d="M494 2964V3004" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 3018) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="mean" data-type="step" data-inputs="roughs">
-<desc>Do the roughs agree on the key gesture and gaze?. If this check fails, revisit roughs</desc>
+<desc>Do the roughs agree on the key gesture and gaze?
+If this check fails, revisit roughs
+MUST Preserve the mean before testing a repair.
+Done when The unblurred mean is saved and the roughs agree on the required anchors.</desc>
 <rect x="24" y="3018" width="940" height="344" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 3050) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H7M10 4H14M17 4H21M5 8L12 15L19 8M12 8V15"/><rect x="7" y="17" width="10" height="5" rx="1.3"/></g>
 <text x="156" y="3079" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">04 · Compare the mean</text>
@@ -163,6 +181,7 @@
 <path d="M494 3362V3402" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 3416) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="inspect" data-type="parallel" data-inputs="mean">
+<desc>Done when Both checks identify which cues survived and which need repair.</desc>
 <rect x="24" y="3416" width="940" height="226" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 3484) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
 <text x="156" y="3460" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">IN PARALLEL</text>
@@ -195,6 +214,8 @@
 <path d="M494 3961V4001" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 4015) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="guide" data-type="step" data-inputs="gaze shapes">
+<desc>MUST Preserve the original and test a local repair on a copy if the mean obscures a required cue.
+Done when The guide preserves the required expression, weight and contacts.</desc>
 <rect x="24" y="4015" width="940" height="234" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 4047) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="4076" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">05 · Protect the expression</text>
@@ -205,7 +226,10 @@
 <path d="M494 4249V4289" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 4303) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="cleanup" data-type="step" data-inputs="guide">
-<desc>Gate cleanup. Requires approval at direction</desc>
+<desc>Gate cleanup
+Requires approval at direction
+MUST Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
+Done when The submitted guide and the unedited return are available for review.</desc>
 <rect x="24" y="4303" width="940" height="234" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 4335) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20H10M5 16C1 13 3 7 10 5"/><path d="M8 16L9 12L19 2L22 5L12 15Z" fill="currentColor" fill-opacity=".10"/><path d="M16 5L19 8M15 20H21"/></g>
 <text x="156" y="4364" text-anchor="start" font-size="44" font-weight="700" fill="white">06 · Direct the cleanup</text>
@@ -216,7 +240,11 @@
 <path d="M494 4537V4577" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 4591) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="compare" data-type="step" data-inputs="cleanup">
-<desc>Did cleanup preserve the warmth visible in the guide?. If this check fails, revisit cleanup</desc>
+<desc>Did cleanup preserve the warmth visible in the guide?
+If this check fails, revisit cleanup
+MUST Inspect each return even when there is only one.
+MAY Send one passing image directly to final review.
+Done when A passing candidate is preserved and any requested comparison is resolved.</desc>
 <rect x="24" y="4591" width="940" height="760" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 4623) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
 <text x="156" y="4652" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">07 · Inspect each result</text>
@@ -253,7 +281,8 @@
 <path d="M494 5383V5413" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 5427) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="redraw" data-type="step" data-inputs="compare">
-<desc>Do the same overlaps and expression survive the redraw?</desc>
+<desc>Do the same overlaps and expression survive the redraw?
+Done when The required marks remain editable and the redraw holds up at delivery size.</desc>
 <rect x="24" y="5427" width="940" height="640" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 5495) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9 10 5 19 5M3 5H19"/><rect x="2" y="16" width="6" height="6" rx="1.3"/><rect x="16" y="2" width="6" height="6" rx="1.3"/><circle cx="4" cy="5" r="1.5"/></g>
 <text x="156" y="5471" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When reconstructing editable marks</text>
@@ -294,7 +323,9 @@
 <path d="M494 6131V6161" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 6175) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="assemble" data-type="step" data-inputs="compare redraw">
-<desc>Do the edges and shadows agree across layers?</desc>
+<desc>Do the edges and shadows agree across layers?
+MUST Keep accepted regions fixed while testing a replacement.
+Done when Lighting and edges agree across the assembled picture.</desc>
 <rect x="24" y="6175" width="940" height="796" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 6243) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13Z" fill="currentColor" fill-opacity=".10"/><path d="M2 12L12 17L22 12M2 16L12 21L22 16"/></g>
 <text x="156" y="6219" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When assembling layers</text>
@@ -339,7 +370,9 @@
 <path d="M494 7035V7065" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 7079) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="refine" data-type="step" data-inputs="compare redraw assemble">
-<desc>Does the focal point read more clearly without losing warmth?</desc>
+<desc>Does the focal point read more clearly without losing warmth?
+MUST NOT Count a trial value as an accepted setting.
+Done when The chosen treatment preserves the focal cue and any accepted settings.</desc>
 <rect x="24" y="7079" width="940" height="796" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 7147) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5H7M11 5H21M3 12H13M17 12H21M3 19H5M9 19H21"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="19" r="2"/></g>
 <text x="156" y="7123" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When a refinement is needed</text>
@@ -383,7 +416,9 @@
 <path d="M494 7907V7947" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 7961) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="review" data-type="step" data-inputs="compare redraw assemble refine">
-<desc>Does the character feel composed and quietly charming at the same time?</desc>
+<desc>Does the character feel composed and quietly charming at the same time?
+MUST Judge the complete illustration independently of its intermediate results.
+Done when The whole picture meets the brief and conveys both composure and charm.</desc>
 <rect x="24" y="7961" width="940" height="388" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 7993) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
 <text x="156" y="8022" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">11 · Judge at delivery size</text>
@@ -401,6 +436,8 @@
 <path d="M494 8349V8389" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 8403) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="record" data-type="step" data-inputs="review">
+<desc>MUST NOT Infer human acceptance from an agent review or an automated check.
+Done when The artwork, preview and review notes are saved with any open decisions identified.</desc>
 <rect x="24" y="8403" width="940" height="234" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 8435) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V21H21V14M12 16V2M7 7L12 2L17 7"/></g>
 <text x="156" y="8464" text-anchor="start" font-size="44" font-weight="700" fill="white">12 · Record the decision</text>

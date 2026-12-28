@@ -1,0 +1,119 @@
+import {escape,goalLabel} from './workflow.mjs'
+
+function outputs(data) {
+  if (!data.phases) throw Error('A guide or overview needs a version 2 definition')
+  return new Map(data.goals?.flatMap(g => g.outputs.map(o => [o.id,o])))
+}
+
+function range(steps) {
+  const first = steps[0].stage.split('–')[0]
+  const last = steps.at(-1).stage.split('–').at(-1)
+  return first === last ? first : first+'–'+last
+}
+
+// Mermaid quoted labels use decimal entities. Only the renderer supplies markup.
+function label(text) {
+  return text.replace(/["#&<>`%\\]/gu,c => '#'+c.codePointAt(0)+';')
+}
+
+export function renderOverview(data) {
+  const goals = outputs(data)
+  const lines = ['---','config:','  flowchart:','    wrappingWidth: 500','    rankSpacing: 32','---','flowchart TB']
+  const owners = new Map()
+  for (const phase of data.phases) {
+    const {steps} = phase
+    const optional = steps.every(s => s.when)
+    const rows = [range(steps)+' · '+phase.title]
+    if (optional) rows.push('Choose only the steps needed')
+    for (const step of steps) {
+      owners.set(step.id,phase)
+      for (const b of step.branches ?? []) owners.set(b.id,phase)
+      const goal = goals.get(step.goals?.[0])
+      if (optional && !step.approval) {
+        rows.push(step.stage+' · '+step.title,'Run when '+step.when)
+      }
+      if (!goal && !step.approval) continue
+      let row = goal ? goalLabel(goal)+' · '+goal.title : step.title
+      if (step.approval && !step.when) row += ' — approval required'
+      rows.push(row)
+      if (step.approval && step.when) rows.push('Approval required when '+step.when)
+      else if (step.when && !optional) rows.push('Run when '+step.when)
+      if (goal?.when) rows.push('Offer when '+goal.when)
+    }
+    const style = optional ? 'optional' : steps.some(s => s.approval) ? 'approval' : 'standard'
+    lines.push('  p_'+phase.id+'["'+rows.map(label).join('<br/>')+'"]:::'+style)
+  }
+  // Collapse the validated graph, retaining paths around optional phases.
+  for (const [i,phase] of data.phases.entries()) {
+    const incoming = new Set(phase.steps.flatMap(s => s.inputs.map(id => owners.get(id))))
+    incoming.delete(phase)
+    for (const from of incoming) {
+      const edge = from === data.phases[i-1] ? ' --> ' : ' -. skip .-> '
+      lines.push('  p_'+from.id+edge+'p_'+phase.id)
+    }
+  }
+  return [...lines,
+    '  classDef standard fill:#edf4fd,stroke:#174f8b,color:#192e46',
+    '  classDef approval fill:#fff0c7,stroke:#ad731b,color:#563608',
+    '  classDef optional fill:#e1f5ef,stroke:#086354,color:#064e43,stroke-dasharray:5 4',
+    ''
+  ].join('\n')
+}
+
+function md(text) {
+  return escape(text).replace(/[\\`*_\[\]~|]/g,'\\$&')
+}
+
+export function renderGuide(data) {
+  const goals = outputs(data)
+  const lines = [
+    '<!-- Generated from workflow YAML. Edit the definition and rebuild. -->','',
+    '# '+md(data.title)+' workflow','',
+    'Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.','',
+    '```mermaid',renderOverview(data).trimEnd(),'```','',
+    'Use Project State to verify applicable gates. Stop on a failed gate. A check or a preference cannot grant approval.',''
+  ]
+  const retries = []
+  for (const {title,steps} of data.phases) {
+    lines.push('## '+range(steps)+' · '+md(title),'')
+    for (const step of steps) {
+      const goal = goals.get(step.goals?.[0])
+      lines.push('### '+step.stage+' · '+md(step.title)+' (`'+step.id+'`)','')
+      if (step.when) lines.push('**Run when** '+md(step.when)+(step.group ? ' (group `'+step.group+'`)' : ''),'')
+      if (step.requires_approval) lines.push('**Requires approval at** `'+step.requires_approval+'`','')
+      if (step.gate) lines.push('**Project State gate** `'+step.gate+'`','')
+      lines.push('**Agent** '+md(step.action),'')
+      for (const key of ['must','must_not','should','may']) {
+        for (const rule of step.rules[key] ?? []) {
+          lines.push('- **'+key.replace('_',' ').toUpperCase()+'** '+md(rule))
+        }
+      }
+      if (lines.at(-1)) lines.push('')
+      if (step.branches) {
+        lines.push(step.type === 'parallel' ? '**In parallel**' : '**Choose one**','')
+        for (const b of step.branches) {
+          lines.push('- **'+md(b.title)+'** '+md(b.action)+(b.stop ? ' Stop here.' : ''))
+        }
+        lines.push('')
+      }
+      if (step.check) lines.push('**Agent check** '+md(step.check),'')
+      if (goal) {
+        lines.push('**'+goalLabel(goal)+' · '+md(goal.title)+'** (`'+goal.id+'`)','',md(goal.effect),'')
+        if (goal.when) lines.push('**Offer when** '+md(goal.when),'')
+        for (const check of goal.check.split('\n')) lines.push('- **Verify** '+md(check))
+        for (const reason of goal.reopen_if.split('\n')) lines.push('- **Reopen if** '+md(reason))
+        lines.push('')
+        if (goal.choice) lines.push('**User decision for this offer** '+md(goal.choice),'')
+      }
+      if (step.choice) lines.push('**User decision** '+md(step.choice),'')
+      if (step.approval) lines.push('**User approval required** '+md(step.approval),'')
+      lines.push('**Done when** '+md(step.done_when),'')
+      if (step.on_failure) {
+        const target = data.steps.find(s => s.id === step.on_failure)
+        retries.push('- **'+step.stage+' · '+md(step.title)+'** If the agent check fails, revisit **'+target.stage+' · '+md(target.title)+'** (`'+target.id+'`).')
+      }
+    }
+  }
+  if (retries.length) lines.push('## Where to resume','',...retries,'')
+  return lines.join('\n')
+}

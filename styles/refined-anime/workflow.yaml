@@ -1,213 +1,319 @@
-# Apply these checks within the matching figure stages. The two approvals
-# belong to the shared brief and camera review, not separate style reviews.
+# yaml-language-server: $schema=../../library/workflow/workflow.schema.json
+# Apply within the figure workflow. Brief and camera approvals are shared.
+version: 2
 title: Refined Anime
-# Each aim breaks down into outputs that can be tested separately.
-# Bind these to stages below. A work can have several instances of one output.
-goals:
-  - aim: Agree on what to draw
-    outputs:
-      - id: references
-        number: 1
-        title: Selectable references
-        effect: Users can mark individual features on the reference board.
-        check: Read back the marked feature and its source.
-        reopen_if: A mark could refer to several features.
+phases:
+  - id: brief
+    title: Agree on what to draw
+    steps:
+      - id: board
+        stage: "00"
+        title: Compare references
+        icon: mood
+        when: visual choices are open or a board is requested
+        agent:
+          action: Show different ways to combine presence and charm on the Mood Board.
+          must_not:
+            - Treat an unmarked option as rejection or a selection as approval of the full brief.
+        milestone:
+          id: references
+          number: 1
+          title: Selectable references
+          goal: Users can mark individual features on the reference board.
+          acceptance:
+            - Each mark identifies one feature and its source on the board.
+            - The readback distinguishes preferences from exclusions.
+          reopen_if:
+            - A mark could refer to several features.
+        user:
+          decision: Mark preferred features and exclusions.
+        done_when: The user can identify what carries into the brief and what remains open.
+
       - id: direction
-        number: 2
-        title: Written visual brief
-        effect: The brief separates requirements from open choices.
-        check: Read the combined conditions back together.
-        reopen_if: A required condition changes or conflicts with another.
+        stage: "00"
+        title: Pair poise with warmth
+        icon: brief
+        kind: dark
+        gate: direction
+        agent:
+          action: Name what gives the figure presence and where a quieter charm will show.
+          must:
+            - Include pose, contacts, framing, lighting, exclusions and choices left open.
+            - Register the agreed brief and verify the direction gate before 01.
+        milestone:
+          id: direction
+          number: 2
+          title: Written visual brief
+          goal: The brief separates requirements from open choices.
+          acceptance:
+            - The combined brief names both the source of poise and the cue for warmth.
+            - Fixed details and open choices are distinct.
+          reopen_if:
+            - A required condition changes or conflicts with another.
+        user:
+          approval: Agree on the full brief, including poise and warmth.
+        done_when: The user has approved the full current brief and the decision is recorded.
 
-  - aim: Carry the chosen composition into cleanup
-    outputs:
-      - id: layout-approval
-        number: 3
-        title: Adjustable 3D layout
-        effect: The camera can move while pose and lighting stay fixed.
-        check: Render the saved view and inspect the crop and contacts.
-        reopen_if: The view, pose or lighting changes materially.
-      - id: rough
-        number: 4
-        title: One matching rough per artist
-        effect: Each rough matches the chosen pose and framing.
-        check: Compare pose, contacts and crop with the approved view or 2D layout.
-        reopen_if: A required anchor drifts in any rough.
-      - id: comparison
-        number: 5
-        title: Cleanup comparison viewer
-        when: two or more cleanups need comparison
-        choice: Choose a cleanup or request a different degree of change.
-        effect: Users can compare full images and matching close-ups.
-        check: Switch images at fixed zoom and verify the selected ID.
-        reopen_if: The crops differ or no candidate works.
+  - id: composition
+    title: Stage the gesture and camera
+    steps:
+      - id: emphasis
+        stage: "01"
+        title: Choose the focal point
+        icon: plan
+        requires_approval: direction
+        agent:
+          action: Reserve the strongest contrast for the gaze, gesture or other defining feature.
+          should:
+            - Test the most uncertain high-impact relationship first.
+        done_when: The focal cue and the competing accents to restrain are named.
 
-  - aim: Give the user control over the finish
-    outputs:
-      - id: redraw
-        number: 6
-        title: Editable vector redraw
-        effect: The chosen parts can be edited as vector paths.
-        check: Edit one mark and compare the region and whole with the source.
-        reopen_if: A required edit fails or another part shifts.
-      - id: regions
-        number: 7
-        title: Source picker by region
-        when: the user wants to mix sources by region
-        choice: Switch sources in the preview and choose each region.
-        effect: Switching one region’s source leaves the rest unchanged.
-        check: Toggle a region and inspect its edges and neighbours.
-        reopen_if: A seam appears or the switch alters another region.
-      - id: controls
-        number: 8
-        title: Independent adjustments
-        when: the user wants sliders or the strength is undecided
-        choice: Try the controls, return the values and decide when to stop.
-        effect: Users can preview each effect and share its settings.
-        check: Replay the values and verify that earlier choices hold.
-        reopen_if: An effect cannot be isolated or reproduced.
+      - id: silhouette
+        stage: "02"
+        title: Stage the gesture
+        icon: camera
+        agent:
+          action: Group the silhouette and broad shadows. Test the pose at thumbnail size.
+          check: Is the intended action clear before adding facial detail?
+        done_when: The action and support read at thumbnail size.
 
-steps:
-  - id: board
-    stage: "00"
-    goals: [references]
-    title: Compare references
-    icon: mood
-    when: visual choices are open or a board is requested
-    action: Show different ways to combine presence and charm on the Mood Board.
-    choice: Mark preferred features and exclusions.
-
-  - id: direction
-    stage: "00"
-    goals: [direction]
-    title: Pair poise with warmth
-    icon: brief
-    kind: dark
-    action: Name what gives the figure presence and where a quieter charm will show.
-    approval: Agree on the full brief, including poise and warmth.
-    gate: direction
-
-  - id: emphasis
-    stage: "01"
-    title: Choose the focal point
-    icon: plan
-    requires_approval: direction
-    action: Reserve the strongest contrast for the gaze, gesture or other defining feature.
-
-  - id: silhouette
-    stage: "02"
-    title: Stage the gesture
-    icon: camera
-    action: Group the silhouette and broad shadows. Test the pose at thumbnail size.
-    check: Is the intended action clear before adding facial detail?
-
-  - id: blockout
-    stage: "02"
-    goals: [layout-approval]
-    title: Check the camera
-    icon: cube
-    when: using a 3D blockout
-    gate: layout
-    action: Check the head turn, overlaps and support in the chosen crop.
-    approval: Adjust the view if needed and approve the rendered crop before roughs or previews.
-
-  - id: roughs
-    stage: "03"
-    goals: [rough]
-    title: Direct all three roughs
-    icon: share
-    kind: dark
-    inputs: [silhouette, blockout]
-    requires_approval: direction
-    gate: rough
-    action: Give three independent artists the same gesture, gaze and expression. Leave local contours open.
-
-  - id: mean
-    stage: "04"
-    title: Compare the mean
-    icon: average
-    action: Average the roughs equally without blur. View all four at the same scale.
-    check: Do the roughs agree on the key gesture and gaze?
-    on_failure: roughs
-
-  - id: inspect
-    stage: "05"
-    title: Check the guide
-    icon: inspect
-    type: parallel
-    action: Trace the expression and the pose through the mean.
-    branches:
-      - id: gaze
-        title: Eyes and face
-        action: Check lid angles, iris overlap and how the cheeks follow the mouth.
-      - id: shapes
-        title: Hair and cloth
-        action: Check the locks around the skull and how folds follow the pose.
+      - id: blockout
+        stage: "02"
+        title: Check the camera
+        icon: cube
+        when: using a 3D blockout
+        gate: layout
+        agent:
+          action: Check the head turn, overlaps and support in the chosen crop.
+          must:
+            - Show the chosen render and wait for approval before previews or roughs.
+          must_not:
+            - Treat a chosen camera angle as approval of the crop.
+        milestone:
+          id: layout-approval
+          number: 3
+          title: Adjustable 3D layout
+          goal: The camera can move while pose and lighting stay fixed.
+          acceptance:
+            - Moving the camera alone leaves pose and lighting intact.
+            - The saved view reproduces the crop and visible contacts shown to the user.
+          reopen_if:
+            - The view, pose or lighting changes materially.
+        user:
+          approval: Adjust the view if needed and approve the rendered crop before roughs or previews.
+        done_when: The user has approved the exact camera render and its scope is recorded.
 
   - id: guide
-    stage: "05"
-    title: Protect the expression
-    icon: brief
-    inputs: [gaze, shapes]
-    action: Name the cue that carries warmth, such as a lifted lower lid. Preserve it along with weight and contact.
+    title: Prepare the cleanup guide
+    steps:
+      - id: roughs
+        stage: "03"
+        title: Direct all three roughs
+        icon: share
+        kind: dark
+        inputs:
+          - silhouette
+          - blockout
+        requires_approval: direction
+        gate: rough
+        agent:
+          action: Give three independent artists the same gesture, gaze and expression. Leave local contours open.
+          must:
+            - Verify current approval of the camera render when using 3D.
+            - Keep the three passes isolated and save each original.
+        milestone:
+          id: rough
+          number: 4
+          title: One matching rough per artist
+          goal: Each rough matches the chosen pose and framing.
+          acceptance:
+            - Each original matches the approved view or 2D layout in pose, contacts and crop.
+          reopen_if:
+            - A required anchor drifts in any rough.
+        done_when: Three independent originals share the intended anchors.
+
+      - id: mean
+        stage: "04"
+        title: Compare the mean
+        icon: average
+        agent:
+          action: Average the roughs equally without blur. View all four at the same scale.
+          must:
+            - Preserve the mean before testing a repair.
+          check: Do the roughs agree on the key gesture and gaze?
+        done_when: The unblurred mean is saved and the roughs agree on the required anchors.
+        on_failure: roughs
+
+      - id: inspect
+        stage: "05"
+        title: Check the guide
+        icon: inspect
+        type: parallel
+        agent:
+          action: Trace the expression and the pose through the mean.
+        branches:
+          - id: gaze
+            title: Eyes and face
+            action: Check lid angles, iris overlap and how the cheeks follow the mouth.
+          - id: shapes
+            title: Hair and cloth
+            action: Check the locks around the skull and how folds follow the pose.
+        done_when: Both checks identify which cues survived and which need repair.
+
+      - id: guide
+        stage: "05"
+        title: Protect the expression
+        icon: brief
+        inputs:
+          - gaze
+          - shapes
+        agent:
+          action: Name the cue that carries warmth, such as a lifted lower lid. Preserve it along with weight and contact.
+          must:
+            - Preserve the original and test a local repair on a copy if the mean obscures a required cue.
+        done_when: The guide preserves the required expression, weight and contacts.
 
   - id: cleanup
-    stage: "06"
-    title: Direct the cleanup
-    icon: cleanup
-    kind: dark
-    requires_approval: direction
-    gate: cleanup
-    action: Use the reviewed mean. Keep the gesture clear. Group light and shadow before adding glints.
+    title: Preserve the expression through cleanup
+    steps:
+      - id: cleanup
+        stage: "06"
+        title: Direct the cleanup
+        icon: cleanup
+        kind: dark
+        requires_approval: direction
+        gate: cleanup
+        agent:
+          action: Use the reviewed mean. Keep the gesture clear. Group light and shadow before adding glints.
+          must:
+            - Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
+        done_when: The submitted guide and the unedited return are available for review.
 
-  - id: compare
-    stage: "07"
-    goals: [comparison]
-    title: Inspect each result
-    icon: eye
-    action: Judge the whole first. Compare gaze and contact with the guide. Check that glints leave the pupils readable.
-    check: Did cleanup preserve the warmth visible in the guide?
-    on_failure: cleanup
+      - id: compare
+        stage: "07"
+        title: Inspect each result
+        icon: eye
+        agent:
+          action: Judge the whole first. Compare gaze and contact with the guide. Check that glints leave the pupils readable.
+          must:
+            - Inspect each return even when there is only one.
+          may:
+            - Send one passing image directly to final review.
+          check: Did cleanup preserve the warmth visible in the guide?
+        milestone:
+          id: comparison
+          number: 5
+          title: Cleanup comparison viewer
+          goal: Users can compare full images and matching close-ups.
+          when: two or more cleanups need comparison
+          acceptance:
+            - At fixed zoom, switching images keeps the same detail in view.
+            - The selected ID matches the visible candidate.
+          reopen_if:
+            - The crops differ or no candidate works.
+        user:
+          decision: Choose a cleanup or request a different degree of change.
+        done_when: A passing candidate is preserved and any requested comparison is resolved.
+        on_failure: cleanup
 
-  - id: redraw
-    stage: "08"
-    goals: [redraw]
-    title: Redraw selected forms
-    icon: vector
-    when: reconstructing editable marks
-    choice: Specify which parts need editable marks.
-    action: Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
-    check: Do the same overlaps and expression survive the redraw?
+  - id: finish
+    title: Give the user control over the finish
+    steps:
+      - id: redraw
+        stage: "08"
+        title: Redraw selected forms
+        icon: vector
+        when: reconstructing editable marks
+        agent:
+          action: Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
+          check: Do the same overlaps and expression survive the redraw?
+        milestone:
+          id: redraw
+          number: 6
+          title: Editable vector redraw
+          goal: The chosen parts can be edited as vector paths.
+          acceptance:
+            - Editing one mark changes the intended region without shifting the rest of the picture.
+          reopen_if:
+            - A required edit fails or another part shifts.
+        user:
+          decision: Specify which parts need editable marks.
+        done_when: The required marks remain editable and the redraw holds up at delivery size.
 
-  - id: assemble
-    stage: "09"
-    goals: [regions]
-    title: Unify the lighting
-    icon: layers
-    when: assembling layers
-    action: Follow the light across skin, hair and cloth. Check that hair shine wraps around the head.
-    check: Do the edges and shadows agree across layers?
+      - id: assemble
+        stage: "09"
+        title: Unify the lighting
+        icon: layers
+        when: assembling layers
+        agent:
+          action: Follow the light across skin, hair and cloth. Check that hair shine wraps around the head.
+          must:
+            - Keep accepted regions fixed while testing a replacement.
+          check: Do the edges and shadows agree across layers?
+        milestone:
+          id: regions
+          number: 7
+          title: Source picker by region
+          goal: Switching one region’s source leaves the rest unchanged.
+          when: the user wants to mix sources by region
+          acceptance:
+            - Switching a region leaves neighbouring sources and edges intact.
+          reopen_if:
+            - A seam appears or the switch alters another region.
+        user:
+          decision: Switch sources in the preview and choose each region.
+        done_when: Lighting and edges agree across the assembled picture.
 
-  - id: refine
-    stage: "10"
-    goals: [controls]
-    title: Test one change
-    icon: adjust
-    when: a refinement is needed
-    action: Keep the expressive cue. Vary one accent, such as a reflection, and compare the crop and whole.
-    check: Does the focal point read more clearly without losing warmth?
+      - id: refine
+        stage: "10"
+        title: Test one change
+        icon: adjust
+        when: a refinement is needed
+        agent:
+          action: Keep the expressive cue. Vary one accent, such as a reflection, and compare the crop and whole.
+          must_not:
+            - Count a trial value as an accepted setting.
+          check: Does the focal point read more clearly without losing warmth?
+        milestone:
+          id: controls
+          number: 8
+          title: Independent adjustments
+          goal: Users can preview each effect and share its settings.
+          when: the user wants sliders or the strength is undecided
+          acceptance:
+            - Replaying the chosen values reproduces the effect and preserves earlier choices.
+          reopen_if:
+            - An effect cannot be isolated or reproduced.
+        user:
+          decision: Try the controls, return the values and decide when to stop.
+        done_when: The chosen treatment preserves the focal cue and any accepted settings.
 
-  - id: review
-    stage: "11"
-    title: Judge at delivery size
-    icon: review
-    inputs: [compare, redraw, assemble, refine]
-    action: Check the picture and brief first. Then read the anime silhouette, expression and order of emphasis.
-    check: Does the character feel composed and quietly charming at the same time?
+  - id: delivery
+    title: Review and deliver the whole picture
+    steps:
+      - id: review
+        stage: "11"
+        title: Judge at delivery size
+        icon: review
+        inputs:
+          - compare
+          - redraw
+          - assemble
+          - refine
+        agent:
+          action: Check the picture and brief first. Then read the anime silhouette, expression and order of emphasis.
+          must:
+            - Judge the complete illustration independently of its intermediate results.
+          check: Does the character feel composed and quietly charming at the same time?
+        done_when: The whole picture meets the brief and conveys both composure and charm.
 
-  - id: record
-    stage: "12"
-    title: Record the decision
-    icon: export
-    kind: dark
-    action: Save the result and the cues that worked. Separate style fit, personal preference and user acceptance.
+      - id: record
+        stage: "12"
+        title: Record the decision
+        icon: export
+        kind: dark
+        agent:
+          action: Save the result and the cues that worked. Separate style fit, personal preference and user acceptance.
+          must_not:
+            - Infer human acceptance from an agent review or an automated check.
+        done_when: The artwork, preview and review notes are saved with any open decisions identified.

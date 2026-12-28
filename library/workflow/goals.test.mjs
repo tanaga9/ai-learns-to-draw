@@ -78,28 +78,42 @@ test('goal text preserves XML characters and decodes entities only once', () => 
   }
 })
 
+// Exercise the original many-to-many goal syntax independently of the style.
+function legacy(change = () => {}) {
+  const output = (id, number) => ({id,number,title:id,effect:'Visible',check:'Check',reopen_if:'Changed'})
+  const outputs = [output('rough',1),output('comparison',2)]
+  const steps = [
+    {id:'draw',stage:'03',title:'Draw',action:'Draw.',goals:['rough']},
+    {id:'compare',stage:'07',title:'Compare',action:'Compare.',goals:['comparison']}
+  ]
+  change(steps,outputs)
+  return readWorkflow(JSON.stringify({title:'Demo',goals:[{aim:'Compare',outputs}],steps}))
+}
+
 test('multiple outputs per stage, no global goal or approval needed', () => {
-  const shared = readWorkflow(yaml.replace('[rough]','[rough, comparison]')
-    .replace('Selectable references','A & B <C>'))
+  const shared = legacy((steps,outputs) => {
+    steps[0].goals.push('comparison')
+    outputs[0].title = 'A & B <C>'
+  })
   assert.match(renderGoalMap(shared),/STAGES 03 \/ 07/)
   for (const draw of [renderWorkflow,renderGoalMap]) assert.match(draw(shared),/A &amp; B &lt;C&gt;/)
   assert.throws(() => renderGoalMap(readWorkflow('title: T\nsteps: [{id: a, title: A, action: B}]')),/No goals/)
 })
 
-for (const [from,to,pattern] of [
-  ['[rough]','[other]',/unknown goal/],
-  ['[rough]','[rough, rough]',/distinct goal/],
-  ['[rough]','[redraw]',/No stage/],
-  ['goals: [rough]','goal: 4',/numeric badge/],
-  ['number: 3','number: 2',/duplicate goal number/],
-  ['id: layout-approval','id: direction',/duplicate goal id/],
-  ['reopen_if:','unknown:',/unknown field/],
-  ['when: the user wants to mix sources by region','when: false',/when must/],
-  ['choice: Switch sources in the preview and choose each region.','choice: []',/choice must/],
-  ['stage: "03"','',/needs a stage/],
-  ['check: Read back the marked feature and its source.','',/check must/]
-]) test('reject malformed goal definition '+to+' '+pattern, () => {
-  assert.throws(() => readWorkflow(yaml.replace(from,to)),pattern)
+for (const [change,pattern] of [
+  [s => s[0].goals = ['other'],/unknown goal/],
+  [s => s[0].goals.push('rough'),/distinct goal/],
+  [s => s[0].goals = ['comparison'],/No stage/],
+  [s => s[0].goal = 4,/numeric badge/],
+  [(_,o) => o[1].number = 1,/duplicate goal number/],
+  [(_,o) => o[1].id = 'rough',/duplicate goal id/],
+  [(_,o) => o[0].unknown = true,/unknown field/],
+  [(_,o) => o[0].when = false,/when must/],
+  [(_,o) => o[0].choice = [],/choice must/],
+  [s => delete s[0].stage,/needs a stage/],
+  [(_,o) => delete o[0].check,/check must/]
+]) test('reject malformed goal definition '+pattern, () => {
+  assert.throws(() => legacy(change),pattern)
 })
 
 test('progress preserves separate reviews and repeated outputs', () => {

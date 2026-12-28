@@ -1,10 +1,18 @@
 # Workflow diagrams
 
-Edit the ordered YAML steps. The renderer places the cards, user decisions, forks and joins on a 1080-unit canvas. [Common production](../../workflows/common.yaml) is the full example. [Concept exploration](../../workflows/conceptual-illustration.yaml) shows an exit that stops before production.
+Edit one YAML definition and rebuild the views. [Refined Anime](../../styles/refined-anime/workflow.yaml) uses version 2. Start with the question you need to answer.
+
+| Question | Generated view |
+| --- | --- |
+| Which phases and approvals apply? | [Mermaid overview](../../styles/refined-anime/workflow.mmd), also embedded in the guide |
+| What should the agent do and when can we move on? | [Markdown step guide](../../styles/refined-anime/workflow.md) |
+| Where do steps branch or join? | [Detailed workflow](../../styles/refined-anime/workflow.svg) |
+| What can we check separately and when should we reopen it? | [Goal map](../../styles/refined-anime/workflow.goals.svg) |
+| What has actually been reviewed on this picture? | [Local progress](#local-progress) from a project manifest |
 
 ## Build and check
 
-Use Node.js 20 or newer and npm. Run from the repository root. The first command installs the locked YAML parser locally.
+Use Node.js 20 or newer and npm. Run from the repository root. The first command installs the locked YAML parser and JSON Schema validator locally.
 
 ```sh
 npm --prefix library/workflow ci --ignore-scripts
@@ -13,20 +21,68 @@ npm --prefix library/workflow run check
 npm --prefix library/workflow test
 ```
 
-The build reads each top-level `.yaml` or `.yml` in [workflows](../../workflows/README.md) and writes `workflows/diagrams/<name>.svg`. Keep the source and SVG together in version control. The full read-only check rejects invalid definitions, duplicate output names, missing or stale SVGs and SVGs left behind after deleting a source. CI runs it and the tests. The build never deletes files. Remove a retired diagram together with its definition. Checks with an explicit destination compare only the requested file.
+The build reads top-level YAML files in [workflows](../../workflows/README.md) and writes to `workflows/diagrams/`. It also reads `styles/<name>/workflow.yaml` or `workflow.yml` and writes beside that source. Use one extension per definition. Reserve `.svg` for the detailed diagram, `.goals.svg` for a map when goals exist, and `.md` and `.mmd` for the version 2 guide and overview. Commit generated files with their source. The public build reads no project manifests.
 
-The same build discovers `styles/<name>/workflow.yaml` or `workflow.yml` and writes `workflow.svg` beside the source. Use one extension per style. The full check covers these pairs and ignores unrelated files in style folders. See [Refined Anime](../../styles/refined-anime/workflow.yaml) for checks that apply within the shared stages.
+The read-only check rejects invalid definitions, duplicate output names, missing or stale views and files left behind when a definition or view is retired. CI runs it and the tests. Remove retired files yourself. The build never deletes them.
 
 For a single diagram, run the CLI directly. An omitted destination uses the same style convention or a sibling `diagrams/` folder for other inputs. PNG output requires `rsvg-convert` from librsvg. Use an explicit local output path for non-public work.
 
 ```sh
 node library/workflow/render.mjs workflows/common.yaml
+node library/workflow/render.mjs --overview styles/refined-anime/workflow.yaml scratch/overview.mmd
+node library/workflow/render.mjs --guide styles/refined-anime/workflow.yaml scratch/guide.md
 node library/workflow/render.mjs styles/refined-anime/workflow.yaml
 node library/workflow/render.mjs workflows/common.yaml scratch/common.png
 node library/workflow/render.mjs --check workflows/common.yaml
 ```
 
+Without a destination or a view flag the CLI builds or checks every view for the selected source. An explicit destination limits the operation to one view. The guide embeds the exact `.mmd` file in a Mermaid code block. A Mermaid renderer is only needed for viewing that diagram.
+
 ## Write a definition
+
+Use [version 2](workflow.schema.json) to put a step's instructions, user role and optional milestone together. A phase states the shared purpose. Its ordered steps define the route. The milestone names an output with its own tests. This applies [Hierarchical Goal Decomposition](../../techniques/production-planning.md#hierarchical-goal-decomposition) without requiring a fixed target for the whole picture.
+
+```yaml
+version: 2
+title: Cleanup review
+phases:
+  - id: cleanup
+    title: Preserve the expression
+    steps:
+      - id: compare
+        stage: "07"
+        title: Inspect each result
+        agent:
+          action: Judge each image on its own and against its guide.
+          must:
+            - Inspect even a single candidate.
+          check: Did the expression survive cleanup?
+        milestone:
+          id: comparison
+          number: 5
+          title: Comparison viewer
+          goal: Users can see the same detail in each image.
+          when: two or more cleanups need comparison
+          acceptance:
+            - Switching candidates keeps the crop fixed.
+            - The selected ID matches the visible image.
+          reopen_if:
+            - The crops differ or no candidate works.
+        user:
+          decision: Pick one or request another comparison.
+        done_when: A passing image is saved and any requested comparison is resolved.
+```
+
+- Use a stable phase ID and a unique step ID. Quote the stage. Several steps can share a stage. Each step has one `agent.action`, a `done_when` condition and at most one milestone. Keep these sentences on one logical line. Use a folded YAML scalar with `>-` for long prose.
+- Use `agent.must` and `agent.must_not` for constraints, `should` for a recommended default and `may` for an option. Each is a list. Pair `agent.check` with `on_failure` to name an earlier step to revisit. The guide keeps recovery separate from the forward route.
+- A step's `when` controls entry. Adjacent steps share a bypass only when they have the same explicit `group` ID and condition in the same phase. Otherwise even identical conditions are independent. Use `inputs`, `type`, `branches`, `gate` and `requires_approval` as in the [shared definitions](#shared-definitions).
+- Give each milestone a stable ID, a unique number from 1 to 99, a title and a short `goal` describing the effect. List observable checks under `acceptance` and reasons to revisit the output under `reopen_if`. The map groups these outputs by phase. A phase without milestones still appears in the route and guide.
+- A milestone's `when` scopes the offer and its `user.decision`. In the example the single-image review still runs. Write `done_when` to cover both paths. Use `user.approval` for a required human decision on the step. A conditional approval belongs on a conditional step, as at 02 for 3D. A passing check cannot supply that decision.
+- The [schema](workflow.schema.json) checks structure and field types. The [compiler](definition.mjs) and [graph validator](model.mjs) check identities, group boundaries, joins and approval dependencies. Conditions are plain language for the user and agent. Rendering never executes them or records approval.
+
+## Shared definitions
+
+The existing unversioned files keep their flat syntax. [Common production](../../workflows/common.yaml) shows the full sequence. [Concept exploration](../../workflows/conceptual-illustration.yaml) shows an exit before production.
 
 ```yaml
 title: Compare two treatments
@@ -68,7 +124,7 @@ steps:
 
 ## Intermediate goals
 
-Use [Hierarchical Goal Decomposition](../../techniques/production-planning.md#hierarchical-goal-decomposition) when a decision can be checked separately. Group outputs under a shared aim. A workflow can start with one aim and one output while the final appearance remains open. The [Refined Anime source](../../styles/refined-anime/workflow.yaml) and [map](../../styles/refined-anime/workflow.goals.svg) show a longer example.
+Unversioned definitions can also link a separate goal tree to several steps. For version 2, use the [inline milestone](#write-a-definition) instead.
 
 ```yaml
 title: Cleanup review

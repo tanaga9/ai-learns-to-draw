@@ -12,13 +12,15 @@ Refined Anime is the default [project style](../README.md) for new [figure illus
 
 ## Workflow
 
-[Goal map](workflow.goals.svg) · [Workflow diagram](workflow.svg) · [YAML](workflow.yaml) · [Figure stages](../../workflows/figure-illustration.md) · [Review checklist](review-checklist.md)
+[Overview and step guide](workflow.md) · [Goal map](workflow.goals.svg) · [Workflow diagram](workflow.svg) · [YAML](workflow.yaml) · [Figure stages](../../workflows/figure-illustration.md) · [Review checklist](review-checklist.md)
 
 Use these checks at the corresponding [production stages](../../WORKFLOW.md#what-to-check-at-each-step). The brief at 00 and the camera render at 02, when using 3D, are the same decisions recorded for the figure. No extra style approval is needed. For an edit, start at the first affected stage.
 
+Use the [Mermaid overview](workflow.mmd) at the top of the [guide](workflow.md) to find a phase. Read the step for the agent action, any user decision and the condition for moving on. To change the procedure, edit [workflow.yaml](workflow.yaml) and [rebuild the views](../../library/workflow/README.md#build-and-check). Keep decisions about a particular picture in [local progress](../../library/workflow/README.md#local-progress).
+
 ### Intermediate goals
 
-Start with the next decision. A **stage** says when to work. A **goal** names something the agent can deliver and test. Several goals can share a stage, and one goal can span stages. The dark headings group them by purpose. Follow each condition in the map. Skip an unused route without marking it complete.
+Start with the next decision. A **stage** says when to work. A **goal** names something the agent can deliver and test. A stage can have several steps, each with its own goal. A step can also have a completion condition alone. The dark headings group them by purpose. Follow each condition in the map. Skip an unused route without marking it complete.
 
 ![Eight intermediate outputs, agent checks, user decisions and reasons to revisit them](workflow.goals.svg)
 

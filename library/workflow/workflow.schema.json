@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Drawing workflow v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "title", "phases"],
+  "properties": {
+    "version": {"const": 2},
+    "title": {"$ref": "#/definitions/text"},
+    "phases": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "title", "steps"],
+        "properties": {
+          "id": {"$ref": "#/definitions/id"},
+          "title": {"$ref": "#/definitions/text"},
+          "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/step"}}
+        }
+      }
+    }
+  },
+  "definitions": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "text": {"type": "string", "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\ufffe\\uffff]+$"},
+    "lines": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/definitions/text"}
+    },
+    "agent": {
+      "type": "object", "additionalProperties": false, "required": ["action"],
+      "properties": {
+        "action": {"$ref": "#/definitions/text"},
+        "check": {"$ref": "#/definitions/text"},
+        "must": {"$ref": "#/definitions/lines"},
+        "should": {"$ref": "#/definitions/lines"},
+        "may": {"$ref": "#/definitions/lines"},
+        "must_not": {"$ref": "#/definitions/lines"}
+      }
+    },
+    "user": {
+      "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 1,
+      "properties": {
+        "approval": {"$ref": "#/definitions/text"},
+        "decision": {"$ref": "#/definitions/text"}
+      }
+    },
+    "milestone": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "number", "title", "goal", "acceptance", "reopen_if"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,79}$"},
+        "number": {"type": "integer", "minimum": 1, "maximum": 99},
+        "title": {"$ref": "#/definitions/text"},
+        "goal": {"$ref": "#/definitions/text", "description": "One visible effect, shown below the goal title."},
+        "when": {"$ref": "#/definitions/text", "description": "Offer this output and its user decision only under this condition."},
+        "acceptance": {"$ref": "#/definitions/lines"},
+        "reopen_if": {"$ref": "#/definitions/lines"}
+      }
+    },
+    "branch": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "action"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "title": {"$ref": "#/definitions/text"},
+        "action": {"$ref": "#/definitions/text"},
+        "stop": {"type": "boolean"}
+      }
+    },
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "stage", "title", "agent", "done_when"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "stage": {"type": "string", "pattern": "^[0-9]{2}[a-z]?(?:–[0-9]{2})?$"},
+        "title": {"$ref": "#/definitions/text"},
+        "icon": {"$ref": "#/definitions/id"},
+        "kind": {"enum": ["main", "dark", "keep", "ref"]},
+        "when": {"$ref": "#/definitions/text", "description": "Run this step only under this condition."},
+        "group": {"$ref": "#/definitions/id", "description": "Adjacent steps with this ID share one bypass."},
+        "inputs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/id"}},
+        "type": {"enum": ["step", "parallel", "choice"]},
+        "branches": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"$ref": "#/definitions/branch"}},
+        "gate": {"$ref": "#/definitions/id"},
+        "requires_approval": {"$ref": "#/definitions/id"},
+        "agent": {"$ref": "#/definitions/agent"},
+        "user": {"$ref": "#/definitions/user"},
+        "milestone": {"$ref": "#/definitions/milestone"},
+        "done_when": {"$ref": "#/definitions/text", "description": "Exit condition for the step, including the route without any optional offer."},
+        "on_failure": {"$ref": "#/definitions/id"}
+      },
+      "dependencies": {"group": ["when"]}
+    }
+  }
+}

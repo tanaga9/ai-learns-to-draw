@@ -17,7 +17,20 @@ export function goalOutput(source) {
   return output(source).replace(/\.svg$/,'.goals.svg')
 }
 
-// A style owns just its workflow and goal map. Leave other artwork alone.
+export function guideOutput(source) {
+  return output(source).replace(/\.svg$/,'.md')
+}
+
+export function overviewOutput(source) {
+  return output(source).replace(/\.svg$/,'.mmd')
+}
+
+function orphan(file) {
+  const type = file.endsWith('.svg') ? 'SVG' : 'Guide or overview'
+  throw Error(type + ' without YAML source — ' + file)
+}
+
+// Reserve only workflow outputs. Leave other artwork alone.
 export function projectSources(project, check = false) {
   const files = sources(resolve(project,'workflows'),check)
   const styles = resolve(project,'styles')
@@ -30,8 +43,9 @@ export function projectSources(project, check = false) {
     if (definitions.length > 1) throw Error('Duplicate output ' + svg)
     if (definitions.length) files.push(resolve(dir,definitions[0]))
     else if (check) {
-      for (const file of [svg,resolve(dir,'workflow.goals.svg')]) {
-        if (existsSync(file)) throw Error('SVG without YAML source — ' + file)
+      for (const name of ['workflow.svg','workflow.goals.svg','workflow.md','workflow.mmd']) {
+        const file = resolve(dir,name)
+        if (existsSync(file)) orphan(file)
       }
     }
   }
@@ -47,11 +61,15 @@ export function sources(root, check = false) {
     if (targets.has(dest)) throw Error('Duplicate output ' + dest)
     targets.add(dest)
     targets.add(goalOutput(file))
+    targets.add(guideOutput(file))
+    targets.add(overviewOutput(file))
   }
   const dir = resolve(root,'diagrams')
   if (check && existsSync(dir)) {
-    const orphans = readdirSync(dir).filter(s => s.endsWith('.svg') && !targets.has(resolve(dir,s)))
-    if (orphans.length) throw Error('SVG without YAML source in ' + dir + ' — ' + orphans.join(', '))
+    for (const name of readdirSync(dir)) {
+      const file = resolve(dir,name)
+      if (/\.(svg|md|mmd)$/.test(name) && !targets.has(file)) orphan(file)
+    }
   }
   if (!files.length) throw Error('No workflow definitions found')
   return files

@@ -113,7 +113,13 @@ export function renderWorkflow({title,steps,goals = []}) {
       step.check,
       step.on_failure && 'If this check fails, revisit ' + step.on_failure
     ].filter(Boolean)
-    if (notes.length) add('<desc>' + escape(notes.join('. ')) + '</desc>')
+    if (step.done_when) {
+      for (const [key,rules] of Object.entries(step.rules)) {
+        for (const rule of rules) notes.push(key.toUpperCase().replace('_',' ')+' '+rule)
+      }
+      notes.push('Done when '+step.done_when)
+    }
+    if (notes.length) add('<desc>' + escape(notes.join(step.done_when ? '\n' : '. ')) + '</desc>')
     rect(left,y,full,bottom-y,20,bg,border)
     add(icon(step.icon ?? 'plan',left+26,top+8,76,dark ? '#b9e0fa' : fg))
     lines(hints,left+132,y+44,28,dark ? '#b9e0fa' : blue,700,36)

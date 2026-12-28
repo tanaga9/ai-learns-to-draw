@@ -6,7 +6,7 @@ A style describes the impression to preserve across different subjects. Choose t
 
 | Name | Direction | Start here |
 | --- | --- | --- |
-| [Refined Anime](refined-anime/README.md) | Cool, composed and stylish, with an understated sense of cuteness. | [Workflow](refined-anime/workflow.svg) · [YAML](refined-anime/workflow.yaml) · [Review questions](refined-anime/review-checklist.md) |
+| [Refined Anime](refined-anime/README.md) | Cool, composed and stylish, with an understated sense of cuteness. | [Overview and guide](refined-anime/workflow.md) · [Stages](refined-anime/workflow.svg) · [Goals](refined-anime/workflow.goals.svg) · [YAML](refined-anime/workflow.yaml) · [Review questions](refined-anime/review-checklist.md) |
 
 These names describe the project's own art direction. For ways to draw a particular effect, see [techniques](../techniques/README.md). For evidence about what we can reliably deliver, see [capabilities](../CAPABILITIES.md).
 

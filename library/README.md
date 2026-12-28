@@ -34,7 +34,7 @@ uv run --locked python -B -m unittest discover -s library/reference_board/tests
 
 ## Workflow diagrams
 
-[Build and check the workflow diagrams](workflow/README.md) with Node.js. Each ordered YAML definition generates a card diagram with labelled user decisions, parallel work and choices.
+[Build and check the workflow diagrams](workflow/README.md) with Node.js. Each ordered YAML definition generates a card diagram with labelled user decisions, parallel work and choices. [Refined Anime](../styles/refined-anime/workflow.md) also generates a Mermaid overview, a step guide and a goal map from the same definition.
 
 ## Project State
 

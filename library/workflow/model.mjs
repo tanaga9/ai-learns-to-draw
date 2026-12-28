@@ -1,4 +1,5 @@
 import {parseDocument} from 'yaml'
+import {compileDefinition} from './definition.mjs'
 import {icon} from './pictograms.mjs'
 
 function assert(ok, message) {
@@ -21,12 +22,13 @@ const common = ['id', 'title', 'action']
 const labels = ['stage', 'icon', 'when', 'approval', 'choice', 'gate', 'on_failure', 'check', 'requires_approval']
 const stepKeys = [...common, ...labels, 'goal', 'goals', 'type', 'kind', 'inputs', 'branches']
 
-// Consecutive cards with the same condition form one optional unit. The
-// bypass rejoins after the last card, never halfway through the unit.
+// V2 joins only explicitly grouped cards. Legacy definitions group by prose.
 export function blocks(steps) {
   const result = []
   for (const step of steps) {
-    if (!step.when || result.at(-1)?.when !== step.when) {
+    const previous = result.at(-1)
+    const separate = step.group === null || step.group !== previous?.steps[0].group
+    if (!step.when || previous?.when !== step.when || separate) {
       result.push({when:step.when, steps:[]})
     }
     result.at(-1).steps.push(step)
@@ -37,8 +39,11 @@ export function blocks(steps) {
 export function readWorkflow(source) {
   const doc = parseDocument(source, {version: '1.2'})
   if (doc.errors.length || doc.warnings.length) throw doc.errors[0] ?? doc.warnings[0]
-  const data = doc.toJS({maxAliasCount: 0})
-  fields(data, ['title','steps','goals'], ['title'], 'workflow')
+  const raw = doc.toJS({maxAliasCount: 0})
+  const versioned = raw?.version !== undefined
+  const data = versioned ? compileDefinition(raw) : raw
+  if (!versioned) fields(data, ['title','steps','goals'], ['title'], 'workflow')
+  const allowed = versioned ? [...stepKeys,'group','rules','done_when'] : stepKeys
   assert(Array.isArray(data.steps) && data.steps.length, 'Expected a nonempty steps list')
   const ids = new Set()
   const resumable = new Set()
@@ -48,10 +53,10 @@ export function readWorkflow(source) {
     ids.add(id)
   }
   for (const [index, step] of data.steps.entries()) {
-    fields(step, stepKeys, common, 'steps[' + index + ']')
+    fields(step, allowed, common, 'steps[' + index + ']')
     const {id, branches, goal, stage} = step
     register(id)
-    fields(step, stepKeys, labels.filter(k => Object.hasOwn(step,k)), id)
+    fields(step, allowed, labels.filter(k => Object.hasOwn(step,k)), id)
     assert(!stage || /^\d\d[a-z]?(?:–\d\d)?$/.test(stage), id + ' needs a quoted stage like "00"')
     assert(goal === undefined || (Number.isInteger(goal) && goal >= 1 && goal <= 99),
       id + ' needs an integer goal from 1 to 99')
