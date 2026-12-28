@@ -184,7 +184,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Name the cue that carries warmth, such as a lifted lower lid. Preserve it along with weight and contact.
 
-- **MUST** Preserve the original and test a local repair on a copy if the mean obscures a required cue.
+- **MUST** If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
 
 **Done when** The guide preserves the required expression, weight and contacts.
 

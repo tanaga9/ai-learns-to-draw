@@ -12,18 +12,32 @@ Edit one YAML definition and rebuild the views. The [shared workflows](../../wor
 
 ## Build and check
 
-Use Node.js 20 or newer and npm. Run from the repository root. The first command installs the locked YAML parser and JSON Schema validator locally.
+Use Node.js 20 or newer and npm. From the repository root, install the locked dependencies once with `npm --prefix library/workflow ci --ignore-scripts`. Repeat after a lockfile change.
+
+After editing YAML or the renderer, run one command to rebuild the views, check them and run the workflow tests. A failure stops the sequence. The command leaves staging and commits to you.
 
 ```sh
-npm --prefix library/workflow ci --ignore-scripts
-npm --prefix library/workflow run build
-npm --prefix library/workflow run check
-npm --prefix library/workflow test
+npm --prefix library/workflow run update
 ```
+
+The individual commands remain available as `npm --prefix library/workflow run build`, `npm --prefix library/workflow run check` and `npm --prefix library/workflow test`. CI runs the check and tests against the committed files without rebuilding them.
 
 The build reads top-level YAML files in [workflows](../../workflows/README.md) and writes to `workflows/diagrams/`. It also reads `styles/<name>/workflow.yaml` or `workflow.yml` and writes beside that source. Use one extension per definition. Reserve `.svg` for the detailed diagram, `.goals.svg` for a map when goals exist, and `.md` and `.mmd` for the version 2 guide and overview. Commit generated files with their source. The public build reads no project manifests.
 
-The read-only check rejects invalid definitions, duplicate output names, missing or stale views and files left behind when a definition or view is retired. CI runs it and the tests. Remove retired files yourself. The build never deletes them.
+The read-only check rejects invalid definitions, duplicate output names, missing or stale views and files left behind when a definition or view is retired. Remove retired files yourself. The build never deletes them.
+
+### Review a change
+
+[Git attributes](../../.gitattributes) mark the generated guides, overviews and SVGs for folding on GitHub. Review the YAML, renderer and tests first. Locally, list every staged file and filter the patch by the same attribute. Omit `--cached` for unstaged work.
+
+```sh
+git diff --cached --name-status
+git diff --cached -- . ':(exclude,attr:linguist-generated)'
+```
+
+Inspect the affected views for legibility, arrows, choices and approvals. Check the full set of files for private material before publication. Use an ordinary `git diff --cached` to investigate any unexpected output. Keep the views tracked alongside the source.
+
+### Render a single view
 
 For a single diagram, run the CLI directly. An omitted destination uses the same style convention or a sibling `diagrams/` folder for other inputs. PNG output requires `rsvg-convert` from librsvg. Use an explicit local output path for non-public work.
 
@@ -62,7 +76,7 @@ phases:
           number: 5
           title: Comparison viewer
           outcome: Users can see the same detail in each image.
-          when: two or more cleanups need comparison
+          when: {min_cleanup_candidates: 2}
           criteria:
             - Switching candidates keeps the crop fixed.
             - The selected ID matches the visible image.
@@ -78,7 +92,14 @@ phases:
 - A step's `when` controls entry. Adjacent steps share a bypass only when they have the same explicit `group` ID and condition in the same phase. Otherwise even identical conditions are independent. Use `inputs`, `type`, `branches`, `gate` and `requires_approval` as in the [shared definitions](#shared-definitions).
 - Give each goal a stable ID, a unique number from 1 to 99, a title and a short `outcome` displayed below it. List observable conditions under `criteria` and reasons to reassess the goal under `reopen_if`. The map groups goals by phase. A phase without goals still appears in the route and guide.
 - `goal.when` scopes the offer and its `user.choice`. In the example the single-image review still runs. Write `done_when` to cover both paths. Use `user.approval` for a required human decision on the step. A conditional approval belongs on a conditional step, as at 02 for 3D. A passing check cannot supply that decision.
-- The [schema](workflow.schema.json) checks structure and field types. The [compiler](definition.mjs) and [graph validator](model.mjs) check identities, group boundaries, joins and approval dependencies. Conditions are plain language for the user and agent. Rendering never executes them or records approval.
+- The [schema](workflow.schema.json) checks structure and field types. The [compiler](definition.mjs) and [graph validator](model.mjs) check identities, group boundaries, joins and approval dependencies. Rendering displays the conditions for the user and agent. It never executes them or records approval.
+
+### Shared safeguards
+
+Most rules and conditions are plain text. Two production checks use structured values.
+
+- In `agent.must`, use a list item `- rule: repair-mean-on-copy` for the rough guide. If the mean obscures a required cue or relationship, preserve the original and try the repair on a copy. Edit the shared wording in [the compiler](definition.mjs). The tests verify the rule ID, its placement and its appearance in the views. Review changes to the meaning of the wording directly.
+- For a cleanup comparison, use `goal.when: {min_cleanup_candidates: 2}` as in the example. The number determines the offer label. The schema rejects values below two. Both published cleanup viewers use two and still require the agent to review a single return.
 
 ### Updating an earlier v2 file
 

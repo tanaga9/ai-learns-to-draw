@@ -228,7 +228,7 @@ phases:
         agent:
           action: Compare the mean with all three originals at the same scale. Check shared landmarks against the layout and any permitted references.
           must:
-            - Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+            - rule: repair-mean-on-copy
           check: Do the independent passes offer enough alternatives?
         goal:
           id: guide
@@ -280,7 +280,7 @@ phases:
             - The crop stays fixed and the visible image matches the selected ID.
           reopen_if:
             - The view shifts or no candidate meets the brief.
-          when: two or more cleanups need comparison
+          when: {min_cleanup_candidates: 2}
         user:
           choice: Select a candidate or request a different treatment.
         done_when: A passing image is preserved and any requested comparison is resolved.

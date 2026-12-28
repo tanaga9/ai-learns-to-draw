@@ -1,0 +1,8 @@
+# Views rebuilt from workflow YAML. Keep source definitions and artwork reviewable.
+/workflows/diagrams/*.svg linguist-generated
+/workflows/diagrams/*.md linguist-generated
+/workflows/diagrams/*.mmd linguist-generated
+/styles/*/workflow.svg linguist-generated
+/styles/*/workflow.goals.svg linguist-generated
+/styles/*/workflow.md linguist-generated
+/styles/*/workflow.mmd linguist-generated

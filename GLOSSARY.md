@@ -23,8 +23,9 @@ A phase groups ordered steps. Each step cites a shared stage or range, and sever
 | [YAML field](library/workflow/README.md#write-a-definition) | Meaning |
 | --- | --- |
 | `when` on a step | Run the step only when this condition holds. |
-| `goal.when` | Offer the goal and its associated choice only under this condition. The step can still run without the offer. |
+| `goal.when` | Offer the goal and its associated choice only under this condition. The step can still run without the offer. For a cleanup comparison, `min_cleanup_candidates` sets the minimum number of candidates. |
 | `agent.action` | Work the agent performs. |
+| `agent.must` | Required instructions, including any [shared safeguard](library/workflow/README.md#shared-safeguards) identified by its rule ID. |
 | `agent.check` | Question the agent tests during the step. It can concern the artwork even when the goal concerns a tool. |
 | `user.choice` | Preference or selection the user can express. A choice covers only its stated scope. |
 | `user.approval` | Explicit agreement required from the user for the stated scope and version. |

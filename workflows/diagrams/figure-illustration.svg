@@ -92,7 +92,7 @@ Done when The user has approved this version of the render and the decision is r
 <desc>MUST Check current render approval when using 3D.
 MUST Keep the three passes isolated and preserve each original.
 MUST Average the three passes equally without blur.
-MUST Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+MUST If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
 SHOULD Flag provisional mannequin shapes and colours in the rough brief.
 Done when The reviewed mean preserves the expression, weight and supports.</desc>
 <rect x="24" y="1560" width="940" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>

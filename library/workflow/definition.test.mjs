@@ -8,8 +8,9 @@ import {spawnSync} from 'node:child_process'
 import {parse,stringify} from 'yaml'
 import {goalOutput,guideOutput,overviewOutput,projectSources,sources} from './catalogue.mjs'
 import {blocks,readWorkflow} from './model.mjs'
+import {mandatoryRules,offerText} from './definition.mjs'
 import {renderGuide,renderOverview} from './guide.mjs'
-import {renderWorkflow} from './workflow.mjs'
+import {escape,renderWorkflow} from './workflow.mjs'
 import {renderGoalMap} from './goals.mjs'
 
 const source = fileURLToPath(new URL('../../styles/refined-anime/workflow.yaml',import.meta.url))
@@ -44,15 +45,54 @@ function guideText(guide) {
     .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
 }
 
+// Collect every role in order, including stray rows on steps with no user role.
+function checkUserRoles(steps,body) {
+  const expected = []
+  for (const {id,user,goal} of steps) {
+    if (user?.approval) expected.push([id,'approval required',user.approval])
+    if (user?.choice) expected.push([id,goal?.when ? 'choice for this offer' : 'choice',user.choice])
+  }
+  const actual = []
+  let id
+  for (const line of body.split('\n')) {
+    const heading = line.match(/^### .* \(`([a-z][a-z0-9-]*)`\)$/)
+    if (heading) id = heading[1]
+    const role = line.match(/^\*\*User (.+?)\*\*(?: (.*))?$/)
+    if (role) actual.push([id,role[1],role[2]])
+  }
+  assert.deepEqual(actual,expected,'User roles must match their steps')
+}
+
 function checkContent(raw,guide,diagram) {
   const overview = overviewText(diagram)
   const body = guideText(guide)
+  const steps = raw.phases.flatMap(p => p.steps)
+  checkUserRoles(steps,body)
+  const retries = body.split('## Where to resume')[1]?.split('\n') ?? []
   for (const phase of raw.phases) {
     assert.ok(overview.includes(phase.title),phase.title)
-    for (const {agent,user,goal,done_when,branches} of phase.steps) {
-      for (const text of [done_when,...Object.values(agent).flat(),...Object.values(user ?? {}),
-          ...(branches ?? []).map(b => b.action)]) assert.ok(body.includes(text),text)
+    for (const step of phase.steps) {
+      const {agent,goal,done_when,branches,resume_at} = step
+      for (const item of [done_when,...Object.values(agent).flat(),...(branches ?? []).map(b => b.action)]) {
+        const text = typeof item === 'string' ? item : mandatoryRules[item.rule]
+        assert.ok(body.includes(text),text)
+      }
+      if (resume_at) {
+        const target = steps.find(s => s.id === resume_at)
+        const from = '- **'+step.stage+' · '+step.title+'**'
+        const to = '**'+target.stage+' · '+target.title+'** (`'+target.id+'`)'
+        assert.ok(retries.some(row => row.startsWith(from) && row.includes(to)),step.id)
+      }
+      if (step.type === 'parallel' || (step.type === 'choice' && !branches.some(b => b.stop))) {
+        const label = step.type === 'parallel' ? 'In parallel' : 'Choose one'
+        assert.ok(overview.includes(label+' · '+branches.map(b => b.title).join(' / ')),step.id)
+      }
       if (!goal) continue
+      if (goal.when) {
+        const offer = offerText(goal.when)
+        assert.ok(overview.includes(goal.title+'<br/>Offer when '+offer),goal.id)
+        assert.ok(body.includes('**Offer when** '+offer),goal.id)
+      }
       assert.ok(overview.includes(goal.title),goal.title)
       for (const line of [goal.title,goal.outcome,...goal.criteria,...goal.reopen_if]) {
         assert.ok(body.includes(line),line)
@@ -76,10 +116,10 @@ for (const path of sources(shared)) {
     assert.ok(guide.includes('```mermaid\n'+diagram+'```'))
     checkContent(parse(raw),guide,diagram)
     const goals = workflow.goals.flatMap(g => g.outputs)
-    assert.deepEqual(goals.map(g => g.number),goals.map((_,i) => i+1))
-    for (const goal of goals) assert.ok(map.includes('id="goal-'+goal.id+'"'))
+    assert.deepEqual(Array.from(map.matchAll(/<g id="goal-([^"]+)">/g),m => m[1]),goals.map(g => g.id))
     const approvals = workflow.steps.filter(s => s.approval)
-    assert.equal(map.match(/Approval required/g)?.length ?? 0,approvals.length)
+    const approvalCards = map.split('<g id="goal-').slice(1).filter(card => card.includes('>USER APPROVAL</text>'))
+    assert.deepEqual(approvalCards.map(card => card.split('"')[0]),approvals.flatMap(s => s.goals ?? []))
     for (const step of approvals) {
       if (step.gate === 'direction') assert.deepEqual(step.goals,['direction'])
       if (step.gate === 'layout') assert.deepEqual(step.goals,['layout-approval'])
@@ -88,49 +128,72 @@ for (const path of sources(shared)) {
   })
 }
 
-function overview(name) {
-  return renderOverview(readWorkflow(readFileSync(join(shared,name+'.yaml'),'utf8')))
+function sharedWorkflow(name) {
+  return readWorkflow(readFileSync(join(shared,name+'.yaml'),'utf8'))
 }
 
 for (const [name,start] of [['common','brief'],['conceptual-illustration','message']]) {
   test(name+' can end after comparison or bypass it for a settled brief', () => {
-    const diagram = overview(name)
-    assert.equal(diagram.match(/Run when the explanation is open/g).length,1)
-    assert.doesNotMatch(diagram,/Choose only the steps needed/)
+    const workflow = sharedWorkflow(name)
+    const phase = workflow.phases.find(p => p.id === 'explore')
+    const diagram = overviewText(renderOverview(workflow))
+    const row = diagram.split('\n').find(line => line.startsWith('  p_explore['))
+    assert.ok(phase.steps[0].when)
+    assert.equal(row.split('Run when '+phase.steps[0].when).length,2)
+    assert.doesNotMatch(row,/Choose only the steps needed/)
+    const branches = phase.steps.at(-1).branches
+    const stop = branches.find(b => b.id === 'study')
+    const onward = branches.find(b => b.id === 'develop')
+    assert.ok(stop.stop && !onward.stop)
     assert.ok(diagram.includes('p_'+start+' -. skip .-> p_direction'))
-    assert.ok(diagram.includes('p_explore --> stop_study(["Comparison only · END"])'))
-    assert.ok(diagram.includes('p_explore -->|"Production"| p_direction'))
+    assert.ok(diagram.includes('p_explore --> stop_study(["'+stop.title+' · END"])'))
+    assert.ok(diagram.includes('p_explore -->|"'+onward.title+'"| p_direction'))
     assert.doesNotMatch(diagram,/stop_study -->/)
   })
 }
 
-test('parallel lanes remain visible without a goal or approval', () => {
-  assert.ok(renderOverview(data).includes('05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth'))
+test('parallel lanes remain visible without a goal or approval after renaming', () => {
+  const changed = edited(s => {
+    s.inspect.title = 'Inspect the guide'
+    s.inspect.branches[0].title = 'Eyes & gaze'
+    delete s.inspect.goal
+  })
+  const step = changed.steps.find(s => s.id === 'inspect')
+  const labels = step.branches.map(b => b.title).join(' / ')
+  assert.ok(overviewText(renderOverview(changed)).includes(step.stage+' · '+step.title+'<br/>In parallel · '+labels))
   const study = parse(readFileSync(join(shared,'study.yaml'),'utf8'))
   const trial = study.phases.flatMap(p => p.steps).find(s => s.id === 'experiment')
   delete trial.goal
-  const diagram = renderOverview(readWorkflow(stringify(study)))
-  assert.match(diagram,/In parallel · Baseline \/ Variant/)
-  assert.doesNotMatch(diagram,/Matched examples/)
+  const diagram = overviewText(renderOverview(readWorkflow(stringify(study))))
+  assert.ok(diagram.includes('In parallel · '+trial.branches.map(b => b.title).join(' / ')))
+  assert.ok(diagram.includes(trial.stage+' · '+trial.title+'<br/>In parallel'))
 })
 
 test('only the interactive rule test can be bypassed', () => {
-  const diagram = overview('information-graphics')
+  const workflow = sharedWorkflow('information-graphics')
+  const diagram = overviewText(renderOverview(workflow))
+  const interaction = workflow.steps.find(s => s.id === 'test')
+  assert.ok(interaction.when && diagram.includes('Run when '+interaction.when))
   assert.ok(diagram.includes('p_encoding --> p_representation'))
   assert.ok(diagram.includes('p_representation --> p_interaction'))
   assert.ok(diagram.includes('p_representation -. skip .-> p_verification'))
   assert.doesNotMatch(diagram,/p_encoding -\. skip/)
 })
 
-test('overview distinguishes parallel checks from a choice of finish', () => {
-  const common = overview('common')
-  assert.match(common,/In parallel · Rough A \/ Rough B \/ Rough C/)
-  assert.match(common,/Choose one · Raster \/ Editable/)
-  assert.match(common,/Offer when two or more cleanups need comparison/)
-  const info = overview('information-graphics')
-  assert.match(info,/Run when testing an interactive rule/)
-  assert.match(info,/In parallel · Allowed change \/ Forbidden action/)
-  assert.match(overview('study'),/In parallel · Baseline \/ Variant/)
+test('published routes preserve parallel work and the choice of finish', () => {
+  for (const [name,id,type] of [
+    ['common','roughs','parallel'], ['common','finish','choice'],
+    ['information-graphics','test','parallel'], ['study','experiment','parallel']
+  ]) {
+    const step = sharedWorkflow(name).steps.find(s => s.id === id)
+    assert.equal(step.type,type,id)
+    assert.ok(step.branches.every(b => !b.stop),id)
+  }
+  const common = sharedWorkflow('common')
+  const review = common.steps.find(s => s.id === 'select')
+  assert.ok(review.check && !review.when)
+  const comparison = common.goals.flatMap(g => g.outputs).find(g => g.id === 'comparison')
+  assert.ok(comparison.when && comparison.choice)
 })
 
 test('one definition supplies every phase, goal and user role in the guide', () => {
@@ -140,10 +203,11 @@ test('one definition supplies every phase, goal and user role in the guide', () 
   assert.equal(diagram,readFileSync(overviewOutput(source),'utf8'))
   assert.ok(guide.includes('```mermaid\n'+diagram+'```'))
   assert.match(diagram,/p_cleanup -\. skip \.-> p_delivery/)
-  assert.match(diagram,/Approval required when using a 3D blockout/)
-  assert.equal(guide.match(/User approval required/g).length,2)
-  assert.equal(guide.match(/User choice for this offer/g).length,3)
-  assert.match(guide,/Where to resume[\s\S]*04 · Compare the mean.*03 · Direct[\s\S]*07 · Inspect.*06 · Direct/)
+  const camera = data.steps.find(s => s.gate === 'layout')
+  assert.ok(camera.approval && camera.when)
+  assert.ok(overviewText(diagram).includes('Approval required when '+camera.when))
+  assert.equal(data.steps.find(s => s.id === 'mean').resume_at,'roughs')
+  assert.equal(data.steps.find(s => s.id === 'compare').resume_at,'cleanup')
   assert.doesNotMatch(guide,/undefined|No project record|Project revision/)
   checkContent(parse(yaml),guide,diagram)
 })
@@ -166,12 +230,62 @@ test('goal criteria, agent check and step completion stay separate', () => {
   assert.ok(guide.includes('**Done when** '+step.done_when))
 })
 
-test('05 requires testing a repair on a copy when the mean hides a required cue', () => {
-  const step = data.steps.find(s => s.id === 'guide')
-  const repair = step.rules.must?.find(rule => rule.includes('local repair on a copy'))
-  assert.match(repair ?? '',/if the mean obscures a required cue/i)
-  assert.ok(guideText(renderGuide(data)).includes('**MUST** '+repair))
-  assert.match(renderWorkflow(data),/MUST [^<]*local repair on a copy/)
+test('a guide rejects extra, missing, misplaced and incorrectly scoped roles', () => {
+  const steps = [
+    {id:'a',user:{choice:'Pick.'},goal:{when:'needed'}},
+    {id:'b',user:{approval:'Agree.'}},
+    {id:'c'}
+  ]
+  const body = '### 00 · Start (`a`)\n**User choice for this offer** Pick.\n' +
+    '### 01 · Confirm (`b`)\n**User approval required** Agree.\n### 02 · Work (`c`)'
+  checkUserRoles(steps,body)
+  for (const bad of [
+    body+'\n**User approval required** Agree.',
+    body+'\n**User approval required**',
+    body.replace('**User approval required** Agree.',''),
+    body.replace('(`b`)','(`a`)'),
+    body.replace(' for this offer','')
+  ]) assert.throws(() => checkUserRoles(steps,bad),/User roles/)
+})
+
+for (const [path,guideId,reviewId] of [
+  [source,'guide','compare'],
+  [join(shared,'common.yaml'),'guide','select'],
+  [join(shared,'figure-illustration.yaml'),'roughs']
+]) {
+  const raw = readFileSync(path,'utf8')
+  const workflow = readWorkflow(raw)
+  const steps = parse(raw).phases.flatMap(p => p.steps)
+  test(workflow.title+' requires repairs on a copy at the guide check', () => {
+    const step = steps.find(s => s.id === guideId)
+    const key = 'repair-mean-on-copy'
+    assert.ok(step.agent.must?.some(item => item.rule === key),guideId+' requires '+key)
+    const rule = mandatoryRules[key]
+    assert.ok(rule)
+    const section = guideText(renderGuide(workflow)).split('(`'+guideId+'`)')[1].split('\n### ')[0]
+    const card = renderWorkflow(workflow).split('<g id="'+guideId+'"')[1].split('</desc>')[0]
+    assert.ok(section.includes('**MUST** '+rule))
+    assert.ok(card.includes('MUST '+escape(rule)))
+  })
+  if (!reviewId) continue
+  test(workflow.title+' reviews one cleanup and offers comparison starting at two', () => {
+    const step = steps.find(s => s.id === reviewId)
+    assert.equal(step.goal.id,'comparison')
+    assert.equal(step.stage,'07')
+    assert.equal(step.when,undefined)
+    assert.ok(step.agent.check && step.user.choice)
+    assert.deepEqual(step.goal.when,{min_cleanup_candidates:2})
+    const comparison = workflow.goals.flatMap(g => g.outputs).find(g => g.id === step.goal.id)
+    assert.equal(comparison.when,offerText(step.goal.when))
+    assert.match(comparison.when,/^(two|2)\b/i)
+  })
+}
+
+test('the comparison label follows its numeric threshold in every view', () => {
+  const changed = edited(s => s.compare.goal.when = {min_cleanup_candidates:3})
+  for (const render of [renderGuide,renderOverview,renderWorkflow,renderGoalMap]) {
+    assert.match(render(changed),/Offer when 3 or more/)
+  }
 })
 
 test('overview preserves offer conditions independently of stage and phase bypasses', () => {
@@ -197,6 +311,10 @@ for (const [change,issue] of [
   [s => s.compare.user = {decision:'Pick'},/user unknown field decision/],
   [s => s.compare.on_failure = 'cleanup',/unknown field on_failure/],
   [s => delete s.compare.agent.check,/needs a check/],
+  [s => s.guide.agent.must = [{rule:'unknown'}],/rule must be equal/],
+  [s => s.guide.agent.should = [{rule:'repair-mean-on-copy'}],/should\/0 must be string/],
+  [s => s.compare.goal.when = {min_cleanup_candidates:1},/min_cleanup_candidates must be >= 2/],
+  [s => s.compare.goal.when = {min_cleanup_candidates:2.5},/min_cleanup_candidates must be integer/],
   [s => s.compare.goal.criteria = [],/criteria must NOT have fewer/],
   [s => s.compare.goal.reopen_if = [' '],/reopen_if\/0 must match/],
   [s => s.compare.goal.number = s.direction.goal.number,/duplicate goal number/],

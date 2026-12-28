@@ -214,7 +214,7 @@ Done when The unblurred mean is saved and the roughs agree on the required ancho
 <path d="M494 3961V4001" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 4015) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="guide" data-type="step" data-inputs="gaze shapes">
-<desc>MUST Preserve the original and test a local repair on a copy if the mean obscures a required cue.
+<desc>MUST If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
 Done when The guide preserves the required expression, weight and contacts.</desc>
 <rect x="24" y="4015" width="940" height="234" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 4047) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>

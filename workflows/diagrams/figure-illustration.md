@@ -114,7 +114,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Check current render approval when using 3D.
 - **MUST** Keep the three passes isolated and preserve each original.
 - **MUST** Average the three passes equally without blur.
-- **MUST** Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+- **MUST** If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
 - **SHOULD** Flag provisional mannequin shapes and colours in the rough brief.
 
 **GOAL 04 · Aligned figure roughs** (`rough`)

@@ -237,7 +237,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Compare the mean with all three originals at the same scale. Check shared landmarks against the layout and any permitted references.
 
-- **MUST** Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+- **MUST** If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
 
 **Agent check** Do the independent passes offer enough alternatives?
 

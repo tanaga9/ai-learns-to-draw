@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
+import {parse} from 'yaml'
 import {goalOutput, sources} from './catalogue.mjs'
 import {readWorkflow} from './model.mjs'
 import {renderWorkflow} from './workflow.mjs'
@@ -13,25 +14,49 @@ import {renderGoalMap} from './goals.mjs'
 const source = fileURLToPath(new URL('../../styles/refined-anime/workflow.yaml', import.meta.url))
 const yaml = readFileSync(source,'utf8')
 const data = readWorkflow(yaml)
+const steps = parse(yaml).phases.flatMap(p => p.steps)
+const goals = steps.flatMap(s => s.goal ?? [])
+
+function normalize(text) {
+  return text.trim().replace(/\s+/g,' ')
+}
 
 // Read text elements first so escaped angle brackets remain visible content.
 function visibleText(svg) {
-  return Array.from(svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g),m => m[1])
-    .join(' ').replace(/\s+/g,' ')
+  return normalize(Array.from(svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g),m => m[1])
+    .join(' '))
     .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
+}
+
+function checkMapCards(map,steps) {
+  const cards = map.split('<g id="goal-').slice(1)
+  assert.deepEqual(cards.map(card => card.split('"')[0]),steps.filter(s => s.goal).map(s => s.goal.id))
+  for (const step of steps.filter(s => s.goal)) {
+    const card = cards.find(c => c.startsWith(step.goal.id+'"'))
+    const text = visibleText(card)
+    assert.ok(text.includes('GOAL '+String(step.goal.number).padStart(2,'0')+' '+normalize(step.goal.title)),step.id)
+    assert.ok(text.includes('STAGE '+step.stage),step.id)
+    assert.ok(text.includes('OUTCOME AND CRITERIA'),step.id)
+    const role = step.user?.approval ? 'USER APPROVAL' : step.user?.choice ? 'USER CHOICE' : 'USER'
+    assert.ok(card.includes('>'+role+'</text>'),step.id)
+    if (!step.user) assert.match(text,/No choice or approval needed/)
+  }
+  assert.doesNotMatch(map,/No project record|undefined|NaN/)
 }
 
 test('the map shares stage and user roles with the workflow', () => {
   const map = renderGoalMap(data)
   assert.equal(map,readFileSync(goalOutput(source),'utf8'))
-  assert.deepEqual(data.goals.flatMap(g => g.outputs.map(o => o.number)),[1,2,3,4,5,6,7,8])
-  assert.equal(map.match(/Approval required/g).length,2)
-  assert.match(visibleText(map),/No choice or approval needed/)
-  for (const label of ['OUTCOME AND CRITERIA','USER CHOICE','USER APPROVAL']) {
-    assert.ok(map.includes('>'+label+'</text>'))
-  }
-  assert.equal(map.match(/id="goal-comparison"/g).length,1)
-  assert.doesNotMatch(map,/No project record|undefined|NaN/)
+  checkMapCards(map,steps)
+})
+
+test('extra whitespace in a goal title survives comparison with wrapped SVG text', () => {
+  const raw = parse(yaml)
+  const changed = raw.phases.flatMap(p => p.steps)
+  changed.find(s => s.goal).goal.title = '  Selectable  references  '
+  const workflow = readWorkflow(JSON.stringify(raw))
+  checkMapCards(renderGoalMap(workflow),changed)
+  checkGoalDescriptions(workflow)
 })
 
 test('one cleanup still gets reviewed and the viewer is offered only for comparisons at 07', () => {
@@ -45,12 +70,12 @@ test('one cleanup still gets reviewed and the viewer is offered only for compari
   }
   assert.ok(review.check)
   assert.ok(data.steps.find(s => s.id === 'review').inputs.includes(review.id))
-  assert.equal(viewer.when,'two or more cleanups need comparison')
+  assert.ok(viewer.when)
   assert.ok(viewer.choice)
   for (const svg of [renderWorkflow(data),renderGoalMap(data)]) {
     const text = visibleText(svg)
-    assert.ok(text.includes('Offer when '+viewer.when))
-    assert.equal(text.split(viewer.choice).length,2)
+    assert.ok(text.includes('Offer when '+normalize(viewer.when)))
+    assert.equal(text.split(normalize(viewer.choice)).length,2)
   }
 })
 
@@ -62,7 +87,7 @@ function checkGoalDescriptions(data) {
     const goal = outputs.find(o => card.startsWith(o.id+'"'))
     const text = visibleText(card.split('</g>')[0])
     const offer = goal.when ? ' Offer when '+goal.when : ''
-    assert.ok(text.includes((goal.title+' '+goal.outcome+offer).replace(/\s+/g,' ')),goal.id)
+    assert.ok(text.includes(normalize(goal.title+' '+goal.outcome+offer)),goal.id)
   }
 }
 
@@ -133,13 +158,14 @@ test('progress preserves separate reviews and repeated outputs', () => {
   ]})
   assert.match(map,/controls_a.*agent revise.*human keep/)
   assert.match(map,/controls_b.*human —.*automated keep/)
-  assert.equal(map.match(/No project record/g).length,7)
+  assert.equal(map.match(/No project record/g)?.length ?? 0,goals.length-1)
 })
 
 test('limited approval stays outside the production brief card', () => {
   const record = {id:'direction',goal:'direction',scope:'global',state:'keep',reviews:{human:'keep'}}
   const preview = renderGoalMap(data,{revision:2,approval_scope:'exploration',records:[],other_reviews:[record]})
-  const [header,cards] = preview.split('<g id="goal-references">')
+  const header = preview.slice(0,preview.indexOf('<g id="goal-'))
+  const cards = preview.slice(header.length)
   assert.match(header,/Exploration reviews only.*production approval pending/)
   assert.match(header,/human keep/)
   assert.doesNotMatch(cards,/human keep/)
@@ -152,11 +178,11 @@ test('limited approval stays outside the production brief card', () => {
 test('assembly and refinement checks still apply without the optional controls', () => {
   const flow = renderWorkflow(data)
   const map = renderGoalMap(data)
-  for (const [stepId,goalId,when,offer] of [
-    ['assemble','regions','assembling layers','the user wants to mix sources by region'],
-    ['refine','controls','a refinement is needed','the user wants sliders or the strength is undecided']
-  ]) {
+  for (const [stepId,goalId] of [['assemble','regions'],['refine','controls']]) {
+    const {when,goal:{when:offer}} = steps.find(s => s.id === stepId)
+    assert.ok(when && offer)
     const step = data.steps.find(s => s.id === stepId)
+    assert.deepEqual(step.goals,[goalId])
     const output = data.goals.flatMap(g => g.outputs).find(o => o.id === goalId)
     assert.equal(step.when,when)
     assert.ok(step.check)
@@ -165,7 +191,7 @@ test('assembly and refinement checks still apply without the optional controls',
     assert.ok(output.choice)
     for (const svg of [flow,map]) {
       const text = visibleText(svg)
-      for (const line of ['When '+when,'Offer when '+offer,output.choice]) assert.ok(text.includes(line),line)
+      for (const line of ['When '+when,'Offer when '+offer,output.choice]) assert.ok(text.includes(normalize(line)),line)
     }
   }
 })

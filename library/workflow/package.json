@@ -6,6 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "update": "npm run build && npm run check && npm test",
     "build": "node render.mjs",
     "check": "node render.mjs --check",
     "test": "node --test"

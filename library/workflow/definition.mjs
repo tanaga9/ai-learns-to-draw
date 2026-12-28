@@ -5,6 +5,17 @@ const schema = new URL('./workflow.schema.json',import.meta.url)
 const ajv = new Ajv({allErrors:true})
 const validate = ajv.compile(JSON.parse(readFileSync(schema,'utf8')))
 
+// Shared safeguards have one description across the guide and all diagrams.
+export const mandatoryRules = {
+  'repair-mean-on-copy': 'If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.'
+}
+
+export function offerText(when) {
+  if (typeof when === 'string') return when
+  const count = when.min_cleanup_candidates
+  return (count === 2 ? 'two' : count)+' or more cleanups need comparison'
+}
+
 // Keep one graph for validation, diagrams and progress. The procedure and
 // overview use the same step objects, grouped by the author's phase boundaries.
 export function compileDefinition(source) {
@@ -31,6 +42,8 @@ export function compileDefinition(source) {
       }
       step.group = group ?? null
       const {action,check,...rules} = agent
+      if (rules.must) rules.must = rules.must.map(item =>
+        typeof item === 'string' ? item : mandatoryRules[item.rule])
       step.action = action
       step.rules = rules
       if (check) step.check = check
@@ -41,6 +54,7 @@ export function compileDefinition(source) {
       if (user?.choice && !goal?.when) step.choice = user.choice
       if (goal) {
         const output = {...goal}
+        if (goal.when) output.when = offerText(goal.when)
         if (user?.choice && output.when) output.choice = user.choice
         outputs.push(output)
         step.goals = [output.id]

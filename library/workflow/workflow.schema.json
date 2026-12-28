@@ -27,12 +27,23 @@
       "type": "array", "minItems": 1, "uniqueItems": true,
       "items": {"$ref": "#/definitions/text"}
     },
+    "mandatoryRule": {
+      "type": "object", "additionalProperties": false, "required": ["rule"],
+      "properties": {"rule": {"const": "repair-mean-on-copy"}}
+    },
+    "cleanupComparison": {
+      "type": "object", "additionalProperties": false, "required": ["min_cleanup_candidates"],
+      "properties": {"min_cleanup_candidates": {"type": "integer", "minimum": 2}}
+    },
     "agent": {
       "type": "object", "additionalProperties": false, "required": ["action"],
       "properties": {
         "action": {"$ref": "#/definitions/text"},
         "check": {"$ref": "#/definitions/text", "description": "Question the agent tests while doing this step."},
-        "must": {"$ref": "#/definitions/lines"},
+        "must": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"oneOf": [{"$ref": "#/definitions/text"}, {"$ref": "#/definitions/mandatoryRule"}]}
+        },
         "should": {"$ref": "#/definitions/lines"},
         "may": {"$ref": "#/definitions/lines"},
         "must_not": {"$ref": "#/definitions/lines"}
@@ -53,7 +64,10 @@
         "number": {"type": "integer", "minimum": 1, "maximum": 99},
         "title": {"$ref": "#/definitions/text"},
         "outcome": {"$ref": "#/definitions/text", "description": "The intended result, shown below the goal title."},
-        "when": {"$ref": "#/definitions/text", "description": "Offer this goal and its user choice only under this condition."},
+        "when": {
+          "description": "Offer this goal and its user choice only under this condition.",
+          "oneOf": [{"$ref": "#/definitions/text"}, {"$ref": "#/definitions/cleanupComparison"}]
+        },
         "criteria": {"$ref": "#/definitions/lines", "description": "Observable conditions for judging the outcome."},
         "reopen_if": {"$ref": "#/definitions/lines", "description": "Reasons to reassess a previously reviewed goal."}
       }

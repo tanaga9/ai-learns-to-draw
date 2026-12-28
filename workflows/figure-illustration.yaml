@@ -96,7 +96,7 @@ phases:
             - Check current render approval when using 3D.
             - Keep the three passes isolated and preserve each original.
             - Average the three passes equally without blur.
-            - Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+            - rule: repair-mean-on-copy
           should:
             - Flag provisional mannequin shapes and colours in the rough brief.
         goal:

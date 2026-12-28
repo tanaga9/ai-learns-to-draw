@@ -170,7 +170,7 @@ phases:
         agent:
           action: Name the cue that carries warmth, such as a lifted lower lid. Preserve it along with weight and contact.
           must:
-            - Preserve the original and test a local repair on a copy if the mean obscures a required cue.
+            - rule: repair-mean-on-copy
         done_when: The guide preserves the required expression, weight and contacts.
 
   - id: cleanup
@@ -205,7 +205,7 @@ phases:
           number: 5
           title: Cleanup comparison viewer
           outcome: Users can compare full images and matching close-ups.
-          when: two or more cleanups need comparison
+          when: {min_cleanup_candidates: 2}
           criteria:
             - At fixed zoom, switching images keeps the same detail in view.
             - The selected ID matches the visible candidate.

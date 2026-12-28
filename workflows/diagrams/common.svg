@@ -262,7 +262,7 @@ Done when The unblurred equal-weight mean is saved alongside the originals.</des
 <g id="guide" data-type="step" data-inputs="mean">
 <desc>Do the independent passes offer enough alternatives?
 If this check fails, resume at roughs
-MUST Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+MUST If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
 Done when The guide preserves required relationships and any documented exceptions are resolved.</desc>
 <rect x="24" y="4198" width="940" height="582" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 4230) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>

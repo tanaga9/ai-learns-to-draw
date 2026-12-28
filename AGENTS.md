@@ -85,6 +85,8 @@ When preparing public files, inspect the staged paths, text, links and previews 
 
 ## Organization
 
+For workflow changes, edit the YAML and run `npm --prefix library/workflow run update`. [Review the source changes](library/workflow/README.md#review-a-change) first. Skip generated text and SVG diffs in routine reviews. Inspect the affected rendered views and include them with their source. Check all staged paths and publication boundaries as usual.
+
 Use the [shared agent environment](library/README.md#agent-environment) for Python drawing tools. Run `uv run --locked python` from the repository instead of relying on a previous session’s virtual environment. Keep Blender scripts in Blender’s own interpreter.
 
 When a drawing project has `project-state.json`, use [Project State](library/project_state/README.md) to check the relevant goal before resuming. For required approvals, [check the current human decision](library/project_state/README.md#check-user-approval) for the exact version and scope. Keep the lead as the only writer. Reconcile unknown submissions before taking further action on that goal.
