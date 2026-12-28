@@ -1,67 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1567" viewBox="0 0 1080 1567" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2391" viewBox="0 0 1080 2391" font-family="Arial, Hiragino Sans, sans-serif" role="img">
 <title>What does the study establish?</title>
 <rect width="100%" height="100%" fill="#f0f4f8"/>
 <text x="28" y="72" text-anchor="start" font-size="54" font-weight="700" fill="#192e46">What does the study establish?</text>
 <g id="question" data-type="step" data-inputs="" data-entry="true">
-<rect x="24" y="104" width="1032" height="190" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
+<desc>MUST Agree on the scope and reference limits before making examples.
+Done when The question, evaluation method, reviewer and stopping point are stated.</desc>
+<rect x="24" y="104" width="1032" height="450" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 136) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="165" text-anchor="start" font-size="44" font-weight="700" fill="white">00 · Ask one question</text>
 <text x="156" y="217" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Define what would change the</text>
 <text x="156" y="261" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">conclusion and when to stop.</text>
+<g data-goal="question">
+<rect x="28" y="294" width="1024" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="338" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 350)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="378" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 01</text>
+<text x="278" y="341" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Test question</text>
+<text x="278" y="377" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The comparison can distinguish</text>
+<text x="278" y="413" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">between two possible conclusions.</text>
 </g>
-<path d="M540 294V334" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(540 348) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<g data-role="choice">
+<rect x="28" y="444" width="1024" height="106" rx="15" fill="#d5f1e9" stroke="#d5f1e9" stroke-width="3"/>
+<g transform="translate(50 466) scale(2.2916666666666665)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="128" y="483" text-anchor="start" font-size="29" font-weight="700" fill="#086354">USER CHOICE</text>
+<text x="128" y="526" text-anchor="start" font-size="35" font-weight="500" fill="#086354">Set the scope, assistance limits and stopping point.</text>
+</g>
+</g>
+<path d="M540 554V594" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(540 608) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="controls" data-type="step" data-inputs="question">
-<rect x="24" y="348" width="1032" height="190" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 380) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H3V22H21V4H18M7 11H9M13 11H17M7 16H9M13 16H17"/><rect x="8" y="2" width="8" height="4" rx="1.3"/></g>
-<text x="156" y="409" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–02 · Fix the controls</text>
-<text x="156" y="461" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Set the permitted assistance, shared inputs,</text>
-<text x="156" y="505" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">viewing size and evaluation criteria.</text>
+<desc>MUST NOT Delegate the skill that the study is testing.
+Done when The factor to vary and the conditions to hold fixed are recorded.</desc>
+<rect x="24" y="608" width="1032" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 640) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H3V22H21V4H18M7 11H9M13 11H17M7 16H9M13 16H17"/><rect x="8" y="2" width="8" height="4" rx="1.3"/></g>
+<text x="156" y="669" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–02 · Fix the controls</text>
+<text x="156" y="721" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Set the permitted assistance, shared inputs,</text>
+<text x="156" y="765" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">viewing size and evaluation criteria.</text>
+<g data-goal="study-controls">
+<rect x="28" y="798" width="1024" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="842" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 854)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="882" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 02</text>
+<text x="278" y="845" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Comparison plan</text>
+<text x="278" y="881" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">Both versions use the same inputs</text>
+<text x="278" y="917" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">except for the factor under test.</text>
 </g>
-<path d="M540 538V578" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(540 592) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+</g>
+<path d="M540 948V988" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(540 1002) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="experiment" data-type="parallel" data-inputs="controls">
-<rect x="24" y="592" width="1032" height="226" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 660) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H9L15 17H22M18 13L22 17L18 21M2 17H8L10 14M14 9L16 7H22M18 3L22 7L18 11"/></g>
-<text x="156" y="636" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">IN PARALLEL</text>
-<text x="156" y="689" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">Make the comparison</text>
-<text x="156" y="741" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Vary one factor. Apply the relevant</text>
-<text x="156" y="785" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">production approvals before drawing.</text>
+<desc>MUST Use only the production stages needed for the study and document exceptions.
+MUST Follow the full production route for a finished original illustration.
+MAY End drawing once the comparison is available.
+Done when The baseline and variant are saved with any deviations from the controls.</desc>
+<rect x="24" y="1002" width="1032" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 1070) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H9L15 17H22M18 13L22 17L18 21M2 17H8L10 14M14 9L16 7H22M18 3L22 7L18 11"/></g>
+<text x="156" y="1046" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">IN PARALLEL</text>
+<text x="156" y="1099" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">03–10 · Make the comparison</text>
+<text x="156" y="1151" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Vary one factor. Apply the relevant</text>
+<text x="156" y="1195" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">production approvals before drawing.</text>
+<g data-goal="trial-pair">
+<rect x="28" y="1228" width="1024" height="110" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="1254" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 1266)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="1294" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 03</text>
+<text x="278" y="1275" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Matched examples</text>
+<text x="278" y="1311" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The compared versions isolate the chosen change.</text>
 </g>
-<path d="M540 818v30 M276 848H804" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M276 848V880" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(276 894) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
-<path d="M804 848V880" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(804 894) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+</g>
+<path d="M540 1342v30 M276 1372H804" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M276 1372V1404" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(276 1418) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M804 1372V1404" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(804 1418) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="baseline">
-<rect x="24" y="894" width="504" height="129" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="276" y="949" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Baseline</text>
-<text x="276" y="994" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Keep the initial treatment.</text>
+<rect x="24" y="1418" width="504" height="129" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="276" y="1473" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Baseline</text>
+<text x="276" y="1518" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Keep the initial treatment.</text>
 </g>
 <g id="trial">
-<rect x="552" y="894" width="504" height="129" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="804" y="949" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Variant</text>
-<text x="804" y="994" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Change the tested feature.</text>
+<rect x="552" y="1418" width="504" height="129" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="804" y="1473" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Variant</text>
+<text x="804" y="1518" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Change the tested feature.</text>
 </g>
-<path d="M276 1023v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M804 1023v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M276 1055H804" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M540 1055V1095" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(540 1109) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M276 1547v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M804 1547v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M276 1579H804" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M540 1579V1619" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(540 1633) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="review" data-type="step" data-inputs="baseline trial">
-<rect x="24" y="1109" width="1032" height="190" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 1141) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
-<text x="156" y="1170" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">Review independently</text>
-<text x="156" y="1222" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Judge each result on its own. Compare</text>
-<text x="156" y="1266" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">matching views and record disagreement.</text>
+<desc>MUST Record the agent’s prediction before collecting feedback.
+MUST NOT Treat a measured change as proof of preference.
+Done when Individual judgments and matched comparisons are recorded with any disagreements.</desc>
+<rect x="24" y="1633" width="1032" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 1665) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="156" y="1694" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">11 · Review independently</text>
+<text x="156" y="1746" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Judge each result on its own. Compare</text>
+<text x="156" y="1790" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">matching views and record disagreement.</text>
+<g data-goal="observations">
+<rect x="28" y="1823" width="1024" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="1867" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 1879)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="1907" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 04</text>
+<text x="278" y="1870" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Observation record</text>
+<text x="278" y="1906" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The record separates visible differences,</text>
+<text x="278" y="1942" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">predictions and human responses.</text>
 </g>
-<path d="M540 1299V1339" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(540 1353) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+</g>
+<path d="M540 1973V2013" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(540 2027) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="conclusion" data-type="step" data-inputs="review">
-<rect x="24" y="1353" width="1032" height="190" rx="20" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<g transform="translate(50 1385) scale(3.1666666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3H17L21 7V21H3Z" fill="currentColor" fill-opacity=".10"/><path d="M7 3V9H16V3M7 21V14H17V21"/></g>
-<text x="156" y="1414" text-anchor="start" font-size="44" font-weight="700" fill="#174f8b">Record the evidence</text>
-<text x="156" y="1466" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Save the files and notes. Separate observations</text>
-<text x="156" y="1510" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">from hypotheses and state the limits.</text>
+<desc>MUST Keep private examples and verdicts with their project.
+SHOULD Update capability claims only to the level the evidence supports.
+Done when The files, preview, findings and unresolved questions are saved.</desc>
+<rect x="24" y="2027" width="1032" height="340" rx="20" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<g transform="translate(50 2059) scale(3.1666666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3H17L21 7V21H3Z" fill="currentColor" fill-opacity=".10"/><path d="M7 3V9H16V3M7 21V14H17V21"/></g>
+<text x="156" y="2088" text-anchor="start" font-size="44" font-weight="700" fill="#174f8b">12 · Record the evidence</text>
+<text x="156" y="2140" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Save the files and notes. Separate observations</text>
+<text x="156" y="2184" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">from hypotheses and state the limits.</text>
+<g data-goal="study-result">
+<rect x="28" y="2217" width="1024" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="2261" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 2273)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="2301" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 05</text>
+<text x="278" y="2264" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Study record</text>
+<text x="278" y="2300" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">A reader can trace each conclusion</text>
+<text x="278" y="2336" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">to the examples and see its limits.</text>
+</g>
 </g>
 </svg>

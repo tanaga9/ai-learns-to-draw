@@ -2,7 +2,7 @@
 
 Use this route when a reader must explain a rule, compare quantities, follow a sequence or predict a result. Use [conceptual illustration](conceptual-illustration.md) for an opener that invites interest in the same material.
 
-[Read the YAML](information-graphics.yaml) · [Common stages](../WORKFLOW.md#what-to-check-at-each-step)
+[Overview and step guide](diagrams/information-graphics.md) · [Goal map](diagrams/information-graphics.goals.svg) · [YAML](information-graphics.yaml) · [Common stages](../WORKFLOW.md#what-to-check-at-each-step)
 
 ![Information graphics workflow](diagrams/information-graphics.svg)
 

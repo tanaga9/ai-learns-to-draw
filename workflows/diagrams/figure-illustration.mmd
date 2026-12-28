@@ -1,0 +1,17 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 500
+    rankSpacing: 32
+---
+flowchart TB
+  p_character["00 · Agree on identity and action<br/>GOAL 01 · Character brief — approval required"]:::approval
+  p_pose["01–02 · Make the gesture readable<br/>GOAL 02 · Gesture study<br/>GOAL 03 · Camera render<br/>Approval required when using 3D"]:::approval
+  p_guide["03–05 · Keep the figure consistent across roughs<br/>GOAL 04 · Aligned figure roughs"]:::standard
+  p_finish["06–12 · Check the character in the finished frame<br/>GOAL 05 · Contact comparison<br/>GOAL 06 · Character review"]:::standard
+  p_character --> p_pose
+  p_pose --> p_guide
+  p_guide --> p_finish
+  classDef standard fill:#edf4fd,stroke:#174f8b,color:#192e46
+  classDef approval fill:#fff0c7,stroke:#ad731b,color:#563608
+  classDef optional fill:#e1f5ef,stroke:#086354,color:#064e43,stroke-dasharray:5 4

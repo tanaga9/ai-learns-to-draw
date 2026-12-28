@@ -14,9 +14,21 @@ For a new design that another artist must build, define their decision first. A 
 
 ## Read the diagrams
 
-[Common production](diagrams/common.svg) · [Figure](diagrams/figure-illustration.svg) · [Concept](diagrams/conceptual-illustration.svg) · [Information graphics](diagrams/information-graphics.svg) · [Study](diagrams/study.svg)
+Start with the overview in each guide. Read the step for the agent’s instructions, the user’s role and the condition for moving on. The goal map shows what can be checked independently and when to revisit it.
 
-Start with [common.yaml](common.yaml) for the main sequence. Each guide links to its own YAML and diagram for the decisions specific to that purpose. When a condition is false, follow the dashed **SKIP** path around the indicated steps. Mint marks a user choice, amber requires explicit approval and blue bands mark agent checks. An **END** lane stops without contributing to the next step. The [renderer](../library/workflow/README.md) generates the diagrams from these definitions.
+| Workflow | Guide with overview | Detailed stages | Goal map | Source |
+| --- | --- | --- | --- | --- |
+| Common production | [Guide](diagrams/common.md) · [Mermaid](diagrams/common.mmd) | [Workflow](diagrams/common.svg) | [Goals](diagrams/common.goals.svg) | [YAML](common.yaml) |
+| Figure illustration | [Guide](diagrams/figure-illustration.md) · [Mermaid](diagrams/figure-illustration.mmd) | [Workflow](diagrams/figure-illustration.svg) | [Goals](diagrams/figure-illustration.goals.svg) | [YAML](figure-illustration.yaml) |
+| Conceptual illustration | [Guide](diagrams/conceptual-illustration.md) · [Mermaid](diagrams/conceptual-illustration.mmd) | [Workflow](diagrams/conceptual-illustration.svg) | [Goals](diagrams/conceptual-illustration.goals.svg) | [YAML](conceptual-illustration.yaml) |
+| Information graphics | [Guide](diagrams/information-graphics.md) · [Mermaid](diagrams/information-graphics.mmd) | [Workflow](diagrams/information-graphics.svg) | [Goals](diagrams/information-graphics.goals.svg) | [YAML](information-graphics.yaml) |
+| Focused study | [Guide](diagrams/study.md) · [Mermaid](diagrams/study.mmd) | [Workflow](diagrams/study.svg) | [Goals](diagrams/study.goals.svg) | [YAML](study.yaml) |
+
+**Stage numbers** refer to the common production sequence. **Goal numbers** are local to each workflow. Use the goal ID in the guide to match the same output across workflows or in [local progress](../library/workflow/README.md#local-progress). Skip unused routes without counting their goals as completed.
+
+On the detailed diagram, follow the dashed **SKIP** path when the condition is false. Mint marks a user choice, amber requires explicit approval and blue bands mark agent checks. An **END** lane stops without contributing to the next step. For example, the concept comparison can end at 00. Its limited approval never authorizes production.
+
+Edit the YAML and [rebuild the views](../library/workflow/README.md#build-and-check). Keep the purpose guides in this directory for examples and rationale.
 
 ## Combine checks
 

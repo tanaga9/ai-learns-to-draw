@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2270" viewBox="0 0 1080 2270" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<title>What does the study establish?  /  Goal map</title>
+<rect width="100%" height="100%" fill="#e8eef5"/>
+<text x="28" y="63" font-size="45" font-weight="700" fill="#192e46">What does the study</text>
+<text x="28" y="115" font-size="45" font-weight="700" fill="#192e46">establish? / Goal map</text>
+<rect x="24" y="134" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 147) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
+<text x="119" y="178" font-size="32" font-weight="700" fill="white">Define a fair test</text>
+<g id="goal-question">
+<rect x="24" y="211" width="1032" height="325" rx="14" fill="white"/>
+<rect x="48" y="229" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="261" font-size="26" font-weight="700" fill="#192e46">GOAL 01</text>
+<text x="232" y="263" font-size="32" font-weight="700" fill="#192e46">Test question</text>
+<text x="50" y="300" font-size="22" font-weight="700" fill="#485f77">STAGE 00</text>
+<rect x="44" y="323" width="607" height="155" rx="12" fill="#edf4fd"/>
+<rect x="661" y="323" width="375" height="155" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 334) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="355" font-size="21" font-weight="700" fill="#174f8b">AGENT OUTPUT AND CHECK</text>
+<g transform="translate(677 334) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="355" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="390" font-size="27" font-weight="700" fill="#192e46">The comparison can distinguish</text>
+<text x="60" y="424" font-size="27" font-weight="700" fill="#192e46">between two possible conclusions.</text>
+<text x="60" y="459" font-size="24" font-weight="400" fill="#174f8b">Name a result that would change the conclusion.</text>
+<text x="677" y="389" font-size="26" font-weight="400" fill="#086354">Set the scope, assistance</text>
+<text x="677" y="422" font-size="26" font-weight="400" fill="#086354">limits and stopping point.</text>
+<text x="50" y="513" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="513" font-size="23" font-weight="400" fill="#485f77">No observable difference could answer the question.</text>
+</g>
+<g id="goal-study-controls">
+<rect x="24" y="546" width="1032" height="386" rx="14" fill="white"/>
+<rect x="48" y="564" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="596" font-size="26" font-weight="700" fill="#192e46">GOAL 02</text>
+<text x="232" y="598" font-size="32" font-weight="700" fill="#192e46">Comparison plan</text>
+<text x="50" y="635" font-size="22" font-weight="700" fill="#485f77">STAGE 01–02</text>
+<rect x="44" y="658" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="658" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 669) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="690" font-size="21" font-weight="700" fill="#174f8b">AGENT OUTPUT AND CHECK</text>
+<g transform="translate(677 669) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="690" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="725" font-size="27" font-weight="700" fill="#192e46">Both versions use the same inputs</text>
+<text x="60" y="759" font-size="27" font-weight="700" fill="#192e46">except for the factor under test.</text>
+<text x="60" y="794" font-size="24" font-weight="400" fill="#174f8b">Check the shared geometry or subject, frame,</text>
+<text x="60" y="825" font-size="24" font-weight="400" fill="#174f8b">scale, viewing order and assistance limits.</text>
+<text x="677" y="724" font-size="26" font-weight="400" fill="#086354">No decision needed.</text>
+<text x="50" y="879" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="879" font-size="23" font-weight="400" fill="#485f77">A second factor changes or assistance</text>
+<text x="209" y="909" font-size="23" font-weight="400" fill="#485f77">performs the skill being studied.</text>
+</g>
+<rect x="24" y="956" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 969) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H9L15 17H22M18 13L22 17L18 21M2 17H8L10 14M14 9L16 7H22M18 3L22 7L18 11"/></g>
+<text x="119" y="1000" font-size="32" font-weight="700" fill="white">Change one factor</text>
+<g id="goal-trial-pair">
+<rect x="24" y="1033" width="1032" height="356" rx="14" fill="white"/>
+<rect x="48" y="1051" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="1083" font-size="26" font-weight="700" fill="#192e46">GOAL 03</text>
+<text x="232" y="1085" font-size="32" font-weight="700" fill="#192e46">Matched examples</text>
+<text x="50" y="1122" font-size="22" font-weight="700" fill="#485f77">STAGE 03–10</text>
+<rect x="44" y="1145" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="1145" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 1156) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="1177" font-size="21" font-weight="700" fill="#174f8b">AGENT OUTPUT AND CHECK</text>
+<g transform="translate(677 1156) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="1177" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="1212" font-size="27" font-weight="700" fill="#192e46">The compared versions</text>
+<text x="60" y="1246" font-size="27" font-weight="700" fill="#192e46">isolate the chosen change.</text>
+<text x="60" y="1281" font-size="24" font-weight="400" fill="#174f8b">Compare the inputs and settings</text>
+<text x="60" y="1312" font-size="24" font-weight="400" fill="#174f8b">alongside the two results.</text>
+<text x="677" y="1211" font-size="26" font-weight="400" fill="#086354">No decision needed.</text>
+<text x="50" y="1366" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="1366" font-size="23" font-weight="400" fill="#485f77">Unrelated changes prevent a fair comparison.</text>
+</g>
+<rect x="24" y="1413" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 1426) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="119" y="1457" font-size="32" font-weight="700" fill="white">Decide what the evidence supports</text>
+<g id="goal-observations">
+<rect x="24" y="1490" width="1032" height="390" rx="14" fill="white"/>
+<rect x="48" y="1508" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="1540" font-size="26" font-weight="700" fill="#192e46">GOAL 04</text>
+<text x="232" y="1542" font-size="32" font-weight="700" fill="#192e46">Observation record</text>
+<text x="50" y="1579" font-size="22" font-weight="700" fill="#485f77">STAGE 11</text>
+<rect x="44" y="1602" width="607" height="220" rx="12" fill="#edf4fd"/>
+<rect x="661" y="1602" width="375" height="220" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 1613) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="1634" font-size="21" font-weight="700" fill="#174f8b">AGENT OUTPUT AND CHECK</text>
+<g transform="translate(677 1613) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="1634" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="1669" font-size="27" font-weight="700" fill="#192e46">The record separates visible</text>
+<text x="60" y="1703" font-size="27" font-weight="700" fill="#192e46">differences, predictions and</text>
+<text x="60" y="1737" font-size="27" font-weight="700" fill="#192e46">human responses.</text>
+<text x="60" y="1772" font-size="24" font-weight="400" fill="#174f8b">Read each judgment on its own and</text>
+<text x="60" y="1803" font-size="24" font-weight="400" fill="#174f8b">check what was known before feedback.</text>
+<text x="677" y="1668" font-size="26" font-weight="400" fill="#086354">No decision needed.</text>
+<text x="50" y="1857" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="1857" font-size="23" font-weight="400" fill="#485f77">The viewing order or a prompt could explain the difference.</text>
+</g>
+<g id="goal-study-result">
+<rect x="24" y="1890" width="1032" height="356" rx="14" fill="white"/>
+<rect x="48" y="1908" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="1940" font-size="26" font-weight="700" fill="#192e46">GOAL 05</text>
+<text x="232" y="1942" font-size="32" font-weight="700" fill="#192e46">Study record</text>
+<text x="50" y="1979" font-size="22" font-weight="700" fill="#485f77">STAGE 12</text>
+<rect x="44" y="2002" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="2002" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 2013) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="2034" font-size="21" font-weight="700" fill="#174f8b">AGENT OUTPUT AND CHECK</text>
+<g transform="translate(677 2013) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="2034" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="2069" font-size="27" font-weight="700" fill="#192e46">A reader can trace each conclusion</text>
+<text x="60" y="2103" font-size="27" font-weight="700" fill="#192e46">to the examples and see its limits.</text>
+<text x="60" y="2138" font-size="24" font-weight="400" fill="#174f8b">Identify the supporting observation</text>
+<text x="60" y="2169" font-size="24" font-weight="400" fill="#174f8b">and any factors that also changed.</text>
+<text x="677" y="2068" font-size="26" font-weight="400" fill="#086354">No decision needed.</text>
+<text x="50" y="2223" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="2223" font-size="23" font-weight="400" fill="#485f77">The conclusion extends beyond the tested conditions.</text>
+</g>
+</svg>

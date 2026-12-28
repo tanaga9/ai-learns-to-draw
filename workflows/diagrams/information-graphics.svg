@@ -1,93 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1926" viewBox="0 0 1080 1926" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="3321" viewBox="0 0 1080 3321" font-family="Arial, Hiragino Sans, sans-serif" role="img">
 <title>Can the reader follow the rule?</title>
 <rect width="100%" height="100%" fill="#f0f4f8"/>
 <text x="28" y="72" text-anchor="start" font-size="54" font-weight="700" fill="#192e46">Can the reader follow the rule?</text>
 <g id="claim" data-type="step" data-inputs="" data-entry="true">
-<rect x="24" y="104" width="940" height="190" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
+<desc>Done when The source, reader task, invariants and misleading alternative are stated.</desc>
+<rect x="24" y="104" width="940" height="340" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 136) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="165" text-anchor="start" font-size="44" font-weight="700" fill="white">00 · Verify the claim</text>
 <text x="156" y="217" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Identify the source, the reader’s task</text>
 <text x="156" y="261" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">and a plausible wrong conclusion.</text>
+<g data-goal="claim">
+<rect x="28" y="294" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="338" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 350)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="378" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 01</text>
+<text x="278" y="341" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Source check</text>
+<text x="278" y="377" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">Each required visual</text>
+<text x="278" y="413" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">relationship has a factual basis.</text>
 </g>
-<path d="M494 294V334" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 348) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+</g>
+<path d="M494 444V484" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 498) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="design" data-type="step" data-inputs="claim">
-<desc>Gate direction</desc>
-<rect x="24" y="348" width="940" height="300" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 380) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="17" rx="1.3"/><path d="M12 20V22M6 7H10V13H6ZM14 7H18M14 11H18M14 15H18"/></g>
-<text x="156" y="409" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Choose the representation</text>
-<text x="156" y="461" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Test open explanations. Fix the</text>
-<text x="156" y="505" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">essential labels, units and relationships.</text>
+<desc>Gate direction
+MUST For an open explanation, follow the limited concept comparison before production.
+MUST Register the complete brief and verify the direction gate before production.
+MUST NOT Treat a reference choice or an exploration decision as production approval.
+Done when The user has approved the combined production brief and the current decision is recorded.</desc>
+<rect x="24" y="498" width="940" height="450" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 530) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="17" rx="1.3"/><path d="M12 20V22M6 7H10V13H6ZM14 7H18M14 11H18M14 15H18"/></g>
+<text x="156" y="559" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Choose the representation</text>
+<text x="156" y="611" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Test open explanations. Fix the</text>
+<text x="156" y="655" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">essential labels, units and relationships.</text>
+<g data-goal="direction">
+<rect x="28" y="688" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="732" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 744)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="772" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 02</text>
+<text x="278" y="735" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Representation brief</text>
+<text x="278" y="771" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">Readers can tell what varies</text>
+<text x="278" y="807" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">and what stays fixed.</text>
+</g>
 <g data-role="approval">
-<rect x="28" y="538" width="932" height="106" rx="15" fill="#fff0c7" stroke="#fff0c7" stroke-width="3"/>
-<g transform="translate(50 560) scale(2.2916666666666665)" color="#784309" fill="none" stroke="#784309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
-<text x="128" y="577" text-anchor="start" font-size="29" font-weight="700" fill="#784309">APPROVAL REQUIRED</text>
-<text x="128" y="620" text-anchor="start" font-size="35" font-weight="500" fill="#784309">Approve the full direction.</text>
+<rect x="28" y="838" width="932" height="106" rx="15" fill="#fff0c7" stroke="#fff0c7" stroke-width="3"/>
+<g transform="translate(50 860) scale(2.2916666666666665)" color="#784309" fill="none" stroke="#784309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
+<text x="128" y="877" text-anchor="start" font-size="29" font-weight="700" fill="#784309">APPROVAL REQUIRED</text>
+<text x="128" y="920" text-anchor="start" font-size="35" font-weight="500" fill="#784309">Approve the full direction.</text>
 </g>
 </g>
-<path d="M494 648V680" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M494 680V710" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 724) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
-<g id="test" data-type="parallel" data-inputs="design">
-<desc>Requires approval at design</desc>
-<rect x="24" y="724" width="940" height="182" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 792) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="156" y="768" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When testing an interactive rule / IN PARALLEL</text>
-<text x="156" y="821" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–05 · Test the rule</text>
-<text x="156" y="873" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Try both cases on separate copies.</text>
+<path d="M494 948V988" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 1002) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<g id="readback" data-type="step" data-inputs="design">
+<desc>Requires approval at design
+Does the graphic support the intended conclusion and rule out the misleading alternative?
+If this check fails, revisit design
+MUST For a static comparison, derive the conclusion from the marks and compare it with the source.
+MUST Check the labels, units, scale and baseline wherever they affect the reading.
+Done when The source and the reading agree at both widths before surface rendering.</desc>
+<rect x="24" y="1002" width="940" height="591" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 1034) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="156" y="1063" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–05 · Read the graphic</text>
+<text x="156" y="1116" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">against the source</text>
+<text x="156" y="1168" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Read the values or trace the relationships</text>
+<text x="156" y="1212" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">at the intended width and a narrow width.</text>
+<g data-goal="representation-test">
+<rect x="28" y="1245" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="1289" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 1301)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="1329" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 03</text>
+<text x="278" y="1292" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Representation check</text>
+<text x="278" y="1328" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The marks support the same conclusion</text>
+<text x="278" y="1364" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">as the source at both widths.</text>
 </g>
-<path d="M494 906v30 M253 936H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M253 936V968" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(253 982) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
-<path d="M735 936V968" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(735 982) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<g data-role="check">
+<rect x="28" y="1395" width="932" height="194" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
+<g transform="translate(50 1417) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="128" y="1434" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
+<text x="128" y="1477" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Does the graphic support the</text>
+<text x="128" y="1521" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">intended conclusion and rule out</text>
+<text x="128" y="1565" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">the misleading alternative?</text>
+</g>
+</g>
+<path d="M494 1593V1625" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M494 1625V1655" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 1669) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<g id="test" data-type="parallel" data-inputs="readback">
+<desc>Requires approval at design
+MUST Use the same initial state and compare each result with its prediction.
+Done when Both cases have been checked against the specification.</desc>
+<rect x="24" y="1669" width="940" height="332" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 1737) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="156" y="1713" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When testing an interactive rule / IN PARALLEL</text>
+<text x="156" y="1766" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–05 · Test the rule</text>
+<text x="156" y="1818" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Try both cases on separate copies.</text>
+<g data-goal="rule-test">
+<rect x="28" y="1851" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="1895" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 1907)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="1935" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 04</text>
+<text x="278" y="1898" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Allowed and forbidden cases</text>
+<text x="278" y="1934" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The permitted change and the constraint</text>
+<text x="278" y="1970" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">are visible in separate examples.</text>
+</g>
+</g>
+<path d="M494 2001v30 M253 2031H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 2031V2063" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(253 2077) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M735 2031V2063" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(735 2077) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="allow">
-<rect x="24" y="982" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="253" y="1037" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Allowed change</text>
-<text x="253" y="1082" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Does only the</text>
-<text x="253" y="1123" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">intended part move?</text>
+<rect x="24" y="2077" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="253" y="2132" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Allowed change</text>
+<text x="253" y="2177" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Does only the</text>
+<text x="253" y="2218" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">intended part move?</text>
 </g>
 <g id="deny">
-<rect x="506" y="982" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="735" y="1037" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Forbidden action</text>
-<text x="735" y="1082" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Can the reader see</text>
-<text x="735" y="1123" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">what prevents it?</text>
+<rect x="506" y="2077" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="735" y="2132" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Forbidden action</text>
+<text x="735" y="2177" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Can the reader see</text>
+<text x="735" y="2218" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">what prevents it?</text>
 </g>
-<path d="M253 1152v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M735 1152v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M253 1184H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M494 1184v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 2247v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M735 2247v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 2279H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M494 2279v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <g data-skip="test" data-resume="verify">
-<path d="M494 680H1024V1216H494" stroke="#684395" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="13 10"/>
-<rect x="975" y="926" width="98" height="44" rx="12" fill="#ede5fb" stroke="#ede5fb" stroke-width="3"/>
-<text x="1024" y="958" text-anchor="middle" font-size="29" font-weight="700" fill="#684395">SKIP</text>
-<path transform="translate(1024 1004) rotate(0)" d="M0 0L-13 -22H13Z" fill="#684395"/>
+<path d="M494 1625H1024V2311H494" stroke="#684395" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="13 10"/>
+<rect x="975" y="1946" width="98" height="44" rx="12" fill="#ede5fb" stroke="#ede5fb" stroke-width="3"/>
+<text x="1024" y="1978" text-anchor="middle" font-size="29" font-weight="700" fill="#684395">SKIP</text>
+<path transform="translate(1024 2024) rotate(0)" d="M0 0L-13 -22H13Z" fill="#684395"/>
 </g>
-<path d="M494 1216V1256" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 1270) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
-<g id="verify" data-type="step" data-inputs="design allow deny">
-<desc>Does the chosen analogy rule out an impossible action?. If this check fails, revisit design</desc>
-<rect x="24" y="1270" width="940" height="344" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 1302) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13Z" fill="currentColor" fill-opacity=".10"/><path d="M2 12L12 17L22 12M2 16L12 21L22 16"/></g>
-<text x="156" y="1331" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">06–10 · Trace every connection</text>
-<text x="156" y="1383" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Check endpoints, counts, scale</text>
-<text x="156" y="1427" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">and labels after assembly.</text>
+<path d="M494 2311V2351" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 2365) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<g id="verify" data-type="step" data-inputs="readback allow deny">
+<desc>Does the assembled graphic still rule out the misleading conclusion or impossible action?
+If this check fails, revisit design
+MUST Keep precise geometry, labels and connectors under explicit control.
+MAY Use direct drawing for an explicitly requested code diagram.
+Done when Each connection and quantity matches the source after rendering.</desc>
+<rect x="24" y="2365" width="940" height="494" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 2397) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13Z" fill="currentColor" fill-opacity=".10"/><path d="M2 12L12 17L22 12M2 16L12 21L22 16"/></g>
+<text x="156" y="2426" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">06–10 · Trace every connection</text>
+<text x="156" y="2478" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Check endpoints, counts, scale</text>
+<text x="156" y="2522" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">and labels after assembly.</text>
+<g data-goal="encoding">
+<rect x="28" y="2555" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="2599" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 2611)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="2639" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 05</text>
+<text x="278" y="2602" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Verified connections</text>
+<text x="278" y="2638" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">Labels and marks point to the intended</text>
+<text x="278" y="2674" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">values, parts and destinations.</text>
+</g>
 <g data-role="check">
-<rect x="28" y="1460" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
-<g transform="translate(50 1482) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="128" y="1499" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
-<text x="128" y="1542" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Does the chosen analogy rule</text>
-<text x="128" y="1586" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">out an impossible action?</text>
+<rect x="28" y="2705" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
+<g transform="translate(50 2727) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="128" y="2744" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
+<text x="128" y="2787" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Does the assembled graphic still rule out the</text>
+<text x="128" y="2831" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">misleading conclusion or impossible action?</text>
 </g>
 </g>
-<path d="M494 1614V1654" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 1668) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 2859V2899" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 2913) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="export" data-type="step" data-inputs="verify">
-<rect x="24" y="1668" width="940" height="234" rx="20" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<g transform="translate(50 1700) scale(3.1666666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
-<text x="156" y="1729" text-anchor="start" font-size="44" font-weight="700" fill="#174f8b">11–12 · Read the export</text>
-<text x="156" y="1781" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Inspect at normal and narrow</text>
-<text x="156" y="1825" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">widths. Record reader feedback</text>
-<text x="156" y="1869" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">separately from factual checks.</text>
+<desc>MUST Record factual checks, the reader’s explanation and user acceptance separately.
+MUST NOT Infer comprehension when no independent reader has seen the result.
+Done when The exported file has been checked at both widths and the limits of reader testing are recorded.</desc>
+<rect x="24" y="2913" width="940" height="384" rx="20" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<g transform="translate(50 2945) scale(3.1666666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="156" y="2974" text-anchor="start" font-size="44" font-weight="700" fill="#174f8b">11–12 · Read the export</text>
+<text x="156" y="3026" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Inspect at normal and narrow</text>
+<text x="156" y="3070" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">widths. Record reader feedback</text>
+<text x="156" y="3114" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">separately from factual checks.</text>
+<g data-goal="export">
+<rect x="28" y="3147" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="3191" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 3203)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="3231" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 06</text>
+<text x="278" y="3194" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Export proof</text>
+<text x="278" y="3230" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The rule or comparison</text>
+<text x="278" y="3266" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">survives resizing and export.</text>
+</g>
 </g>
 </svg>

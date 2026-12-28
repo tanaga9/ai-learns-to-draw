@@ -1,4 +1,5 @@
 import {escape,goalLabel} from './workflow.mjs'
+import {blocks} from './model.mjs'
 
 function outputs(data) {
   if (!data.phases) throw Error('A guide or overview needs a version 2 definition')
@@ -23,32 +24,50 @@ export function renderOverview(data) {
   for (const phase of data.phases) {
     const {steps} = phase
     const optional = steps.every(s => s.when)
+    const singleCondition = optional && blocks(steps).length === 1
     const rows = [range(steps)+' · '+phase.title]
-    if (optional) rows.push('Choose only the steps needed')
+    if (singleCondition) rows.push('Run when '+steps[0].when)
+    else if (optional) rows.push('Choose only the steps needed')
     for (const step of steps) {
       owners.set(step.id,phase)
       for (const b of step.branches ?? []) owners.set(b.id,phase)
       const goal = goals.get(step.goals?.[0])
-      if (optional && !step.approval) {
-        rows.push(step.stage+' · '+step.title,'Run when '+step.when)
+      const separateStep = optional && !singleCondition && !step.approval
+      if (separateStep || (step.type === 'parallel' && !goal && !step.approval)) {
+        rows.push(step.stage+' · '+step.title)
       }
-      if (!goal && !step.approval) continue
-      let row = goal ? goalLabel(goal)+' · '+goal.title : step.title
-      if (step.approval && !step.when) row += ' — approval required'
-      rows.push(row)
-      if (step.approval && step.when) rows.push('Approval required when '+step.when)
-      else if (step.when && !optional) rows.push('Run when '+step.when)
+      if (separateStep) rows.push('Run when '+step.when)
+      if (goal || step.approval) {
+        let row = goal ? goalLabel(goal)+' · '+goal.title : step.title
+        if (step.approval && (!step.when || singleCondition)) row += ' — approval required'
+        rows.push(row)
+      }
+      if (step.approval && step.when && !singleCondition) rows.push('Approval required when '+step.when)
+      else if (step.when && !optional && (goal || step.branches)) rows.push('Run when '+step.when)
       if (goal?.when) rows.push('Offer when '+goal.when)
+      if (step.type === 'parallel') rows.push('In parallel · '+step.branches.map(b => b.title).join(' / '))
+      if (step.type === 'choice' && !step.branches.some(b => b.stop)) {
+        rows.push('Choose one · '+step.branches.map(b => b.title).join(' / '))
+      }
     }
     const style = optional ? 'optional' : steps.some(s => s.approval) ? 'approval' : 'standard'
     lines.push('  p_'+phase.id+'["'+rows.map(label).join('<br/>')+'"]:::'+style)
+    for (const step of steps) {
+      for (const branch of step.branches ?? []) {
+        if (branch.stop) lines.push('  p_'+phase.id+' --> stop_'+branch.id+'(["'+label(branch.title)+' · END"])')
+      }
+    }
   }
   // Collapse the validated graph, retaining paths around optional phases.
   for (const [i,phase] of data.phases.entries()) {
     const incoming = new Set(phase.steps.flatMap(s => s.inputs.map(id => owners.get(id))))
     incoming.delete(phase)
     for (const from of incoming) {
-      const edge = from === data.phases[i-1] ? ' --> ' : ' -. skip .-> '
+      const last = from.steps.at(-1)
+      const exits = last.type === 'choice' && last.branches.some(b => b.stop)
+      const onward = exits && last.branches.filter(b => !b.stop).map(b => label(b.title)).join(' / ')
+      let edge = from === data.phases[i-1] ? ' --> ' : ' -. skip .-> '
+      if (onward && from === data.phases[i-1]) edge = ' -->|"'+onward+'"| '
       lines.push('  p_'+from.id+edge+'p_'+phase.id)
     }
   }
@@ -68,7 +87,7 @@ export function renderGuide(data) {
   const goals = outputs(data)
   const lines = [
     '<!-- Generated from workflow YAML. Edit the definition and rebuild. -->','',
-    '# '+md(data.title)+' workflow','',
+    '# '+md(data.title)+(data.title.endsWith('?') ? '' : ' workflow'),'',
     'Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.','',
     '```mermaid',renderOverview(data).trimEnd(),'```','',
     'Use Project State to verify applicable gates. Stop on a failed gate. A check or a preference cannot grant approval.',''

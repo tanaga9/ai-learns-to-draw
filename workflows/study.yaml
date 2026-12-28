@@ -1,38 +1,126 @@
+# yaml-language-server: $schema=../library/workflow/workflow.schema.json
+version: 2
 title: What does the study establish?
-steps:
+phases:
   - id: question
-    stage: "00"
-    title: Ask one question
-    icon: brief
-    kind: dark
-    action: Define what would change the conclusion and when to stop.
+    title: Define a fair test
+    steps:
+      - id: question
+        stage: "00"
+        title: Ask one question
+        icon: brief
+        kind: dark
+        agent:
+          action: Define what would change the conclusion and when to stop.
+          must:
+            - Agree on the scope and reference limits before making examples.
+        milestone:
+          id: question
+          number: 1
+          title: Test question
+          goal: The comparison can distinguish between two possible conclusions.
+          acceptance:
+            - Name a result that would change the conclusion.
+          reopen_if:
+            - No observable difference could answer the question.
+        user:
+          decision: Set the scope, assistance limits and stopping point.
+        done_when: The question, evaluation method, reviewer and stopping point are stated.
 
-  - id: controls
-    stage: "01–02"
-    title: Fix the controls
-    icon: plan
-    action: Set the permitted assistance, shared inputs, viewing size and evaluation criteria.
+      - id: controls
+        stage: "01–02"
+        title: Fix the controls
+        icon: plan
+        agent:
+          action: Set the permitted assistance, shared inputs, viewing size and evaluation criteria.
+          must_not:
+            - Delegate the skill that the study is testing.
+        milestone:
+          id: study-controls
+          number: 2
+          title: Comparison plan
+          goal: Both versions use the same inputs except for the factor under test.
+          acceptance:
+            - Check the shared geometry or subject, frame, scale, viewing order and assistance limits.
+          reopen_if:
+            - A second factor changes or assistance performs the skill being studied.
+        done_when: The factor to vary and the conditions to hold fixed are recorded.
 
-  - id: experiment
-    title: Make the comparison
-    icon: variants
-    type: parallel
-    action: Vary one factor. Apply the relevant production approvals before drawing.
-    branches:
-      - id: baseline
-        title: Baseline
-        action: Keep the initial treatment.
-      - id: trial
-        title: Variant
-        action: Change the tested feature.
+  - id: trial
+    title: Change one factor
+    steps:
+      - id: experiment
+        stage: "03–10"
+        title: Make the comparison
+        icon: variants
+        type: parallel
+        agent:
+          action: Vary one factor. Apply the relevant production approvals before drawing.
+          must:
+            - Use only the production stages needed for the study and document exceptions.
+            - Follow the full production route for a finished original illustration.
+          may:
+            - End drawing once the comparison is available.
+        branches:
+          - id: baseline
+            title: Baseline
+            action: Keep the initial treatment.
+          - id: trial
+            title: Variant
+            action: Change the tested feature.
+        milestone:
+          id: trial-pair
+          number: 3
+          title: Matched examples
+          goal: The compared versions isolate the chosen change.
+          acceptance:
+            - Compare the inputs and settings alongside the two results.
+          reopen_if:
+            - Unrelated changes prevent a fair comparison.
+        done_when: The baseline and variant are saved with any deviations from the controls.
 
-  - id: review
-    title: Review independently
-    icon: eye
-    action: Judge each result on its own. Compare matching views and record disagreement.
+  - id: evidence
+    title: Decide what the evidence supports
+    steps:
+      - id: review
+        stage: "11"
+        title: Review independently
+        icon: eye
+        agent:
+          action: Judge each result on its own. Compare matching views and record disagreement.
+          must:
+            - Record the agent’s prediction before collecting feedback.
+          must_not:
+            - Treat a measured change as proof of preference.
+        milestone:
+          id: observations
+          number: 4
+          title: Observation record
+          goal: The record separates visible differences, predictions and human responses.
+          acceptance:
+            - Read each judgment on its own and check what was known before feedback.
+          reopen_if:
+            - The viewing order or a prompt could explain the difference.
+        done_when: Individual judgments and matched comparisons are recorded with any disagreements.
 
-  - id: conclusion
-    title: Record the evidence
-    icon: save
-    kind: keep
-    action: Save the files and notes. Separate observations from hypotheses and state the limits.
+      - id: conclusion
+        title: Record the evidence
+        icon: save
+        kind: keep
+        stage: "12"
+        agent:
+          action: Save the files and notes. Separate observations from hypotheses and state the limits.
+          must:
+            - Keep private examples and verdicts with their project.
+          should:
+            - Update capability claims only to the level the evidence supports.
+        milestone:
+          id: study-result
+          number: 5
+          title: Study record
+          goal: A reader can trace each conclusion to the examples and see its limits.
+          acceptance:
+            - Identify the supporting observation and any factors that also changed.
+          reopen_if:
+            - The conclusion extends beyond the tested conditions.
+        done_when: The files, preview, findings and unresolved questions are saved.

@@ -2,7 +2,7 @@
 
 Use this route when the character's presence, likeness or action is the main outcome. For a figure carrying an explanation, apply the relevant checks alongside the [primary workflow](README.md).
 
-[Read the YAML](figure-illustration.yaml) · [Common stages](../WORKFLOW.md#what-to-check-at-each-step)
+[Overview and step guide](diagrams/figure-illustration.md) · [Goal map](diagrams/figure-illustration.goals.svg) · [YAML](figure-illustration.yaml) · [Common stages](../WORKFLOW.md#what-to-check-at-each-step)
 
 ![Figure illustration workflow](diagrams/figure-illustration.svg)
 

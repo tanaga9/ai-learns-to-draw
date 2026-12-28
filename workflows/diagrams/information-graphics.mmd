@@ -1,0 +1,18 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 500
+    rankSpacing: 32
+---
+flowchart TB
+  p_encoding["00 · Ground the representation in the source<br/>GOAL 01 · Source check<br/>GOAL 02 · Representation brief — approval required"]:::approval
+  p_representation["01–05 · Test the representation before finishing<br/>GOAL 03 · Representation check"]:::standard
+  p_interaction["01–05 · Test the limits of the rule<br/>Run when testing an interactive rule<br/>GOAL 04 · Allowed and forbidden cases<br/>In parallel · Allowed change / Forbidden action"]:::optional
+  p_verification["06–12 · Check the encoding and export<br/>GOAL 05 · Verified connections<br/>GOAL 06 · Export proof"]:::standard
+  p_encoding --> p_representation
+  p_representation --> p_interaction
+  p_representation -. skip .-> p_verification
+  p_interaction --> p_verification
+  classDef standard fill:#edf4fd,stroke:#174f8b,color:#192e46
+  classDef approval fill:#fff0c7,stroke:#ad731b,color:#563608
+  classDef optional fill:#e1f5ef,stroke:#086354,color:#064e43,stroke-dasharray:5 4

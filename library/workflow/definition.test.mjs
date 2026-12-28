@@ -6,10 +6,11 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {parse,stringify} from 'yaml'
-import {guideOutput,overviewOutput,projectSources} from './catalogue.mjs'
+import {goalOutput,guideOutput,overviewOutput,projectSources,sources} from './catalogue.mjs'
 import {blocks,readWorkflow} from './model.mjs'
 import {renderGuide,renderOverview} from './guide.mjs'
 import {renderWorkflow} from './workflow.mjs'
+import {renderGoalMap} from './goals.mjs'
 
 const source = fileURLToPath(new URL('../../styles/refined-anime/workflow.yaml',import.meta.url))
 const yaml = readFileSync(source,'utf8')
@@ -50,6 +51,78 @@ function checkContent(raw,guide,diagram) {
     }
   }
 }
+
+const shared = fileURLToPath(new URL('../../workflows/',import.meta.url))
+for (const path of sources(shared)) {
+  const raw = readFileSync(path,'utf8')
+  const workflow = readWorkflow(raw)
+  test(workflow.title+' has a complete v2 guide, overview and goal map', () => {
+    assert.equal(workflow.version,2)
+    const guide = renderGuide(workflow)
+    const diagram = renderOverview(workflow)
+    const map = renderGoalMap(workflow)
+    assert.equal(guide,readFileSync(guideOutput(path),'utf8'))
+    assert.equal(diagram,readFileSync(overviewOutput(path),'utf8'))
+    assert.equal(map,readFileSync(goalOutput(path),'utf8'))
+    assert.ok(guide.includes('```mermaid\n'+diagram+'```'))
+    checkContent(parse(raw),guide,diagram)
+    const milestones = workflow.goals.flatMap(g => g.outputs)
+    assert.deepEqual(milestones.map(g => g.number),milestones.map((_,i) => i+1))
+    for (const goal of milestones) assert.ok(map.includes('id="goal-'+goal.id+'"'))
+    const approvals = workflow.steps.filter(s => s.approval)
+    assert.equal(map.match(/Approval required/g)?.length ?? 0,approvals.length)
+    for (const step of approvals) {
+      if (step.gate === 'direction') assert.deepEqual(step.goals,['direction'])
+      if (step.gate === 'layout') assert.deepEqual(step.goals,['layout-approval'])
+    }
+    assert.doesNotMatch(map,/No project record|Project revision/)
+  })
+}
+
+function overview(name) {
+  return renderOverview(readWorkflow(readFileSync(join(shared,name+'.yaml'),'utf8')))
+}
+
+for (const [name,start] of [['common','brief'],['conceptual-illustration','message']]) {
+  test(name+' can end after comparison or bypass it for a settled brief', () => {
+    const diagram = overview(name)
+    assert.equal(diagram.match(/Run when the explanation is open/g).length,1)
+    assert.doesNotMatch(diagram,/Choose only the steps needed/)
+    assert.ok(diagram.includes('p_'+start+' -. skip .-> p_direction'))
+    assert.ok(diagram.includes('p_explore --> stop_study(["Comparison only · END"])'))
+    assert.ok(diagram.includes('p_explore -->|"Production"| p_direction'))
+    assert.doesNotMatch(diagram,/stop_study -->/)
+  })
+}
+
+test('parallel lanes remain visible without a milestone or approval', () => {
+  assert.ok(renderOverview(data).includes('05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth'))
+  const study = parse(readFileSync(join(shared,'study.yaml'),'utf8'))
+  const trial = study.phases.flatMap(p => p.steps).find(s => s.id === 'experiment')
+  delete trial.milestone
+  const diagram = renderOverview(readWorkflow(stringify(study)))
+  assert.match(diagram,/In parallel · Baseline \/ Variant/)
+  assert.doesNotMatch(diagram,/Matched examples/)
+})
+
+test('only the interactive rule test can be bypassed', () => {
+  const diagram = overview('information-graphics')
+  assert.ok(diagram.includes('p_encoding --> p_representation'))
+  assert.ok(diagram.includes('p_representation --> p_interaction'))
+  assert.ok(diagram.includes('p_representation -. skip .-> p_verification'))
+  assert.doesNotMatch(diagram,/p_encoding -\. skip/)
+})
+
+test('overview distinguishes parallel checks from a choice of finish', () => {
+  const common = overview('common')
+  assert.match(common,/In parallel · Rough A \/ Rough B \/ Rough C/)
+  assert.match(common,/Choose one · Raster \/ Editable/)
+  assert.match(common,/Offer when two or more cleanups need comparison/)
+  const info = overview('information-graphics')
+  assert.match(info,/Run when testing an interactive rule/)
+  assert.match(info,/In parallel · Allowed change \/ Forbidden action/)
+  assert.match(overview('study'),/In parallel · Baseline \/ Variant/)
+})
 
 test('one definition supplies every phase, output and decision in the guide', () => {
   const guide = renderGuide(data)

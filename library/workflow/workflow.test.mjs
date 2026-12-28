@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os'
 import {basename, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
+import {parse,stringify} from 'yaml'
 import {readWorkflow} from './model.mjs'
 import {renderWorkflow} from './workflow.mjs'
 import {sources, output, projectSources} from './catalogue.mjs'
@@ -94,21 +95,44 @@ test('a Japanese title shares the first line with its stage number', () => {
 const dir = fileURLToPath(new URL('../../workflows/',import.meta.url))
 const definition = name => readWorkflow(readFileSync(join(dir,name+'.yaml'),'utf8'))
 
+function changeStep(name,id,change) {
+  const raw = parse(readFileSync(join(dir,name+'.yaml'),'utf8'))
+  const step = raw.phases.flatMap(p => p.steps).find(s => s.id === id)
+  change(step)
+  return readWorkflow(stringify(raw,{lineWidth:0}))
+}
+
 test('a conditional step contributes a direct route around the card', () => {
   const data = definition('common')
   const step = id => data.steps.find(s => s.id === id)
   assert.deepEqual(step('roughs').inputs,['layout','render'])
-  assert.deepEqual(step('direction').inputs,['intent','mood','concepts'])
+  assert.deepEqual(step('direction').inputs,['intent','mood','develop'])
+  assert.equal(step('concepts').type,'choice')
+  assert.deepEqual(step('concepts').branches.filter(b => b.stop).map(b => b.id),['study'])
+  assert.equal(step('plan').requires_approval,'direction')
   const svg = renderWorkflow(data)
+  assert.match(svg, /data-skip="concepts" data-resume="direction"/)
+  assert.match(svg, />END</)
   assert.match(svg, /data-skip="render" data-resume="roughs"/)
   assert.match(svg, /id="roughs" data-type="parallel" data-inputs="layout render"/)
-  const src = readFileSync(join(dir,'common.yaml'),'utf8')
-  assert.throws(() => readWorkflow(src.replace('[layout, render]','[render]')),/expected inputs/)
+  assert.throws(() => changeStep('common','roughs',s => s.inputs = ['render']),/expected inputs/)
+})
+
+test('static and interactive graphics both test the representation before assembly', () => {
+  const data = definition('information-graphics')
+  const step = id => data.steps.find(s => s.id === id)
+  const proof = step('readback')
+  assert.equal(proof.stage,'01–05')
+  assert.equal(proof.when,undefined)
+  assert.equal(proof.requires_approval,'design')
+  assert.deepEqual(proof.inputs,['design'])
+  assert.match(proof.check,/conclusion/)
+  assert.deepEqual(step('test').inputs,['readback'])
+  assert.deepEqual(step('verify').inputs,['readback','allow','deny'])
+  assert.match(renderWorkflow(data),/data-skip="test" data-resume="verify"/)
 })
 
 test('optional parallel lanes and choices keep their skip route and exclude stopped lanes', () => {
-  const data = definition('information-graphics')
-  assert.deepEqual(data.steps.find(s => s.id === 'verify').inputs,['design','allow','deny'])
   const concept = definition('conceptual-illustration')
   const step = id => concept.steps.find(s => s.id === id)
   assert.deepEqual(step('sketches').inputs,['scope'])
@@ -117,8 +141,9 @@ test('optional parallel lanes and choices keep their skip route and exclude stop
   const svg = renderWorkflow(concept)
   assert.match(svg, /data-skip="scope" data-resume="direction"/)
   assert.equal(svg.match(/data-skip=/g).length,1)
-  const src = readFileSync(join(dir,'conceptual-illustration.yaml'),'utf8')
-  assert.throws(() => readWorkflow(src.replace('approval: Agree','choice: Agree')),/approval/)
+  assert.throws(() => changeStep('conceptual-illustration','scope',s => {
+    s.user = {decision:s.user.approval}
+  }),/sketches requires an earlier unconditional approval/)
 })
 
 test('a conditional fork can terminate every lane and still allow a bypass', () => {
@@ -138,12 +163,17 @@ test('a leading or trailing condition can skip to the next entry or end', () => 
 })
 
 test('an unchanged caption has different output for approval, choice and agent review', () => {
-  const src = readFileSync(join(dir,'common.yaml'),'utf8')
-  const render = role => renderWorkflow(readWorkflow(src.replace('approval: Approve this',role+': Approve this')))
+  const render = role => renderWorkflow(changeStep('common','render',s => {
+    const text = s.user.approval
+    if (role === 'check') {
+      delete s.user
+      s.agent.check = text
+    } else s.user = {[role]:text}
+  }))
   const svg = render('approval')
-  assert.notEqual(svg,render('choice'))
+  assert.notEqual(svg,render('decision'))
   assert.notEqual(svg,render('check'))
-  assert.notEqual(render('choice'),render('check'))
+  assert.notEqual(render('decision'),render('check'))
   for (const label of ['APPROVAL REQUIRED','USER CHOICE','AGENT CHECK']) {
     assert.ok(svg.includes('>'+label+'</text>'))
   }

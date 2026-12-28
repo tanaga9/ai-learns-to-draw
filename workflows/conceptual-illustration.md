@@ -2,7 +2,7 @@
 
 Use this route for an editorial opener, a product metaphor or another image that should help a viewer grasp an idea. A picture that teaches an exact operation also needs [information graphics checks](information-graphics.md).
 
-[Read the YAML](conceptual-illustration.yaml) · [Common stages](../WORKFLOW.md#what-to-check-at-each-step)
+[Overview and step guide](diagrams/conceptual-illustration.md) · [Goal map](diagrams/conceptual-illustration.goals.svg) · [YAML](conceptual-illustration.yaml) · [Common stages](../WORKFLOW.md#what-to-check-at-each-step)
 
 ![Conceptual illustration workflow](diagrams/conceptual-illustration.svg)
 

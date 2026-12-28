@@ -1,48 +1,161 @@
+# yaml-language-server: $schema=../library/workflow/workflow.schema.json
+version: 2
 title: Can the reader follow the rule?
-steps:
-  - id: claim
-    stage: "00"
-    title: Verify the claim
-    icon: brief
-    kind: dark
-    action: Identify the source, the reader’s task and a plausible wrong conclusion.
+phases:
+  - id: encoding
+    title: Ground the representation in the source
+    steps:
+      - id: claim
+        stage: "00"
+        title: Verify the claim
+        icon: brief
+        kind: dark
+        agent:
+          action: Identify the source, the reader’s task and a plausible wrong conclusion.
+        milestone:
+          id: claim
+          number: 1
+          title: Source check
+          goal: Each required visual relationship has a factual basis.
+          acceptance:
+            - Match each claim to the specification, observation or data. Check units and baselines where relevant.
+          reopen_if:
+            - The source changes or a simplification alters the claim.
+        done_when: The source, reader task, invariants and misleading alternative are stated.
 
-  - id: design
-    stage: "00"
-    title: Choose the representation
-    icon: board
-    action: Test open explanations. Fix the essential labels, units and relationships.
-    approval: Approve the full direction.
-    gate: direction
+      - id: design
+        stage: "00"
+        title: Choose the representation
+        icon: board
+        gate: direction
+        agent:
+          action: Test open explanations. Fix the essential labels, units and relationships.
+          must:
+            - For an open explanation, follow the limited concept comparison before production.
+            - Register the complete brief and verify the direction gate before production.
+          must_not:
+            - Treat a reference choice or an exploration decision as production approval.
+        milestone:
+          id: direction
+          number: 2
+          title: Representation brief
+          goal: Readers can tell what varies and what stays fixed.
+          acceptance:
+            - Trace an example from source to marks and check the permitted simplifications.
+          reopen_if:
+            - The analogy permits an impossible action or distorts a comparison.
+        user:
+          approval: Approve the full direction.
+        done_when: The user has approved the combined production brief and the current decision is recorded.
 
-  - id: test
-    requires_approval: design
-    when: testing an interactive rule
-    stage: "01–05"
-    title: Test the rule
-    icon: inspect
-    type: parallel
-    action: Try both cases on separate copies.
-    branches:
-      - id: allow
-        title: Allowed change
-        action: Does only the intended part move?
-      - id: deny
-        title: Forbidden action
-        action: Can the reader see what prevents it?
+  - id: representation
+    title: Test the representation before finishing
+    steps:
+      - id: readback
+        stage: "01–05"
+        title: Read the graphic against the source
+        icon: eye
+        requires_approval: design
+        agent:
+          action: Read the values or trace the relationships at the intended width and a narrow width.
+          must:
+            - For a static comparison, derive the conclusion from the marks and compare it with the source.
+            - Check the labels, units, scale and baseline wherever they affect the reading.
+          check: Does the graphic support the intended conclusion and rule out the misleading alternative?
+        milestone:
+          id: representation-test
+          number: 3
+          title: Representation check
+          goal: The marks support the same conclusion as the source at both widths.
+          acceptance:
+            - Trace each important connection in both directions or compare the encoded quantities.
+            - Check that resizing preserves the order, labels and distinctions needed for the task.
+          reopen_if:
+            - A misleading reading fits the marks or a key difference disappears.
+        done_when: The source and the reading agree at both widths before surface rendering.
+        on_failure: design
 
-  - id: verify
-    inputs: [design, allow, deny]
-    stage: "06–10"
-    title: Trace every connection
-    icon: layers
-    action: Check endpoints, counts, scale and labels after assembly.
-    check: Does the chosen analogy rule out an impossible action?
-    on_failure: design
+  - id: interaction
+    title: Test the limits of the rule
+    steps:
+      - id: test
+        requires_approval: design
+        when: testing an interactive rule
+        stage: "01–05"
+        title: Test the rule
+        icon: inspect
+        type: parallel
+        agent:
+          action: Try both cases on separate copies.
+          must:
+            - Use the same initial state and compare each result with its prediction.
+        branches:
+          - id: allow
+            title: Allowed change
+            action: Does only the intended part move?
+          - id: deny
+            title: Forbidden action
+            action: Can the reader see what prevents it?
+        milestone:
+          id: rule-test
+          number: 4
+          title: Allowed and forbidden cases
+          goal: The permitted change and the constraint are visible in separate examples.
+          acceptance:
+            - Only the intended part changes in the allowed case.
+            - The forbidden case shows what prevents the action.
+          reopen_if:
+            - An unchanged part moves or a forbidden action looks possible.
+        done_when: Both cases have been checked against the specification.
 
-  - id: export
-    stage: "11–12"
-    title: Read the export
-    icon: eye
-    kind: keep
-    action: Inspect at normal and narrow widths. Record reader feedback separately from factual checks.
+  - id: verification
+    title: Check the encoding and export
+    steps:
+      - id: verify
+        inputs:
+          - readback
+          - allow
+          - deny
+        stage: "06–10"
+        title: Trace every connection
+        icon: layers
+        agent:
+          action: Check endpoints, counts, scale and labels after assembly.
+          must:
+            - Keep precise geometry, labels and connectors under explicit control.
+          may:
+            - Use direct drawing for an explicitly requested code diagram.
+          check: Does the assembled graphic still rule out the misleading conclusion or impossible action?
+        milestone:
+          id: encoding
+          number: 5
+          title: Verified connections
+          goal: Labels and marks point to the intended values, parts and destinations.
+          acceptance:
+            - Trace both directions, check counts and endpoints, and compare lengths with the stated scale.
+          reopen_if:
+            - An endpoint moves or the encoding supports a false conclusion.
+        done_when: Each connection and quantity matches the source after rendering.
+        on_failure: design
+
+      - id: export
+        stage: "11–12"
+        title: Read the export
+        icon: eye
+        kind: keep
+        agent:
+          action: Inspect at normal and narrow widths. Record reader feedback separately from factual checks.
+          must:
+            - Record factual checks, the reader’s explanation and user acceptance separately.
+          must_not:
+            - Infer comprehension when no independent reader has seen the result.
+        milestone:
+          id: export
+          number: 6
+          title: Export proof
+          goal: The rule or comparison survives resizing and export.
+          acceptance:
+            - Reopen the export at both widths and check labels, gaps, occlusion and order.
+          reopen_if:
+            - A narrow view hides a label or changes the apparent relationship.
+        done_when: The exported file has been checked at both widths and the limits of reader testing are recorded.

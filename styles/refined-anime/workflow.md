@@ -14,7 +14,7 @@ config:
 flowchart TB
   p_brief["00 · Agree on what to draw<br/>GOAL 01 · Selectable references<br/>Run when visual choices are open or a board is requested<br/>GOAL 02 · Written visual brief — approval required"]:::approval
   p_composition["01–02 · Stage the gesture and camera<br/>GOAL 03 · Adjustable 3D layout<br/>Approval required when using a 3D blockout"]:::approval
-  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 04 · One matching rough per artist"]:::standard
+  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 04 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
   p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 05 · Cleanup comparison viewer<br/>Offer when two or more cleanups need comparison"]:::standard
   p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when reconstructing editable marks<br/>GOAL 06 · Editable vector redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 07 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 08 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
   p_delivery["11–12 · Review and deliver the whole picture"]:::standard

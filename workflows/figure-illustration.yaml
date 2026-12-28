@@ -1,46 +1,154 @@
+# yaml-language-server: $schema=../library/workflow/workflow.schema.json
+version: 2
 title: Character, gesture and contact
-steps:
-  - id: identity
-    stage: "00"
-    title: Define the character
-    icon: brief
-    kind: dark
-    action: Fix the expression, gesture, pose and essential points of contact.
-    approval: Approve the full direction.
-    gate: direction
+phases:
+  - id: character
+    title: Agree on identity and action
+    steps:
+      - id: identity
+        stage: "00"
+        title: Define the character
+        icon: brief
+        kind: dark
+        gate: direction
+        agent:
+          action: Fix the expression, gesture, pose and essential points of contact.
+          must:
+            - Register the complete brief and verify the direction gate before production.
+          must_not:
+            - Treat a reference choice or an exploration decision as production approval.
+          should:
+            - Use permitted pose references to resolve an open technique. Respect the requested style.
+        milestone:
+          id: direction
+          number: 1
+          title: Character brief
+          goal: The pose, expression and key contacts describe one character in action.
+          acceptance:
+            - The combined brief identifies the defining features and which surfaces meet.
+          reopen_if:
+            - The identity, gesture or required contact changes.
+        user:
+          approval: Approve the full direction.
+        done_when: The user has approved the combined production brief and the current decision is recorded.
 
   - id: pose
-    requires_approval: identity
-    stage: "01–02"
-    title: Stage the gesture
-    icon: camera
-    action: Check the silhouette, weight and overlaps in the intended crop.
+    title: Make the gesture readable
+    steps:
+      - id: pose
+        requires_approval: identity
+        stage: "01–02"
+        title: Stage the gesture
+        icon: camera
+        agent:
+          action: Check the silhouette, weight and overlaps in the intended crop.
+          should:
+            - Recommend a 3D blockout when viewpoint, light or contact is uncertain.
+        milestone:
+          id: pose
+          number: 2
+          title: Gesture study
+          goal: The silhouette shows where the weight falls.
+          acceptance:
+            - Trace the limbs to the support and inspect the key overlap at thumbnail size.
+          reopen_if:
+            - The pose reads as floating or an essential prop is hidden.
+        done_when: The crop shows the action and how the figure is supported.
 
-  - id: blockout
-    stage: "02"
-    title: Verify the blockout
-    icon: cube
-    when: using 3D
-    action: Show the chosen view. Check the contact from another angle.
-    approval: Approve the camera render.
-    gate: layout
+      - id: blockout
+        stage: "02"
+        title: Verify the blockout
+        icon: cube
+        when: using 3D
+        gate: layout
+        agent:
+          action: Show the chosen view. Check the contact from another angle.
+          must:
+            - Wait for explicit approval of the shown render before previews, roughs or cleanup.
+          must_not:
+            - Treat a camera adjustment as approval of the rendered crop.
+        milestone:
+          id: layout-approval
+          number: 3
+          title: Camera render
+          goal: The user can judge the exact crop, pose and lighting together.
+          acceptance:
+            - The saved view reproduces the shown frame and required contacts.
+          reopen_if:
+            - The camera, crop, pose or lighting changes materially.
+        user:
+          approval: Approve the camera render.
+        done_when: The user has approved this version of the render and the decision is recorded.
 
-  - id: roughs
-    inputs: [pose, blockout]
-    stage: "03–05"
-    title: Check the roughs
-    icon: average
-    action: Compare the three independent passes with their mean. Inspect the face and supports.
-
-  - id: cleanup
-    stage: "06–10"
-    title: Preserve the pose
-    icon: cleanup
-    action: Compare the cleanup with the guide at matching scale. Recheck after any edits.
+  - id: guide
+    title: Keep the figure consistent across roughs
+    steps:
+      - id: roughs
+        inputs:
+          - pose
+          - blockout
+        stage: "03–05"
+        title: Check the roughs
+        icon: average
+        agent:
+          action: Compare the three independent passes with their mean. Inspect the face and supports.
+          must:
+            - Check current render approval when using 3D.
+            - Keep the three passes isolated and preserve each original.
+            - Average the three passes equally without blur.
+            - Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+          should:
+            - Flag provisional mannequin shapes and colours in the rough brief.
+        milestone:
+          id: rough
+          number: 4
+          title: Aligned figure roughs
+          goal: Each artist keeps the same gaze, contact landmarks and crop.
+          acceptance:
+            - Compare each original with the chosen layout.
+            - Check the unblurred mean for a lost gaze or doubled edge at a joint.
+          reopen_if:
+            - The gaze shifts or a support no longer meets the body.
+        done_when: The reviewed mean preserves the expression, weight and supports.
 
   - id: finish
-    stage: "11–12"
-    title: Judge the whole
-    icon: review
-    kind: keep
-    action: Check presence, likeness and gesture at delivery size. Evaluate style separately.
+    title: Check the character in the finished frame
+    steps:
+      - id: cleanup
+        stage: "06–10"
+        title: Preserve the pose
+        icon: cleanup
+        agent:
+          action: Compare the cleanup with the guide at matching scale. Recheck after any edits.
+          must:
+            - Follow the common cleanup and delivery routes. Locate the first version that lost a required cue.
+        milestone:
+          id: contact
+          number: 5
+          title: Contact comparison
+          goal: Matching views show whether the figure still touches the intended surface.
+          acceptance:
+            - Inspect both sides of the contact, the supporting forms and the full pose.
+          reopen_if:
+            - A hand misses its object or a joint shifts against its support.
+        done_when: The chosen version retains the expression, grip, support and crop after any edits.
+
+      - id: finish
+        stage: "11–12"
+        title: Judge the whole
+        icon: review
+        kind: keep
+        agent:
+          action: Check presence, likeness and gesture at delivery size. Evaluate style separately.
+          must:
+            - Record actual human feedback separately from agent judgments and automated checks.
+        milestone:
+          id: figure-review
+          number: 6
+          title: Character review
+          goal: The full picture conveys the intended identity and action.
+          acceptance:
+            - Judge the picture first, then check gaze, anatomy, hair, clothing and any essential prop in context.
+          reopen_if:
+            - The face works in isolation but the whole gesture fails.
+        done_when: The delivered figure meets the agreed direction and the review records any uncertainty.

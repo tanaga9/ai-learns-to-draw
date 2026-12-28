@@ -41,7 +41,7 @@ When the user needs to see the options to decide, [make a comparison or an adjus
 
 ### Standard route
 
-The [YAML overview](workflows/common.yaml) follows the main route for a new illustration. Read each condition at the start of its group. Follow the dashed **SKIP** path only if the condition is false. Amber requires user approval. Mint marks a user choice and blue bands mark agent checks. The [purpose guides](workflows/README.md) cover the checks specific to each assignment.
+The [overview and step guide](workflows/diagrams/common.md) follow the main route for a new illustration. The [goal map](workflows/diagrams/common.goals.svg) shows the outputs, checks and decisions from the same [YAML definition](workflows/common.yaml). Read each condition at the start of its group. Follow the dashed **SKIP** path only if the condition is false. Amber requires user approval. Mint marks a user choice and blue bands mark agent checks. The [purpose guides](workflows/README.md) cover the checks specific to each assignment.
 
 ![The shared production route from a visual brief through independent roughs, cleanup, review and delivery](workflows/diagrams/common.svg)
 

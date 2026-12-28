@@ -1,131 +1,351 @@
+# yaml-language-server: $schema=../library/workflow/workflow.schema.json
+version: 2
 title: From brief to delivery
-steps:
-  - id: intent
-    stage: "00"
-    title: Define the purpose
-    icon: brief
-    kind: dark
-    action: Define the audience and a visible test.
+phases:
+  - id: brief
+    title: Define the purpose and visual references
+    steps:
+      - id: intent
+        stage: "00"
+        title: Define the purpose
+        icon: brief
+        kind: dark
+        agent:
+          action: Define the audience and a visible test.
+          must:
+            - Choose the primary purpose before choosing a style.
+          should:
+            - Identify a plausible misreading or visible failure.
+        done_when: The intended effect, audience and evidence to look for are clear.
 
-  - id: mood
-    stage: "00"
-    title: Mood Board
-    icon: mood
-    when: key choices are open or a board is requested
-    action: Compare permitted references in tldraw.
-    choice: Mark the cues to keep or exclude.
+      - id: mood
+        stage: "00"
+        title: Mood Board
+        icon: mood
+        when: key choices are open or a board is requested
+        agent:
+          action: Compare permitted references in tldraw.
+          must:
+            - Use an editable Mood Board and read back the saved marks.
+          must_not:
+            - Infer preferences from unmarked options.
+        milestone:
+          id: references
+          number: 1
+          title: Selectable references
+          goal: The user can point to a feature without adopting the whole example.
+          acceptance:
+            - Each mark identifies a source and the feature it applies to.
+          reopen_if:
+            - A mark is ambiguous or a reference restriction changes.
+        user:
+          decision: Mark the cues to keep or exclude.
+        done_when: The readback identifies chosen features, exclusions and open choices.
 
-  - id: concepts
-    stage: "00"
-    title: Concept Board
-    icon: board
-    when: the explanation is open
-    approval: Agree on the limits before sketching.
-    gate: concepts
-    action: Compare ideas. Stop if this is the deliverable.
+  - id: explore
+    title: Compare explanations
+    steps:
+      - id: concepts
+        stage: "00"
+        title: Concept Board
+        icon: board
+        type: choice
+        when: the explanation is open
+        gate: concepts
+        agent:
+          action: Compare different actions and record first readings before revealing the explanation.
+          must:
+            - Record the limited scope and pass the concepts gate before drawing thumbnails.
+          must_not:
+            - Carry exploration approval into production.
+        branches:
+          - id: study
+            title: Comparison only
+            action: Save the board, readings and open questions.
+            stop: true
+          - id: develop
+            title: Production
+            action: Select one sketch for the full brief.
+        milestone:
+          id: concept-board
+          number: 2
+          title: Concept Board
+          goal: The user can compare different actions before committing to a composition.
+          acceptance:
+            - The alternatives address the same message at comparable size and finish.
+          reopen_if:
+            - The actions read alike or all need the same explanation.
+        user:
+          approval: Agree on the limits before sketching.
+        done_when: The comparison is recorded. Production continues only with a selected explanation.
 
   - id: direction
-    stage: "00"
-    title: Confirm the brief
-    icon: agree
-    kind: dark
-    action: Combine the idea, framing and priorities.
-    approval: Approve the full direction.
-    gate: direction
-
-  - id: plan
-    requires_approval: direction
-    stage: "01"
-    title: Plan the work
-    icon: plan
-    action: Choose tools, layers and early tests.
+    title: Agree on the production direction
+    steps:
+      - id: direction
+        inputs: [intent, mood, develop]
+        stage: "00"
+        title: Confirm the brief
+        icon: agree
+        kind: dark
+        gate: direction
+        agent:
+          action: Combine the idea, framing and priorities.
+          must:
+            - Bind any selected sketch to the full production brief.
+            - Register the complete brief and verify the direction gate before production.
+          must_not:
+            - Treat a reference choice or an exploration decision as production approval.
+        milestone:
+          id: direction
+          number: 3
+          title: Production brief
+          goal: The user can distinguish fixed requirements from choices left open.
+          acceptance:
+            - The combined brief covers the subject, action, framing, light, mood and exclusions.
+          reopen_if:
+            - A requirement or the chosen combination changes.
+        user:
+          approval: Approve the full direction.
+        done_when: The user has approved the combined production brief and the current decision is recorded.
 
   - id: layout
-    stage: "02"
     title: Set the composition
-    icon: camera
-    action: Fix the camera, crop and lighting.
+    steps:
+      - id: plan
+        requires_approval: direction
+        stage: "01"
+        title: Plan the work
+        icon: plan
+        agent:
+          action: Choose tools, layers and early tests.
+          should:
+            - Test uncertain relationships with serious consequences first.
+            - Recommend a 3D blockout for uncertain camera, pose, contact or light.
+        done_when: The plan names critical relationships, early tests and who can judge them.
 
-  - id: render
-    stage: "02"
-    title: Review the 3D view
-    when: using a 3D blockout
-    icon: cube
-    kind: keep
-    gate: layout
-    action: Show the render before previews or roughs.
-    approval: Approve this exact camera render.
+      - id: layout
+        stage: "02"
+        title: Set the composition
+        icon: camera
+        agent:
+          action: Fix the camera, crop and lighting.
+        milestone:
+          id: composition
+          number: 4
+          title: Composition study
+          goal: A small view shows the focal point and spatial relationships.
+          acceptance:
+            - The important overlap or separation reads at thumbnail size.
+          reopen_if:
+            - The crop hides a required cue or changes the apparent action.
+        done_when: The framing and major shapes support the intended action.
 
-  - id: roughs
-    inputs: [layout, render]
-    requires_approval: direction
-    stage: "03"
-    title: Draw one composition
-    type: parallel
-    icon: share
-    kind: dark
-    gate: rough
-    action: Give three independent artists the same anchors.
-    branches:
-      - {id: rough-a, title: Rough A, action: Artist 1}
-      - {id: rough-b, title: Rough B, action: Artist 2}
-      - {id: rough-c, title: Rough C, action: Artist 3}
-
-  - id: mean
-    stage: "04"
-    title: Blend the roughs
-    inputs: [rough-a, rough-b, rough-c]
-    icon: average
-    action: Average all three equally without blur.
+      - id: render
+        stage: "02"
+        title: Review the 3D view
+        when: using a 3D blockout
+        icon: cube
+        kind: keep
+        gate: layout
+        agent:
+          action: Show the render before previews or roughs.
+          must:
+            - Wait for explicit approval of the shown render before previews, roughs or cleanup.
+          must_not:
+            - Treat a camera adjustment as approval of the rendered crop.
+        milestone:
+          id: layout-approval
+          number: 5
+          title: Camera render
+          goal: The user can judge the exact crop, pose and lighting together.
+          acceptance:
+            - The saved view reproduces the shown frame and required contacts.
+          reopen_if:
+            - The camera, crop, pose or lighting changes materially.
+        user:
+          approval: Approve this exact camera render.
+        done_when: The user has approved this version of the render and the decision is recorded.
 
   - id: guide
-    stage: "05"
-    title: Inspect the guide
-    icon: inspect
-    action: Check the mean against all three originals.
-    check: Do the independent passes offer enough alternatives?
-    on_failure: roughs
+    title: Build a reliable guide
+    steps:
+      - id: roughs
+        inputs:
+          - layout
+          - render
+        requires_approval: direction
+        stage: "03"
+        title: Draw one composition
+        type: parallel
+        icon: share
+        kind: dark
+        gate: rough
+        agent:
+          action: Give three independent artists the same anchors.
+          must:
+            - Check current render approval when using 3D.
+            - Keep the three passes isolated and preserve each original.
+        branches:
+          - id: rough-a
+            title: Rough A
+            action: Artist 1
+          - id: rough-b
+            title: Rough B
+            action: Artist 2
+          - id: rough-c
+            title: Rough C
+            action: Artist 3
+        milestone:
+          id: rough
+          number: 6
+          title: One rough per artist
+          goal: Each pass tests a different rendering of the same composition.
+          acceptance:
+            - Compare each original with the shared anchors, contacts and crop.
+          reopen_if:
+            - An artist changes the composition or sees another pass.
+        done_when: All three originals are available in the same frame.
+
+      - id: mean
+        stage: "04"
+        title: Blend the roughs
+        inputs:
+          - rough-a
+          - rough-b
+          - rough-c
+        icon: average
+        agent:
+          action: Average all three equally without blur.
+          must:
+            - Register all three in the same frame before averaging.
+        done_when: The unblurred equal-weight mean is saved alongside the originals.
+
+      - id: guide
+        stage: "05"
+        title: Inspect the guide
+        icon: inspect
+        agent:
+          action: Check the mean against all three originals.
+          must:
+            - Keep the original mean and test a local repair on a copy if a required relationship is unclear.
+          check: Do the independent passes offer enough alternatives?
+        milestone:
+          id: guide
+          number: 7
+          title: Reviewed cleanup guide
+          goal: The guide separates fixed relationships from shapes cleanup may refine.
+          acceptance:
+            - Compare all four images at the same scale for doubled edges, lost contacts and shared errors.
+          reopen_if:
+            - A required cue is obscured or the originals share a structural error.
+        done_when: The guide preserves required relationships and any documented exceptions are resolved.
+        on_failure: roughs
 
   - id: cleanup
-    requires_approval: direction
-    stage: "06"
-    title: Clean up the guide
-    icon: cleanup
-    kind: dark
-    gate: cleanup
-    action: Use the reviewed mean for the first model pass.
+    title: Choose a sound cleanup
+    steps:
+      - id: cleanup
+        requires_approval: direction
+        stage: "06"
+        title: Clean up the guide
+        icon: cleanup
+        kind: dark
+        gate: cleanup
+        agent:
+          action: Use the reviewed mean for the first model pass.
+          must:
+            - Verify current approvals, input permissions, framing and the selected backend before each submission.
+            - Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
+        done_when: The exact guide and each unedited return are available for comparison.
 
-  - id: select
-    stage: "07"
-    title: Review each return
-    icon: eye
-    action: Judge the whole, then check the guide. Save the chosen image intact.
-    check: Does the cleanup preserve the relationships in a sound guide?
-    on_failure: cleanup
+      - id: select
+        stage: "07"
+        title: Review each return
+        icon: eye
+        agent:
+          action: Judge the whole, then check the guide. Save the chosen image intact.
+          must:
+            - Inspect even a single return. Compare critical details at matching bounds.
+          may:
+            - Keep a passing raster for final review if it meets the delivery requirements.
+          check: Does the cleanup preserve the relationships in a sound guide?
+        milestone:
+          id: comparison
+          number: 8
+          title: Cleanup comparison viewer
+          goal: The user can switch between candidates at the same scale.
+          acceptance:
+            - The crop stays fixed and the visible image matches the selected ID.
+          reopen_if:
+            - The view shifts or no candidate meets the brief.
+          when: two or more cleanups need comparison
+        user:
+          decision: Select a candidate or request a different treatment.
+        done_when: A passing image is preserved and any requested comparison is resolved.
+        on_failure: cleanup
 
   - id: finish
-    stage: "08–10"
-    title: Choose the finish
-    icon: layers
-    type: choice
-    action: Match the requested file and editing needs.
-    branches:
-      - id: raster
-        title: Raster
-        action: Keep the reviewed image.
-      - id: edit
-        title: Editable
-        action: Redraw, assemble or refine as needed.
+    title: Match the delivery requirements
+    steps:
+      - id: finish
+        stage: "08–10"
+        title: Choose the finish
+        icon: layers
+        type: choice
+        agent:
+          action: Match the requested file and editing needs.
+          must:
+            - Reconstruct all visible marks for a fully vector delivery.
+            - Recheck affected regions and the whole after assembly or adjustment.
+            - Offer a region picker for a requested mix and sliders when the user wants them or the strength is open.
+        branches:
+          - id: raster
+            title: Raster
+            action: Keep the reviewed image.
+          - id: edit
+            title: Editable
+            action: Redraw, assemble or refine as needed.
+        done_when: The selected route meets the requested format and editing needs.
 
-  - id: review
-    stage: "11"
-    title: Review at delivery size
-    icon: review
-    action: Judge the whole first. Then verify the brief, exclusions and style.
+  - id: delivery
+    title: Check the whole picture and files
+    steps:
+      - id: review
+        stage: "11"
+        title: Review at delivery size
+        icon: review
+        agent:
+          action: Judge the whole first. Then verify the brief, exclusions and style.
+          must:
+            - Record actual human feedback separately from agent judgments and automated checks.
+        milestone:
+          id: final-review
+          number: 9
+          title: Whole-picture review
+          goal: The finished image can be judged independently of the intermediate checks.
+          acceptance:
+            - Check the full image, a thumbnail and critical details with their surroundings.
+          reopen_if:
+            - The combined impression fails or a required cue disappears.
+        done_when: The picture holds up on its own and meets the brief at delivery size.
 
-  - id: deliver
-    stage: "12"
-    title: Deliver and record
-    icon: export
-    kind: dark
-    action: Verify files. Save the preview and notes.
+      - id: deliver
+        stage: "12"
+        title: Deliver and record
+        icon: export
+        kind: dark
+        agent:
+          action: Verify files. Save the preview and notes.
+          must:
+            - Keep the artwork, a representative preview and the study notes.
+        milestone:
+          id: delivery
+          number: 10
+          title: Delivery files
+          goal: The recipient can open the artwork and make any required edits.
+          acceptance:
+            - Reopen the export and test the intended edit without undeclared source files.
+          reopen_if:
+            - A dependency is missing or a restricted asset remains embedded.
+        done_when: The reopened files meet the agreed format, dimensions and sharing limits.

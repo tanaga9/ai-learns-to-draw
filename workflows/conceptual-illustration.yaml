@@ -1,73 +1,201 @@
+# yaml-language-server: $schema=../library/workflow/workflow.schema.json
+version: 2
 title: Can a reader see the idea?
-steps:
-  - id: reading
-    stage: "00"
-    title: State the message
-    icon: brief
-    kind: dark
-    action: Write one sentence the reader should infer. Name a likely misreading.
+phases:
+  - id: message
+    title: Define the intended reading
+    steps:
+      - id: reading
+        stage: "00"
+        title: State the message
+        icon: brief
+        kind: dark
+        agent:
+          action: Write one sentence the reader should infer. Name a likely misreading.
+          must:
+            - Read the source and identify what the picture must communicate alone.
+        milestone:
+          id: message
+          number: 1
+          title: Reading target
+          goal: One sentence names what the reader should infer from the action.
+          acceptance:
+            - The target distinguishes the intended relationship from a plausible misreading.
+          reopen_if:
+            - A list of objects could satisfy the target without showing the idea.
+        done_when: The visible action, its consequence and the role of the copy are explicit.
 
-  - id: scope
-    stage: "00"
-    title: Limit the exploration
-    icon: mood
-    when: the explanation is open
-    action: Gather references. Fix the audience, size and available copy.
-    approval: Agree on the thumbnail study.
-    gate: concepts
+  - id: explore
+    title: Compare explanations before production
+    steps:
+      - id: scope
+        stage: "00"
+        title: Limit the exploration
+        icon: mood
+        when: the explanation is open
+        gate: concepts
+        group: exploration
+        agent:
+          action: Gather references. Fix the audience, size and available copy.
+          must:
+            - Record the limited scope and pass the concepts gate before drawing thumbnails.
+          must_not:
+            - Carry exploration approval into production.
+        milestone:
+          id: exploration-brief
+          number: 2
+          title: Thumbnail study brief
+          goal: The user can see which question the comparison will answer.
+          acceptance:
+            - The audience, size, copy allowance and stopping point are fixed.
+          reopen_if:
+            - The comparison expands beyond the agreed scope.
+        user:
+          approval: Agree on the thumbnail study.
+        done_when: The limited study is agreed, recorded and cleared for thumbnail work.
 
-  - id: sketches
-    requires_approval: scope
-    stage: "00"
-    title: Compare explanations
-    icon: board
-    type: parallel
-    when: the explanation is open
-    action: Keep the thumbnails equally rough.
-    branches:
-      - id: literal
-        title: Literal
-        action: Show the action directly.
-      - id: metaphor
-        title: Metaphor
-        action: Show the same effect in a new setting.
+      - id: sketches
+        requires_approval: scope
+        stage: "00"
+        title: Compare explanations
+        icon: board
+        type: parallel
+        when: the explanation is open
+        group: exploration
+        agent:
+          action: Keep the thumbnails equally rough.
+          must:
+            - Use an editable Concept Board. Keep audience, message and copy allowance fixed.
+          must_not:
+            - Blend competing explanations into a rough guide.
+        branches:
+          - id: literal
+            title: Literal
+            action: Show the action directly.
+          - id: metaphor
+            title: Metaphor
+            action: Show the same effect in a new setting.
+        milestone:
+          id: concept-board
+          number: 3
+          title: Concept Board
+          goal: The same message can be tested through different visible events.
+          acceptance:
+            - Compare the actions without captions at matching size and finish.
+          reopen_if:
+            - The options vary only in surface treatment.
+        done_when: The Concept Board presents distinct actions under the same viewing conditions.
 
-  - id: test
-    stage: "00"
-    title: Test the reading
-    icon: eye
-    type: choice
-    when: the explanation is open
-    action: Ask what happens before showing any explanation. Then add the copy.
-    branches:
-      - id: study
-        title: Comparison only
-        action: Record the readings and open questions.
-        stop: true
-      - id: develop
-        title: Production
-        action: Select one explanation to develop.
+      - id: test
+        stage: "00"
+        title: Test the reading
+        icon: eye
+        type: choice
+        when: the explanation is open
+        group: exploration
+        agent:
+          action: Ask what happens before showing any explanation. Then add the copy.
+          must:
+            - Separate predicted readings from actual reader responses.
+        branches:
+          - id: study
+            title: Comparison only
+            action: Record the readings and open questions.
+            stop: true
+          - id: develop
+            title: Production
+            action: Select one explanation to develop.
+        milestone:
+          id: first-readings
+          number: 4
+          title: Reading comparison
+          goal: The effect of adding the copy is visible in separate reading records.
+          acceptance:
+            - Keep initial descriptions, responses to the copy and preferences separate. Mark missing feedback as untested.
+          reopen_if:
+            - All candidates need the same extra explanation.
+        user:
+          decision: Stop at the comparison or choose one explanation to develop.
+        done_when: The comparison is recorded and the next step or stopping point is clear.
 
   - id: direction
-    inputs: [reading, develop]
-    stage: "00"
-    title: Confirm the idea
-    icon: agree
-    kind: dark
-    action: Include any chosen sketch in the brief.
-    approval: Approve the full direction.
-    gate: direction
+    title: Agree on one explanation
+    steps:
+      - id: direction
+        inputs:
+          - reading
+          - develop
+        stage: "00"
+        title: Confirm the idea
+        icon: agree
+        kind: dark
+        gate: direction
+        agent:
+          action: Include any chosen sketch in the brief.
+          must:
+            - Bind any selected sketch to the full brief.
+            - Register the complete brief and verify the direction gate before production.
+          must_not:
+            - Treat a reference choice or an exploration decision as production approval.
+        milestone:
+          id: direction
+          number: 5
+          title: Production brief
+          goal: The chosen action and its consequence are fixed for production.
+          acceptance:
+            - The brief identifies the defining relationship and any adopted sketch.
+          reopen_if:
+            - The explanation or selected sketch changes.
+        user:
+          approval: Approve the full direction.
+        done_when: The user has approved the combined production brief and the current decision is recorded.
 
-  - id: produce
-    requires_approval: direction
-    stage: "01–07"
-    title: Preserve the action
-    icon: share
-    action: Use the shared stages. Blend only roughs of the same composition.
+  - id: action
+    title: Protect the cause and effect
+    steps:
+      - id: produce
+        requires_approval: direction
+        stage: "01–07"
+        title: Preserve the action
+        icon: share
+        agent:
+          action: Use the shared stages. Blend only roughs of the same composition.
+          must:
+            - Use the common approval and production checks for the selected composition.
+          should:
+            - Try different crops of the same event before fixing the rough brief.
+        milestone:
+          id: action
+          number: 6
+          title: Action comparison
+          goal: The guide and cleanup show the same cause and outcome.
+          acceptance:
+            - Compare the instant of change and the smallest essential cue in matching frames.
+          reopen_if:
+            - An added detail suggests a different cause.
+        done_when: A reviewed candidate preserves the selected event and its consequence.
 
-  - id: check
-    stage: "08–12"
-    title: Check in context
-    icon: review
-    kind: keep
-    action: Recheck at publication size. Separate actual readings from predictions and preference.
+  - id: context
+    title: Check the published reading
+    steps:
+      - id: check
+        stage: "08–12"
+        title: Check in context
+        icon: review
+        kind: keep
+        agent:
+          action: Recheck at publication size. Separate actual readings from predictions and preference.
+          must:
+            - Record the reader’s explanation, visual preference and approval separately.
+          must_not:
+            - Report predicted comprehension as a reader response.
+        milestone:
+          id: reading-review
+          number: 7
+          title: Publication proof
+          goal: The intended relationship remains visible beside the actual headline and copy.
+          acceptance:
+            - Inspect the whole at publication width, then the smallest cue with and without the copy.
+          reopen_if:
+            - The surrounding text reverses the reading or a key detail vanishes.
+        done_when: The image has been reviewed alone and in context. The record identifies any untested interpretation.

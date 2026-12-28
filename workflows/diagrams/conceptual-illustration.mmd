@@ -1,0 +1,21 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 500
+    rankSpacing: 32
+---
+flowchart TB
+  p_message["00 · Define the intended reading<br/>GOAL 01 · Reading target"]:::standard
+  p_explore["00 · Compare explanations before production<br/>Run when the explanation is open<br/>GOAL 02 · Thumbnail study brief — approval required<br/>GOAL 03 · Concept Board<br/>In parallel · Literal / Metaphor<br/>GOAL 04 · Reading comparison"]:::optional
+  p_explore --> stop_study(["Comparison only · END"])
+  p_direction["00 · Agree on one explanation<br/>GOAL 05 · Production brief — approval required"]:::approval
+  p_action["01–07 · Protect the cause and effect<br/>GOAL 06 · Action comparison"]:::standard
+  p_context["08–12 · Check the published reading<br/>GOAL 07 · Publication proof"]:::standard
+  p_message --> p_explore
+  p_message -. skip .-> p_direction
+  p_explore -->|"Production"| p_direction
+  p_direction --> p_action
+  p_action --> p_context
+  classDef standard fill:#edf4fd,stroke:#174f8b,color:#192e46
+  classDef approval fill:#fff0c7,stroke:#ad731b,color:#563608
+  classDef optional fill:#e1f5ef,stroke:#086354,color:#064e43,stroke-dasharray:5 4

@@ -1,6 +1,6 @@
 # Workflow diagrams
 
-Edit one YAML definition and rebuild the views. [Refined Anime](../../styles/refined-anime/workflow.yaml) uses version 2. Start with the question you need to answer.
+Edit one YAML definition and rebuild the views. The [shared workflows](../../workflows/README.md#read-the-diagrams) and [Refined Anime](../../styles/refined-anime/workflow.yaml) use version 2. Start with the question you need to answer.
 
 | Question | Generated view |
 | --- | --- |
@@ -82,7 +82,15 @@ phases:
 
 ## Shared definitions
 
-The existing unversioned files keep their flat syntax. [Common production](../../workflows/common.yaml) shows the full sequence. [Concept exploration](../../workflows/conceptual-illustration.yaml) shows an exit before production.
+[Common production](../../workflows/common.yaml) and [concept exploration](../../workflows/conceptual-illustration.yaml) both allow a comparison to end at 00. Only production requires the full brief. The [concept overview](../../workflows/diagrams/conceptual-illustration.md) groups three steps under one condition. In [information graphics](../../workflows/information-graphics.yaml), every route checks the representation before finishing. Only interactive rules need the two additional tests in parallel.
+
+- Put two to four lanes on a branching card. Use `type: parallel` for all lanes or `type: choice` for one. A lane marked `stop: true` ends there. Group steps that must run together with a shared `group` and `when` inside one phase.
+- List possible immediate predecessors in `inputs` to check a join, including bypasses and excluding stopped lanes. A parallel join waits for all active lanes. Use `requires_approval` for an earlier unconditional approval or an earlier one in the same conditional group. A `gate` names the applicable Project State check.
+- Keep stage numbers aligned across workflows. Number goals within each definition. Reuse the same milestone ID only when the evidence applies to the same output. For example, the character brief uses `direction` and the approved camera render uses `layout-approval` across the figure and style guides.
+
+### Unversioned input
+
+The renderer also accepts the earlier flat format for standalone diagrams. Its grouping and field names differ from version 2.
 
 ```yaml
 title: Compare two treatments
@@ -161,11 +169,11 @@ node library/workflow/render.mjs --goals styles/refined-anime/workflow.yaml scra
 
 Use [Project State](../project_state/README.md) to track individual checks. Keep a work's scope (`local`, `relational` or `global`), effect, evidence and decisions in its own manifest. Match an output ID exactly, or append an underscore and an instance name such as `rough_a`, `rough_b` or `controls_reflection`. Keep the approval IDs `direction` and `layout-approval` exact. Unrelated IDs are ignored. No manifest changes are needed to build the shared diagrams.
 
-With Node dependencies installed and `uv` available, set `ROOT` to the project directory. Save the preview inside that project's scratch folder. The file contains local IDs and decisions and inherits the project's sharing limits.
+With Node dependencies installed and `uv` available, set `ROOT` to the project directory. Choose any workflow YAML. The example uses the common production route. Save the preview inside that project's scratch folder. The file contains local IDs and decisions and inherits the project's sharing limits.
 
 ```sh
 mkdir -p "${ROOT:?Set ROOT to the project directory}/scratch"
-node library/workflow/progress.mjs styles/refined-anime/workflow.yaml "$ROOT" > "$ROOT/scratch/goal-progress.svg"
+node library/workflow/progress.mjs workflows/common.yaml "$ROOT" > "$ROOT/scratch/goal-progress.svg"
 uv run --locked python -B -m unittest library.workflow.test_progress
 ```
 

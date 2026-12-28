@@ -1,0 +1,15 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 500
+    rankSpacing: 32
+---
+flowchart TB
+  p_question["00–02 · Define a fair test<br/>GOAL 01 · Test question<br/>GOAL 02 · Comparison plan"]:::standard
+  p_trial["03–10 · Change one factor<br/>GOAL 03 · Matched examples<br/>In parallel · Baseline / Variant"]:::standard
+  p_evidence["11–12 · Decide what the evidence supports<br/>GOAL 04 · Observation record<br/>GOAL 05 · Study record"]:::standard
+  p_question --> p_trial
+  p_trial --> p_evidence
+  classDef standard fill:#edf4fd,stroke:#174f8b,color:#192e46
+  classDef approval fill:#fff0c7,stroke:#ad731b,color:#563608
+  classDef optional fill:#e1f5ef,stroke:#086354,color:#064e43,stroke-dasharray:5 4

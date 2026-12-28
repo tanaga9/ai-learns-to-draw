@@ -1,130 +1,220 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2677" viewBox="0 0 1080 2677" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="3881" viewBox="0 0 1080 3881" font-family="Arial, Hiragino Sans, sans-serif" role="img">
 <title>Can a reader see the idea?</title>
 <rect width="100%" height="100%" fill="#f0f4f8"/>
 <text x="28" y="72" text-anchor="start" font-size="54" font-weight="700" fill="#192e46">Can a reader see the idea?</text>
 <g id="reading" data-type="step" data-inputs="" data-entry="true">
-<rect x="24" y="104" width="940" height="190" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
+<desc>MUST Read the source and identify what the picture must communicate alone.
+Done when The visible action, its consequence and the role of the copy are explicit.</desc>
+<rect x="24" y="104" width="940" height="340" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 136) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="165" text-anchor="start" font-size="44" font-weight="700" fill="white">00 · State the message</text>
 <text x="156" y="217" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Write one sentence the reader should</text>
 <text x="156" y="261" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">infer. Name a likely misreading.</text>
+<g data-goal="message">
+<rect x="28" y="294" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="338" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 350)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="378" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 01</text>
+<text x="278" y="341" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Reading target</text>
+<text x="278" y="377" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">One sentence names what the</text>
+<text x="278" y="413" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">reader should infer from the action.</text>
 </g>
-<path d="M494 294V326" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M494 326V356" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 370) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+</g>
+<path d="M494 444V476" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M494 476V506" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 520) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="scope" data-type="step" data-inputs="reading">
-<desc>Gate concepts</desc>
-<rect x="24" y="370" width="940" height="336" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 438) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="9" height="11" rx="1.3"/><rect x="15" y="3" width="7" height="6" rx="1.3"/><rect x="2" y="18" width="9" height="3" rx="1.3"/><path d="M15 13H22V21H15Z" fill="currentColor" fill-opacity=".10"/></g>
-<text x="156" y="414" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When the explanation is open</text>
-<text x="156" y="467" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Limit the exploration</text>
-<text x="156" y="519" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Gather references. Fix the</text>
-<text x="156" y="563" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">audience, size and available copy.</text>
+<desc>Gate concepts
+MUST Record the limited scope and pass the concepts gate before drawing thumbnails.
+MUST NOT Carry exploration approval into production.
+Done when The limited study is agreed, recorded and cleared for thumbnail work.</desc>
+<rect x="24" y="520" width="940" height="486" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 588) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="9" height="11" rx="1.3"/><rect x="15" y="3" width="7" height="6" rx="1.3"/><rect x="2" y="18" width="9" height="3" rx="1.3"/><path d="M15 13H22V21H15Z" fill="currentColor" fill-opacity=".10"/></g>
+<text x="156" y="564" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When the explanation is open</text>
+<text x="156" y="617" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Limit the exploration</text>
+<text x="156" y="669" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Gather references. Fix the</text>
+<text x="156" y="713" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">audience, size and available copy.</text>
+<g data-goal="exploration-brief">
+<rect x="28" y="746" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="790" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 802)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="830" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 02</text>
+<text x="278" y="793" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Thumbnail study brief</text>
+<text x="278" y="829" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The user can see which question</text>
+<text x="278" y="865" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">the comparison will answer.</text>
+</g>
 <g data-role="approval">
-<rect x="28" y="596" width="932" height="106" rx="15" fill="#fff0c7" stroke="#fff0c7" stroke-width="3"/>
-<g transform="translate(50 618) scale(2.2916666666666665)" color="#784309" fill="none" stroke="#784309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
-<text x="128" y="635" text-anchor="start" font-size="29" font-weight="700" fill="#784309">APPROVAL REQUIRED</text>
-<text x="128" y="678" text-anchor="start" font-size="35" font-weight="500" fill="#784309">Agree on the thumbnail study.</text>
+<rect x="28" y="896" width="932" height="106" rx="15" fill="#fff0c7" stroke="#fff0c7" stroke-width="3"/>
+<g transform="translate(50 918) scale(2.2916666666666665)" color="#784309" fill="none" stroke="#784309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
+<text x="128" y="935" text-anchor="start" font-size="29" font-weight="700" fill="#784309">APPROVAL REQUIRED</text>
+<text x="128" y="978" text-anchor="start" font-size="35" font-weight="500" fill="#784309">Agree on the thumbnail study.</text>
 </g>
 </g>
-<path d="M494 706V746" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 760) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 1006V1046" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 1060) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="sketches" data-type="parallel" data-inputs="scope">
-<desc>Requires approval at scope</desc>
-<rect x="24" y="760" width="940" height="182" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 828) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="17" rx="1.3"/><path d="M12 20V22M6 7H10V13H6ZM14 7H18M14 11H18M14 15H18"/></g>
-<text x="156" y="804" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">IN PARALLEL</text>
-<text x="156" y="857" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Compare explanations</text>
-<text x="156" y="909" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Keep the thumbnails equally rough.</text>
+<desc>Requires approval at scope
+MUST Use an editable Concept Board. Keep audience, message and copy allowance fixed.
+MUST NOT Blend competing explanations into a rough guide.
+Done when The Concept Board presents distinct actions under the same viewing conditions.</desc>
+<rect x="24" y="1060" width="940" height="332" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 1128) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="17" rx="1.3"/><path d="M12 20V22M6 7H10V13H6ZM14 7H18M14 11H18M14 15H18"/></g>
+<text x="156" y="1104" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">IN PARALLEL</text>
+<text x="156" y="1157" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Compare explanations</text>
+<text x="156" y="1209" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Keep the thumbnails equally rough.</text>
+<g data-goal="concept-board">
+<rect x="28" y="1242" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="1286" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 1298)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="1326" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 03</text>
+<text x="278" y="1289" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Concept Board</text>
+<text x="278" y="1325" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The same message can be tested</text>
+<text x="278" y="1361" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">through different visible events.</text>
 </g>
-<path d="M494 942v30 M253 972H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M253 972V1004" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(253 1018) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
-<path d="M735 972V1004" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(735 1018) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+</g>
+<path d="M494 1392v30 M253 1422H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 1422V1454" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(253 1468) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M735 1422V1454" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(735 1468) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="literal">
-<rect x="24" y="1018" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="253" y="1093.5" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Literal</text>
-<text x="253" y="1138.5" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Show the action directly.</text>
+<rect x="24" y="1468" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="253" y="1543.5" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Literal</text>
+<text x="253" y="1588.5" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Show the action directly.</text>
 </g>
 <g id="metaphor">
-<rect x="506" y="1018" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="735" y="1073" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Metaphor</text>
-<text x="735" y="1118" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Show the same effect</text>
-<text x="735" y="1159" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">in a new setting.</text>
+<rect x="506" y="1468" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="735" y="1523" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Metaphor</text>
+<text x="735" y="1568" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Show the same effect</text>
+<text x="735" y="1609" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">in a new setting.</text>
 </g>
-<path d="M253 1188v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M735 1188v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M253 1220H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M494 1220V1260" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 1274) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M253 1638v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M735 1638v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 1670H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M494 1670V1710" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 1724) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="test" data-type="choice" data-inputs="literal metaphor">
-<rect x="24" y="1274" width="940" height="226" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 1342) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
-<text x="156" y="1318" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">CHOOSE ONE</text>
-<text x="156" y="1371" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Test the reading</text>
-<text x="156" y="1423" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Ask what happens before showing</text>
-<text x="156" y="1467" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">any explanation. Then add the copy.</text>
+<desc>MUST Separate predicted readings from actual reader responses.
+Done when The comparison is recorded and the next step or stopping point is clear.</desc>
+<rect x="24" y="1724" width="940" height="530" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 1792) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="156" y="1768" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">CHOOSE ONE</text>
+<text x="156" y="1821" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">00 · Test the reading</text>
+<text x="156" y="1873" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Ask what happens before showing</text>
+<text x="156" y="1917" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">any explanation. Then add the copy.</text>
+<g data-goal="first-readings">
+<rect x="28" y="1950" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="1994" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 2006)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="2034" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 04</text>
+<text x="278" y="1997" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Reading comparison</text>
+<text x="278" y="2033" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The effect of adding the copy is</text>
+<text x="278" y="2069" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">visible in separate reading records.</text>
 </g>
-<path d="M494 1500v30 M253 1530H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M253 1530V1562" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(253 1576) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
-<path d="M735 1530V1562" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(735 1576) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<g data-role="choice">
+<rect x="28" y="2100" width="932" height="150" rx="15" fill="#d5f1e9" stroke="#d5f1e9" stroke-width="3"/>
+<g transform="translate(50 2122) scale(2.2916666666666665)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="128" y="2139" text-anchor="start" font-size="29" font-weight="700" fill="#086354">USER CHOICE</text>
+<text x="128" y="2182" text-anchor="start" font-size="35" font-weight="500" fill="#086354">Stop at the comparison or choose</text>
+<text x="128" y="2226" text-anchor="start" font-size="35" font-weight="500" fill="#086354">one explanation to develop.</text>
+</g>
+</g>
+<path d="M494 2254v30 M253 2284H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 2284V2316" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(253 2330) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M735 2284V2316" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(735 2330) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="study">
-<rect x="24" y="1576" width="458" height="215" rx="18" fill="#f3eefb" stroke="#ae97cf" stroke-width="3"/>
-<text x="253" y="1631" text-anchor="middle" font-size="38" font-weight="700" fill="#684395">Comparison only</text>
-<text x="253" y="1676" text-anchor="middle" font-size="33" font-weight="400" fill="#684395">Record the readings</text>
-<text x="253" y="1717" text-anchor="middle" font-size="33" font-weight="400" fill="#684395">and open questions.</text>
-<text x="253" y="1762" text-anchor="middle" font-size="27" font-weight="700" fill="#684395">END</text>
+<rect x="24" y="2330" width="458" height="215" rx="18" fill="#f3eefb" stroke="#ae97cf" stroke-width="3"/>
+<text x="253" y="2385" text-anchor="middle" font-size="38" font-weight="700" fill="#684395">Comparison only</text>
+<text x="253" y="2430" text-anchor="middle" font-size="33" font-weight="400" fill="#684395">Record the readings</text>
+<text x="253" y="2471" text-anchor="middle" font-size="33" font-weight="400" fill="#684395">and open questions.</text>
+<text x="253" y="2516" text-anchor="middle" font-size="27" font-weight="700" fill="#684395">END</text>
 </g>
 <g id="develop">
-<rect x="506" y="1576" width="458" height="215" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="735" y="1653.5" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Production</text>
-<text x="735" y="1698.5" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Select one explanation</text>
-<text x="735" y="1739.5" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">to develop.</text>
+<rect x="506" y="2330" width="458" height="215" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="735" y="2407.5" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Production</text>
+<text x="735" y="2452.5" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Select one explanation</text>
+<text x="735" y="2493.5" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">to develop.</text>
 </g>
-<path d="M735 1791v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M494 1823H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M494 1823v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M735 2545v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M494 2577H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M494 2577v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <g data-skip="scope" data-resume="direction">
-<path d="M494 326H1024V1855H494" stroke="#684395" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="13 10"/>
-<rect x="975" y="1068.5" width="98" height="44" rx="12" fill="#ede5fb" stroke="#ede5fb" stroke-width="3"/>
-<text x="1024" y="1100.5" text-anchor="middle" font-size="29" font-weight="700" fill="#684395">SKIP</text>
-<path transform="translate(1024 1146.5) rotate(0)" d="M0 0L-13 -22H13Z" fill="#684395"/>
+<path d="M494 476H1024V2609H494" stroke="#684395" stroke-width="5" fill="none" stroke-linejoin="round" stroke-dasharray="13 10"/>
+<rect x="975" y="1520.5" width="98" height="44" rx="12" fill="#ede5fb" stroke="#ede5fb" stroke-width="3"/>
+<text x="1024" y="1552.5" text-anchor="middle" font-size="29" font-weight="700" fill="#684395">SKIP</text>
+<path transform="translate(1024 1598.5) rotate(0)" d="M0 0L-13 -22H13Z" fill="#684395"/>
 </g>
-<path d="M494 1855V1895" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 1909) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 2609V2649" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 2663) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="direction" data-type="step" data-inputs="reading develop">
-<desc>Gate direction</desc>
-<rect x="24" y="1909" width="940" height="256" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
-<g transform="translate(50 1941) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
-<text x="156" y="1970" text-anchor="start" font-size="44" font-weight="700" fill="white">00 · Confirm the idea</text>
-<text x="156" y="2022" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Include any chosen sketch in the brief.</text>
+<desc>Gate direction
+MUST Bind any selected sketch to the full brief.
+MUST Register the complete brief and verify the direction gate before production.
+MUST NOT Treat a reference choice or an exploration decision as production approval.
+Done when The user has approved the combined production brief and the current decision is recorded.</desc>
+<rect x="24" y="2663" width="940" height="406" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
+<g transform="translate(50 2695) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
+<text x="156" y="2724" text-anchor="start" font-size="44" font-weight="700" fill="white">00 · Confirm the idea</text>
+<text x="156" y="2776" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Include any chosen sketch in the brief.</text>
+<g data-goal="direction">
+<rect x="28" y="2809" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="2853" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 2865)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="2893" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 05</text>
+<text x="278" y="2856" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Production brief</text>
+<text x="278" y="2892" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The chosen action and its</text>
+<text x="278" y="2928" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">consequence are fixed for production.</text>
+</g>
 <g data-role="approval">
-<rect x="28" y="2055" width="932" height="106" rx="15" fill="#fff0c7" stroke="#fff0c7" stroke-width="3"/>
-<g transform="translate(50 2077) scale(2.2916666666666665)" color="#784309" fill="none" stroke="#784309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
-<text x="128" y="2094" text-anchor="start" font-size="29" font-weight="700" fill="#784309">APPROVAL REQUIRED</text>
-<text x="128" y="2137" text-anchor="start" font-size="35" font-weight="500" fill="#784309">Approve the full direction.</text>
+<rect x="28" y="2959" width="932" height="106" rx="15" fill="#fff0c7" stroke="#fff0c7" stroke-width="3"/>
+<g transform="translate(50 2981) scale(2.2916666666666665)" color="#784309" fill="none" stroke="#784309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L5 21V17H3Z M8 10L11 13L16 8"/></g>
+<text x="128" y="2998" text-anchor="start" font-size="29" font-weight="700" fill="#784309">APPROVAL REQUIRED</text>
+<text x="128" y="3041" text-anchor="start" font-size="35" font-weight="500" fill="#784309">Approve the full direction.</text>
 </g>
 </g>
-<path d="M494 2165V2205" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 2219) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 3069V3109" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 3123) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="produce" data-type="step" data-inputs="direction">
-<desc>Requires approval at direction</desc>
-<rect x="24" y="2219" width="940" height="190" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 2251) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1.3"/><path d="M12 7V16M4 16V11H20V16"/><rect x="1.5" y="16" width="5" height="5" rx="1.3"/><rect x="9.5" y="16" width="5" height="5" rx="1.3"/><rect x="17.5" y="16" width="5" height="5" rx="1.3"/></g>
-<text x="156" y="2280" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–07 · Preserve the action</text>
-<text x="156" y="2332" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Use the shared stages. Blend only</text>
-<text x="156" y="2376" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">roughs of the same composition.</text>
+<desc>Requires approval at direction
+MUST Use the common approval and production checks for the selected composition.
+SHOULD Try different crops of the same event before fixing the rough brief.
+Done when A reviewed candidate preserves the selected event and its consequence.</desc>
+<rect x="24" y="3123" width="940" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 3155) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1.3"/><path d="M12 7V16M4 16V11H20V16"/><rect x="1.5" y="16" width="5" height="5" rx="1.3"/><rect x="9.5" y="16" width="5" height="5" rx="1.3"/><rect x="17.5" y="16" width="5" height="5" rx="1.3"/></g>
+<text x="156" y="3184" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–07 · Preserve the action</text>
+<text x="156" y="3236" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Use the shared stages. Blend only</text>
+<text x="156" y="3280" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">roughs of the same composition.</text>
+<g data-goal="action">
+<rect x="28" y="3313" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="3357" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 3369)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="3397" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 06</text>
+<text x="278" y="3360" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Action comparison</text>
+<text x="278" y="3396" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The guide and cleanup show</text>
+<text x="278" y="3432" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">the same cause and outcome.</text>
 </g>
-<path d="M494 2409V2449" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 2463) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+</g>
+<path d="M494 3463V3503" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 3517) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="check" data-type="step" data-inputs="produce">
-<rect x="24" y="2463" width="940" height="190" rx="20" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<g transform="translate(50 2495) scale(3.1666666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
-<text x="156" y="2524" text-anchor="start" font-size="44" font-weight="700" fill="#174f8b">08–12 · Check in context</text>
-<text x="156" y="2576" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Recheck at publication size. Separate actual</text>
-<text x="156" y="2620" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">readings from predictions and preference.</text>
+<desc>MUST Record the reader’s explanation, visual preference and approval separately.
+MUST NOT Report predicted comprehension as a reader response.
+Done when The image has been reviewed alone and in context. The record identifies any untested interpretation.</desc>
+<rect x="24" y="3517" width="940" height="340" rx="20" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<g transform="translate(50 3549) scale(3.1666666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
+<text x="156" y="3578" text-anchor="start" font-size="44" font-weight="700" fill="#174f8b">08–12 · Check in context</text>
+<text x="156" y="3630" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Recheck at publication size. Separate actual</text>
+<text x="156" y="3674" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">readings from predictions and preference.</text>
+<g data-goal="reading-review">
+<rect x="28" y="3707" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="3751" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 3763)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="3791" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 07</text>
+<text x="278" y="3754" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Publication proof</text>
+<text x="278" y="3790" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The intended relationship remains visible</text>
+<text x="278" y="3826" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">beside the actual headline and copy.</text>
+</g>
 </g>
 </svg>
