@@ -160,7 +160,7 @@ The generation report records digests of the reviewed settings and the original 
 
 ## Interactive cleanup comparison
 
-Use `compare --viewer` for two or more completed img2img cases from the same stage in one project. The offline reader requires the same guide digest, matching image dimensions and a generation report for every case. It checks each prepared request and result against the report. Keep direct previews, production passes and text-only experiments separate. Use `--sheet` for older results without reports or for text-only comparisons.
+At 07, append completed img2img cases to the [project gallery](../visual_review/README.md#project-gallery). For an isolated comparison without prompt text, use `compare --viewer` for two or more cases from the same stage in one project. Both offline views require the same guide digest, matching image dimensions and a generation report for every case in a set. They check each prepared request and result against the report. Keep direct previews, production passes and text-only experiments separate. Use `--sheet` for older results without reports or for text-only comparisons.
 
 For example, adapt the paths and detail rectangles to the artwork. Put the case paths before the options. Each `--detail` takes a label and native pixel bounds in `x y width height` order.
 

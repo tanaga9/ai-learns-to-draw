@@ -324,6 +324,7 @@ Done when The submitted guide and the unedited return are available for review.<
 <desc>Did cleanup preserve the warmth visible in the guide?
 If this check fails, resume at cleanup
 MUST Inspect each return even when there is only one.
+MUST Once two returns are comparable, open the project gallery and append later batches.
 MAY Send one passing image directly to final review.
 Done when A passing candidate is preserved and any requested comparison is resolved.</desc>
 <rect x="24" y="5980" width="940" height="760" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
@@ -337,7 +338,7 @@ Done when A passing candidate is preserved and any requested comparison is resol
 <rect x="40" y="6292" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
 <path transform="translate(62 6304)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
 <text x="104" y="6332" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 06</text>
-<text x="278" y="6261" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Cleanup comparison viewer</text>
+<text x="278" y="6261" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Cleanup gallery</text>
 <text x="278" y="6297" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">Users can compare full images</text>
 <text x="278" y="6333" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">and matching close-ups.</text>
 <text x="278" y="6369" text-anchor="start" font-size="27" font-weight="700" fill="#784309">Offer when two or more</text>

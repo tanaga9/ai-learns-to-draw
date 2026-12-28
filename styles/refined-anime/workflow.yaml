@@ -263,16 +263,18 @@ phases:
           action: Judge the whole first. Compare gaze and contact with the guide. Check that glints leave the pupils readable.
           must:
             - Inspect each return even when there is only one.
+            - Once two returns are comparable, open the project gallery and append later batches.
           may:
             - Send one passing image directly to final review.
           check: Did cleanup preserve the warmth visible in the guide?
         goal:
           id: comparison
           number: 6
-          title: Cleanup comparison viewer
+          title: Cleanup gallery
           outcome: Users can compare full images and matching close-ups.
           when: {min_cleanup_candidates: 2}
           criteria:
+            - New batches keep earlier IDs, parent links and review marks.
             - At fixed zoom, switching images keeps the same detail in view.
             - The selected ID matches the visible candidate.
           reopen_if:

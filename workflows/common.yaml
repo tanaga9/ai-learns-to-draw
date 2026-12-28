@@ -314,15 +314,17 @@ phases:
           action: Judge the whole, then check the guide. Save the chosen image intact.
           must:
             - Inspect even a single return. Compare critical details at matching bounds.
+            - Once two returns are comparable, open the project gallery and append later batches.
           may:
             - Keep a passing raster for final review if it meets the delivery requirements.
           check: Does the cleanup preserve the relationships in a sound guide?
         goal:
           id: comparison
           number: 9
-          title: Cleanup comparison viewer
+          title: Cleanup gallery
           outcome: The user can switch between candidates at the same scale.
           criteria:
+            - New batches keep earlier IDs, parent links and review marks.
             - The crop stays fixed and the visible image matches the selected ID.
           reopen_if:
             - The view shifts or no candidate meets the brief.

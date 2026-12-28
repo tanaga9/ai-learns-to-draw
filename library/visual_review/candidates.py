@@ -26,6 +26,11 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
+def viewer_html(data):
+    template = Path(__file__).with_name("candidates.html").read_text(encoding="utf-8")
+    return template.replace("/*DATA*/", _json(data).replace("<", "\\u003c"))
+
+
 def _png(image):
     buffer = BytesIO()
     image.save(buffer, "PNG", compress_level=2)
@@ -89,11 +94,9 @@ class CandidateReview:
             raise ValueError("Choose a distinct pair and at most one mark per candidate")
         return choices
 
-    def save(self, path, *, title="Cleanup", language="en", details=(), pair=None):
-        """Write one new HTML file. Details are (label, x, y, width, height) in native pixels."""
-        path = Path(path)
-        if path.suffix.lower() != ".html" or language not in ("en", "ja") or not title.strip():
-            raise ValueError("Use an HTML path, a title and language en or ja")
+    def page_data(self, *, title, language, details=(), pair=None):
+        if language not in ("en", "ja") or not title.strip():
+            raise ValueError("Use a title and language en or ja")
         with Image.open(BytesIO(self.candidates[0].raw)) as first:
             width, height = first.size
         boxes = {}
@@ -106,11 +109,16 @@ class CandidateReview:
         pair = [item.key for item in self.candidates[:2]] if pair is None else list(pair)
         if len(pair) != 2 or len(set(pair)) != 2 or not set(pair) <= self.ids:
             raise ValueError("Choose two distinct candidate IDs for the initial pair")
-        data = dict(title=title, language=language, revision=self.revision, pair=pair,
+        return dict(title=title, language=language, revision=self.revision, pair=pair,
                     width=width, height=height, details=boxes,
                     rows=[{**row, **_previews(item.raw, (width, height))}
                           for item, row in zip(self.candidates, self.rows)])
-        template = Path(__file__).with_name("candidates.html").read_text(encoding="utf-8")
-        html = template.replace("/*DATA*/", _json(data).replace("<", "\\u003c"))
+
+    def save(self, path, *, title="Cleanup", language="en", details=(), pair=None):
+        """Write one new HTML file. Details are (label, x, y, width, height) in native pixels."""
+        path = Path(path)
+        if path.suffix.lower() != ".html":
+            raise ValueError("Use an HTML path")
+        html = viewer_html(self.page_data(title=title, language=language, details=details, pair=pair))
         with path.open("x", encoding="utf-8") as out:
             out.write(html)

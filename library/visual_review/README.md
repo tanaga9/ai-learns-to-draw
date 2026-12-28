@@ -10,7 +10,47 @@ The fixture changes a sleeve and moves the head of the figure in the doorway. Op
 
 ## Compare cleanup candidates
 
-Use [CandidateReview](candidates.py) at 07 to help a person inspect several full-frame returns from the same stage and guide. It produces a single offline HTML file containing all the images. For Forge Neo, use the [checked case reader](../forge_neo/README.md#interactive-cleanup-comparison). The Python API also works with other permitted local stills.
+### Project gallery
+
+At 07 the lead maintains one [offline gallery](gallery.py) for the project. Open it as soon as two cleanups are comparable. Append later returns to the same ordered list, including variants from earlier favourites. Keep one stage, guide and framing per set. Start a separate set when any of these changes. Keep previews and text-only trials separate.
+
+Create `cleanup-gallery.json` in the owning private artwork or study. Paths are project-relative. Give each candidate a permanent project-wide ID. Use `parent` only for a known variation of an earlier ID. For example, the third entry below could be appended on a later trial.
+
+```json
+{
+  "language": "ja",
+  "sets": [
+    {
+      "stage": 1,
+      "items": [
+        {"id": "A1", "case": "cleanup/first"},
+        {"id": "A2", "case": "cleanup/second"},
+        {"id": "B1", "case": "cleanup/third", "parent": "A2"}
+      ],
+      "details": [["Face", 90, 12, 116, 124]]
+    }
+  ]
+}
+```
+
+- For Forge Neo use `case` to read the [checked generation records](../forge_neo/README.md#interactive-cleanup-comparison). Prompt comparison omits adapter triggers, including multiline text. Keep the original `input.json` for older adapter cases without a recorded prompt boundary. If that text cannot be matched to the reviewed request, the positive prompt stays blank. Check the prepared settings separately for stack differences.
+- For other permitted stills use `image` and `guide` file paths instead of `case`. Supply known `model`, `strength`, `seed`, `prompt` and `negative_prompt` fields when available. Verify the original, settings and permissions yourself. Missing prompt text appears blank. The tool checks matching guide bytes and return dimensions. The lead checks stage and alignment.
+- Use stage 1 or 2. Optional detail jumps use a label and native pixel bounds in x, y, width, height order. Do not reorder or replace earlier entries. Preserve the manifest and `comparisons/cleanup-gallery-state.json` with the original returns.
+
+```sh
+project=private/artworks/example
+uv run --locked python -B -m library.visual_review.gallery "$project"
+```
+
+Open or reload `comparisons/cleanup-gallery.html`. The gallery starts with the last set. Search IDs or prompt text, combine filters, assign A and B and open **Compare A/B**. **Prompt changes** highlights the span between the common beginning and end for each prompt. The parent button compares a variant with its source or opens the source set if it belongs to another stage or guide.
+
+Before extending the list, validate and save any returned marks for the displayed set. Put the user's copied JSON in `reply`.
+
+```sh
+uv run --locked python -B -m library.visual_review.gallery "$project" --choices "$reply"
+```
+
+The command rejects stale replies and changes to earlier candidates. Rebuild after appending. Checked marks and the pair carry forward. New IDs start unmarked. Browser drafts are local and may be unavailable. The whole page contains full images and private prompt text. Keep it under the strictest input restrictions. For an isolated comparison without prompt text, [CandidateReview](candidates.py) still writes a standalone page.
 
 ### Use the viewer
 

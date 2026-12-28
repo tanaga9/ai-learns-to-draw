@@ -11,7 +11,8 @@ from PIL import Image, PngImagePlugin
 
 from library.forge_neo.client import Client, NoRedirect
 from library.forge_neo.images import evidence
-from library.forge_neo.comparison import compare
+from library.forge_neo.comparison import case_prompt, compare
+from library.visual_review.gallery import gallery
 from library.forge_neo.workflow import run
 from library.project_state import RecordRequest, record, status
 
@@ -123,6 +124,47 @@ class InteractiveComparison(ForgeFixture):
             with self.assertRaisesRegex(ValueError, "Result changed"):
                 compare(self.root, cases, ids=ids, choices=reply)
         self.http.assert_not_called()
+
+    def test_project_gallery_uses_checked_cases_and_omits_profile_lines(self):
+        self.config["loras"][0]["trigger"] = "style,\nprofile-only-trigger"
+        self.write_profile()
+        self.data["prompt"] = "a tree,\n夕暮れの空"
+        cases = self.series()
+        (self.case / "input.json").unlink()
+        project = self.case.parent
+        items = [dict(id=key, case=str(case.relative_to(project))) for key, case in zip("AB", cases)]
+        (project / "cleanup-gallery.json").write_text(json.dumps(dict(sets=[dict(stage=1, items=items)])))
+        self.http.reset_mock()
+        result = gallery(self.root, project)
+        html = Path(result["viewer"]).read_text(encoding="utf-8")
+        data = json.loads(html.split('id="data">')[1].split("</script>")[0])
+        self.assertEqual([r["prompt"] for r in data["sets"][0]["rows"]], [self.data["prompt"]] * 2)
+        self.assertNotIn("prompt_start", self.posts[0])
+        for secret in ("<lora:", "style,", "profile-only-trigger", "example.invalid", str(self.root), "seed-77"):
+            self.assertNotIn(secret, html)
+        (cases[0] / "result.png").write_bytes(picture("blue"))
+        with self.assertRaisesRegex(ValueError, "Result changed"):
+            gallery(self.root, project)
+        self.http.assert_not_called()
+
+    def test_legacy_adapter_snapshot_uses_only_matching_case_text(self):
+        self.config["loras"][0]["trigger"] = "style\nprivate continuation"
+        self.write_profile()
+        del self.data["seed"]
+        self.write_input()
+        run(self.root, "prepare", self.case, seeds=[77])
+        folder = self.case / "seed-77"
+        path = folder / "prepared.json"
+        legacy = json.loads(path.read_text())
+        del legacy["prompt_start"]
+        path.write_text(json.dumps(legacy, ensure_ascii=False, indent=2, sort_keys=True))
+        run(self.root, "generate", self.case, seeds=[77])
+        self.assertEqual(case_prompt(self.case.parent, folder, legacy), "a tree")
+        self.data["prompt"] = "changed"
+        self.write_input()
+        self.assertEqual(case_prompt(self.case.parent, folder, legacy), "")
+        (self.case / "input.json").unlink()
+        self.assertEqual(case_prompt(self.case.parent, folder, legacy), "")
 
     def test_viewer_requires_matching_guide_evidence_and_safe_destination(self):
         cases = self.series()

@@ -29,7 +29,7 @@ aside{background:#1b242d;display:flex;flex-direction:column;border-right:1px sol
 #clear{background:transparent;color:var(--a);font-size:12px;padding:2px 4px}
 select{width:100%;font-size:12px;text-overflow:ellipsis}
 #grid{overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:10px;align-content:start;padding:12px}
-.card{position:relative;min-width:0;background:#10171d;border-radius:8px;overflow:hidden;border:1px solid #38414a}
+.card{display:flex;flex-direction:column;position:relative;min-width:0;background:#10171d;border-radius:8px;overflow:hidden;border:1px solid #38414a}
 .card[data-slot="0"]{border-color:var(--a)}
 .card[data-slot="1"]{border-color:var(--b)}
 .thumb{display:block;position:relative;width:100%;padding:0;background:#0c1218;border-radius:0}
@@ -40,7 +40,7 @@ select{width:100%;font-size:12px;text-overflow:ellipsis}
 .flag{position:absolute;top:4px;right:4px;background:#0a1017e6;padding:2px 5px;border-radius:4px;color:#ffcf79;font-size:13px}
 .flag:empty{display:none}
 .meta{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:4px 6px;font:11px/1.5 ui-monospace,monospace;color:#c0cbd4}
-.assign{display:flex;gap:3px;padding:0 5px 5px}
+.assign{display:flex;gap:3px;padding:0 5px 5px;margin-top:auto}
 .assign button{font-size:12px;flex:1;padding:2px 4px}
 article{display:flex;flex-direction:column;min-height:0;min-width:0}
 nav{padding:10px 14px}
@@ -73,6 +73,22 @@ dialog h2{margin:0;font-size:18px}
 textarea{width:100%;font:13px/1.5 ui-monospace,monospace;resize:vertical;word-break:break-all;background:#0e151d;border:1px solid #485665;padding:10px}
 #status{color:var(--a);margin-top:8px}
 #problem{background:#9b3434;text-align:center}
+#sets{width:auto;max-width:240px}
+#query{grid-column:span 2;font-size:12px}
+.overview main{grid-template-columns:1fr}
+.overview article{display:none}
+.overview #grid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+.overview .thumb img{height:240px}
+.overview .filters{display:flex;flex-wrap:wrap}
+.overview .filters>*{width:auto;flex:1 1 140px}
+.overview .filters .row{flex-basis:200px}
+#diff{width:min(94%,920px)}
+#texts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#texts section{white-space:pre-wrap;overflow-wrap:anywhere;background:#10171e;border-radius:6px;padding:10px}
+#texts b{display:block;color:var(--a);margin-bottom:6px}
+#texts section:nth-child(even) b{color:var(--b)}
+mark{color:white;background:#704627}
+.parent{color:var(--a);padding:2px 6px;margin-left:6px;font:12px ui-monospace,monospace}
 [hidden],#problem:empty{display:none!important}
 @media(max-width:850px){
  body{height:auto;min-height:100dvh}header,nav,footer{padding:7px 9px;gap:5px}h1{font-size:15px}
@@ -86,7 +102,8 @@ textarea{width:100%;font:13px/1.5 ui-monospace,monospace;resize:vertical;word-br
  .thumb img{height:130px}footer{font-size:11px}
 }
 </style>
-<header><h1></h1><small id="total"></small><span class="spacer"></span>
+<header><h1></h1><select id="sets" hidden></select><small id="total"></small><span class="spacer"></span>
+<button id="overview" hidden></button>
 <div class="tabs" id="modes"></div><button id="share" class="primary"></button></header>
 <main>
 <aside>
@@ -94,11 +111,13 @@ textarea{width:100%;font:13px/1.5 ui-monospace,monospace;resize:vertical;word-br
   <div class="row"><span id="count"></span><button id="clear"></button></div>
   <select id="model"></select><select id="strength"></select>
   <select id="seed"></select><select id="mark"></select>
+  <input id="query" type="search" hidden>
  </div>
  <div id="grid"></div>
 </aside>
 <article>
  <nav><div id="details"></div><span class="spacer"></span>
+ <button id="prompts" hidden></button>
  <button id="out">−</button><span id="scale"></span><button id="in">＋</button><button id="native">1:1</button>
  </nav>
  <div id="problem" role="alert"></div>
@@ -108,6 +127,10 @@ textarea{width:100%;font:13px/1.5 ui-monospace,monospace;resize:vertical;word-br
  <footer><span id="hint"></span><span id="summary"></span></footer>
 </article>
 </main>
+<dialog id="diff">
+ <div class="row"><h2 id="diffTitle"></h2><span class="spacer"></span><button id="dismiss">×</button></div>
+ <p class="sub" id="diffHint"></p><div id="texts"></div>
+</dialog>
 <dialog id="dialog">
  <div class="row"><h2 id="heading"></h2><span class="spacer"></span><button id="close">×</button></div>
  <p id="instructions"></p><textarea id="result" rows="5" readonly></textarea>
@@ -118,7 +141,10 @@ textarea{width:100%;font:13px/1.5 ui-monospace,monospace;resize:vertical;word-br
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const data = JSON.parse($("data").textContent);
+const catalog = JSON.parse($("data").textContent);
+const sets = catalog.sets;
+const active = sets?.findIndex(s=>s.scope===location.hash.slice(1));
+const data = sets ? sets[active<0 ? sets.length-1 : active] : catalog;
 const {rows,width:W,height:H} = data;
 const ja = data.language === "ja";
 const t = (en,jp) => ja ? jp : en;
@@ -128,8 +154,9 @@ $("total").textContent = rows.length + t(" candidates"," 枚");
 const tags = {favorite:t("★ Favorite","★ お気に入り"), hold:t("◷ Hold","◷ 保留"), skip:t("× Skip","× 不採用")};
 const names = ["A","B"];
 const byID = new Map(rows.map(r=>[r.id,r]));
-const storageKey = "cleanup-" + data.revision;
+const storageKey = "cleanup-" + (sets ? data.scope+"-"+data.saved : data.revision);
 let pair = data.pair.slice(), marks = new Map();
+if(data.choices)for(const tag of Object.keys(tags))for(const id of data.choices[tag])marks.set(id,tag);
 try {
   const draft = JSON.parse(localStorage.getItem(storageKey));
   if (draft?.pair?.length===2 && draft.pair[0]!==draft.pair[1] && draft.pair.every(id=>byID.has(id))) {
@@ -150,6 +177,50 @@ function button(parent,label,fn) {
   const node = element(parent,"button",label);
   node.onclick=fn;
   return node;
+}
+function overview(show){
+  document.body.classList.toggle("overview",show);
+  $("overview").setAttribute("aria-pressed",show);
+  $("modes").hidden=show;
+  $("overview").textContent=show?t("Compare A/B","A/B比較"):t("Gallery","一覧");
+  if(!show)layout();
+}
+function promptSide(label,value,other){
+  const section=element($("texts"),"section");
+  element(section,"b",label);
+  if(value===other){section.append(value||"—");return;}
+  let start=0,end=0;
+  const limit=Math.min(value.length,other.length);
+  while(start<limit && value[start]===other[start])start++;
+  while(end<limit-start && value.at(-1-end)===other.at(-1-end))end++;
+  section.append(value.slice(0,start));
+  element(section,"mark",value.slice(start,value.length-end)||"∅");
+  section.append(value.slice(value.length-end));
+}
+if(sets){
+  $("sets").hidden=sets.length===1;
+  $("sets").setAttribute("aria-label",t("Comparison set","比較セット"));
+  sets.forEach((s,i)=>$("sets").add(new Option(
+    t("Stage ","段階 ")+s.stage+" · #"+(i+1)+" · "+s.rows.length+t(" images"," 枚"),s.scope)));
+  $("sets").value=data.scope;
+  $("sets").onchange=()=>{location.hash=$("sets").value;};
+  window.onhashchange=()=>location.reload();
+  $("overview").hidden=$("query").hidden=$("prompts").hidden=false;
+  $("overview").onclick=()=>overview(!document.body.classList.contains("overview"));
+  $("query").placeholder=t("ID or prompt","ID・プロンプトで検索");
+  $("query").setAttribute("aria-label",$("query").placeholder);
+  $("query").oninput=filter;
+  $("diffTitle").textContent=$("prompts").textContent=t("Prompt changes","プロンプト差分");
+  $("diffHint").textContent=t("Highlighted between the common start and end. ∅ marks an empty span.",
+    "共通の先頭と末尾を除いた範囲を強調しています。∅ は空の箇所です。");
+  $("prompts").onclick=()=>{
+    $("texts").replaceChildren();
+    for(const [key,label] of [["prompt",t("Positive","ポジティブ")],["negative",t("Negative","ネガティブ")]]){
+      pair.forEach((id,i)=>promptSide(names[i]+" · "+id+" · "+label,byID.get(id)[key],byID.get(pair[1-i])[key]));
+    }
+    $("diff").showModal();
+  };
+  $("dismiss").onclick=()=>$("diff").close();
 }
 function group(parent,items,select) {
   const buttons = items.map(([k,label])=>[k,button(parent,label,()=>select(k))]);
@@ -174,6 +245,7 @@ $("split").oninput=()=>stage.style.setProperty("--cut",$("split").value+"%");
 $("split").setAttribute("aria-label",t("Divider","比較の境界"));
 function fitScale(){return Math.min(views[0].clientWidth/W,views[0].clientHeight/H);}
 function layout() {
+  if(document.body.classList.contains("overview"))return;
   if (focus) {
     const [x,y,w,h]=focus;
     cx=x+w/2;cy=y+h/2;
@@ -240,15 +312,17 @@ for(const [k,title] of Object.entries(filters)){
 }
 function filter(){
   let count=0;
+  const query=$("query").value.trim().toLowerCase();
   rows.forEach((r,i)=>{
-    const show=Object.keys(filters).every(k=>!$(k).value || $(k).value===(k==="mark"?(marks.get(r.id)||"neutral"):JSON.stringify(r[k])));
+    const show=(!query || [r.id,r.parent,r.prompt,r.negative].some(v=>v?.toLowerCase().includes(query))) &&
+      Object.keys(filters).every(k=>!$(k).value || $(k).value===(k==="mark"?(marks.get(r.id)||"neutral"):JSON.stringify(r[k])));
     $("grid").children[i].hidden=!show;
     if(show)count++;
   });
   $("count").textContent=count+" / "+rows.length+t(" shown"," 枚を表示");
 }
 $("clear").textContent=t("Clear filters","絞り込み解除");
-$("clear").onclick=()=>{for(const k of Object.keys(filters))$(k).value="";filter();};
+$("clear").onclick=()=>{for(const k of Object.keys(filters))$(k).value="";$("query").value="";filter();};
 function assign(slot,id){
   if (pair[1-slot]===id) pair.reverse();
   else pair[slot]=id;
@@ -263,7 +337,7 @@ function tag(id,key){
 const cards=rows.map(r=>{
   const card=element($("grid"),"div");
   card.className="card";
-  const thumb=button(card,undefined,()=>assign(1,r.id));
+  const thumb=button(card,undefined,()=>{assign(1,r.id);if(sets)overview(false);});
   thumb.className="thumb";
   thumb.title=t("Show in B","Bに表示")+" · "+r.id;
   const img=element(thumb,"img");img.src=r.thumb;img.alt=r.id;
@@ -271,6 +345,7 @@ const cards=rows.map(r=>{
   const flag=element(thumb,"span");flag.className="flag";
   const sub=element(card,"div",meta(r));
   sub.className="meta";sub.title=r.model??"?";
+  if(r.parent)element(card,"div",t("From ","派生元 ")+r.parent).className="meta";
   const row=element(card,"div");row.className="assign";
   const buttons=names.map((n,i)=>{
     const b=button(row,n,()=>assign(i,r.id));b.className="slot"+i;
@@ -278,18 +353,28 @@ const cards=rows.map(r=>{
   });
   return ()=>{
     const slot=pair.indexOf(r.id);card.dataset.slot=slot;
-    chip.textContent=(slot<0?"":names[slot]+" ")+r.id;
+    chip.textContent=(slot<0?"":names[slot]+" · ")+r.id;
     flag.textContent=tags[marks.get(r.id)]?.split(" ")[0]||"";
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",i===slot));
   };
 });
 const labels=[...document.querySelectorAll(".info")].map((info,i)=>{
   const id=element(info,"b");
+  const parent=button(info,"",()=>{
+    const r=byID.get(pair[i]);
+    if(byID.has(r.parent)){pair=[r.parent,r.id];update();setMode("side");}
+    else location.hash=sets.find(s=>s.rows.some(item=>item.id===r.parent)).scope;
+  });
+  parent.className="parent";
+  parent.hidden=true;
   const sub=element(info,"div");sub.className="sub";
   const actions=element(info,"div");actions.className="markers";
   const mark=group(actions,Object.entries(tags),k=>tag(pair[i],k));
   return r=>{
     id.textContent=names[i]+" · "+r.id;
+    parent.hidden=!r.parent;
+    parent.textContent="← "+(r.parent||"");
+    parent.title=byID.has(r.parent)?t("Compare with parent","派生元と比較"):t("Open parent set","派生元のセットへ");
     const mismatch=r.requested!=null && r.requested!==-1 && r.seed!=null && r.seed!==r.requested;
     sub.textContent=(r.model??"?")+" · "+t("Strength ","強度 ")+(r.strength??"—")+" · Seed "+(r.seed??"?")+
       (mismatch?t(" ⚠ requested "," ⚠ 指定 ")+r.requested:"");
@@ -307,7 +392,7 @@ function showFrame(i,r){
   img.dataset.id=r.id;
   img.draggable=false;
   img.style.cssText=previous.style.cssText;
-  const buttons=$("labels").children[i].querySelectorAll("button");
+  const buttons=$("labels").children[i].querySelectorAll(".markers button");
   buttons.forEach(b=>b.disabled=true);
   const report=()=>{
     const failed=views.filter(v=>v.firstElementChild.dataset.failed).map(v=>v.firstElementChild.alt);
@@ -333,7 +418,8 @@ function update(){
   try{localStorage.setItem(storageKey,JSON.stringify({pair,marks:[...marks]}));}catch{}
 }
 document.addEventListener("keydown",e=>{
-  if($("dialog").open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input,select,textarea"))return;
+  if($("dialog").open || $("diff").open || document.body.classList.contains("overview") ||
+     e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input,select,textarea"))return;
   if(e.code==="Space"){e.preventDefault();if(!e.repeat)flip();}
   if(e.key==="ArrowRight" || e.key==="ArrowLeft"){
     e.preventDefault();
@@ -368,5 +454,6 @@ $("copy").onclick=async()=>{
 };
 $("close").onclick=()=>$("dialog").close();
 update();setMode(mode);
+if(sets)overview(true);
 </script>
 </html>

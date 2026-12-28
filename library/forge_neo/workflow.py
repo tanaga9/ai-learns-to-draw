@@ -213,14 +213,19 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
     reviews = []
     for folder, seed in zip(paths, seeds if seeds is not None else [req["seed"]]):
         review = dict(common, request=dict(req, seed=seed))
-        snapshot = json.dumps(review, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
         prepared = folder / "prepared.json"
+        existing = prepared.read_text(encoding="utf-8") if action == "generate" else None
+        # Keep the prompt boundary in the reviewed snapshot, outside the model request.
+        # Older snapshots must still match their original serialization exactly.
+        if mode == "img2img" and cfg["loras"] and (existing is None or "prompt_start" in json.loads(existing)):
+            review["prompt_start"] = req["prompt"].rindex(prompt.strip())
+        snapshot = json.dumps(review, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
         if action == "prepare":
             folder.mkdir(exist_ok=True)
             with prepared.open("x", encoding="utf-8") as f:
                 f.write(snapshot)
         else:
-            check(prepared.read_text(encoding="utf-8") == snapshot, "Request changed. Review a fresh case.")
+            check(existing == snapshot, "Request changed. Review a fresh case.")
         reviews.append(review)
     if action == "generate":
         reports = []

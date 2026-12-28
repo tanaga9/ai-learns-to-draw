@@ -24,6 +24,18 @@ def sample(colour, size=(400, 100), orientation=1):
     return stream.getvalue()
 
 
+def check_browser(test, page, script):
+    before, closing, after = page.read_text(encoding="utf-8").rpartition("</script>")
+    handler = 'window.addEventListener("error", e=>document.body.dataset.failure=e.message);\n'
+    page.write_text(before + handler + script + closing + after, encoding="utf-8")
+    run = subprocess.run([os.environ["CHROME_BIN"], "--headless", "--no-first-run",
+                          "--disable-background-networking", "--disable-sync", "--window-size=1100,800",
+                          f"--user-data-dir={page.parent / 'profile'}", "--virtual-time-budget=3000",
+                          "--dump-dom", page.as_uri()], capture_output=True, timeout=30, check=True)
+    failure = run.stdout.partition(b'data-failure="')[2].split(b'"')[0]
+    test.assertTrue(b'data-test="passed"' in run.stdout, failure or "Candidate viewer browser check failed")
+
+
 class CandidateTests(unittest.TestCase):
     def setUp(self):
         root = tempfile.TemporaryDirectory()
@@ -97,13 +109,7 @@ class CandidateTests(unittest.TestCase):
           });
         });
         """
-        before, closing, after = self.page.read_text(encoding="utf-8").rpartition("</script>")
-        self.page.write_text(before + script + closing + after, encoding="utf-8")
-        run = subprocess.run([os.environ["CHROME_BIN"], "--headless", "--no-first-run",
-                              "--disable-background-networking", "--disable-sync",
-                              f"--user-data-dir={self.page.parent / 'profile'}", "--virtual-time-budget=3000",
-                              "--dump-dom", self.page.as_uri()], capture_output=True, timeout=30, check=True)
-        self.assertTrue(b'data-test="passed"' in run.stdout, "Candidate viewer browser check failed")
+        check_browser(self, self.page, script)
 
     def test_invalid_frames_and_ids(self):
         for raw in (sample("red", (200, 100)), sample("red", orientation=6)):

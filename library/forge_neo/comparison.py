@@ -32,6 +32,59 @@ def seed_status(requested, returned):
     return "match" if requested == returned else "mismatch"
 
 
+def reviewed_case(folder, panel):
+    """Read a prepared case and check any generation report against it."""
+    review = read_json(folder / "prepared.json")
+    values = settings(review)
+    report = folder / "generation.json"
+    evidence = {}
+    if report.exists():
+        evidence = read_json(report)
+        check(evidence.get("review_sha256") == review_digest(review),
+              f"Prepared request changed after generation for panel {panel}")
+        check(evidence.get("image_sha256"), f"Missing image digest for panel {panel}")
+    return review, values, evidence
+
+
+def cleanup_candidate(folder, case, key, panel, review, values, evidence):
+    check(evidence, "Interactive review requires a generation report for each result")
+    check(values["guide_sha256"] and "denoising_strength" in values, "Compare cleanups from one guide")
+    row = dict(panel=panel, size=[values["width"], values["height"]], image_sha256=evidence["image_sha256"])
+    model = review["stack"]["checkpoint"].replace("\\", "/").split("/")[-1]
+    return Candidate(key, result_bytes(folder, row), model=model, strength=values["denoising_strength"],
+                     seed=evidence.get("seed"), requested_seed=values["seed"],
+                     source=case + ":" + review_digest(review))
+
+
+def case_prompt(project, folder, review):
+    """Show only the case text. Both adapter triggers and the case may span lines."""
+    request = review["request"]
+    prompt = request["prompt"].removesuffix("\n")
+    if not review["stack"]["loras"]:
+        return prompt
+    if "prompt_start" in review:
+        start = review["prompt_start"]
+        check(type(start) is int and 0 < start < len(prompt) and prompt[:start].endswith(",\n"),
+              "Invalid case prompt boundary")
+        return prompt[start:]
+
+    # Older snapshots have no boundary. Only use the original input when it
+    # matches the end of the reviewed request, including the adapter separator.
+    path = folder / "input.json"
+    if (not path.exists() and folder.parent.is_relative_to(project)
+            and folder.name == f'seed-{request["seed"]}'):
+        path = folder.parent / "input.json"
+    if path.is_file() and not path.is_symlink():
+        try:
+            source = read_json(path)
+        except (OSError, ValueError):
+            return ""
+        text = source.get("prompt") if isinstance(source, dict) else None
+        if isinstance(text, str) and text.strip() and prompt.endswith(",\n" + text.strip()):
+            return text.strip()
+    return ""
+
+
 def compare(private, cases, *, sheet=False, viewer=None, choices=None, ids=None,
             detail=(), language="en", pair=None):
     """Compare each case to the first one. No profile, server or inferred visual verdict."""
@@ -48,19 +101,11 @@ def compare(private, cases, *, sheet=False, viewer=None, choices=None, ids=None,
     candidates = []
     rows = []
     for i, folder in enumerate(folders):
-        review = read_json(folder / "prepared.json")
-        values = settings(review)
+        review, values, evidence = reviewed_case(folder, i + 1)
         if i == 0:
             baseline = values
         changes = {k: [baseline.get(k), values.get(k)] for k in sorted(baseline.keys() | values.keys())
                    if values.get(k) != baseline.get(k)}
-        report = folder / "generation.json"
-        evidence = {}
-        if report.exists():
-            evidence = read_json(report)
-            check(evidence.get("review_sha256") == review_digest(review),
-                  f"Prepared request changed after generation for panel {i + 1}")
-            check(evidence.get("image_sha256"), f"Missing image digest for panel {i + 1}")
         returned = evidence.get("seed")
         rows.append(dict(panel=i + 1, case=str(folder.relative_to(project)), differences=changes,
                          requested_seed=values["seed"], returned_seed=returned,
@@ -68,14 +113,9 @@ def compare(private, cases, *, sheet=False, viewer=None, choices=None, ids=None,
                          lora_hashes=evidence.get("lora_hashes"), image_sha256=evidence.get("image_sha256"),
                          size=[values["width"], values["height"]]))
         if interactive:
-            check(evidence, "Interactive review requires a generation report for each result")
-            check(values["guide_sha256"] and values["guide_sha256"] == baseline["guide_sha256"]
-                  and "denoising_strength" in values, "Compare cleanups from one guide")
-            model = review["stack"]["checkpoint"].replace("\\", "/").split("/")[-1]
-            candidates.append(Candidate(
-                ids[i] if ids is not None else f"{i + 1:02}", result_bytes(folder, rows[-1]),
-                model=model, strength=values["denoising_strength"], seed=returned,
-                requested_seed=values["seed"], source=(rows[-1]["case"] + ":" + review_digest(review))))
+            check(values["guide_sha256"] == baseline["guide_sha256"], "Compare cleanups from one guide")
+            key = ids[i] if ids is not None else f"{i + 1:02}"
+            candidates.append(cleanup_candidate(folder, rows[-1]["case"], key, i + 1, review, values, evidence))
     if interactive:
         panel = CandidateReview(candidates)
         result = {"revision": panel.revision, "cases": {

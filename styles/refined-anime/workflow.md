@@ -15,7 +15,7 @@ flowchart TB
   p_brief["00 · Agree on what to draw<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned<br/>GOAL 02 · Written visual brief — approval required"]:::approval
   p_composition["01–02 · Stage the gesture and camera<br/>GOAL 03 · Adjustable 3D layout<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 04 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
   p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 05 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
-  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 06 · Cleanup comparison viewer<br/>Offer when two or more cleanups need comparison"]:::standard
+  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 06 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
   p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when reconstructing editable marks<br/>GOAL 07 · Editable vector redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 08 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 09 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
   p_delivery["11–12 · Review and deliver the whole picture"]:::standard
   p_brief --> p_composition
@@ -272,11 +272,12 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Judge the whole first. Compare gaze and contact with the guide. Check that glints leave the pupils readable.
 
 - **MUST** Inspect each return even when there is only one.
+- **MUST** Once two returns are comparable, open the project gallery and append later batches.
 - **MAY** Send one passing image directly to final review.
 
 **Agent check** Did cleanup preserve the warmth visible in the guide?
 
-**GOAL 06 · Cleanup comparison viewer** (`comparison`)
+**GOAL 06 · Cleanup gallery** (`comparison`)
 
 **Outcome** Users can compare full images and matching close-ups.
 
@@ -284,6 +285,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Criteria**
 
+- New batches keep earlier IDs, parent links and review marks.
 - At fixed zoom, switching images keeps the same detail in view.
 - The selected ID matches the visible candidate.
 

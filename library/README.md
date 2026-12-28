@@ -45,7 +45,7 @@ Use [Project State](project_state/README.md) to resume a drawing, check the evid
 
 Use [Visual Review Toolkit](visual_review/README.md) to render registered revisions at matched scales and locate pixel changes outside an intended edit.
 
-Use the [offline candidate viewer](visual_review/README.md#compare-cleanup-candidates) for synchronized A/B inspection, filters and a shortlist that the user can return in chat.
+Keep one [offline cleanup gallery](visual_review/README.md#project-gallery) per project for cross-batch A/B inspection, parent links, prompt comparisons and a shortlist that the user can return in chat.
 
 ## Reference Board
 

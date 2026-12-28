@@ -369,6 +369,7 @@ Done when The exact guide and each unedited return are available for comparison.
 <desc>Does the cleanup preserve the relationships in a sound guide?
 If this check fails, resume at cleanup
 MUST Inspect even a single return. Compare critical details at matching bounds.
+MUST Once two returns are comparable, open the project gallery and append later batches.
 MAY Keep a passing raster for final review if it meets the delivery requirements.
 Done when A passing image is preserved and any requested comparison is resolved.</desc>
 <rect x="24" y="6316" width="940" height="716" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
@@ -381,7 +382,7 @@ Done when A passing image is preserved and any requested comparison is resolved.
 <rect x="40" y="6584" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
 <path transform="translate(62 6596)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
 <text x="104" y="6624" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 09</text>
-<text x="278" y="6553" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Cleanup comparison viewer</text>
+<text x="278" y="6553" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Cleanup gallery</text>
 <text x="278" y="6589" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The user can switch between</text>
 <text x="278" y="6625" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">candidates at the same scale.</text>
 <text x="278" y="6661" text-anchor="start" font-size="27" font-weight="700" fill="#784309">Offer when two or more</text>

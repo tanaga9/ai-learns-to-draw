@@ -45,7 +45,7 @@ After direction approval or even after delivery, a user request or agreed study 
 
 ### Choosing a cleanup
 
-At 06–07, [explore candidates](techniques/model-assisted-cleanup.md#explore-stage-1-candidates) within the agreed limits. [Judge each whole picture](#visual-quality-first) before comparing with its guide. Show full candidates and flag lost Musts. Offer the [comparison viewer](techniques/model-assisted-cleanup.md#shortlist-with-the-user) on request or when a sheet is hard to read. Verify the returned choices before acting.
+At 06–07, [explore candidates](techniques/model-assisted-cleanup.md#explore-stage-1-candidates) within the agreed limits. [Judge each whole picture](#visual-quality-first) before comparing with its guide. Show full candidates and flag lost Musts. Once two cleanups are comparable, open one [project gallery](techniques/model-assisted-cleanup.md#shortlist-with-the-user). Append later batches with stable IDs and known parent links. Validate returned marks before extending the set and keep approval separate.
 
 For full-image cleanup, preserve one passing Stage 1 return intact before any edit or mix. If none passes, [locate the problem](#where-to-resume). Proceed directly to 11–12 only if the raster meets the brief and all [delivery requirements](#route-choices-and-exceptions), including format and editability.
 

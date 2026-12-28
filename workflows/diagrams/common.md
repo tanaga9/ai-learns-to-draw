@@ -18,7 +18,7 @@ flowchart TB
   p_direction["00 · Agree on the production direction<br/>GOAL 03 · Production brief — approval required"]:::approval
   p_layout["01–02 · Set the composition<br/>GOAL 04 · Composition study<br/>GOAL 05 · Camera render<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 06 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
   p_guide["03–05 · Build a reliable guide<br/>GOAL 07 · One rough per artist<br/>In parallel · Rough A / Rough B / Rough C<br/>GOAL 08 · Reviewed cleanup guide"]:::standard
-  p_cleanup["06–07 · Choose a sound cleanup<br/>GOAL 09 · Cleanup comparison viewer<br/>Offer when two or more cleanups need comparison"]:::standard
+  p_cleanup["06–07 · Choose a sound cleanup<br/>GOAL 09 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
   p_finish["08–10 · Match the delivery requirements<br/>Choose one · Raster / Editable"]:::standard
   p_delivery["11–12 · Check the whole picture and files<br/>GOAL 10 · Whole-picture review<br/>GOAL 11 · Delivery files"]:::standard
   p_brief --> p_explore
@@ -323,11 +323,12 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Judge the whole, then check the guide. Save the chosen image intact.
 
 - **MUST** Inspect even a single return. Compare critical details at matching bounds.
+- **MUST** Once two returns are comparable, open the project gallery and append later batches.
 - **MAY** Keep a passing raster for final review if it meets the delivery requirements.
 
 **Agent check** Does the cleanup preserve the relationships in a sound guide?
 
-**GOAL 09 · Cleanup comparison viewer** (`comparison`)
+**GOAL 09 · Cleanup gallery** (`comparison`)
 
 **Outcome** The user can switch between candidates at the same scale.
 
@@ -335,6 +336,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Criteria**
 
+- New batches keep earlier IDs, parent links and review marks.
 - The crop stays fixed and the visible image matches the selected ID.
 
 **Reopen if**
