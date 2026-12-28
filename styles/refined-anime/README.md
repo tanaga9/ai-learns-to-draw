@@ -14,23 +14,19 @@ Refined Anime is the default [project style](../README.md) for new [figure illus
 
 [Overview and step guide](workflow.md) · [Goal map](workflow.goals.svg) · [Workflow diagram](workflow.svg) · [YAML](workflow.yaml) · [Figure stages](../../workflows/figure-illustration.md) · [Review checklist](review-checklist.md)
 
-Use these checks at the corresponding [production stages](../../WORKFLOW.md#what-to-check-at-each-step). The brief at 00 and the camera render at 02, when using 3D, are the same decisions recorded for the figure. No extra style approval is needed. For an edit, start at the first affected stage.
-
-Use the [Mermaid overview](workflow.mmd) at the top of the [guide](workflow.md) to find a phase. Read the step for the agent action, any user choice or required approval and the condition for moving on. To change the procedure, edit [workflow.yaml](workflow.yaml) and [rebuild the views](../../library/workflow/README.md#build-and-check). Keep decisions about a particular picture in [local progress](../../library/workflow/README.md#local-progress).
+Apply these checks alongside the figure workflow. The [shared decisions](../../WORKFLOW.md#who-decides) cover the brief and any 3D render. No extra style approval is needed. For an edit, start at the first affected stage.
 
 ### Intermediate goals
 
-Start with the next [goal](../../GLOSSARY.md#reading-a-workflow) you can judge independently. The dark headings group goals by phase. Each card names the shared production stage, the intended outcome and its criteria. The right column shows any user choice or required approval. Follow each condition in the map. Skip an unused route without marking it complete.
+Choose a [goal](../../GLOSSARY.md#reading-a-workflow) you can judge in the current image. For example, the silhouette may already establish composure while the warmth of the expression remains uncertain. Check the eyes in the context of the face, then shrink the whole picture to delivery size. Does the softer expression survive without weakening the stance?
 
-![Eight goals with outcomes, criteria, user choices, approvals and reasons to reopen them](workflow.goals.svg)
-
-At 07 judge every cleanup on its own and against its guide. One passing image can go straight to final review. With two or more comparable candidates, [offer the viewer](../../WORKFLOW.md#choosing-a-cleanup) if the user wants to compare them or a single sheet is hard to read. Verify that switching images keeps the same crop and returns the correct ID. The user can choose a candidate or request another comparison.
-
-At 10, repeat the control goal for a new adjustment while preserving the previous settings. [Record each instance separately](../../library/workflow/README.md#local-progress).
+![Refined Anime goals with outcomes, criteria, user choices, approvals and reasons to reopen them](workflow.goals.svg)
 
 ### Stage sequence
 
-The yellow labels connect goals to their stages. Planning, averaging, guide inspection, final review and delivery still matter even without separate goal numbers. At 09 check lighting whenever layers come together. Offer the region picker for a requested mix. At 10 check emphasis after any refinement. A precise instruction can be applied directly. Offer sliders when the user requests them or the strength is still open. At 11 judge the whole independently, even if every intermediate check passed.
+Follow the conditions in the [step guide](workflow.md) generated from [workflow.yaml](workflow.yaml). For example, at 07 check whether the expression still feels warm after cleanup. If assembling layers at 09, check whether the lighting still draws attention to the face.
+
+Use 10 only when refinement is needed. If a hair highlight competes with the eyes, try [reducing its intensity](../../WORKFLOW.md#choose-parts-and-tune-the-finish) and compare the face and the whole picture. Keep [trial values](../../library/workflow/README.md#local-progress) separate from accepted settings. At 11, judge the whole picture afresh.
 
 ![Refined Anime from the paired cues in the brief through roughs, cleanup, optional edits and review at delivery size](workflow.svg)
 

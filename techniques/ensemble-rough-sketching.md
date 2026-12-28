@@ -24,7 +24,7 @@ Resolve incompatible poses or contacts before blending. A local variant of a sha
 
 ## Design the independent passes
 
-For original work [starting from scratch](production-planning.md#starting-from-scratch), create three independent subagent roughs and save their unblurred equal-weight mean before selecting a guide. Review all four at the same scale. Use the mean as the actual Stage 1 MAC input, including for ImageGen. For separate groups, [prepare layer guides](model-assisted-cleanup.md#prepare-layer-guides) and preserve the full mean. If a required cue is unclear, keep the saved mean and test a local repair on a copy first. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. For a focused study, follow its comparison protocol.
+For [original work](production-planning.md#starting-from-scratch), follow the [required passes and guide rules](../WORKFLOW.md#route-choices-and-exceptions). For a focused study, follow its comparison protocol. Set the shared constraints before assigning artists.
 
 | Share before drawing | Leave open to each pass |
 | --- | --- |
@@ -38,7 +38,9 @@ Use the same permitted references for every pass. A shared [3D guide](3d-referen
 
 Freeze the [common rough brief](../templates/rough-brief.md) before the first pass. For figures, [separate fixed design cues from pose-dependent changes](figure-drawing.md#carry-a-design-into-the-roughs). Share attachment points and required overlaps while leaving the exact contours to each artist.
 
-For independent agent drawings, use separate sessions without inherited conversation, peer files or critiques. Assign distinct output paths. Each artist may inspect their own drawing. Collect the results before showing anyone the other versions. Record shared models, guides or other dependencies. If earlier drawings were visible, label the results as informed variations. Jittering or blurring one drawing does not produce independent proposals.
+For independent agent drawings, assign one drawing subagent per pass. Use separate sessions without inherited conversation, peer files or critiques. Assign distinct output paths. For solo studies or restricted delegation, follow the [agreed limits](../workflows/study.md).
+
+Each artist may inspect their own drawing. Collect the results before showing anyone the other versions. Record shared models, guides or other dependencies. If earlier drawings were visible, label the results as informed variations. Jittering or blurring one drawing does not produce independent proposals.
 
 ## Blend without losing the originals
 
@@ -58,7 +60,7 @@ A quick check is to reverse the input order and compare the pixels. With black l
 
 ## Decide what to pass on
 
-Inspect the whole at delivery size, then use the [sensitivity map](perceptual-sensitivity-map.md) to check consequential details against each proposal.
+Compare the originals and the mean side by side at delivery size. Use the [sensitivity map](perceptual-sensitivity-map.md) to check consequential details against each proposal. Preserve the mean and test repairs on a copy. For separate passes, [prepare layer guides](model-assisted-cleanup.md#prepare-layer-guides).
 
 | What you see | Decision |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Workflow diagrams
 
-Edit one YAML definition and rebuild the views. The [shared workflows](../../workflows/README.md#read-the-diagrams) and [Refined Anime](../../styles/refined-anime/workflow.yaml) use version 2. Start with the question you need to answer.
+Each [workflow definition](../../workflows/README.md#read-the-diagrams) uses the version 2 schema and produces four views. See [where to edit](../../workflows/README.md#where-to-edit) for changes to production policy, techniques or workflow content.
 
 | Question | Generated view |
 | --- | --- |

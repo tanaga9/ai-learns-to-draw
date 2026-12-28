@@ -4,9 +4,7 @@
 
 **Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The lead reviews the result in context and decides what to keep, correct or rebuild.
 
-Use MAC and visual review by default for new finished illustrations. A reviewed raster may be the finished artwork. Use [CR](code-reconstruction.md#generated-outputs) for individual editing or a specific visual correction. Rebuild all visible raster content for fully vector delivery. Respect [brief restrictions and exceptions](../WORKFLOW.md#route-choices-and-exceptions).
-
-For original work starting from scratch, submit the [unblurred equal-weight ERS mean](ensemble-rough-sketching.md) as the actual Stage 1 cleanup image, including for ImageGen. For separate groups, use the [layer procedure](#prepare-layer-guides). Check that the mean still communicates one action. If a required relationship is unclear, test a local repair on a copy and preserve the original. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Compare the return with the mean and the individual proposals.
+Check the [production route and guide requirements](../WORKFLOW.md#route-choices-and-exceptions) before preparing inputs. For Stage 1 from [independent roughs](ensemble-rough-sketching.md#decide-what-to-pass-on), verify that the mean conveys one action. For separate groups, use the [layer procedure](#prepare-layer-guides). Compare the return with the actual guide, the mean and the individual proposals.
 
 Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decide whether to hand off cleanup and how to check it. The lead can retain a rough even after requesting a return. A polished result alone cannot verify the underlying construction.
 
@@ -78,7 +76,7 @@ Keep the current starting point until both have human evidence. Time elapsed, ag
 
 ### Optional finishing pass
 
-For a full illustration, **Stage 1** is one reviewed output from the rough guide. Several attempts or [base models](#another-base-model) may produce candidates for this stage. Select the entire image that holds up best. Preserve its original file and record the selection before retouching or combining regions. If the picture meets the brief, it can go straight to [final review](../WORKFLOW.md#visual-quality-first).
+For a full illustration, **Stage 1** is one reviewed output from the rough guide. Several attempts or [base models](#another-base-model) may produce candidates for this stage. Select the entire image that holds up best. Preserve its original file and record the selection before retouching or combining regions. If the raster meets the brief and [delivery requirements](../WORKFLOW.md#route-choices-and-exceptions), it can go straight to [final review](../WORKFLOW.md#visual-quality-first).
 
 **Stage 2** repeats 06–07 on the selected image when the user asks for polish or there is a visible gain to test. For example, try clarifying a jacket's folds while keeping the gesture, expression and light unchanged. Strong preservation can carry a flaw forward. If a required contact already fails, [address its cause](../WORKFLOW.md#where-to-resume) first.
 
@@ -101,6 +99,17 @@ For explicitly selected Forge Neo, use a [named profile alternative](../library/
 Use the same reviewed guide, framing, target size and visual constraints. Record differences in controls privately. Judge each cleanup separately at delivery size before comparing the returns. When redraws exist, judge those independently, compare like stages and check [each redraw against its own cleanup](code-reconstruction.md#locate-a-change). Keep the original dimensions alongside normalized views. Different prompts, sampling controls or amounts of manual correction limit what a pair can show. Matching seed numbers across backends do not establish equivalent noise.
 
 Compare several subjects and seek human feedback before proposing a new default. The [Direct DaC review date](../WORKFLOW.md#when-to-reconsider-the-default) applies only to skipping cleanup.
+
+## Text-only comparison
+
+For a [separately agreed study](../WORKFLOW.md#optional-text-only-comparison), test what a model can express from the brief alone. Use the [same priorities](visual-brief.md#priorities-and-visible-evidence), subject, frame dimensions and review criteria. Pick a question and a trial budget before generating. Use an existing result if it answers the question. A finished project can be compared without reopening production.
+
+- **Matched settings.** Pair each text-only run with a named production pass. Reuse the checkpoint, modules, adapters, triggers, positive and negative prompts, seed and sampling settings where supported. Record mismatches and unknowns. Image guidance and denoising strength do not carry over. A common seed cannot guarantee a common composition.
+- **Exploration.** Adapt the wording or seeds to target a missing relationship. Record what changed and why. Keep all outcomes, including failures. Report how the closest example was selected. Keep this set separate from the matched pairs.
+
+Use only an explicitly authorised backend and sharing scope. For Forge Neo, follow the [profile rules](model-assisted-cleanup.md#forge-neo-profile) and [text-only instructions](../library/forge_neo/README.md#text-only-comparisons). Submit no image, mask, spatial control or second pass. Distinguish the roles of permitted adapters and clarify consequential ambiguity before preparing requests. Never fall back to txt2img after a failed cleanup.
+
+Prefer to run after the independent roughs are saved. Keep prompts derived from outputs, generated pixels and findings out of the rough assignments. These images never feed the mean, cleanup, finishing or composite. Judge each independently, then compare the full frames at equal scale. Use matching crops only for aligned landmarks. Record the limits of comparing a single generation with a selected or polished result. A failure here leaves the approved production path intact.
 
 ## Decide what to delegate
 

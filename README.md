@@ -10,26 +10,15 @@ An agent draws with code, inspects the result and revises individual marks. We c
 
 ## Choose a starting point
 
-Choose the [workflow](workflows/README.md) by what the picture must achieve. The [shared stages](WORKFLOW.md) cover other subjects as well. The [glossary](GLOSSARY.md) explains how to read a step, its goal and any required approval.
+[Choose a workflow](workflows/README.md) for a character, an explanation, an information graphic or a study. For other subjects, start with the [common guide](workflows/diagrams/common.md). The [glossary](GLOSSARY.md) explains the terms used in the diagrams.
 
-| I want to… | Start here |
-| --- | --- |
-| Capture a character's identity or gesture | [Figure illustration](workflows/figure-illustration.md) |
-| Communicate an idea in a cover or article | [Conceptual illustration](workflows/conceptual-illustration.md) |
-| Explain a rule, process or comparison accurately | [Information graphics](workflows/information-graphics.md) |
-| Test a drawing technique or a judgment | [Focused study](workflows/study.md) |
-
-Start at 00 with a [Visual Brief](templates/visual-brief.md). Explore references on a [Mood Board](techniques/visual-brief.md) when important visual choices are open. If the explanation itself is open, compare different sketches on a [Concept Board](techniques/concept-board.md) within an agreed scope. Check what a viewer can infer before committing to a composition. A settled direction can proceed directly to production after agreement.
+At 00, write a [Visual Brief](templates/visual-brief.md). A [Mood Board](techniques/visual-brief.md) helps settle the look. A [Concept Board](techniques/concept-board.md) helps test which action communicates the idea. Check [what needs agreement](WORKFLOW.md#who-decides) before drawing.
 
 ## Produce a selected illustration
 
-Once the user approves a 3DCG blockout, an [optional cleanup preview](techniques/3d-reference.md#direct-cleanup-preview) can show which details the roughs should clarify.
+Follow the [workflow diagram](workflows/diagrams/common.svg) for the sequence and the [goal map](workflows/diagrams/common.goals.svg) for what to check. See the [production policy](WORKFLOW.md#route-choices-and-exceptions) for delivery options and [where to resume](WORKFLOW.md#where-to-resume) if a check fails.
 
-For one selected original composition, the standard drawing route is **three independent roughs → reviewed blend → model-assisted cleanup → visual review**. Deliver the reviewed raster when it meets the brief. Redraw in code when individual marks need editing or a specific correction warrants it. The [cleanup backend](techniques/model-assisted-cleanup.md#cleanup-backends) defaults to ImageGen. Forge Neo is an option for configured local workflows. [Judge the picture on its own](WORKFLOW.md#visual-quality-first) before assessing its style.
-
-Keep the chosen first cleanup intact. An [optional finishing pass](techniques/model-assisted-cleanup.md#optional-finishing-pass) uses that whole image as its guide and preserves it closely. Compare both versions on a [Finish Board](techniques/finish-board.md) when useful. For a requested mix, a [layered SVG](library/python-svg/drawing/README.md#combine-cleanup-images) can combine one version’s figure, another’s cloth texture and a vector background.
-
-At the finish, the user can [choose sources by part and tune light or other effects with sliders](WORKFLOW.md#choose-parts-and-tune-the-finish). The [local lantern demo](library/python-svg/drawing/README.md#interactive-finish-controls) shows how to return the choices in chat and reproduce the mix.
+Try the [local lantern demo](library/python-svg/drawing/README.md#interactive-finish-controls) to choose parts, tune the light and return exact settings in chat. To improve the workflow itself, see [where to edit](workflows/README.md#where-to-edit).
 
 ## Selected studies
 
@@ -56,7 +45,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 
 - **Plan** around [documented capabilities](CAPABILITIES.md). Use a [drawing plan](templates/drawing-plan.md) to decide [what to check in each part, between parts and in the whole picture](techniques/production-planning.md#hierarchical-goal-decomposition).
 - **Delegate** a visual choice when useful with [Specialist Model Delegation (SMD)](techniques/specialist-model-delegation.md). Plan how to check the result first.
-- **Select** a [production route](DRAWING_AS_CODE.md#production-framework). When [starting from scratch](techniques/production-planning.md#starting-from-scratch), create three independent subagent roughs and their [ERS blend](techniques/ensemble-rough-sketching.md). Compare all four and use the blend by default.
+- **Explore** how [independent roughs](techniques/ensemble-rough-sketching.md) reveal different solutions to the same visual problem.
 - **Choose** [art direction](styles/README.md) separately. New figure illustrations default to [Refined Anime](styles/refined-anime/README.md) when the brief leaves style open.
 - **Look up** a drawing problem in the [technique index](techniques/README.md) or revisit the [study notes](studies/001-reeds/README.md).
 - **Clean up** a rough with [Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) when the brief allows generated imagery.

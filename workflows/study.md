@@ -6,8 +6,12 @@ Use this route for an experiment in drawing or evaluation. A study may be about 
 
 ![Focused study workflow](diagrams/study.svg)
 
-1. **00 · Question.** State what the test should distinguish, what evidence would change the conclusion and who will judge. Define the narrowest fair comparison, permitted sources, assistance, sharing limits and stopping point. Preserve the challenge. A study of unaided contour control, for example, excludes a model that can draw the contour.
-2. **01–02 · Controls.** Fix the subject, frame and comparison size as appropriate. Change one decision at a time. If comparing explanations, vary the mechanism and use [concept studies](../techniques/concept-board.md). If comparing line weight, keep the geometry. Record shared inputs and the order in which examples were seen.
-3. **03–10 · Make the test.** Use only the stages needed to answer the question. Follow the applicable [approval checks](../WORKFLOW.md#who-decides) for new illustration work. Use the relevant stages and document [exceptions](../WORKFLOW.md#route-choices-and-exceptions). A limited exercise may finish after the comparison. A finished original illustration still uses the standard production route.
-4. **11 · Review.** Judge each version independently before comparing. Record the agent's prediction before feedback. Distinguish a measured difference, a visual judgment and what a person actually accepted. Keep disagreement. If several variables changed, limit the claim accordingly.
-5. **12 · Record.** Save the tested files, preview and notes. State the strongest supported conclusion and the remaining uncertainty. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) only at the level justified by the evidence. Keep private examples and verdicts in their project.
+## Example · Does a heavier outline help the gesture read?
+
+Suppose a sleeve and a bent wrist merge at thumbnail size. Ask a reviewer where the hand turns. Decide in advance what answer would support changing the outline and when to end the comparison.
+
+Keep the drawing, crop, colour, viewing size and interior strokes fixed. Change only the weight of the sleeve outline. If the wrist also moves, the pair can tell us about the combined change, but it cannot isolate line weight. Record shared inputs and viewing order. For a study of unaided control, exclude help that draws the contour under test.
+
+Judge each version independently. Record the agent's prediction before feedback. A measured change in width, the agent's impression of a clearer wrist and a reader's account of the gesture are different evidence. Preserve disagreement. Keep private examples and verdicts in their project and update [capabilities](../CAPABILITIES.md#maintaining-the-register) only as far as the evidence supports.
+
+For a comparison of explanations, vary the mechanism instead and follow the [concept study procedure](../techniques/concept-board.md). A limited exercise can end with the comparison and its record. New illustration work still follows the [applicable approvals](../WORKFLOW.md#who-decides) and [production rules and exceptions](../WORKFLOW.md#route-choices-and-exceptions).

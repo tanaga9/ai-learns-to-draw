@@ -44,7 +44,7 @@ Respect the brief's restrictions on references and reuse. For independent drawin
 
 ## Production framework
 
-The [standard production workflow](WORKFLOW.md) puts these decisions in order from brief to delivery. Apply the [visual feedback loop](#visual-feedback-loop) within each step. Use the [return table](WORKFLOW.md#where-to-resume) when an earlier decision needs revision.
+The [common guide](workflows/diagrams/common.md) puts these decisions in order from brief to delivery. Apply the [visual feedback loop](#visual-feedback-loop) within each step. Use the [return table](WORKFLOW.md#where-to-resume) when an earlier decision needs revision.
 
 DaC is the creative practice. A [production plan](templates/drawing-plan.md) selects methods for each part of the picture. The same style and review standard can apply across different routes.
 
@@ -56,16 +56,14 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 | Which decisions can we settle along the way? | Use [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition) to set local targets, test relationships and revisit the effect of the whole. Keep each decision reversible where practical. |
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
 | Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
-| How will the forms be proposed? | For a selected composition [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their unblurred equal-weight [ERS](techniques/ensemble-rough-sketching.md) mean. Compare all four and use the mean for Stage 1 cleanup under the [guide rules](WORKFLOW.md#route-choices-and-exceptions). |
-| How will the picture be made? | Default to [model-assisted cleanup](techniques/model-assisted-cleanup.md#cleanup-backends) followed by evaluation. Preserve the selected image intact before any [optional finishing pass](techniques/model-assisted-cleanup.md#optional-finishing-pass). Choose the raster or use [CR](techniques/code-reconstruction.md) for the marks that need editing. |
+| Which forms can vary? | Fix the gesture and contact points. Look for useful differences between [independent roughs](#ensemble-rough-sketching) and check for shared errors. |
+| Which parts need individual control? | Plan [cleanup](#model-assisted-cleanup) groups around interacting forms. Identify marks that need [reconstruction](#code-reconstruction) for later edits. |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
 | How will the result be judged? | Plan [sensitive relationships](techniques/perceptual-sensitivity-map.md), inspect the whole and matched crops, check structure and [review](techniques/production-planning.md#review-the-result) after each change. |
 
 ### Production routes
 
-- **Finished illustration.** Use MAC and visual review by default. A reviewed cleanup raster can be the finished artwork. Reconstruct where editability or a specific correction warrants it, and compare the quality of both versions before selecting the deliverable. [Check each candidate independently](WORKFLOW.md#visual-quality-first) before assessing style.
-- **Direct DaC.** Keep direct construction for [specific exceptions](WORKFLOW.md#route-choices-and-exceptions), including unaided tests and comparisons. Direct SVG revisions remain part of either route.
-- **Supplied reference.** Reconstruct a permitted source directly when its design is already given.
+A supplied design can support direct reconstruction when permitted. An original scene may need several proposals for the same gesture. Decide what the artist must control and what the viewer must see. Follow the [route and guide rules](WORKFLOW.md#route-choices-and-exceptions) for the chosen assignment. Direct SVG revisions remain available throughout.
 
 ## Specialist Model Delegation
 
@@ -83,7 +81,7 @@ Disagreement is a visible difference between proposals. It cannot tell us how di
 
 ## Model-Assisted Cleanup
 
-[Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) is the standard cleanup step for new finished illustrations. [Select ImageGen by default or configured Forge Neo](techniques/model-assisted-cleanup.md#cleanup-backends). Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and chooses the delivery route. A layered assembly can keep a figure and a street separate so the street can move independently.
+[Model-Assisted Cleanup (MAC)](techniques/model-assisted-cleanup.md) is the standard cleanup step for new finished illustrations. Start from a designed rough. An image model can resolve lines, colour boundaries or lighting where the brief allows it. The artist or agent directs the composition, evaluates the returned forms and chooses the delivery route. A layered assembly can keep a figure and a street separate so the street can move independently.
 
 Identify generated pixels in delivered rasters, layered composites and experiments. Name the decisions you controlled and the parts the model supplied. The same visual feedback loop and quality standard apply.
 
