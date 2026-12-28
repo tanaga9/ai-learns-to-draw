@@ -1,0 +1,189 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {spawnSync} from 'node:child_process'
+import {goalOutput, sources} from './catalogue.mjs'
+import {readWorkflow} from './model.mjs'
+import {renderWorkflow} from './workflow.mjs'
+import {renderGoalMap} from './goals.mjs'
+
+const source = fileURLToPath(new URL('../../styles/refined-anime/workflow.yaml', import.meta.url))
+const yaml = readFileSync(source,'utf8')
+const data = readWorkflow(yaml)
+
+// Read text elements first so escaped angle brackets remain visible content.
+function visibleText(svg) {
+  return Array.from(svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g),m => m[1])
+    .join(' ').replace(/\s+/g,' ')
+    .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
+}
+
+test('the map shares stage and user roles with the workflow', () => {
+  const map = renderGoalMap(data)
+  assert.equal(map,readFileSync(goalOutput(source),'utf8'))
+  assert.deepEqual(data.goals.flatMap(g => g.outputs.map(o => o.number)),[1,2,3,4,5,6,7,8])
+  assert.equal(map.match(/Approval required/g).length,2)
+  assert.match(map,/No decision needed/)
+  assert.equal(map.match(/id="goal-comparison"/g).length,1)
+  assert.doesNotMatch(map,/No project record|undefined|NaN/)
+})
+
+test('one cleanup still gets reviewed and the viewer is offered only for comparisons at 07', () => {
+  const cleanup = data.steps.find(s => s.id === 'cleanup')
+  const review = data.steps.find(s => s.id === 'compare')
+  const viewer = data.goals.flatMap(g => g.outputs).find(o => o.id === 'comparison')
+  assert.deepEqual(data.steps.filter(s => s.goals?.includes(viewer.id)).map(s => s.stage),['07'])
+  for (const step of [cleanup,review]) {
+    assert.equal(step.when,undefined)
+    assert.equal(step.choice,undefined)
+  }
+  assert.ok(review.check)
+  assert.ok(data.steps.find(s => s.id === 'review').inputs.includes(review.id))
+  assert.equal(viewer.when,'two or more cleanups need comparison')
+  assert.ok(viewer.choice)
+  for (const svg of [renderWorkflow(data),renderGoalMap(data)]) {
+    const text = visibleText(svg)
+    assert.ok(text.includes('Offer when '+viewer.when))
+    assert.equal(text.split(viewer.choice).length,2)
+  }
+})
+
+function checkGoalDescriptions(data) {
+  const cards = renderWorkflow(data).split('<g data-goal="').slice(1)
+  const outputs = data.goals.flatMap(g => g.outputs)
+  assert.deepEqual(cards.map(card => card.split('"')[0]),data.steps.flatMap(s => s.goals ?? []))
+  for (const card of cards) {
+    const goal = outputs.find(o => card.startsWith(o.id+'"'))
+    const text = visibleText(card.split('</g>')[0])
+    const offer = goal.when ? ' Offer when '+goal.when : ''
+    assert.ok(text.includes((goal.title+' '+goal.effect+offer).replace(/\s+/g,' ')),goal.id)
+  }
+}
+
+test('every workflow goal shows its effect below the title and before any offer', () => {
+  checkGoalDescriptions(data)
+})
+
+test('goal text preserves XML characters and decodes entities only once', () => {
+  const special = structuredClone(data)
+  const goal = special.goals[0].outputs[0]
+  goal.effect = 'Compare hair & clothing.\nUse <A> &amp; <B>.'
+  checkGoalDescriptions(special)
+  for (const svg of [renderWorkflow(special),renderGoalMap(special)]) {
+    assert.match(svg,/&lt;A&gt; &amp;amp; &lt;B&gt;/)
+    assert.ok(visibleText(svg).includes('Compare hair & clothing. Use <A> &amp; <B>.'))
+  }
+})
+
+test('multiple outputs per stage, no global goal or approval needed', () => {
+  const shared = readWorkflow(yaml.replace('[rough]','[rough, comparison]')
+    .replace('Selectable references','A & B <C>'))
+  assert.match(renderGoalMap(shared),/STAGES 03 \/ 07/)
+  for (const draw of [renderWorkflow,renderGoalMap]) assert.match(draw(shared),/A &amp; B &lt;C&gt;/)
+  assert.throws(() => renderGoalMap(readWorkflow('title: T\nsteps: [{id: a, title: A, action: B}]')),/No goals/)
+})
+
+for (const [from,to,pattern] of [
+  ['[rough]','[other]',/unknown goal/],
+  ['[rough]','[rough, rough]',/distinct goal/],
+  ['[rough]','[redraw]',/No stage/],
+  ['goals: [rough]','goal: 4',/numeric badge/],
+  ['number: 3','number: 2',/duplicate goal number/],
+  ['id: layout-approval','id: direction',/duplicate goal id/],
+  ['reopen_if:','unknown:',/unknown field/],
+  ['when: the user wants to mix sources by region','when: false',/when must/],
+  ['choice: Switch sources in the preview and choose each region.','choice: []',/choice must/],
+  ['stage: "03"','',/needs a stage/],
+  ['check: Read back the marked feature and its source.','',/check must/]
+]) test('reject malformed goal definition '+to+' '+pattern, () => {
+  assert.throws(() => readWorkflow(yaml.replace(from,to)),pattern)
+})
+
+test('progress preserves separate reviews and repeated outputs', () => {
+  const map = renderGoalMap(data,{revision:7,records:[
+    {id:'controls_a',goal:'controls',scope:'local',state:'keep',reviews:{agent:'revise',human:'keep'}},
+    {id:'controls_b',goal:'controls',scope:'local',state:'needs_review',reviews:{automated:'keep'}}
+  ]})
+  assert.match(map,/controls_a.*agent revise.*human keep/)
+  assert.match(map,/controls_b.*human —.*automated keep/)
+  assert.equal(map.match(/No project record/g).length,7)
+})
+
+test('limited approval stays outside the production brief card', () => {
+  const record = {id:'direction',goal:'direction',scope:'global',state:'keep',reviews:{human:'keep'}}
+  const preview = renderGoalMap(data,{revision:2,approval_scope:'exploration',records:[],other_reviews:[record]})
+  const [header,cards] = preview.split('<g id="goal-references">')
+  assert.match(header,/Exploration reviews only.*production approval pending/)
+  assert.match(header,/human keep/)
+  assert.doesNotMatch(cards,/human keep/)
+  assert.match(cards,/No production review for this goal/)
+  const full = renderGoalMap(data,{revision:4,approval_scope:'production',records:[record],other_reviews:[]})
+  assert.match(full,/id="goal-direction"[\s\S]*human keep/)
+  assert.doesNotMatch(full,/Exploration reviews only/)
+})
+
+test('assembly and refinement checks still apply without the optional controls', () => {
+  const flow = renderWorkflow(data)
+  const map = renderGoalMap(data)
+  for (const [stepId,goalId,when,offer] of [
+    ['assemble','regions','assembling layers','the user wants to mix sources by region'],
+    ['refine','controls','a refinement is needed','the user wants sliders or the strength is undecided']
+  ]) {
+    const step = data.steps.find(s => s.id === stepId)
+    const output = data.goals.flatMap(g => g.outputs).find(o => o.id === goalId)
+    assert.equal(step.when,when)
+    assert.ok(step.check)
+    assert.equal(step.choice,undefined)
+    assert.equal(output.when,offer)
+    assert.ok(output.choice)
+    for (const svg of [flow,map]) {
+      const text = visibleText(svg)
+      for (const line of ['When '+when,'Offer when '+offer,output.choice]) assert.ok(text.includes(line),line)
+    }
+  }
+})
+
+test('workflow output cannot overwrite a reserved map in batch or single-file mode', t => {
+  const cwd = mkdtempSync(join(tmpdir(),'reserved-map-'))
+  t.after(() => rmSync(cwd,{recursive:true,force:true}))
+  const cli = fileURLToPath(new URL('./render.mjs',import.meta.url))
+  const run = (...args) => spawnSync(process.execPath,[cli,...args],{cwd,encoding:'utf8'})
+  writeFileSync(join(cwd,'demo.yaml'),yaml)
+  assert.equal(run('demo.yaml').status,0)
+  const map = goalOutput(join(cwd,'demo.yaml'))
+  const before = readFileSync(map)
+  writeFileSync(join(cwd,'demo.goals.yaml'),yaml)
+  assert.throws(() => sources(cwd),/Reserved goal map name/)
+  for (const args of [['demo.goals.yaml'],['--check','demo.goals.yaml'],['demo.yaml',map],
+                      ['demo.yaml','demo.GOALS.svg']]) {
+    const result = run(...args)
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Reserved goal map name/)
+    assert.deepEqual(readFileSync(map),before)
+  }
+  assert.equal(run('demo.goals.yaml','preview.svg').status,0)
+  assert.equal(run('--check','--goals','demo.yaml',map).status,0)
+})
+
+test('build and check cover missing, retired and stale goal maps', t => {
+  const cwd = mkdtempSync(join(tmpdir(),'goal-map-'))
+  t.after(() => rmSync(cwd,{recursive:true,force:true}))
+  const cli = fileURLToPath(new URL('./render.mjs',import.meta.url))
+  const run = (...args) => spawnSync(process.execPath,[cli,...args,'in.yml'],{cwd,encoding:'utf8'})
+  const input = join(cwd,'in.yml')
+  const map = goalOutput(input)
+  writeFileSync(input,yaml)
+  assert.equal(run().status,0)
+  assert.equal(run('--check').status,0)
+  rmSync(map)
+  assert.equal(run('--check').status,1)
+  assert.equal(run('--goals').status,0)
+  writeFileSync(map,'edited')
+  assert.equal(run('--check','--goals').status,1)
+  assert.equal(readFileSync(map,'utf8'),'edited')
+  writeFileSync(input,'title: T\nsteps: [{id: a, title: A, action: B}]')
+  assert.match(run('--check').stderr,/Map without goals/)
+})

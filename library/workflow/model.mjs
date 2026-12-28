@@ -19,7 +19,7 @@ function fields(obj, names, required, at) {
 
 const common = ['id', 'title', 'action']
 const labels = ['stage', 'icon', 'when', 'approval', 'choice', 'gate', 'on_failure', 'check', 'requires_approval']
-const stepKeys = [...common, ...labels, 'goal', 'type', 'kind', 'inputs', 'branches']
+const stepKeys = [...common, ...labels, 'goal', 'goals', 'type', 'kind', 'inputs', 'branches']
 
 // Consecutive cards with the same condition form one optional unit. The
 // bypass rejoins after the last card, never halfway through the unit.
@@ -38,7 +38,7 @@ export function readWorkflow(source) {
   const doc = parseDocument(source, {version: '1.2'})
   if (doc.errors.length || doc.warnings.length) throw doc.errors[0] ?? doc.warnings[0]
   const data = doc.toJS({maxAliasCount: 0})
-  fields(data, ['title','steps'], ['title'], 'workflow')
+  fields(data, ['title','steps','goals'], ['title'], 'workflow')
   assert(Array.isArray(data.steps) && data.steps.length, 'Expected a nonempty steps list')
   const ids = new Set()
   const resumable = new Set()
@@ -78,6 +78,7 @@ export function readWorkflow(source) {
       assert(b.stop === undefined || typeof b.stop === 'boolean', b.id + '.stop must be boolean')
     }
   }
+  linkGoals(data)
   connect(data.steps)
   return data
 }
@@ -109,4 +110,41 @@ function connect(steps) {
     incoming = [...skipped, ...incoming]
     entry = skipFromStart
   }
+}
+
+// The tree expresses purpose. The ordered steps alone define execution.
+function linkGoals({goals,steps}) {
+  const byId = new Map()
+  const numbers = new Set()
+  const required = ['id','title','effect','check','reopen_if']
+  if (goals !== undefined) {
+    assert(Array.isArray(goals) && goals.length, 'Expected a nonempty goals list')
+    for (const group of goals) {
+      fields(group,['aim','outputs'],['aim'],'goal group')
+      assert(Array.isArray(group.outputs) && group.outputs.length, 'Expected outputs for ' + group.aim)
+      for (const goal of group.outputs) {
+        const optional = ['when','choice']
+        fields(goal,[...required,'number',...optional],
+          [...required,...optional.filter(k => Object.hasOwn(goal,k))],'goal')
+        const {id,number} = goal
+        assert(/^[a-z][a-z0-9-]{0,79}$/.test(id) && !byId.has(id),'Invalid or duplicate goal id ' + id)
+        assert(Number.isInteger(number) && number >= 1 && number <= 99 && !numbers.has(number),
+          'Invalid or duplicate goal number for ' + id)
+        byId.set(id,goal)
+        numbers.add(number)
+      }
+    }
+  }
+  const used = new Set()
+  for (const step of steps) {
+    assert(!goals || !step.goal, 'Use goals instead of a numeric badge at ' + step.id)
+    if (step.goals === undefined) continue
+    assert(step.stage && Array.isArray(step.goals) && step.goals.length &&
+      new Set(step.goals).size === step.goals.length, step.id + ' needs a stage and distinct goal IDs')
+    for (const key of step.goals) {
+      assert(byId.has(key), step.id + ' references unknown goal ' + key)
+      used.add(key)
+    }
+  }
+  for (const key of byId.keys()) assert(used.has(key), 'No stage for goal ' + key)
 }

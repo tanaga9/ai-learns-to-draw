@@ -1,9 +1,9 @@
 name: Check workflow diagrams
 on:
   push:
-    paths: ['library/workflow/**', 'workflows/**', '.github/workflows/workflow-diagrams.yml']
+    paths: ['library/workflow/**', 'workflows/**', 'styles/*/workflow.*', '.github/workflows/workflow-diagrams.yml']
   pull_request:
-    paths: ['library/workflow/**', 'workflows/**', '.github/workflows/workflow-diagrams.yml']
+    paths: ['library/workflow/**', 'workflows/**', 'styles/*/workflow.*', '.github/workflows/workflow-diagrams.yml']
 
 permissions:
   contents: read

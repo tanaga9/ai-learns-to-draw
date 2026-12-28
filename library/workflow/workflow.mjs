@@ -18,9 +18,12 @@ const bands = {
   check: ['AGENT CHECK', '#e2ecfa', blue, 'inspect']
 }
 
-const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+export const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
-export function renderWorkflow({title,steps}) {
+export const goalLabel = goal => 'GOAL ' + String(goal.number).padStart(2,'0')
+
+export function renderWorkflow({title,steps,goals = []}) {
+  const outputs = new Map(goals.flatMap(g => g.outputs.map(o => [o.id,o])))
   const groups = blocks(steps)
   const full = W-2*left-(groups.some(group => group.when) ? 92 : 0)
   const mid = left+full/2
@@ -79,10 +82,11 @@ export function renderWorkflow({title,steps}) {
     const title = (step.stage ? step.stage+'  ·  ' : '') + step.title
     const titles = wrap(title,full-164-(tag ? 225 : 0),44,true)
     const action = wrap(step.action,full-164,35)
-    const notesToShow = Object.keys(bands).filter(type => step[type]).map(type => {
-      const rows = wrap(step[type],full-134,35)
+    function note(type,value) {
+      const rows = wrap(value,full-134,35)
       return {type,rows,height:rows.length*44+66}
-    })
+    }
+    const notesToShow = Object.keys(bands).filter(type => step[type]).map(type => note(type,step[type]))
     const info = []
     if (condition) info.push('When '+condition)
     if (step.type === 'parallel') info.push('IN PARALLEL')
@@ -90,8 +94,17 @@ export function renderWorkflow({title,steps}) {
     const hints = info.length ? wrap(info.join('   /   '),full-164,28,true) : []
     const top = y+24+hints.length*36
     const body = top+titles.length*53+6
+    const targets = (step.goals ?? []).map(id => {
+      const goal = outputs.get(id)
+      const rows = wrap(goal.title,full-285,32,true)
+      const description = wrap(goal.effect,full-285,29)
+      const condition = goal.when ? wrap('Offer when '+goal.when,full-285,27,true) : []
+      const choice = goal.choice && note('choice',goal.choice)
+      const labelHeight = rows.length*40+description.length*36+condition.length*34+38
+      return {goal,rows,description,condition,choice,labelHeight,height:labelHeight+(choice?.height ?? 0)}
+    })
     const end = body+action.length*44+19
-    const bottom = end+notesToShow.reduce((sum,n) => sum+n.height,0)
+    const bottom = end+targets.reduce((sum,t) => sum+t.height,0)+notesToShow.reduce((sum,n) => sum+n.height,0)
     const entry = step.entry ? ' data-entry="true"' : ''
     add(`<g id="${step.id}" data-type="${step.type}" data-inputs="${step.inputs.join(' ')}"${entry}>`)
     const notes = [
@@ -108,6 +121,18 @@ export function renderWorkflow({title,steps}) {
     if (tag) badge(left+full-235,top-5,tag)
     lines(action,left+132,body+30,35,dark ? '#d9e7f3' : fg,400,44)
     let topOfBand = end
+    for (const {goal,rows,description,condition,choice,labelHeight,height} of targets) {
+      add(`<g data-goal="${goal.id}">`)
+      rect(left+4,topOfBand,full-8,labelHeight-4,15,'#fff6dc')
+      badge(left+16,topOfBand+labelHeight/2-31,goalLabel(goal))
+      lines(rows,left+254,topOfBand+47,32,navy,700,40)
+      const descriptionY = topOfBand+rows.length*40+43
+      lines(description,left+254,descriptionY,29,ink,400,36)
+      lines(condition,left+254,descriptionY+description.length*36,27,'#784309',700,34)
+      if (choice) band(topOfBand+labelHeight,choice)
+      add('</g>')
+      topOfBand += height
+    }
     for (const note of notesToShow) {
       band(topOfBand,note)
       topOfBand += note.height
@@ -165,6 +190,7 @@ export function renderWorkflow({title,steps}) {
     const start = y+32
     if (group.when) {
       if (index > 0) path(`M${mid} ${y}V${start}`)
+      else add(`<circle cx="${mid}" cy="${start}" r="10" fill="${navy}"/>`)
       y = start
     }
     for (const [i,step] of group.steps.entries()) {

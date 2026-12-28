@@ -24,7 +24,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Text-only comparison](../WORKFLOW.md#optional-text-only-comparison) (optional)** — Which question warrants a separate run? Matched settings or exploration? Record the permitted tool, shared controls, allowed changes, trial limit and stopping condition. Keep these results out of the independent roughs.
 
-**[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Use the intent above as the global goal. Which part of that effect is still hard to judge? Add a row when a decision needs its own check. Keep only useful rows.
+**[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Start with the next decision you can test. The intended effect can remain tentative. Use the stage and goal ID from the workflow where available. Add a row for each independent check, including repeated instances such as separate roughs. Judge the whole independently at delivery size.
 
 If a choice belongs to the user, [plan the comparison or control](../techniques/production-planning.md#help-the-user-decide) that would help them decide. What can the agent verify before asking? What stays fixed while the user explores?
 

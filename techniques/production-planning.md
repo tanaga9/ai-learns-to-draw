@@ -37,6 +37,8 @@ Carry the selected mechanism, essential contacts and one misleading reading to g
 
 These are scopes of judgment. Move between them as evidence becomes available. Decide **what needs to hold** before using [SMD](specialist-model-delegation.md) to decide **who could help**. For each consequential choice, note the source, what it can establish, when to check it and what would reopen the choice. A short note on the rough can suffice.
 
+The [Refined Anime goal map](../styles/refined-anime/workflow.goals.svg) groups reusable outputs by purpose. Each output has a stage, an agent check and a reason to revisit it. Choose the scope of judgment for the actual work. For instance, a comparison viewer can support a local check of an eyelid, a relational check of gaze direction or a global choice between two pictures.
+
 ### Help the user decide
 
 When a choice depends on seeing the alternatives, define an intermediate goal as **something the user can inspect or adjust**. Name the decision, what must stay fixed and how the agent will verify the result. Use the simplest option that makes the difference visible. A matched pair may be enough.

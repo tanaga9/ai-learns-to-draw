@@ -10,6 +10,42 @@ Refined Anime is the default [project style](../README.md) for new [figure illus
 - **A clear anime silhouette and expression.** Selective contours and distinct shapes of light and shadow make the pose, gaze and major forms easy to read wherever visible.
 - **A clear order of emphasis.** Decide where the strongest contrast belongs. Secondary accents support that choice across the whole frame.
 
+## Workflow
+
+[Goal map](workflow.goals.svg) · [Workflow diagram](workflow.svg) · [YAML](workflow.yaml) · [Figure stages](../../workflows/figure-illustration.md) · [Review checklist](review-checklist.md)
+
+Use these checks at the corresponding [production stages](../../WORKFLOW.md#what-to-check-at-each-step). The brief at 00 and the camera render at 02, when using 3D, are the same decisions recorded for the figure. No extra style approval is needed. For an edit, start at the first affected stage.
+
+### Intermediate goals
+
+Start with the next decision. A **stage** says when to work. A **goal** names something the agent can deliver and test. Several goals can share a stage, and one goal can span stages. The dark headings group them by purpose. Follow each condition in the map. Skip an unused route without marking it complete.
+
+![Eight intermediate outputs, agent checks, user decisions and reasons to revisit them](workflow.goals.svg)
+
+At 07 judge every cleanup on its own and against its guide. One passing image can go straight to final review. With two or more comparable candidates, [offer the viewer](../../WORKFLOW.md#choosing-a-cleanup) if the user wants to compare them or a single sheet is hard to read. Verify that switching images keeps the same crop and returns the correct ID. The user can choose a candidate or request another comparison.
+
+At 10, repeat the control goal for a new adjustment while preserving the previous settings. [Record each instance separately](../../library/workflow/README.md#local-progress).
+
+### Stage sequence
+
+The yellow labels connect outputs to their stages. Planning, averaging, guide inspection, final review and delivery still matter even without separate goal numbers. At 09 check lighting whenever layers come together. Offer the region picker for a requested mix. At 10 check emphasis after any refinement. A precise instruction can be applied directly. Offer sliders when the user requests them or the strength is still open. At 11 judge the whole independently, even if every intermediate check passed.
+
+![Refined Anime from the paired cues in the brief through roughs, cleanup, optional edits and review at delivery size](workflow.svg)
+
+### Where to return
+
+Find the first version that lost a cue. Compare the detail, its surrounding forms and the whole picture at matched scale. Keep the accepted action and change one variable at a time.
+
+| What changed? | First comparison | Where to resume |
+| --- | --- | --- |
+| The pose feels stiff even in silhouette. | Compare the shoulder angle, weight and support in the crop with the intended gesture. | **02** if the layout already lost the gesture. Reconfirm a changed 3D view. |
+| The mean loses the direction of the gaze. | Compare both [eyes](eyes.md) against the head turn in each rough. | **03** for conflicting anchors, **04** for misregistration. Preserve the mean and test a local repair at **05** if the blend alone obscures a cue. |
+| The face looks blank after cleanup. | Compare the [cheek, lower lid and mouth corner](face.md) with the submitted guide. | **06** if the guide still conveys warmth. Repeat **07** on the revised result. |
+| The redraw loses a contact. | Check the [contour](linework.md) at the joint against the selected cleanup. | **08** if a simplified edge erased the turn. Restore the smallest useful section. |
+| Shine competes with the gaze. | Inspect [hair volume](hair.md) and [material highlights](rendering.md) in context. | **09** for mismatched layers. At **10**, test a single competing reflection. Recheck the whole at **11**. |
+
+Use the [common recovery rules](../../WORKFLOW.md#where-to-resume) if the evidence points to an earlier step. A strong finish can still fail the brief. Record the user's response separately from the style judgment.
+
 ## Preferred starting points
 
 Use crisp lines, cel shading and subtle gradients. Let the subject and lighting determine how far to push each. A pale palette, a broad smile or vivid cheek colour can all work. No fixed eye ratio, palette, level of blush or number of highlights defines this style.

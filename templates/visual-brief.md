@@ -12,6 +12,8 @@
 
 **Read back together** — Intended reading, subject and appearance, action or relationship, pose and contacts where relevant, camera and crop, lighting and mood, exclusions, choices left to the artist and the next step. Omit inapplicable items.
 
+**Next decision** — Share the next useful [intermediate goal](../techniques/production-planning.md#help-the-user-decide) in one sentence. “If we compare cleanups at 07, I’ll show matching crops so you can choose one or request another comparison.” Keep later results and changes in the drawing plan.
+
 **Before production** — Save the proposed combination in `visual-brief.md`. Track blocking questions, the actual user decision and the separate render approval in [Project State](../library/project_state/README.md#check-user-approval). Keep alternatives, later reviews and approval receipts outside the frozen brief.
 
 ## Candidates

@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {readWorkflow} from './model.mjs'
 import {renderWorkflow} from './workflow.mjs'
-import {sources, output} from './catalogue.mjs'
+import {sources, output, projectSources} from './catalogue.mjs'
 import {wrap} from './wrap.mjs'
 
 const sample = `title: "Plans & <drafts>"
@@ -168,8 +168,46 @@ test('published definitions retain their user approvals and stage order', () => 
   assert.deepEqual(steps.find(s => s.id === 'mean').inputs,['rough-a','rough-b','rough-c'])
 })
 
+test('Refined Anime follows the shared stages and approvals', () => {
+  const source = join(dir,'..','styles','refined-anime','workflow.yaml')
+  assert.ok(projectSources(join(dir,'..'),true).includes(source))
+  assert.equal(output(source), join(dir,'..','styles','refined-anime','workflow.svg'))
+  const {steps} = readWorkflow(readFileSync(source,'utf8'))
+  assert.deepEqual([...new Set(steps.map(s => s.stage))],
+    Array.from({length:13},(_,i) => String(i).padStart(2,'0')))
+  assert.deepEqual(steps.filter(s => s.approval).map(s => [s.gate,Boolean(s.when)]),
+    [['direction',false],['layout',true]])
+  assert.deepEqual(steps.find(s => s.gate === 'rough').inputs,['silhouette','blockout'])
+  assert.deepEqual(steps.find(s => s.stage === '11').inputs,['compare','redraw','assemble','refine'])
+})
+
+test('style discovery checks only the reserved workflow pair', t => {
+  const root = mkdtempSync(join(tmpdir(),'diagram-styles-'))
+  t.after(() => rmSync(root,{recursive:true,force:true}))
+  const style = join(root,'styles','ink')
+  mkdirSync(style,{recursive:true})
+  mkdirSync(join(root,'workflows','diagrams'),{recursive:true})
+  const main = join(root,'workflows','common.yaml')
+  writeFileSync(main,sample)
+  writeFileSync(output(main),renderWorkflow(readWorkflow(sample)))
+  writeFileSync(join(style,'palette.yaml'),'')
+  writeFileSync(join(style,'example.svg'),'')
+  assert.deepEqual(projectSources(root,true),[main])
+  const source = join(style,'workflow.yml')
+  const svg = join(style,'workflow.svg')
+  writeFileSync(source,sample)
+  assert.deepEqual(projectSources(root),[main,source])
+  assert.equal(output(source),svg)
+  writeFileSync(svg,renderWorkflow(readWorkflow(sample)))
+  writeFileSync(join(style,'workflow.yaml'),sample)
+  assert.throws(() => projectSources(root),/Duplicate output/)
+  renameSync(source,join(style,'backup.yml'))
+  renameSync(join(style,'workflow.yaml'),join(style,'backup.yaml'))
+  assert.throws(() => projectSources(root,true),/SVG without YAML.*workflow.svg/)
+})
+
 test('all YAML and SVG files correspond in both directions', () => {
-  for (const file of sources(dir,true)) {
+  for (const file of projectSources(join(dir,'..'),true)) {
     const data = readWorkflow(readFileSync(file,'utf8'))
     assert.equal(renderWorkflow(data),readFileSync(output(file),'utf8'),'Rebuild '+basename(file))
   }

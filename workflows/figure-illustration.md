@@ -8,7 +8,7 @@ Use this route when the character's presence, likeness or action is the main out
 
 ## 00 · Identity and action
 
-For a new figure illustration with no other direction, start with [Refined Anime](../styles/refined-anime/README.md). Combine composure with understated charm, for example a clear, upright silhouette and a warm glance. Respect a custom direction and keep the existing treatment in a local edit.
+For a new figure illustration with no other direction, start with [Refined Anime](../styles/refined-anime/README.md). Follow its [stage checks](../styles/refined-anime/workflow.yaml) alongside this workflow. The [style diagram](../styles/refined-anime/workflow.svg) shows when to check composure and understated charm, for example a clear, upright silhouette and a warm glance. Respect a custom direction and keep the existing treatment in a local edit.
 
 Use [the figure supplement](../templates/figure/brief.md) with the shared [Visual Brief](../templates/visual-brief.md). Resolve the specific version and contacts of a recognizable pose using permitted, sourced options when the choice is open. A selected pose reference settles only the features the user chose.
 

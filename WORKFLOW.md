@@ -225,6 +225,8 @@ Respect a request to stop. A known failure or an unchecked requirement keeps its
 
 ## Carry the style through production
 
+For Refined Anime, use the [style workflow](styles/refined-anime/README.md#workflow) alongside the figure workflow. Its [YAML](styles/refined-anime/workflow.yaml) uses the same stage numbers and approvals. The [goal map](styles/refined-anime/workflow.goals.svg) shows what the agent delivers, how to check it and which decisions belong to the user.
+
 - **01–05.** Describe the intended impression and visible cues in the shared brief. Keep the selected action readable at thumbnail size. Identify which choices may vary between passes.
 - **06–08.** Give cleanup the same stylistic goal. Check emphasis and meaning against the guide, including any reconstruction or direct pass.
 - **09–11.** Check the combined result in the intended setting. Use the relevant [style guide](styles/README.md) when applicable. Distinguish style fit, preference and acceptance.
