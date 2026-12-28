@@ -4,6 +4,8 @@
 
 The **Mood Board** is an editable tldraw canvas where the user and lead can rearrange images and compare combinations. The **Visual Brief** records the direction they chose, down to the parts of each image that matter. A user might want the loose silhouette of one coat, the colour of another and neither collar.
 
+Choose a [workflow](../workflows/README.md) by purpose. A Mood Board compares references. A [Concept Board](concept-board.md) compares original sketches of different explanations. A [Finish Board](finish-board.md) compares production results. An open explanation may need both references and a concept comparison.
+
 ## 00a · Identify the open choices
 
 Start with the user's words. Name the intended impression and the decisions that could lead to very different pictures. Keep fixed choices visible. Use a board for a new illustration when important visual choices are open or the user asks for one. If no board is requested, carry the brief forward directly for an already settled direction, a local edit that preserves it or a study that rules out visual references. Resolve any remaining uncertainty with the user within the brief's limits.
@@ -53,7 +55,7 @@ With the bridge, use `create` or `open`, then `observe`. Use `insert-image` for 
 
 ### Selection badges
 
-On a new Mood Board or [Finish Board](finish-board.md), put a small tray of movable badges outside the artwork. The user can drag badges, annotate the board or answer in chat. Keep a direct answer sufficient. Adapt the count to the number of choices.
+On a new Mood Board, [Concept Board](concept-board.md) or [Finish Board](finish-board.md), put a small tray of movable badges outside the artwork. The user can drag badges, annotate the board or answer in chat. Keep a direct answer sufficient. Adapt the count to the number of choices.
 
 | Badge | Starting count | Meaning within the marked area |
 | --- | ---: | --- |
@@ -75,6 +77,8 @@ Report the marks separately from the proposed interpretation. Keep the revision,
 
 ## 00d · Agree on the combination
 
+If the explanation is open, agree on a [limited comparison](concept-board.md#set-the-scope-before-drawing) before making any concept thumbnails. Check the reading of the actual alternatives. Return here with the selected composition if production is requested.
+
 Invite the user to pick, mix, move or annotate cards. Ask about a visible difference. For instance, “A keeps the face in shade. B catches the last light on the cheek. Which feels closer?” Read back the actual selection after edits. A possible mixed choice is “Keep A's quiet pose, use B's light, leave the hair loose and omit the scarf.”
 
 Record the [Visual Brief](../templates/visual-brief.md) with the exact board revision or saved snapshot, source IDs, selected cues and exclusions. Distinguish **required**, **reference only**, **open** and **exclude** for individual cues. Resolve conflicting requirements and wait for explicit agreement on the combination. A clear user selection is sufficient. Board edits alone, an AI recommendation or silence cannot establish acceptance.
@@ -87,24 +91,17 @@ One clear instruction accepting that combination is enough. A request to test on
 
 ## Priorities and visible evidence
 
-Assume a person is the main subject unless the brief says otherwise. Use these defaults with or without a board. Record the choices that distinguish this character, expression and action. Ask **what could change the meaning of this picture even if it still looks convincing?**
+Ask **what could change the meaning of this picture even if it still looks convincing?** Start with the [selected workflow](../workflows/README.md), with or without a board. Map the intended effect to visible evidence for this subject.
 
-- **Must — the person.** In descending priority, protect the face, sound anatomy, hair and clothing. Each applicable requirement must pass. A beautiful face cannot compensate for a broken joint. Use this order to direct refinement among viable candidates.
-- **Should — colour palette.** Preserve the agreed colour relationships and mood where possible. Explain any visible trade-off.
-- **May — background details.** Allow minor props, patterns and textures to vary. Preserve the composition, support and other cues the figure depends on.
-
-| Priority | What to preserve | Visible evidence to check |
+| Priority | Decision | Example test |
 | --- | --- | --- |
-| Must 1 · Face | Character identity and expression | Do the eyes, gaze and mouth agree with the head turn and intended expression? |
-| Must 2 · Anatomy | Coherent skeletal structure, pose and support | Trace each limb through its joints. Does the body carry its weight on the intended contacts? |
-| Must 3 · Hair | Recognisable hairstyle and volume | Does the hair sit on the skull and keep the chosen silhouette around the face? |
-| Must 4 · Clothing | Outfit design and fit | Do the collar, sleeves and folds follow the body and its movement? |
-| Should · Palette | Colour balance and mood | Do the figure and surroundings retain the agreed warm and cool relationships? |
-| May · Background details | Freedom in incidental details | Could a shelf ornament change without affecting the figure or the scene's meaning? |
+| Must | Protect the action, identity or rule and any hard exclusions. A failure blocks selection. | Can the reader follow the same object through a change? Does the grip touch the intended support? |
+| Should | Preserve important relationships where possible and report trade-offs. | Do the two colours still separate foreground from background? |
+| May | Let the artist vary incidental details. | Could a texture change without changing the reading? |
 
-Apply the checks to the agreed view. A back view may leave the face out of scope. An obscured or untested **required** cue stays uncertain. Recheck it or present a draft. Add specific requirements and hard exclusions from the brief. For example, if a musician must be playing, a visible gap between bow and strings changes the action. A specified colour or a significant background object can also be a Must.
+Use [face, anatomy, hair and clothing in that order](../workflows/figure-illustration.md#priorities) for figure illustration. For an editorial image, state the intended inference and a plausible misreading. For a diagram, test the represented rule. For a landscape, identify which spatial or lighting relationships carry the scene. For a study, specify what must stay comparable.
 
-For an occasional landscape or another subject without a figure, replace the figure checks with the relationships that define that subject. Keep the same three priority levels. If the user revises a priority, preserve the earlier brief and reopen only the affected decisions.
+Apply only relevant checks. A hidden or untested required feature stays uncertain. Seek evidence or present a draft. Preserve the previous brief when priorities change and reopen the affected decisions.
 
 Keep source permissions and reference roles separate. A reference-only detail creates no requirement. A [sensitivity prediction](perceptual-sensitivity-map.md) guides when to inspect a cue. The priority order expresses project preferences. Viewer attention remains a hypothesis.
 

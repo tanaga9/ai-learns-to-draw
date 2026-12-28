@@ -50,11 +50,13 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 
 | Decision | Options |
 | --- | --- |
-| What should the viewer feel? | Start new illustrations in [Refined Anime](styles/refined-anime/README.md) unless the brief sets another [direction](styles/README.md). |
+| What should the picture accomplish? | Choose a [workflow by purpose](workflows/README.md) and a visible test. Use the shared stages for other work. |
+| Which explanation should we develop? | If open, compare distinct [concept sketches](techniques/concept-board.md) before fixing a composition. Keep the readings and the user's choice separate. |
+| How should it feel? | Choose [art direction](styles/README.md) independently. Use the figure workflow's default only for a new figure illustration with unspecified style. |
 | Which decisions can we settle along the way? | Use [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition) to set local targets, test relationships and revisit the effect of the whole. Keep each decision reversible where practical. |
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
 | Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
-| How will the forms be proposed? | When [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their unblurred equal-weight [ERS](techniques/ensemble-rough-sketching.md) mean. Compare all four and use the mean for Stage 1 cleanup under the [guide rules](WORKFLOW.md#route-choices-and-exceptions). |
+| How will the forms be proposed? | For a selected composition [starting from scratch](techniques/production-planning.md#starting-from-scratch), save three independent subagent roughs and their unblurred equal-weight [ERS](techniques/ensemble-rough-sketching.md) mean. Compare all four and use the mean for Stage 1 cleanup under the [guide rules](WORKFLOW.md#route-choices-and-exceptions). |
 | How will the picture be made? | Default to [model-assisted cleanup](techniques/model-assisted-cleanup.md#cleanup-backends) followed by evaluation. Preserve the selected image intact before any [optional finishing pass](techniques/model-assisted-cleanup.md#optional-finishing-pass). Choose the raster or use [CR](techniques/code-reconstruction.md) for the marks that need editing. |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |
 | How will the result be judged? | Plan [sensitive relationships](techniques/perceptual-sensitivity-map.md), inspect the whole and matched crops, check structure and [review](techniques/production-planning.md#review-the-result) after each change. |

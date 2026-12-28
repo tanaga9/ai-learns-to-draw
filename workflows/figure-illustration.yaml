@@ -1,0 +1,46 @@
+title: Character, gesture and contact
+steps:
+  - id: identity
+    stage: "00"
+    title: Define the character
+    icon: brief
+    kind: dark
+    action: Fix the expression, gesture, pose and essential points of contact.
+    approval: Approve the full direction.
+    gate: direction
+
+  - id: pose
+    requires_approval: identity
+    stage: "01–02"
+    title: Stage the gesture
+    icon: camera
+    action: Check the silhouette, weight and overlaps in the intended crop.
+
+  - id: blockout
+    stage: "02"
+    title: Verify the blockout
+    icon: cube
+    when: using 3D
+    action: Show the chosen view. Check the contact from another angle.
+    approval: Approve the camera render.
+    gate: layout
+
+  - id: roughs
+    inputs: [pose, blockout]
+    stage: "03–05"
+    title: Check the roughs
+    icon: average
+    action: Compare the three independent passes with their mean. Inspect the face and supports.
+
+  - id: cleanup
+    stage: "06–10"
+    title: Preserve the pose
+    icon: cleanup
+    action: Compare the cleanup with the guide at matching scale. Recheck after any edits.
+
+  - id: finish
+    stage: "11–12"
+    title: Judge the whole
+    icon: review
+    kind: keep
+    action: Check presence, likeness and gesture at delivery size. Evaluate style separately.

@@ -2,7 +2,7 @@
 
 Use only the prompts that affect the work. A short plan can live in the [study notes](study.md) or the working conversation. See [planning examples](../techniques/production-planning.md#same-subject-different-plans).
 
-**[Workflow](../WORKFLOW.md)** — Where does this work start and end? For an original illustration, plan MAC and review, then choose raster or editable delivery. For a correction or experiment, name the narrower scope and why.
+**[Workflow](../WORKFLOW.md)** — Which [purpose](../workflows/README.md) leads? Which secondary checks apply? Where does this work start and end? For an original illustration, plan MAC and review, then choose raster or editable delivery. For a correction or experiment, name the narrower scope and why.
 
 **[Working files](../WORKFLOW.md#working-files)** — Is the work public or private? Which project owns it? Where should each contributor save their outputs? Keep private paths in the local plan.
 
@@ -12,13 +12,13 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[00 · Visual Brief](visual-brief.md)** — What is already agreed? If a [Mood Board](../techniques/visual-brief.md) is needed, which version and combination did the user select? Which required cues, freedoms and exclusions will the roughs share? Which images may contributors see?
 
-**[Priorities](../techniques/visual-brief.md#priorities-and-visible-evidence)** — Start with the figure defaults. Which cues preserve the face, sound anatomy, hairstyle and outfit? What distinguishes the requested pose or action from a similar one? When can each first be checked? Record the intended palette, flexible background details and any exceptions.
+**[Priorities](../techniques/visual-brief.md#priorities-and-visible-evidence)** — What must survive? How would a plausible error change the reading? When can you check it? Record essential exclusions, trade-offs and flexible details.
 
-**[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed by the user? If an exact real-world pose is open and references are permitted, which sourced options will you show before building the 3D scene? Which variant and contacts did the user choose? For 3D, which render and revision did the user explicitly accept, and for which choices? [Verify approval on resume](../WORKFLOW.md#who-decides).
+**[Concept comparison](../techniques/concept-board.md) (if needed)** — What was tried, what did a reader infer, which sketch was selected and what remains untested? Which cue must be legible at narrow width?
 
-**[02 · Mannequin setup](../techniques/3d-reference.md#start-from-the-standard-mannequin) (if used)** — Which base, version and project copy? Which controls and second view will test the hardest contact? Which face, hair, clothing and colour cues should the roughs replace?
+**[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed? What work does the recorded decision cover? When using 3D, identify the chosen render and its separate approval. [Verify on resume](../WORKFLOW.md#who-decides).
 
-**[02 · Figure blockout](../techniques/3d-reference.md#decide-what-the-figure-establishes) (if used)** — Which contours and contacts must survive? Which shapes will be resolved in drawing? For a revision, what did the user flag, what changed in the same camera and where will you check it again?
+**[Figure checks](figure/brief.md) (if applicable)** — Identify the design cues, pose, support and any provisional mannequin features. For another subject, name its defining relationships.
 
 **[02a · Direct 3DCG preview](../techniques/3d-reference.md#direct-cleanup-preview) (optional)** — What would a preview clarify before the roughs? Which approved camera render may the selected backend receive? Which matched crops would reveal a change in support or expression? What should the roughs clarify?
 
@@ -37,7 +37,7 @@ If a choice belongs to the user, [plan the comparison or control](../techniques/
 
 **[Capabilities](../CAPABILITIES.md#production-and-evaluation)** — For the feature most at risk, who can draw it and under what conditions? Who can judge it and against what evidence? Record separate support or uncertainty for each.
 
-**[Style](../styles/README.md)** — Default to [Refined Anime](../styles/refined-anime/README.md) for new illustrations unless the brief specifies otherwise. What gives the image presence? Where does understated charm come through? Which cues should the roughs, cleanup and redraw share, and what can vary?
+**[Style](../styles/README.md)** — Which treatment fits the brief? Which cues should the roughs, cleanup and redraw share, and what can vary?
 
 **Deliberate departures** — Before drawing an exaggeration, what effect do you want? What visible outcome would count as a failure even if the exaggeration is intentional?
 

@@ -1,0 +1,209 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdirSync, mkdtempSync, renameSync, rmSync, readFileSync, writeFileSync, readdirSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {basename, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {spawnSync} from 'node:child_process'
+import {readWorkflow} from './model.mjs'
+import {renderWorkflow} from './workflow.mjs'
+import {sources, output} from './catalogue.mjs'
+import {wrap} from './wrap.mjs'
+
+const sample = `title: "Plans & <drafts>"
+steps:
+  - id: brief
+    title: Agree
+    action: "A & B <案>"
+    approval: Confirm both.
+    stage: "00"
+    goal: 2
+  - id: rough
+    requires_approval: brief
+    title: Sketch
+    action: Use one composition.
+    type: parallel
+    branches:
+      - {id: a, title: A, action: One}
+      - {id: b, title: B, action: Two}
+  - id: mean
+    title: Combine
+    action: Average both.
+    inputs: [a, b]
+    check: Are both present?
+    on_failure: rough
+`
+test('derive edges and escape visible text', () => {
+  const data = readWorkflow(sample)
+  assert.deepEqual(data.steps.map(s => s.inputs), [[],['brief'],['a','b']])
+  const svg = renderWorkflow(data)
+  assert.equal(renderWorkflow(data),svg)
+  assert.match(svg, /Plans &amp; &lt;drafts&gt;/)
+  assert.match(svg, /A &amp; B &lt;案&gt;/)
+  assert.match(svg, /GOAL 02/)
+  assert.match(svg, /00  ·  Agree|00 · Agree/)
+  assert.match(svg, /id="mean" data-type="step" data-inputs="a b"/)
+  assert.match(svg, /revisit rough/)
+})
+
+test('an ending lane does not feed the join', () => {
+  const data = readWorkflow(sample.replace('parallel','choice')
+    .replace('action: One','action: One, stop: true').replace('[a, b]','[b]'))
+  assert.deepEqual(data.steps[2].inputs,['b'])
+  const svg = renderWorkflow(data)
+  assert.match(svg, /CHOOSE ONE/)
+  assert.match(svg, />END</)
+  assert.match(svg, /M540 [0-9]+H804/)
+})
+
+for (const [description,from,to,error] of [
+  ['duplicate key','title: Agree','title: A\n    title: B',/unique/],
+  ['duplicate id','id: b,','id: a,',/Duplicate id/],
+  ['unsafe id','id: mean','id: mean"bad',/Invalid id/],
+  ['typo','action: One','acton: One',/unknown field/],
+  ['unknown icon','goal: 2','icon: xxy',/pictogram/],
+  ['unquoted stage','"00"','00',/text/],
+  ['missing input','[a, b]','[a]',/expected inputs/],
+  ['lost approval','approval: Confirm','choice: Confirm',/earlier unconditional/],
+  ['conditional approval','goal: 2','when: a trial',/earlier unconditional/],
+  ['bad recovery','on_failure: rough','on_failure: later',/earlier step/],
+  ['no continuing lanes',/action: (One|Two)/g,'action: $1, stop: true',/unreachable/],
+  ['single lane','      - {id: b, title: B, action: Two}', '',/2 to 4/],
+  ['untrusted tag','title: Agree','title: !custom Agree',/tag/]
+]) {
+  test('reject '+description, () => assert.throws(() => readWorkflow(sample.replace(from,to)),error))
+}
+
+test('wrap across scripts and preserve explicit breaks and graphemes', () => {
+  assert.deepEqual(wrap('制作工程\nOK',45,20),['制作','工程','OK'])
+  assert.deepEqual(wrap('👩‍🎨👩‍🎨',25,20),['👩‍🎨','👩‍🎨'])
+  const data = readWorkflow(sample)
+  const height = () => Number(renderWorkflow(data).match(/height="(\d+)"/)[1])
+  const before = height()
+  data.steps[1].branches[0].action = 'Longer text '.repeat(25)
+  assert.ok(height() > before)
+})
+
+test('a Japanese title shares the first line with its stage number', () => {
+  const rows = wrap('00 · 比較する条件と作業範囲を決める',643,44,true)
+  assert.equal(rows.length,2)
+  assert.match(rows[0],/^00 · 比較/)
+  assert.equal(rows.join(''),'00 · 比較する条件と作業範囲を決める')
+})
+
+const dir = fileURLToPath(new URL('../../workflows/',import.meta.url))
+const definition = name => readWorkflow(readFileSync(join(dir,name+'.yaml'),'utf8'))
+
+test('a conditional step contributes a direct route around the card', () => {
+  const data = definition('common')
+  const step = id => data.steps.find(s => s.id === id)
+  assert.deepEqual(step('roughs').inputs,['layout','render'])
+  assert.deepEqual(step('direction').inputs,['intent','mood','concepts'])
+  const svg = renderWorkflow(data)
+  assert.match(svg, /data-skip="render" data-resume="roughs"/)
+  assert.match(svg, /id="roughs" data-type="parallel" data-inputs="layout render"/)
+  const src = readFileSync(join(dir,'common.yaml'),'utf8')
+  assert.throws(() => readWorkflow(src.replace('[layout, render]','[render]')),/expected inputs/)
+})
+
+test('optional parallel lanes and choices keep their skip route and exclude stopped lanes', () => {
+  const data = definition('information-graphics')
+  assert.deepEqual(data.steps.find(s => s.id === 'verify').inputs,['design','allow','deny'])
+  const concept = definition('conceptual-illustration')
+  const step = id => concept.steps.find(s => s.id === id)
+  assert.deepEqual(step('sketches').inputs,['scope'])
+  assert.deepEqual(step('test').inputs,['literal','metaphor'])
+  assert.deepEqual(step('direction').inputs,['reading','develop'])
+  const svg = renderWorkflow(concept)
+  assert.match(svg, /data-skip="scope" data-resume="direction"/)
+  assert.equal(svg.match(/data-skip=/g).length,1)
+  const src = readFileSync(join(dir,'conceptual-illustration.yaml'),'utf8')
+  assert.throws(() => readWorkflow(src.replace('approval: Agree','choice: Agree')),/approval/)
+})
+
+test('a conditional fork can terminate every lane and still allow a bypass', () => {
+  const data = readWorkflow(sample.replace('type: parallel','type: parallel\n    when: testing')
+    .replace(/action: (One|Two)/g,'action: $1, stop: true').replace('[a, b]','[brief]'))
+  assert.deepEqual(data.steps.at(-1).inputs,['brief'])
+  const svg = renderWorkflow(data)
+  assert.match(svg,/data-skip="rough" data-resume="mean"/)
+  assert.doesNotMatch(svg,/undefined|NaN|Infinity/)
+})
+
+test('a leading or trailing condition can skip to the next entry or end', () => {
+  const data = readWorkflow(sample.replace('    requires_approval: brief','')
+    .replace('goal: 2','when: drafting').replace('title: Combine','title: Combine\n    when: averaging'))
+  assert.deepEqual(data.steps.map(s => s.entry),[true,true,false])
+  assert.match(renderWorkflow(data), /data-skip="mean" data-resume=""/)
+})
+
+test('an unchanged caption has different output for approval, choice and agent review', () => {
+  const src = readFileSync(join(dir,'common.yaml'),'utf8')
+  const render = role => renderWorkflow(readWorkflow(src.replace('approval: Approve this',role+': Approve this')))
+  const svg = render('approval')
+  assert.notEqual(svg,render('choice'))
+  assert.notEqual(svg,render('check'))
+  assert.notEqual(render('choice'),render('check'))
+  for (const label of ['APPROVAL REQUIRED','USER CHOICE','AGENT CHECK']) {
+    assert.ok(svg.includes('>'+label+'</text>'))
+  }
+})
+
+test('published definitions retain their user approvals and stage order', () => {
+  const expected = {
+    common:['concepts','direction','render'],
+    'conceptual-illustration':['scope','direction'],
+    'figure-illustration':['identity','blockout'],
+    'information-graphics':['design'],
+    study:[]
+  }
+  for (const [name,ids] of Object.entries(expected)) {
+    assert.deepEqual(definition(name).steps.filter(s => s.approval).map(s => s.id),ids,name)
+  }
+  const {steps} = definition('common')
+  assert.deepEqual([...new Set(steps.map(s => s.stage))],
+    ['00','01','02','03','04','05','06','07','08–10','11','12'])
+  assert.deepEqual(steps.filter(s => s.gate).map(s => s.gate),
+    ['concepts','direction','layout','rough','cleanup'])
+  assert.deepEqual(steps.find(s => s.id === 'mean').inputs,['rough-a','rough-b','rough-c'])
+})
+
+test('all YAML and SVG files correspond in both directions', () => {
+  for (const file of sources(dir,true)) {
+    const data = readWorkflow(readFileSync(file,'utf8'))
+    assert.equal(renderWorkflow(data),readFileSync(output(file),'utf8'),'Rebuild '+basename(file))
+  }
+})
+
+test('batch check detects a removed source and leaves the orphan intact', t => {
+  const cwd = mkdtempSync(join(tmpdir(),'diagram-catalogue-'))
+  t.after(() => rmSync(cwd,{recursive:true,force:true}))
+  mkdirSync(join(cwd,'diagrams'))
+  for (const name of ['common.yaml','other.yml']) {
+    const file = join(cwd,name)
+    writeFileSync(file,sample)
+    writeFileSync(output(file),renderWorkflow(readWorkflow(sample)))
+  }
+  assert.equal(sources(cwd,true).length,2)
+  renameSync(join(cwd,'common.yaml'),join(cwd,'common.bak'))
+  assert.throws(() => sources(cwd,true),/SVG without YAML.*common.svg/)
+  assert.equal(readdirSync(join(cwd,'diagrams')).length,2)
+  assert.equal(sources(cwd).length,1)
+  writeFileSync(join(cwd,'other.yaml'),sample)
+  assert.throws(() => sources(cwd,true),/Duplicate output/)
+})
+
+test('CLI check detects changed or missing output without writing', t => {
+  const cwd = mkdtempSync(join(tmpdir(),'diagram-test-'))
+  t.after(() => rmSync(cwd,{recursive:true,force:true}))
+  const cli = fileURLToPath(new URL('./render.mjs',import.meta.url))
+  const run = (...args) => spawnSync(process.execPath,[cli,...args,'in.yml','out.svg'],{cwd}).status
+  writeFileSync(join(cwd,'in.yml'),sample)
+  assert.equal(run('--check'),1)
+  assert.deepEqual(readdirSync(cwd),['in.yml'])
+  assert.equal(run(),0)
+  assert.equal(run('--check'),0)
+  writeFileSync(join(cwd,'out.svg'),'edited')
+  assert.equal(run('--check'),1)
+  assert.equal(readFileSync(join(cwd,'out.svg'),'utf8'),'edited')
+})

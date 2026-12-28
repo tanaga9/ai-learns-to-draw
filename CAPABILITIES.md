@@ -36,6 +36,10 @@ Assess two capabilities separately for each important drawing decision.
 
 “Supported” depends on the task and its consequences. An observed effect may justify a rough trial while a critical contact still needs independent evidence. Missing evidence leaves a capability unverified.
 
+## Evaluating conceptual illustrations
+
+For an [editorial or conceptual image](workflows/conceptual-illustration.md), distinguish invention, depiction and the reader's inference. Keep the intended reading, an alternative interpretation and an agent prediction beside the [reading record](templates/concept/reading.md). Record which words appeared with the image. A client's preference or a successful rendering of all objects leaves comprehension untested until a reader supplies an interpretation.
+
 ## Evaluating concept diagrams
 
 For a [concept diagram](techniques/concept-diagrams.md), specify the behaviour, the artist's inputs, the production route and the viewing size. Separate three questions when planning a study.

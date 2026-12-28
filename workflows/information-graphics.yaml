@@ -1,0 +1,48 @@
+title: Can the reader follow the rule?
+steps:
+  - id: claim
+    stage: "00"
+    title: Verify the claim
+    icon: brief
+    kind: dark
+    action: Identify the source, the reader’s task and a plausible wrong conclusion.
+
+  - id: design
+    stage: "00"
+    title: Choose the representation
+    icon: board
+    action: Test open explanations. Fix the essential labels, units and relationships.
+    approval: Approve the full direction.
+    gate: direction
+
+  - id: test
+    requires_approval: design
+    when: testing an interactive rule
+    stage: "01–05"
+    title: Test the rule
+    icon: inspect
+    type: parallel
+    action: Try both cases on separate copies.
+    branches:
+      - id: allow
+        title: Allowed change
+        action: Does only the intended part move?
+      - id: deny
+        title: Forbidden action
+        action: Can the reader see what prevents it?
+
+  - id: verify
+    inputs: [design, allow, deny]
+    stage: "06–10"
+    title: Trace every connection
+    icon: layers
+    action: Check endpoints, counts, scale and labels after assembly.
+    check: Does the chosen analogy rule out an impossible action?
+    on_failure: design
+
+  - id: export
+    stage: "11–12"
+    title: Read the export
+    icon: eye
+    kind: keep
+    action: Inspect at normal and narrow widths. Record reader feedback separately from factual checks.

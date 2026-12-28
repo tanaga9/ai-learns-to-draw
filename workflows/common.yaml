@@ -1,0 +1,131 @@
+title: From brief to delivery
+steps:
+  - id: intent
+    stage: "00"
+    title: Define the purpose
+    icon: brief
+    kind: dark
+    action: Define the audience and a visible test.
+
+  - id: mood
+    stage: "00"
+    title: Mood Board
+    icon: mood
+    when: key choices are open or a board is requested
+    action: Compare permitted references in tldraw.
+    choice: Mark the cues to keep or exclude.
+
+  - id: concepts
+    stage: "00"
+    title: Concept Board
+    icon: board
+    when: the explanation is open
+    approval: Agree on the limits before sketching.
+    gate: concepts
+    action: Compare ideas. Stop if this is the deliverable.
+
+  - id: direction
+    stage: "00"
+    title: Confirm the brief
+    icon: agree
+    kind: dark
+    action: Combine the idea, framing and priorities.
+    approval: Approve the full direction.
+    gate: direction
+
+  - id: plan
+    requires_approval: direction
+    stage: "01"
+    title: Plan the work
+    icon: plan
+    action: Choose tools, layers and early tests.
+
+  - id: layout
+    stage: "02"
+    title: Set the composition
+    icon: camera
+    action: Fix the camera, crop and lighting.
+
+  - id: render
+    stage: "02"
+    title: Review the 3D view
+    when: using a 3D blockout
+    icon: cube
+    kind: keep
+    gate: layout
+    action: Show the render before previews or roughs.
+    approval: Approve this exact camera render.
+
+  - id: roughs
+    inputs: [layout, render]
+    requires_approval: direction
+    stage: "03"
+    title: Draw one composition
+    type: parallel
+    icon: share
+    kind: dark
+    gate: rough
+    action: Give three independent artists the same anchors.
+    branches:
+      - {id: rough-a, title: Rough A, action: Artist 1}
+      - {id: rough-b, title: Rough B, action: Artist 2}
+      - {id: rough-c, title: Rough C, action: Artist 3}
+
+  - id: mean
+    stage: "04"
+    title: Blend the roughs
+    inputs: [rough-a, rough-b, rough-c]
+    icon: average
+    action: Average all three equally without blur.
+
+  - id: guide
+    stage: "05"
+    title: Inspect the guide
+    icon: inspect
+    action: Check the mean against all three originals.
+    check: Do the independent passes offer enough alternatives?
+    on_failure: roughs
+
+  - id: cleanup
+    requires_approval: direction
+    stage: "06"
+    title: Clean up the guide
+    icon: cleanup
+    kind: dark
+    gate: cleanup
+    action: Use the reviewed mean for the first model pass.
+
+  - id: select
+    stage: "07"
+    title: Review each return
+    icon: eye
+    action: Judge the whole, then check the guide. Save the chosen image intact.
+    check: Does the cleanup preserve the relationships in a sound guide?
+    on_failure: cleanup
+
+  - id: finish
+    stage: "08–10"
+    title: Choose the finish
+    icon: layers
+    type: choice
+    action: Match the requested file and editing needs.
+    branches:
+      - id: raster
+        title: Raster
+        action: Keep the reviewed image.
+      - id: edit
+        title: Editable
+        action: Redraw, assemble or refine as needed.
+
+  - id: review
+    stage: "11"
+    title: Review at delivery size
+    icon: review
+    action: Judge the whole first. Then verify the brief, exclusions and style.
+
+  - id: deliver
+    stage: "12"
+    title: Deliver and record
+    icon: export
+    kind: dark
+    action: Verify files. Save the preview and notes.

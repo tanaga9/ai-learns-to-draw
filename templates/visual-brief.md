@@ -2,13 +2,15 @@
 
 [Step 00](../techniques/visual-brief.md) · Keep the agreed version with the project. Keep restricted images, locations and feedback private.
 
-**Intent** — What should the viewer notice or feel? What is already settled? Which visual question needs a comparison?
+**[Purpose](../workflows/README.md)** — Who will see the picture, where and at what size? What should the viewer notice, feel, infer or be able to do? Which other checks apply?
 
-**Board** — Editor, editable location, revision or saved snapshot and permitted audience. If a board was unnecessary, cite the concrete direction or applicable restriction instead.
+**Intent** — What is already settled? Which visual question needs a comparison? Which plausible interpretation would fail?
+
+**Boards** — Identify the purpose of each board. For an open explanation, use the [limited exploration brief](concept/exploration.md) before thumbnails. Record the chosen sketch ID and the [reading evidence](concept/reading.md) separately. Include the editor, editable location, revision or saved snapshot and permitted audience. If a board was unnecessary, cite the concrete direction or applicable restriction instead.
 
 ## Direction for confirmation
 
-**Read back together** — Subject and appearance, pose and contacts, camera and crop, lighting and mood, exclusions, choices left to the artist and the next step. Omit inapplicable items.
+**Read back together** — Intended reading, subject and appearance, action or relationship, pose and contacts where relevant, camera and crop, lighting and mood, exclusions, choices left to the artist and the next step. Omit inapplicable items.
 
 **Before production** — Save the proposed combination in `visual-brief.md`. Track blocking questions, the actual user decision and the separate render approval in [Project State](../library/project_state/README.md#check-user-approval). Keep alternatives, later reviews and approval receipts outside the frozen brief.
 
@@ -37,16 +39,13 @@ Give each image a stable card ID. Use one row per relevant cue. The same image c
 
 ## Priorities and checks
 
-Start with the [figure defaults](../techniques/visual-brief.md#priorities-and-visible-evidence) even without a board. Specify the visible cues for this picture. Add required actions and exclusions, record exceptions and omit inapplicable checks. For a landscape without a figure, replace the figure rows with the essential features of the scene.
+Use the [priority guide](../techniques/visual-brief.md#priorities-and-visible-evidence). Include essential exclusions. Use the [figure supplement](figure/brief.md) when applicable.
 
-| Priority | Intended reading or exclusion | Visible test | Default, user choice or hypothesis |
+| Priority | Intended result | Visible test at the intended size | Source or hypothesis |
 | --- | --- | --- | --- |
-| Must 1 | Face | Identity, expression and gaze at delivery size | Default |
-| Must 2 | Sound anatomy | Joint connections, pose, weight and contact | Default |
-| Must 3 | Hair | Hairstyle, volume and silhouette around the face | Default |
-| Must 4 | Clothing | Outfit, fit and overlap with the body | Default |
-| Should | Colour palette | Dominant hues and colour balance | Default |
-| May | Background details | Incidental props and textures can vary | Default |
+| Must | Essential action, identity, relationship or rule | … | … |
+| Should | Desirable cue and acceptable trade-off | … | … |
+| May | Detail open to interpretation | … | … |
 
 **3D (if used)** — Which exploratory views were requested? What did they settle? Keep the [production render approval](../WORKFLOW.md#who-decides) separate.
 

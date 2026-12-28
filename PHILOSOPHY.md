@@ -6,6 +6,8 @@ People who have spent years looking at a particular style can see a difference t
 
 We want to make those pictures with the tools available today. Sometimes a viewer only discovers what they wanted when they see it. We want the agent to explore possibilities beyond what anyone thought to ask for.
 
+The question also applies when a picture needs to explain something. Can the agent predict what a reader will infer before anyone supplies the explanation? Can it spot a convincing picture that suggests the wrong action? The [workflow](workflows/README.md) changes with the task. In every case we compare the agent’s judgment with what people actually see.
+
 ## What it means for an AI to draw
 
 An early feedback loop let an agent write a prompt, inspect the generated image and try again without human intervention. The agent could understand the request and still fail to get the image model to draw it. It could also satisfy its own interpretation of the request and declare success while the picture still needed work.

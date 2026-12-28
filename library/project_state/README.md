@@ -111,6 +111,7 @@ uv run --locked python -B -m library.project_state gate ROOT direction
 
 | Stage | Required current human decision |
 | --- | --- |
+| `concepts` before limited 2D studies at 00 | [Agreed exploration scope](#explore-and-select-a-concept) with `exploration_only: true` and `use_3d: false`. |
 | `direction` before 01 | Agreed brief |
 | `layout` before building 3D | Agreed brief with `use_3d` enabled. For a limited exploration at 00, set `production.exploration_only` to `true` and agree on that scope. Only this stage can pass until a production brief is agreed. |
 | `comparison` before a separately requested txt2img study | Agreed brief. Check permission for the study separately. |
@@ -121,5 +122,27 @@ uv run --locked python -B -m library.project_state gate ROOT direction
 5. Recheck before each stage and on resume. Exit 2 means stop. Inspect the named goal and resolve the issue with the user. For a material change, immediately reopen the affected question, update the brief and advance the goal and project revisions. Preserve history. The tool fingerprints the brief, route, goal and supporting files and checks their revisions. Editing the brief can invalidate approval even if a revision bump was missed. Unrelated goals do not invalidate it.
 
 The [scene builder](../mannequin/scene-builder.md) and [Forge Neo client](../forge_neo/README.md) run checks automatically for artwork projects. The lead must run the gate before other tools, including ImageGen, and verify that the recorded decision matches the user's actual words and the planned action. The tool cannot authenticate a conversation or authorize sharing.
+
+### Explore and select a concept
+
+Skip this branch for an already settled explanation. Existing projects can omit `concept`. The selected sketch, the commissioner's decision and an independent reader's interpretation are different evidence.
+
+1. **Limit the scope at 00.** Use the [exploration brief](../../templates/concept/exploration.md) as `visual-brief.md`. Set the following production fields. Use the same direction goal, status, explicit human decision and digest procedure as above. Record only the permission actually granted. Resolve questions about the scope before recording. The final concept is deliberately open.
+
+   ```json
+   {"use_3d": false, "exploration_only": true, "open_questions": []}
+   ```
+
+   Run `uv run --locked python -B -m library.project_state gate ROOT concepts`. Only this gate can pass in this mode. Changing `use_3d` to true selects the existing limited 3D layout route and requires agreement to that different scope.
+2. **Compare.** Register separate thumbnail artifacts, the [Concept Board](../../techniques/concept-board.md) snapshot and its inputs. Use a separate goal such as `concept-reading` for evaluating the candidates. Preserve the limited direction while reviewing them. Log the agent's prediction, any reader evidence and the actual user choice separately. If exploration was the deliverable, end here.
+3. **Adopt a candidate.** Archive the limited brief and replace it with the proposed production brief. Advance the direction and project revisions. Set `exploration_only` to false, choose the production `use_3d` value and set `production.concept` to the selected artifact ID. Include that ID in `goals.direction.parts` along with the board evidence used for this decision. For a mixed proposal register its own approved composition. Example for a selected thumbnail named `crossing-b` without 3D.
+
+   ```json
+   {"use_3d": false, "exploration_only": false, "concept": "crossing-b", "open_questions": []}
+   ```
+
+4. **Check the combination.** Get the new direction digest. Show the exact sketch and full proposed brief together. A single reply may cover both. Cite `crossing-b` in the human direction decision's `evidence`. Run `gate ROOT direction` before 01. The receipt identifies the selection. Switching even between two sketches already registered in the same goal changes the digest. A missing or changed sketch also blocks production. Limited approval never carries over. If using 3D, the separate camera approval still applies.
+
+Keep the selection attached when revising the brief. Only clear it when retiring that decision and seeking a new direction. The gate checks the recorded scope and cited files. The lead still checks what the user saw and what was actually accepted.
 
 Run the [offline tests](tests/test_state.py) with `uv run --locked python -B -m unittest discover -s library/project_state/tests -v`.

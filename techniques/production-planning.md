@@ -21,7 +21,7 @@ For an open explanation, separate the choice of **how the picture explains the a
 | [Explore visual metaphors](visual-metaphor.md) | Viewer, behaviour, constraints and viewing conditions | What represents each role, what moves and how | Separate candidates with a reason to keep or reject each |
 | [Explore shapes with ERS](ensemble-rough-sketching.md) | Chosen mechanism, frame, pose and anchors | Uncertain shapes within the same composition | Compatible roughs and their equal-weight mean |
 
-At 00, discuss the action in words and agree on what the artist may explore. Follow the usual [board and approval steps](../WORKFLOW.md#who-decides). After approval and the relevant gates, use small layout studies at 02 if seeing the alternatives would settle the choice. Judge each on its own, then compare them at equal width. Keep distinct mechanisms separate. Averaging them can erase the very relationship under review.
+At 00 agree on the action and limits of [a concept comparison](concept-board.md). Use the [limited 2D gate](../library/project_state/README.md#explore-and-select-a-concept) for new alternative thumbnails. Judge each alone before comparing at equal width. Once the production direction is agreed, use 02 for layout variations of the selected explanation. Keep distinct mechanisms separate. Averaging them can erase the relationship under review.
 
 Carry the selected mechanism, essential contacts and one misleading reading to guard against into [the shared rough brief](#starting-from-scratch). If the choice changes the agreed direction, reopen it before proceeding. A study comparing independent finished solutions can end with a comparison under its own agreed protocol.
 
@@ -72,7 +72,7 @@ Stop when the brief is met and the picture [passes review](../WORKFLOW.md#visual
 
 ## Choose an art direction
 
-The [standard workflow](../WORKFLOW.md#carry-the-style-through-production) defaults to Refined Anime for new illustrations. Name the defining effect in the shared brief and leave the means flexible. Follow a different [project style](../styles/README.md) or custom direction when requested. For [Refined Anime](../styles/refined-anime/README.md), a musician might carry composure in the silhouette and warmth in a glance. Sketch both before deciding on line weight or lighting. Preserve any treatment requested in the brief.
+Choose a [workflow](../workflows/README.md) by purpose, then [carry the style through production](../WORKFLOW.md#carry-the-style-through-production). Refined Anime is the default for new figure illustrations. Name the defining effect in the shared brief and leave the means flexible. Follow a different [project style](../styles/README.md) or custom direction when requested. For [Refined Anime](../styles/refined-anime/README.md), a musician might carry composure in the silhouette and warmth in a glance. Sketch both before deciding on line weight or lighting. Preserve any treatment requested in the brief.
 
 ## Decide what to test first
 
@@ -101,7 +101,7 @@ If you can draw the fold but cannot judge whether it hides a broken wrist, plan 
 
 ## Starting from scratch
 
-When the agent must invent the composition or principal forms, make independent roughs the default first drawing step. A text brief, palette or style guide still leaves those decisions open. For a supplied composition, a local correction, a reconstruction or a study of solo drawing, follow the existing design or study protocol. A new export alone does not call for new proposals.
+After selecting a production concept, when the agent must invent the composition or principal forms, make independent roughs the default first drawing step. A text brief, palette or style guide still leaves those decisions open. For a supplied composition, a local correction, a reconstruction or a study of solo drawing, follow the existing design or study protocol. A new export alone does not call for new proposals.
 
 1. The lead sets the brief, common canvas, pose, anchors, permitted references and open choices. Assign three drawing subagents one rough each in [isolated sessions](ensemble-rough-sketching.md#design-the-independent-passes). Keep the lead's own candidate out of the shared brief. If exploring different compositions, choose a direction first and obtain compatible roughs for that composition.
 2. Check framing and resolve incompatible poses or contacts. Preserve each rough and [render the unblurred equal-weight mean](ensemble-rough-sketching.md#blend-without-losing-the-originals) before selecting a guide, even if one proposal looks promising. Compare all four at the same size. Use the mean as the actual Stage 1 MAC input, including for ImageGen. For separate passes, prepare [layer guides](model-assisted-cleanup.md#prepare-layer-guides). If it obscures a required silhouette, expression or contact, test a local repair on a copy first. Follow the [guide exceptions](../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide.

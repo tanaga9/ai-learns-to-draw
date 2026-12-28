@@ -134,6 +134,7 @@ class Production(Model):
     exploration_only: bool = False
     open_questions: list[Text]
     render: ID | None = None
+    concept: ID | None = None
 
 
 class Project(Model):
@@ -183,6 +184,12 @@ class Project(Model):
                 raise ValueError("Duplicate goal part")
             if set(goal.parts) - self.artifacts.keys() or goal.references.keys() - self.references.keys():
                 raise ValueError("Unknown goal part or reference")
+        if self.production and self.production.concept:
+            direction = self.goals.get("direction")
+            if self.production.exploration_only:
+                raise ValueError("Select a concept in the production brief after exploration")
+            if not direction or self.production.concept not in direction.parts:
+                raise ValueError("The selected concept must be a part of the direction goal")
         for attempt in self.attempts.values():
             check_revision(attempt.guide, attempt.guide_revision)
             if attempt.goal not in self.goals or (attempt.output and attempt.output not in self.artifacts):

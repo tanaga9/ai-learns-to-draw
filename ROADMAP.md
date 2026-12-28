@@ -6,6 +6,8 @@ Use the [capability register](CAPABILITIES.md) to choose a question. When making
 
 | Question | Evidence or next experiment |
 | --- | --- |
+| Can a reader infer the intended change? | Compare [concept thumbnails](techniques/concept-board.md) at equal size. Predict the reading before showing each to a fresh reader. Record the effect of adding the intended copy. |
+| Can a diagram prevent an incorrect action? | Try an allowed change and a tempting error using the [information graphics workflow](workflows/information-graphics.md). Compare the agent’s prediction with an independent reading. |
 | How many strokes suggest a seed head? | [Reeds at dusk](studies/001-reeds/README.md) varies strand density while keeping the composition fixed. |
 | Can we control depth without adding detail? | Draw one ceramic cup under a side light in three values. Move the light and redraw only the shadow shapes. |
 | Can we change a pose without copying coordinates? | Sketch a head from a written description at two angles. Mark the centre line and eye axis before placing features. Compare the far eye and jaw at thumbnail size. |

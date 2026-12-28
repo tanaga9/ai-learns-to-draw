@@ -10,6 +10,8 @@
 
 **Inputs** — Brief, reference provenance, reused geometry and tools. Identify tracing or generated material and what you constructed yourself.
 
+**[Reading record](concept/reading.md) (for communication tasks)** — Keep a record of initial and contextual readings, likely misunderstandings and unsupported assumptions.
+
 **[Concept exploration](../techniques/visual-metaphor.md#test-the-effect-of-examples) (if used)** — What did the brief already decide? Which examples, instructions and previous attempts could each artist see, and when? Record the search budget and any limits on independence. Include rejected proposals.
 
 | Artist or trial | Proposed mechanism and source | What moves and what stays fixed | Allowed change and tempting error | Decision and reason |

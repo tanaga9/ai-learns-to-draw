@@ -1,36 +1,35 @@
 # Standard production workflow
 
-Use this sequence to take an original illustration from a brief to a finished image and, when needed, an editable original. [Drawing as Code](DRAWING_AS_CODE.md) describes the practice. This guide sets out what to produce, what to check and [where to resume after a failed check](#where-to-resume).
+Start with the [project question](PHILOSOPHY.md) and choose a [workflow by purpose](workflows/README.md). This page owns the shared stage numbers, production decisions and recovery points. [Drawing as Code](DRAWING_AS_CODE.md) describes how to make a visible change and test it.
 
-**First ask whether the picture holds up on its own.** Inspect each candidate at delivery size before considering style or comparing versions. A better alternative can still fail. [Review visual quality first](#visual-quality-first).
+| Purpose | First decision | Evidence at review |
+| --- | --- | --- |
+| [Figure illustration](workflows/figure-illustration.md) | Which identity, action and expression must survive? | Gesture, anatomy, support and character in the agreed crop |
+| [Conceptual illustration](workflows/conceptual-illustration.md) | What should the reader take away? | The action a viewer can infer, alone and with surrounding copy |
+| [Information graphics](workflows/information-graphics.md) | What should a reader be able to explain or do? | Correct relationships, legibility and tested interpretations |
+| [Study](workflows/study.md) | Which uncertainty can this comparison resolve? | Controlled differences, observations and limits of the evidence |
 
-**Default production route: Model-Assisted Cleanup (MAC) and visual review.** Use the reviewed guide for [cleanup](techniques/model-assisted-cleanup.md#cleanup-backends) with ImageGen by default or Forge Neo when selected. A reviewed raster can be the finished artwork. Use [Code Reconstruction (CR)](techniques/code-reconstruction.md) when editable marks are required or when a redraw serves a specific visual goal. [Direct DaC has a narrower role](#route-choices-and-exceptions).
+Other subjects can use the shared stages directly. For mixed work name a primary outcome and add the necessary secondary checks. Decide the [style](styles/README.md) separately. Refined Anime and the face-first priorities belong to the figure workflow. Respect explicit directions and preserve existing styles in local edits.
 
-**Default art direction: [Refined Anime](styles/refined-anime/README.md).** Aim for a cool, stylish first impression with understated charm. Follow a different direction when the brief specifies one. Preserve the existing style in local edits. A technique study can isolate its question without adopting a full art direction.
+**Common sequence.** Set intent, research, explore and select at 00. Plan and compose at 01–02. Construct and produce at 03–06. Review, refine and recheck at 07–11. Deliver and record learning at 12. Keep these IDs in project records. Use the relevant subset for [controlled studies and local edits](#route-choices-and-exceptions).
 
-**Default subject and priorities.** Assume the main subject is a person. Apply the [figure illustration priorities](techniques/visual-brief.md#priorities-and-visible-evidence) throughout production unless the brief specifies otherwise. For a landscape without a figure, define the scene's essential relationships at 00.
-
-- **Must** — Preserve the figure in this order of importance **face → sound anatomy → hair → clothing**.
-- **Should** — Keep the agreed colour palette.
-- **May** — Vary incidental background details.
+**Production default for original illustrations.** Once the composition is selected, use three independent roughs of that composition, the unblurred equal mean and [Model-Assisted Cleanup](techniques/model-assisted-cleanup.md#cleanup-backends) with ImageGen by default or Forge Neo when explicitly selected. Review each candidate at delivery size before comparing or assessing style. A reviewed raster can be final. Use [Code Reconstruction](techniques/code-reconstruction.md) for editable marks or a specific visual purpose.
 
 ## From brief to delivery
 
 Start at **00 · [Visual Brief & Mood Board](techniques/visual-brief.md)**. Identify fixed choices and the desired impression. When key visual choices are open or the user requests a board, use [Reference Board](library/reference_board/README.md) to gather permitted images, compare combinations in tldraw and record the [agreed direction](templates/visual-brief.md). Try [Obsidian Tldraw Bridge](https://github.com/tanaga9/obsidian-tldraw-bridge) first, then tldraw Offline only if unavailable. **If neither is usable, notify the user and stop at 00.** No substitute board or bypass.
 
-A concrete brief can establish the direction directly. When no board was requested, an agreed direction, local edit or restricted study may make one unnecessary. If the direction is unclear, propose a specific subject, composition and mood and wait for explicit agreement before production. Silence does not count. Reopen affected choices if direction changes substantially. No production blockout, roughs, drawing assignments or model submissions before agreement.
+A concrete brief can establish the direction directly. When no board was requested, an agreed direction, local edit or restricted study may make one unnecessary. If the direction is unclear, propose a specific subject, composition and mood and wait for explicit agreement before production. Silence does not count. Reopen affected choices if direction changes substantially. Agree on the scope before drawing or assigning any studies. Production blockouts, roughs and submissions require the full production direction.
 
-If the brief calls for a recognizable real-world pose or technique and leaves the exact choice open, research a few permitted visual references. Show the candidates with their sources and the differences that affect the picture. Confirm the pose and any important contact or variation with the user before building it in 3D. At 00, use existing views or obtain explicit agreement on a limited 3D exploration before creating comparison views. These do not replace the approval at 02.
+When the explanation is open, compare distinct [concept sketches](techniques/concept-board.md) before committing to a composition. At 00 agree to a limited 2D exploration and check `gate ROOT concepts` before drawing thumbnails. Compare the visible actions at similar finish, record first readings and test the intended context. Keep alternatives separate. A settled concept can go directly to a production brief. [Project State](library/project_state/README.md#explore-and-select-a-concept) separates a limited study from adoption of a specific sketch.
 
-Recommend a [3DCG blockout](techniques/3d-reference.md) at 02 for new illustrations, especially when camera, pose, contact or lighting affects the brief. It is optional unless the brief requires it. Once the first blockout is ready for selection, show the user the intended delivery-camera render and explain the choices it establishes. Include a second view when it helps judge a key relationship. Wait for explicit approval of that render before any cleanup preview, rough work or production cleanup. If feedback calls for a substantial change to the approved setup, show the revised render and obtain approval before resuming.
+Recommend a [3DCG blockout](techniques/3d-reference.md) for new illustrations, particularly for uncertain viewpoint, contact or light. It is optional unless required by the brief. For figures, follow the [pose and mannequin procedure](workflows/figure-illustration.md#stage-the-gesture). Use existing 3D views at 00 or agree to a limited layout exploration first. For a [user-adjusted Blender camera](techniques/3d-reference.md#user-adjusted-blender-camera), check the saved active view and pause for the user to save if needed. Never silently save or revert. Treat camera choice and approval of the rendered crop separately.
 
-If the user [adjusts the camera in Blender](techniques/3d-reference.md#user-adjusted-blender-camera), verify the saved view at 02. If the edit is unsaved or missing, ask the user to save and pause before rendering. Preserve the selected perspective and check the entire frame for clipped features. Show any reframing as a separate option for approval.
-
-For new 3D figures, use a project copy of the [standard mannequin](techniques/3d-reference.md#start-from-the-standard-mannequin) when it fits the brief. On resume, use the saved project scene. [Identify what the mannequin establishes](techniques/3d-reference.md#decide-what-the-figure-establishes). Distinguish fixed structure and contacts from provisional contours. If the user flags a shape, revisit it before carrying the guide forward. Record what changed or what the user explicitly left to drawing. Recheck that area in the rough mean and the cleanup.
+At 02, show the intended camera render as soon as it is ready, describe the choices it establishes and wait for the user's explicit approval before any cleanup preview, roughs or production cleanup. Include a second view when it clarifies an interaction. Show substantial changes for renewed approval.
 
 ### Who decides
 
-At 00 and 07–11, offer [selection badges](techniques/visual-brief.md#selection-badges) on editable boards. Read back the marked cues and any open decisions from the saved revision. Keep the user's explicit agreement separate from the agent's interpretation. A clear answer in chat is enough.
+On Mood, Concept and Finish Boards, offer [selection badges](techniques/visual-brief.md#selection-badges) on editable boards. Read back the marked cues and any open decisions from the saved revision. Keep the user's explicit agreement separate from the agent's interpretation. A clear answer in chat is enough.
 
 For each new illustration, [summarize the direction](techniques/visual-brief.md#confirm-the-direction) in one message. Confirm the consequential choices together and leave minor details to the artist. An explicit instruction covering the whole direction suffices. A provisional choice of one element covers only that element. Record the actual user decision and run [Project State's approval gate](library/project_state/README.md#check-user-approval) before 01 and before each affected production step, including on resume. A failed check stops production. Research and discussion can continue.
 
@@ -42,20 +41,38 @@ When the user needs to see the options to decide, [make a comparison or an adjus
 
 ### Standard route
 
-Read the diagram from top to bottom. The three roughs are parallel attempts. At 05, confirm the cleanup groups and which relationships must remain intact. The dotted branch shows a separate comparison using the agreed brief. It can run later and ends in a review only.
+The [YAML overview](workflows/common.yaml) follows the main route for a new illustration. Read each condition at the start of its group. Follow the dashed **SKIP** path only if the condition is false. Amber requires user approval. Mint marks a user choice and blue bands mark agent checks. The [purpose guides](workflows/README.md) cover the checks specific to each assignment.
+
+![The shared production route from a visual brief through independent roughs, cleanup, review and delivery](workflows/diagrams/common.svg)
+
+[Rebuild the diagrams](library/workflow/README.md) · [Check each stage](#what-to-check-at-each-step) · [Find where to resume](#where-to-resume)
+
+<details>
+<summary>Detailed route with tool availability, approval stops and optional passes</summary>
+
+Read the diagram from top to bottom. It shows the full original illustration route. A limited comparison can end at 00. The three roughs are parallel attempts. At 05, confirm the cleanup groups and which relationships must remain intact. The dotted branch shows a separate comparison using the agreed brief. It can run later and ends in a review only.
 
 ```mermaid
 flowchart TB
-    start([Start]) --> intent["00 · Visual Brief<br/>Identify open choices"]
-    intent --> needBoard{"Mood Board needed?"}
+    start([Start]) --> purpose["Choose purpose and success test"]
+    purpose --> intent["00 · Visual Brief<br/>Research and identify open choices"]
+    intent --> needBoard{"Any open visual choices<br/>or a requested board?"}
     needBoard -->|Yes| bridge{"Obsidian Tldraw Bridge<br/>available?"}
     bridge -->|No| offline{"tldraw Offline<br/>available?"}
     offline -->|No| stopBoard([Notify user and stop])
     bridge -->|Yes| gather["Find permitted images<br/>with Reference Board"]
     offline -->|Yes| gather
     gather --> mood["Compare combinations<br/>in tldraw with the user"]
-    mood --> direction["Summarize the proposed direction"]
+    mood --> explain{"Compare visual explanations?"}
     needBoard -->|No| direction
+    explain -->|No| direction["Summarize production direction"]
+    explain -->|Yes| scope{"Limited 2D scope agreed<br/>and concepts gate passed?"}
+    scope -->|No| pauseScope([Pause and clarify scope])
+    scope -->|Yes| sketches["Draw distinct thumbnails<br/>Concept Board in tldraw"]
+    sketches --> reading["Check the reading alone and in context"]
+    reading --> chooseConcept{"Develop a selected concept?"}
+    chooseConcept -->|No| endStudy([Record comparison and stop])
+    chooseConcept -->|Yes| direction
     direction --> agreed{"User agreed to the<br/>current combination?"}
     agreed -->|No| pauseBrief([Pause and clarify the brief])
     agreed -->|Yes| accepted["Record agreement and check the gate"]
@@ -102,7 +119,7 @@ flowchart TB
     finish --> review
     review --> consult{"Use a Finish Board?"}
     consult -->|Yes| choose["Choose with the user<br/>Recheck the selected image"]
-    consult -->|No| save["12 · Export and record decisions"]
+    consult -->|No| save["12 · Deliver and record learning"]
     choose --> save
     save --> done([Finish])
 
@@ -112,16 +129,18 @@ flowchart TB
     classDef modelStep fill:#ffedd5,stroke:#f97316,color:#431407
     classDef cr fill:#f3e8ff,stroke:#9333ea,stroke-width:3px,color:#3b0764
     classDef check fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    class start,done,stopBoard,pauseBrief,pauseLayout terminal
-    class intent,gather,mood,direction,accepted,plan,layout,brief,blend,select,raster,assemble,finish,save lead
+    class start,done,pauseScope,endStudy,stopBoard,pauseBrief,pauseLayout terminal
+    class purpose,sketches,reading,intent,gather,mood,direction,accepted,plan,layout,brief,blend,select,raster,assemble,finish,save lead
     class a,b,c sub
     class preview,model,variant,second,textOnly modelStep
     class assessText,agreed check
     class redraw cr
-    class needBoard,bridge,offline,route,layoutReview,needPreview,previewCheck,inspect,judge,compare,polish,decide,output,layered,refine,review,consult,choose check
+    class explain,scope,chooseConcept,needBoard,bridge,offline,route,layoutReview,needPreview,previewCheck,inspect,judge,compare,polish,decide,output,layered,refine,review,consult,choose check
 ```
 
 Green marks the lead's drawing and coordination, blue the independent proposals and orange the specialist pass. Purple marks reconstruction. Yellow marks review. Inspect each render throughout the process.
+
+</details>
 
 ### Optional 3DCG preview before roughs
 
@@ -182,7 +201,7 @@ Then judge **fidelity to the brief** separately. Describe what the subject, acti
 
 - **07 · Cleanup.** Did the pass deliver the requested lines, flat colours or lighting while preserving the action, framing and essential relationships? A line pass can succeed while colour is still pending.
 - **08 · Reconstruction.** Did the chosen forms retain their visual quality in context? Test the requested edits and check the required format.
-- **11 · Finished illustration.** Does the picture stand on its own? Check pose, expression, anatomy, contacts, composition and finish. Apply this same test to any finished candidate at 07 or 08. A successful intermediate pass alone cannot establish final quality.
+- **11 · Finished illustration.** Does the picture stand on its own? Check composition, finish and the [purpose-specific evidence](workflows/README.md). For a communication task, separate the visible relationship, your predicted reading and any actual reader feedback. Apply this same test to any finished candidate at 07 or 08. A successful intermediate pass alone cannot establish final quality.
 
 Record **pass**, **fail** or **uncertain**, the scope and the reviewer. On failure, [return to the earliest affected step](#where-to-resume). If uncertain, seek the missing evidence or present a draft. Assess style fit only after the candidate passes visual review. An unconvincing picture can fail even when the cause is unknown. Preserve human rejections without recasting them as style preferences.
 
@@ -206,28 +225,29 @@ Respect a request to stop. A known failure or an unchecked requirement keeps its
 
 ## Carry the style through production
 
-- **01–05 · Plan and roughs.** Choose a clear silhouette, a focal point and a quieter cue for warmth. For example, give all three subagents the same upright stance and a glance toward a friend. Let each decide the exact lid curves. Check that the gesture survives the blend.
-- **06–08 · Cleanup and optional redraw.** Describe the intended contrast in words alongside the guide. Compare the expression and emphasis before and after cleanup. Repeat the comparison when reconstructing. Apply the same criteria to direct drawing.
-- **09–11 · Assembly and review.** Start with crisp contours, distinct shadow shapes and subtle gradients where useful. Check whether light, line weight and colour compete with the focal point. Use the [Refined Anime checklist](styles/refined-anime/review-checklist.md) at delivery size. Keep the treatments flexible.
+- **01–05.** Describe the intended impression and visible cues in the shared brief. Keep the selected action readable at thumbnail size. Identify which choices may vary between passes.
+- **06–08.** Give cleanup the same stylistic goal. Check emphasis and meaning against the guide, including any reconstruction or direct pass.
+- **09–11.** Check the combined result in the intended setting. Use the relevant [style guide](styles/README.md) when applicable. Distinguish style fit, preference and acceptance.
 
 ## What to check at each step
 
 | Step | Work and output | Before moving on |
 | --- | --- | --- |
-| **00 · Visual Brief** | Identify the choices that need comparison. [Select the editor](techniques/visual-brief.md#editor-order-and-stop-condition) before preparing a board. Show movable references, proposed combinations and specific cues. | Record the user's chosen mix, [priorities and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence), reference-only details, open choices and exclusions. Check the recorded agreement with `gate ROOT direction` before 01. |
+| **00 · Intent and research** | Identify the choices that need comparison. [Select the editor](techniques/visual-brief.md#editor-order-and-stop-condition) before preparing a board. Show movable references, proposed combinations and specific cues. | Record the user's chosen mix, [priorities and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence), reference-only details, open choices and exclusions. For a settled brief check `gate ROOT direction` before 01. For a limited comparison follow the next row first. |
+| **00 · Explore and select (if open)** | Compare different explanations on a [Concept Board](techniques/concept-board.md) within the approved scope. | Check interpretation and select or revise the proposal. For production, bind the chosen sketch to the full brief and pass the direction gate. |
 | **01 · Plan** | Carry the agreed direction into a [short plan](templates/drawing-plan.md) with the subject, [style](styles/README.md), delivery format, size and reference limits. [Define the goal](techniques/production-planning.md#define-the-goal) for the intended viewer. | Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Pick the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md), an early test and a fallback. |
-| **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Recommend a [3DCG blockout](techniques/3d-reference.md) for new illustrations when the brief allows it. | Check the action at thumbnail size. Test weight, perspective and contact. Use [lighting guides](library/mannequin/scene-builder.md#lighting-guides) if needed. When using 3DCG, show the chosen camera render and wait for the user's explicit approval before moving to roughs. |
+| **02 · Compose** | Block in the silhouette, camera, value groups, lighting and layer order. Recommend a [3DCG blockout](techniques/3d-reference.md) for new illustrations when the brief allows it. | Check the action at thumbnail size and apply the chosen workflow’s tests. Check perspective and contact where relevant. Use [lighting guides](library/mannequin/scene-builder.md#lighting-guides) if needed. When using 3DCG, show the chosen camera render and wait for the user's explicit approval before moving to roughs. |
 | **02a · Preview (optional)** | [Test a direct cleanup](#optional-3dcg-preview-before-roughs) of the approved render before drawing or assigning roughs. Verify the backend and sharing scope first. | Check the intended effect, crop, contacts and any changes to the pose or lighting. Record what the roughs should clarify and resolve open user choices before 03. |
-| **03 · Propose** | Freeze a [common rough brief](templates/rough-brief.md) for [three isolated subagents](techniques/production-planning.md#starting-from-scratch) with the agreed priorities, visible tests, frame, anchors, pose, palette, exclusions and permitted references. For figures, share the selected [design references](techniques/figure-drawing.md#carry-a-design-into-the-roughs) where permitted. Add landmarks for critical placements and flag mannequin features to replace. Default to [moderate detail](techniques/figure-drawing.md#default-detail-for-colour-roughs) in all three figure colour roughs. For lit scenes, draw [broad form shadows, major cast shadows and contact shadows](techniques/materials-and-lighting.md#shadows-in-the-rough) in each pass. Leave local curves open. Save each original. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
+| **03 · Rough one composition** | Freeze a [common rough brief](templates/rough-brief.md) for [three isolated subagents](techniques/production-planning.md#starting-from-scratch) with the agreed priorities, visible tests, frame, anchors, pose, palette, exclusions and permitted references. For figures, share the selected [design references](techniques/figure-drawing.md#carry-a-design-into-the-roughs) where permitted. Add landmarks for critical placements and flag mannequin features to replace. Default to [moderate detail](techniques/figure-drawing.md#default-detail-for-colour-roughs) in all three figure colour roughs. For lit scenes, draw [broad form shadows, major cast shadows and contact shadows](techniques/materials-and-lighting.md#shadows-in-the-rough) in each pass. Leave local curves open. Save each original. | Each pass must work without seeing the others. Check that the anchors align before combining. Record any limits on independence. |
 | **04 · Blend** | Render in one frame and save the [ERS](techniques/ensemble-rough-sketching.md) mean with equal weights and no blur. | Compare A, B, C and the mean at matching scale. Check that [identifying cues survive](techniques/figure-drawing.md#check-the-design-across-passes). Look for doubled cast edges, lost contacts and errors shared by all three. |
-| **05 · Check the guide** | The lead checks the mean and any [layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) against the chosen composition. Identify the relationships to preserve and the forms cleanup may redraw. Preserve the original mean and test any needed local repairs on a separate copy. | Check each Must that the guide can establish, including overlaps, support and framing. Keep lighting passes out of the guide. If those read clearly, leave optional surface detail to cleanup. Identify when to test remaining cues. Check margins against the agreed crop and the backend's dimensions. Record the visible blocker and repair attempt if a [guide exception](#route-choices-and-exceptions) applies. |
+| **05 · Check the guide** | The lead checks the mean and any [layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) against the chosen composition. Identify the relationships to preserve, the likely misreading to catch and the forms cleanup may redraw. Preserve the original mean and test any needed local repairs on a separate copy. | Check each Must that the guide can establish, including overlaps, support and framing. Keep lighting passes out of the guide. If those read clearly, leave optional surface detail to cleanup. Identify when to test remaining cues. Check margins against the agreed crop and the backend's dimensions. Record the visible blocker and repair attempt if a [guide exception](#route-choices-and-exceptions) applies. |
 | **06 · Clean up** | For [MAC](techniques/model-assisted-cleanup.md), define fixed cues, permissible changes, rejection criteria and a fallback using [SMD](techniques/specialist-model-delegation.md). Keep interacting forms together. | Before each submission, verify the guide, frame and sharing permissions for the selected backend. Use the reviewed rough guide for Stage 1 and only the selected Stage 1 image for optional Stage 2. Save each input and output. |
 | **07 · Evaluate** | Judge each return in context, then compare it with its own guide at matched bounds. [Keep Stage 1 intact](#choosing-a-cleanup). If you try Stage 2, compare the gain and any losses against Stage 1 before choosing. | Repeat the visible tests for this pass. Check identity, action, structure, perspective, lighting and the agreed crop as applicable. For lit scenes, check [where shadows fall](techniques/materials-and-lighting.md#from-layout-to-cleanup). Inspect essential contacts, anatomy and adjacent forms up close. Fix required regressions or record the user's explicit acceptance of a changed requirement. |
 | **08 · Reconstruct (optional)** | [Redraw](techniques/code-reconstruction.md#generated-outputs) the regions chosen for editable control. For a fully vector deliverable, include every visible layer and effect. | Compare with the cleanup in matching crops and as a whole. Test and undo a local edit. Verify that reconstructed marks render without the source and disclose any raster that remains. |
 | **09 · Assemble (if layered)** | Save the first assembly. For a [mixed SVG](techniques/finish-board.md#assemble-in-one-svg), assign each region a source, including the option to keep the base. Offer switches for viable alternatives. | Toggle each contribution. Check shared edges, occlusion, cast shadows, scale, light direction and unintended changes elsewhere. |
 | **10 · Refine (if needed)** | Adjust focus, [line weight](techniques/linework.md), colour and [material response to light](techniques/materials-and-lighting.md) one decision at a time. Expose open settings as bounded sliders. | Compare at the same size against the goal from 01. Check separation, contacts and highlights across folds. Test both limits, reset and the proposed values. Keep accepted settings fixed. |
 | **11 · Review** | Inspect the whole at delivery size, a thumbnail, native resolution and [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) with surrounding structure. | Judge the picture on its own first. Then compare the combined impression, required cues and exclusions with the Visual Brief and assess style. Use the [Finish Board](techniques/finish-board.md) for open choices and recheck any revised mix. Report unresolved defects and unverified judgments. A stylistic label cannot excuse a failure. [Record the user's judgment](#record-the-users-judgment) separately from the agent's review. |
-| **12 · Deliver** | Save the selected final image, any requested editable original and [notes](templates/study.md). Keep source versions and working layers separate from cleared exports. Check even hidden images for restricted content. | Reopen the delivered files. Check the size, visual result, provenance and sharing permissions. For a vector-only work, verify it without the raster references. Record [what the steps contributed](CAPABILITIES.md#evidence-for-assisted-work) and what remains uncertain. |
+| **12 · Deliver** | Save the selected final image, any requested editable original and [notes](templates/study.md). Keep source versions and working layers separate from cleared exports. Check even hidden images for restricted content. | Reopen the delivered files. Check the size, visual result, provenance and sharing permissions. For a vector-only work, verify it without the raster references. Separate observed results from hypotheses. Record [what the steps contributed](CAPABILITIES.md#evidence-for-assisted-work) and what remains uncertain. |
 
 ## Route choices and exceptions
 
@@ -254,6 +274,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | What failed? | Resume at | First action |
 | --- | --- | --- |
 | The chosen direction is unclear or has changed substantially | 00 | Revisit the affected choices with the user. Preserve unrelated decisions. |
+| Readers see the objects but miss the idea or infer an impossible action | 00 or the first lost cue | Compare the chosen concept with its first reading and intended context. Reopen the mechanism if already unclear there. Otherwise repair the first version that lost it. |
 | The picture fails as a whole | 05, 07, 08 or 11 | Compare the guide, cleanup, redraw and assembly to locate the first failure. If unclear, record the rejection and test one suspected cause. |
 | A convincing picture depicts a different action, structure or effect | First affected step | Identify the failed Must and trace its visible evidence back through the versions. Restore the last sound relationship and recheck the whole. If only a text-only comparison fails, record the result there. |
 | Composition, camera or pose | 02 | Recheck the silhouette and spatial guide. |

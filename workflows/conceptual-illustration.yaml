@@ -1,0 +1,73 @@
+title: Can a reader see the idea?
+steps:
+  - id: reading
+    stage: "00"
+    title: State the message
+    icon: brief
+    kind: dark
+    action: Write one sentence the reader should infer. Name a likely misreading.
+
+  - id: scope
+    stage: "00"
+    title: Limit the exploration
+    icon: mood
+    when: the explanation is open
+    action: Gather references. Fix the audience, size and available copy.
+    approval: Agree on the thumbnail study.
+    gate: concepts
+
+  - id: sketches
+    requires_approval: scope
+    stage: "00"
+    title: Compare explanations
+    icon: board
+    type: parallel
+    when: the explanation is open
+    action: Keep the thumbnails equally rough.
+    branches:
+      - id: literal
+        title: Literal
+        action: Show the action directly.
+      - id: metaphor
+        title: Metaphor
+        action: Show the same effect in a new setting.
+
+  - id: test
+    stage: "00"
+    title: Test the reading
+    icon: eye
+    type: choice
+    when: the explanation is open
+    action: Ask what happens before showing any explanation. Then add the copy.
+    branches:
+      - id: study
+        title: Comparison only
+        action: Record the readings and open questions.
+        stop: true
+      - id: develop
+        title: Production
+        action: Select one explanation to develop.
+
+  - id: direction
+    inputs: [reading, develop]
+    stage: "00"
+    title: Confirm the idea
+    icon: agree
+    kind: dark
+    action: Include any chosen sketch in the brief.
+    approval: Approve the full direction.
+    gate: direction
+
+  - id: produce
+    requires_approval: direction
+    stage: "01–07"
+    title: Preserve the action
+    icon: share
+    action: Use the shared stages. Blend only roughs of the same composition.
+
+  - id: check
+    stage: "08–12"
+    title: Check in context
+    icon: review
+    kind: keep
+    action: Recheck at publication size. Separate actual readings from predictions and preference.

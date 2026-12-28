@@ -1,6 +1,6 @@
 ---
 name: ai-drawing
-description: Plan, draw or revise illustrations using Drawing as Code (DaC) in AI Learns to Draw. Use for composition and reference planning, concept diagrams, visual metaphors, original artwork, Specialist Model Delegation, Ensemble Rough Sketching, Model-Assisted Cleanup, Code Reconstruction, drawing studies, Canvas brush experiments and SVG critiques. Skip unrelated UI coding and text-to-image prompt work.
+description: Plan, draw, revise or evaluate illustrations in AI Learns to Draw. Use for figure work, concept exploration, editorial pictures, explanatory diagrams and drawing studies. Skip unrelated UI coding and requests solely to write an image-generation prompt.
 ---
 
 # AI drawing practice
@@ -17,7 +17,18 @@ Before creating files or assigning roughs, identify the owning project. For priv
 
 For independent drawing, construct the composition and forms yourself. Do not present a traced or reconstructed image as independent construction. For a permitted reference or adaptation, record what was observed, reused, traced or generated and what the drawing actually demonstrates.
 
-For new illustrations, read the default [Refined Anime guide](../../../styles/refined-anime/README.md) unless the brief sets another [direction](../../../styles/README.md). Preserve the existing style in local edits. Focused studies may omit a style. [Carry the intended impression](../../../WORKFLOW.md#carry-the-style-through-production) through the shared rough brief, any model instructions, reconstruction and final review. For Refined Anime, specify how composure and understated charm will coexist.
+## Choose by purpose
+
+For a planning question, explain the applicable approach. Start creating boards, registering project state or drawing only when the request includes that work.
+
+Read the [workflow selector](../../../workflows/README.md) and the guide that answers the main brief. Use [common stages](../../../WORKFLOW.md) directly for other subjects. A filename, medium or the presence of a person alone cannot decide the route.
+
+- [Figure illustration](../../../workflows/figure-illustration.md) — preserve identity, action and contacts. Use [Refined Anime](../../../styles/refined-anime/README.md) by default for new figure illustrations. Keep composure and understated charm together when using that style.
+- [Conceptual illustration](../../../workflows/conceptual-illustration.md) — identify the message, visible event and plausible misreading. Check the first impression and the intended placement with copy.
+- [Information graphics](../../../workflows/information-graphics.md) — verify the source rule or data, test what may change and identify a false inference.
+- [Study](../../../workflows/study.md) — preserve the variable being tested, the controls and the agreed stopping point.
+
+For mixed work use the primary success test plus the relevant secondary checks. Choose [style](../../../styles/README.md) separately, honour the requested treatment and preserve it for local edits. Use the [shared templates](../../../templates/common/README.md) and only relevant supplements.
 
 At planning time, use the [Perceptual Sensitivity Map](../../../techniques/perceptual-sensitivity-map.md). For the intended task and size, identify likely attention, a change someone might notice and the consequence for the brief. Include easily overlooked contacts if the action depends on them. Pick an early test, permitted support and a fallback for the most consequential uncertainty. Predict attention for each picture independently of the project's priority order.
 
@@ -39,7 +50,7 @@ For a [user-adjusted Blender camera](../../../techniques/3d-reference.md#user-ad
 
 Start at [00](../../../techniques/visual-brief.md) before production. Identify what is fixed and what the user needs to see together. A concrete direction or a local correction can proceed without a board when none is requested and no important choices are open. Respect reference restrictions.
 
-With or without a board, start with the [figure illustration defaults](../../../techniques/visual-brief.md#priorities-and-visible-evidence). Preserve the face, sound anatomy, hair and clothing in descending priority (Must). Aim to keep the colour palette (Should) and allow background details to vary (May). Apply the user's specific requirements and adapt the checks for other subjects.
+Choose [priorities](../../../techniques/visual-brief.md#priorities-and-visible-evidence) for the intended task. Use the figure defaults only when applicable. State the evidence for each required cue and exclusion.
 
 Name the visible relationships that distinguish the intended reading from a plausible alternative. Judge the picture independently first, then check fidelity. A failed Must blocks selection. Recheck an uncertain Must or label the result a draft. Record what each step contributed and the limits of the evidence.
 
@@ -47,11 +58,17 @@ When a board is needed or requested, follow the [editor order](../../../techniqu
 
 Use [Reference Board](../../../library/reference_board/README.md) for permitted candidates. Arrange movable images and annotated combinations in tldraw, inspect the saved board and invite edits. Record the chosen mix and exclusions in the [Visual Brief](../../../templates/visual-brief.md). Wait for explicit agreement on proposed directions. Obtain agreement on the scope before making exploratory 3D views. Keep production render approval separate.
 
-On Mood Boards and Finish Boards, offer [movable selection badges](../../../techniques/visual-brief.md#selection-badges) for use, hold and skip. After the user marks a board, inspect the latest saved page and preview. Read a corner mark within the card's labelled purpose and a detail mark within that region. Preserve earlier choices, leave unmarked options neutral and check consequential ambiguities with the user. Keep marks separate from explicit approval.
+On Mood, Concept and Finish Boards, offer [movable selection badges](../../../techniques/visual-brief.md#selection-badges) for use, hold and skip. After the user marks a board, inspect the latest saved page and preview. Read a corner mark within the card's labelled purpose and a detail mark within that region. Preserve earlier choices, leave unmarked options neutral and check consequential ambiguities with the user. Keep marks separate from explicit approval.
+
+### Explore an open explanation
+
+Follow the [Concept Board](../../../techniques/concept-board.md) procedure at 00. Agree on a limited brief and run [`uv run --locked python -B -m library.project_state gate ROOT concepts`](../../../library/project_state/README.md#explore-and-select-a-concept) before drawing, assigning or resuming thumbnails. Stop on failure. Keep the board editable in tldraw under the same editor and stop rules. Compare different visible actions at equal finish. Record the initial reading before revealing explanatory notes. Never blend different explanations. If the comparison is the deliverable, stop after recording it.
+
+For production after a comparison, bind the selected sketch or agreed composite to the full direction. One reply may settle both if it covers the exact combination. A settled concept needs no extra exploration. Apply the independent rough and mean rules only to the selected production composition.
 
 ### Require agreement before production
 
-For each new illustration, show one short summary of the subject and appearance, pose and contacts, framing, lighting and mood, exclusions and creative freedom. Ask only about consequential gaps. A clear user instruction settling the whole combination suffices. Otherwise wait for an explicit answer. Keep provisional choices within their stated scope.
+For each new illustration, show one short summary of the intended effect, subject, visible action or relationship, framing, light, mood, exclusions and creative freedom. Include gesture and support where relevant. Ask only about consequential gaps. A clear user instruction settling the whole combination suffices. Otherwise wait for an explicit answer. Keep provisional choices within their stated scope.
 
 Use the [approval gate](../../../library/project_state/README.md#check-user-approval) even without a board. The lead records the user's actual decision. Run `uv run --locked python -B -m library.project_state gate ROOT STAGE` for `direction` at 00, then for `layout`, `preview`, `rough`, `cleanup` or `comparison` before that work, including assignments, ImageGen and resumed work. Stop on failure. On a material change, pause affected work immediately, update the brief and revision, show the revised combination and wait for agreement. Keep other details in place.
 
@@ -64,7 +81,7 @@ Follow the [standard workflow](../../../WORKFLOW.md). Agree on direction before 
 
 At [02a](../../../techniques/3d-reference.md#direct-cleanup-preview), optionally test a direct cleanup of the approved production render before assigning roughs. Use it for a user request or a specific question about the intended treatment. Follow the same backend and sharing checks as production. Show the labelled preview beside its input and record any cues to clarify. Continue at 03 with the approved setup and written observations. Keep the preview image out of the independent sessions and production inputs.
 
-For an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Use the mean as the actual input image for Stage 1 of MAC, including ImageGen. For separate passes, [prepare layer guides](../../../techniques/model-assisted-cleanup.md#prepare-layer-guides) and record how each maps to the original mean. If a structural conflict obscures a required relationship, preserve the original mean and test a local repair on a copy first. Follow the [guide exceptions](../../../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Respect delegation limits, fixed designs and solo tests. Record any skipped step and which image was submitted.
+For the selected production composition of an original picture [starting from scratch](../../../techniques/production-planning.md#starting-from-scratch), assign three drawing subagents one rough each. Use fresh sessions, separate files and a common brief with shared framing and pose. Keep the lead's candidate and peer work out of view. Save the originals and render their unblurred equal-weight mean before choosing a guide. Compare all four side by side. Use the mean as the actual input image for Stage 1 of MAC, including ImageGen. For separate passes, [prepare layer guides](../../../techniques/model-assisted-cleanup.md#prepare-layer-guides) and record how each maps to the original mean. If a structural conflict obscures a required relationship, preserve the original mean and test a local repair on a copy first. Follow the [guide exceptions](../../../WORKFLOW.md#route-choices-and-exceptions) if the repair fails or the brief restricts the guide. Respect delegation limits, fixed designs and solo tests. Record any skipped step and which image was submitted.
 
 Use the [production framework](../../../DRAWING_AS_CODE.md#production-framework) to choose the steps that help the brief. Decide separately on style, permitted construction aids, how to obtain the rough, how to finish each layer and which marks need editing. Use MAC and visual review by default. A reviewed raster can be the final artwork. Use CR when a deliverable requires editable marks or a redraw has a specific purpose. Record a [specific exception](../../../WORKFLOW.md#route-choices-and-exceptions) for a direct pass. Inspect each handoff and return to the first stage where a required relationship changed.
 

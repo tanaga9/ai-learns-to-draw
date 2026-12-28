@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from .models import Decision, Impact, Project, RecordRequest, Status
 
 MANIFEST = "project-state.json"
-STAGES = ("direction", "layout", "preview", "rough", "cleanup", "comparison")
+STAGES = ("concepts", "direction", "layout", "preview", "rough", "cleanup", "comparison")
 
 
 class StateError(Exception):
@@ -118,7 +118,8 @@ def _approval_digest(root, project, key, snapshot, issues):
     scope = {
         "brief": brief,
         # Clearing a question cannot change the proposal the user saw.
-        "production": production.model_dump(exclude={"render", "open_questions"}),
+        # Omit an unused concept so existing direction and layout receipts stay valid.
+        "production": production.model_dump(exclude={"render", "open_questions"}, exclude_none=True),
         "goal": goal.model_dump(),
         "assets": {k: project.artifacts[k].model_dump() for k in snapshot},
         "references": {k: project.references[k].model_dump(exclude={"reviewer", "feedback"})
@@ -248,7 +249,15 @@ def _require_human(root, project, key):
     if info.state != "keep" or not human or human.request.decision != "keep" or human.request.question:
         raise StateError("approval_required", key,
                          "Check status and obtain explicit user agreement on the current version.")
+    if key == "direction":
+        _require_concept(project.production, human.request.evidence)
     return human
+
+
+def _require_concept(production, evidence):
+    if production.concept and production.concept not in evidence:
+        raise StateError("concept_required", "direction",
+                         "Cite the selected concept in the direction decision.")
 
 
 def _require_render(project, evidence):
@@ -266,12 +275,18 @@ def gate(root, stage):
     root = Path(root).resolve()
     project = load(root)
     production = _require_scope(project)
-    if production.exploration_only and stage != "layout":
-        raise StateError("exploration_only", stage, "Agree on the production brief first.")
+    if production.exploration_only:
+        allowed = "layout" if production.use_3d else "concepts"
+        if stage != allowed:
+            raise StateError("exploration_only", stage, "Agree on the production brief first.")
+    elif stage == "concepts":
+        raise StateError("wrong_route", stage, "Agree on a limited 2D exploration first.")
     if stage in ("layout", "preview") and not production.use_3d:
         raise StateError("wrong_route", stage, "Agree on a 3D route first.")
     direction = _require_human(root, project, "direction")
     approvals = {"direction": direction.revision, "brief_digest": direction.approval_digest}
+    if production.concept:
+        approvals["concept"] = production.concept
     if production.use_3d and stage in ("preview", "rough", "cleanup"):
         if "layout-approval" not in project.goals:
             raise StateError("approval_required", "layout-approval", "Show the chosen 3D render.")
@@ -353,6 +368,8 @@ def record(root, request: RecordRequest):
                 if request.expected_approval_digest != info.approval_digest:
                     raise StateError("stale_approval", request.goal,
                                      "Use the digest of the exact proposal shown to the user.")
+                if request.goal == "direction":
+                    _require_concept(production, request.evidence)
                 if request.goal == "layout-approval":
                     if not production.use_3d or production.exploration_only:
                         raise StateError("wrong_route", request.goal, "Agree on a production layout first.")

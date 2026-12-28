@@ -1,11 +1,12 @@
 # Find a drawing technique
 
-Follow the [standard workflow](../WORKFLOW.md) from brief to delivery. Before choosing a technique, [plan the composition and references](production-planning.md) around the brief and [available evidence](../CAPABILITIES.md).
+Choose a [workflow by purpose](../workflows/README.md). Follow the [standard workflow](../WORKFLOW.md) from brief to delivery. Before choosing a technique, [plan the composition and references](production-planning.md) around the brief and [available evidence](../CAPABILITIES.md).
 
 For the intended impression and ways to evaluate it, see [drawing styles](../styles/README.md), including [Refined Anime](../styles/refined-anime/README.md).
 
 | What do you see? | What to try |
 | --- | --- |
+| A promising reference may not explain the idea. | [Concept Board](concept-board.md) · Compare actual thumbnails and test what viewers infer before fixing a composition. |
 | Several ideas look different but explain the action the same way. | [Inventing a visual metaphor](visual-metaphor.md) · Change which parts move and what limits them. Keep [worked examples](visual-metaphor-examples.md) separate for independent studies. |
 | The diagram shows the current setting, but the reader may miss what can change. | [Drawing a concept diagram](concept-diagrams.md) · Try another valid setting and one forbidden move on the rough. |
 | A close match to the rough still looks unfinished. | [Explore Stage 1 candidates](model-assisted-cleanup.md#explore-stage-1-candidates) · Compare strengths and seeds while checking quality and fidelity separately. |

@@ -4,6 +4,8 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 
 **Goal** — State the intended action, focus, style and one reason to reject a pass at delivery size. List Must, Should, May and exclusions from the agreed brief.
 
+**Selected explanation (when applicable)** — Which event makes the idea visible? What plausible wrong reading should the drawing prevent? Keep rejected explanations and comparison images out of the shared packet.
+
 **Inputs** — List the permitted files and the question each answers. Identify the approved layout version and scope if used. Carry written observations from any direct preview. Exclude preview images, peer work, previous cleanups and unapproved sources. Respect each source's limits on sharing and tracing.
 
 **Frame** — Width × height in pixels, crop, camera, lighting, palette and background. Name the main supports, front-to-back order and required negative spaces. Keep this frame unchanged.
@@ -14,10 +16,10 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 | --- | --- | --- | --- |
 | … | … | … | … |
 
-**Character** — Share the selected design images where permitted. Name the cues for face turn and gaze, hair attachment and fall, garment construction and layering. Identify which mannequin contours and colours to replace. Add a [design sheet](character-design.md) if useful. Distinguish projected landmarks from estimates. Use the character's left and right for body parts. Mark screen directions explicitly.
+**Character (if applicable)** — Share the selected design images where permitted. Name the cues for face turn and gaze, hair attachment and fall, garment construction and layering. Identify which mannequin contours and colours to replace. Add a [design sheet](character-design.md) if useful. Distinguish projected landmarks from estimates. Use the character's left and right for body parts. Mark screen directions explicitly.
 
-**[Level of detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs)** — Default to moderate detail in every figure colour rough. Draw the main contours, overlaps, facial features, major hair and clothing shapes and local colours. Name any small detail needed for identity, gesture or contact. Which finer marks can cleanup resolve?
+**[Level of detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs) (figures)** — Default to moderate detail in every figure colour rough. Draw the main contours, overlaps, facial features, major hair and clothing shapes and local colours. Name any small detail needed for identity, gesture or contact. Which finer marks can cleanup resolve?
 
-**Independent decisions** — Name the curves, folds, strand grouping, marks and minor colour boundaries each artist designs. Share [construction methods](../techniques/figure-drawing.md#carry-a-design-into-the-roughs) and landmarks. Keep each artist's paths and revisions private to their pass. Disclose any required common geometry.
+**Independent decisions** — Name the curves, silhouettes, marks and minor colour boundaries each artist designs. Share [construction methods](../techniques/figure-drawing.md#carry-a-design-into-the-roughs) and landmarks. Keep each artist's paths and revisions private to their pass. Disclose any required common geometry.
 
 **Return** — Save your source and full-frame opaque sRGB rough at the agreed size. Inspect the whole image, then the critical overlap and identifying detail. Report any uncertain feature. Keep annotations and overlays separate from the submitted pixels.

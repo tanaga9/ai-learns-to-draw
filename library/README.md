@@ -32,6 +32,10 @@ uv run --locked python -B -m unittest discover -s library/reference_board/tests
 (cd library/python-svg && uv run --locked python -B -m unittest discover -s render_tests)
 ```
 
+## Workflow diagrams
+
+[Build and check the workflow diagrams](workflow/README.md) with Node.js. Each ordered YAML definition generates a card diagram with labelled user decisions, parallel work and choices.
+
 ## Project State
 
 Use [Project State](project_state/README.md) to resume a drawing, check the evidence for a goal, preview the impact of a change or record a decision. The [example](project_state/README.md#run-a-small-example) runs locally without generation or a private profile.

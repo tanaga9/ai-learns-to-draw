@@ -38,7 +38,7 @@ uv run --locked python -B -m unittest discover -s library/reference_board/tests
 
 Use the [badge convention](../../techniques/visual-brief.md#selection-badges) on Mood Boards and Finish Boards. The Python helpers prepare plain data offline. They never open a vault, change a board or write a decision.
 
-For an Obsidian Tldraw Bridge board, observe the current page first. Choose a fresh ID prefix and an empty strip in the margin. Create the tray after placing the images so the badges stay visible. The defaults need about 1,120 × 50 page units. Adapt the origin, short labels and counts to the board.
+For [Concept Boards](../../techniques/concept-board.md), place original thumbnail candidates separately from the Mood Board references. Keep pitches away from the initial reading view. For an Obsidian Tldraw Bridge board, observe the current page first. Choose a fresh ID prefix and an empty strip in the margin. Create the tray after placing the images so the badges stay visible. The defaults need about 1,120 × 50 page units. Adapt the origin, short labels and counts to the board.
 
 ```python
 from library.reference_board.badges import badge_tray

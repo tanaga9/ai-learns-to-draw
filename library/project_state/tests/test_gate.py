@@ -1,4 +1,4 @@
-"""Approval is specific to the brief and to the selected camera render."""
+"""Approval is specific to the brief, chosen concept and selected camera render."""
 import json
 from pathlib import Path
 import shutil
@@ -120,7 +120,7 @@ class GateTests(unittest.TestCase):
         self.save()
         self.decide()
         gate(self.root, "layout")
-        for stage in ("direction", "rough", "preview", "cleanup", "comparison"):
+        for stage in ("concepts", "direction", "rough", "preview", "cleanup", "comparison"):
             with self.assertRaisesRegex(StateError, "exploration_only"):
                 gate(self.root, stage)
         with self.assertRaisesRegex(StateError, "wrong_route"):
@@ -129,6 +129,83 @@ class GateTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(StateError, "approval_required"):
             gate(self.root, "direction")
+
+    def test_concept_studies_then_selected_design(self):
+        self.data["production"].update(use_3d=False, exploration_only=True)
+        self.save()
+        self.decide(reviewer="agent")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "concepts")
+        self.decide()
+        args = [sys.executable, "-B", "-m", "library.project_state", "gate", self.root, "concepts"]
+        self.assertEqual(json.loads(subprocess.check_output(args)), gate(self.root, "concepts"))
+        for stage in ("direction", "layout", "rough", "preview", "cleanup", "comparison"):
+            with self.assertRaisesRegex(StateError, "exploration_only"):
+                gate(self.root, stage)
+
+        self.data["production"].update(exploration_only=False, concept="doorway")
+        self.data["goals"]["direction"]["parts"].append("pair")
+        self.data["goals"]["direction"]["revision"] += 1
+        self.data["revision"] += 1
+        self.save()
+        with self.assertRaisesRegex(StateError, "wrong_route"):
+            gate(self.root, "concepts")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "rough")
+        with self.assertRaisesRegex(StateError, "concept_required"):
+            self.decide(evidence=["pair"])
+        self.decide(evidence=["doorway"])
+        self.assertEqual(gate(self.root, "cleanup")["approvals"]["concept"], "doorway")
+        shown = status(self.root, "direction")["approval_digest"]
+        self.data["production"]["concept"] = "pair"
+        self.save()
+        with self.assertRaisesRegex(StateError, "stale_approval"):
+            self.decide(expected_approval_digest=shown)
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "rough")
+        self.decide(evidence=["pair"])
+        (self.root / "pair.svg").write_text("changed")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "cleanup")
+
+    def test_concept_requires_production_direction_evidence(self):
+        self.data["production"].update(concept="pair")
+        self.save()
+        with self.assertRaisesRegex(StateError, "invalid_manifest"):
+            gate(self.root, "direction")
+        self.data["production"].update(concept="doorway", exploration_only=True)
+        self.save()
+        with self.assertRaisesRegex(StateError, "invalid_manifest"):
+            gate(self.root, "layout")
+        self.data["production"].update(exploration_only=False, render="scene")
+        self.save()
+        self.decide()
+        gate(self.root, "layout")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "rough")
+        self.decide("layout-approval")
+        gate(self.root, "rough")
+
+    def test_resume_checks_saved_concept_citation(self):
+        self.data["production"].update(use_3d=False, concept="doorway")
+        self.data["goals"]["direction"]["parts"].append("pair")
+        self.save()
+        self.decide()
+        gate(self.root, "rough")
+        self.data["decisions"][-1]["request"]["evidence"] = ["pair"]
+        self.save()
+        with self.assertRaisesRegex(StateError, "concept_required"):
+            gate(self.root, "rough")
+
+    def test_existing_brief_digest_without_concept(self):
+        self.data.update(production=dict(use_3d=False, open_questions=[]), references={}, artifacts={},
+                         goals={"direction": dict(revision=1, scope="global", parts=[],
+                                                  effect="A", check="B", reopen_if="C")})
+        self.brief.write_text("A")
+        self.save()
+        # Frozen digest from the pre-concept v1 manifest.
+        self.decide(expected_approval_digest="9c62a1f5ed7f06d037ad3bdde623e2170df348f66d66f1787f2d9cad6ebc16e7")
+        gate(self.root, "direction")
 
     def test_render_and_direction_are_separate(self):
         with self.assertRaisesRegex(StateError, "approval_required"):
