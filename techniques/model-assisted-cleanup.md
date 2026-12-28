@@ -4,7 +4,7 @@
 
 **Model-Assisted Cleanup is a production method within [Drawing as Code](../DRAWING_AS_CODE.md).** The artist or agent designs a rough and specifies what must survive. An image model resolves selected parts of that rough. The lead reviews the result in context and decides what to keep, correct or rebuild.
 
-Check the [production route and guide requirements](../WORKFLOW.md#route-choices-and-exceptions) before preparing inputs. For Stage 1 from [independent roughs](ensemble-rough-sketching.md#decide-what-to-pass-on), verify that the mean conveys one action. For separate groups, use the [layer procedure](#prepare-layer-guides). Compare the return with the actual guide, the mean and the individual proposals.
+Check the [production route and guide requirements](../WORKFLOW.md#route-choices-and-exceptions) before preparing inputs. For Stage 1 from [independent roughs](ensemble-rough-sketching.md#decide-what-to-pass-on), verify that the [chosen Rough Mixer guide](ensemble-rough-sketching.md#choose-a-mix) conveys one action. Submit the exact reviewed PNG. For a smaller cleanup frame, [fit and verify a smaller guide](../library/rough_mixer/README.md#fit-a-smaller-cleanup-frame) and review it before submission. For separate groups, use the [layer procedure](#prepare-layer-guides). Compare the return with the actual guide, the mean and the individual proposals.
 
 Use [Specialist Model Delegation (SMD)](specialist-model-delegation.md) to decide whether to hand off cleanup and how to check it. The lead can retain a rough even after requesting a return. A polished result alone cannot verify the underlying construction.
 
@@ -129,14 +129,14 @@ Inking is the line-only case. A flat-colour return can be the final treatment or
 
 ## Prepare layer guides
 
-Keep A, B, C and the full unblurred mean. For each Stage 1 pass, the lead checks the guide against that composition. Choose one of two ways to preserve the three proposals.
+Keep A, B, C, the full unblurred mean and the selected Rough Mixer export. For each Stage 1 pass, the lead checks the derived guide against the selected full composition.
 
-- Crop or mask the full mean to isolate the group. Use a locally repaired copy if needed and retain the original.
-- When the roughs have separate layers, render the corresponding group from each rough in the shared frame on the same opaque background. Save their [unblurred equal-weight mean](ensemble-rough-sketching.md#blend-without-losing-the-originals). Check it in the full scene.
+- Crop or mask the selected full-resolution guide to isolate the group. This preserves adjusted lighting and weights. Use a locally repaired copy if needed and retain the original.
+- When the untouched mean was chosen and the roughs have separate layers, render the corresponding group from each rough in the shared frame on the same opaque background. Save their [unblurred equal-weight mean](ensemble-rough-sketching.md#blend-without-losing-the-originals). Check it in the full scene.
 
 Include only permitted context needed for alignment. For example, keep the rider and bicycle together and show a faint road edge for tyre contact. Specify which context to omit from the return. Never include restricted pixels or derivatives in a remote pass. A mask cannot recover hidden background detail. Check exposed areas before accepting a move.
 
-Save the exact input per pass. Record the source versions, group, crop origin and size, mask, scale, padding, context and repairs as applicable. Use that mapping to place the return in the original frame and check margins and contacts. These operations preserve the mean as the guide. Substituting another drawing requires a [guide exception](../WORKFLOW.md#route-choices-and-exceptions).
+Save the exact input per pass. Record the source versions, group, crop origin and size, mask, scale, padding, context and repairs as applicable. Use that mapping to place the return in the original frame and check margins and contacts. Verify the mapping against the chosen guide. Substituting another drawing requires a [guide exception](../WORKFLOW.md#route-choices-and-exceptions).
 
 ## From rough to composite
 

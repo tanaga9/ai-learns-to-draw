@@ -13,7 +13,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 | One cleanup has the right expression, another has better fabric. | [Finish Board](finish-board.md#decide-what-to-keep) · Choose a whole image, test a patch or rebuild the fabric treatment on the selected pose. |
 | A figure looks flat or floats above its support. | [Shadows in the rough](materials-and-lighting.md#shadows-in-the-rough) · Locate the light, the receiving planes and the actual contacts. |
 | Dark surfaces merge or highlights run across folds. | [Materials and lighting](materials-and-lighting.md) · Separate reflected light, sheen and glints. Shape them around the form. |
-| Several combinations could fit the same request. | [Visual Brief & Mood Board](visual-brief.md) · Compare images with the user and agree on the cues to carry into production. |
+| Several combinations could fit the same request. | [Visual Development Board & Visual Brief](visual-brief.md) · Compare references and user guides, then revisit the same board after 3D render approval. |
 | You have a reference for one part but no complete target picture. | [Hierarchical Goal Decomposition (HGD)](production-planning.md#hierarchical-goal-decomposition) · Settle what you can and test how the parts work together. |
 | A small detail could change the action or expression. | [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) · Decide what to test early and compare a tight crop with the whole. |
 | A pose or expression feels wrong and the cause is unclear. | [Figure drawing](figure-drawing.md) · Compare professional workflows and isolate the failing relationship. |

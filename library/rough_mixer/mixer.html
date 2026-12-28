@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+  />
+  <title>Rough Mixer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --line: #35363f;
+      --text: #f4f3fa;
+      --muted: #acacbd;
+      --accent: #c2b4ff;
+      --blue: #76aeff;
+      --pink: #ff91c3;
+    }
+    body {
+      font:
+        13px -apple-system,
+        BlinkMacSystemFont,
+        "Hiragino Sans",
+        sans-serif;
+      color: var(--text);
+      margin: 0;
+      background: #141519;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 64px 1fr;
+      letter-spacing: 0.015em;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 7px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.12s;
+    }
+    button:hover {
+      background: #393945;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    header,
+    .bar,
+    .row,
+    .group,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    header {
+      background: #1b1c21;
+      border-bottom: 1px solid var(--line);
+      padding: 0 22px;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 17px;
+      letter-spacing: -0.025em;
+      font-weight: 650;
+    }
+    .logo {
+      width: 29px;
+      height: 29px;
+      background: linear-gradient(145deg, #a7d3ff, #c2abff 47%, #ffafd3);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #232231;
+    }
+    .logo svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.9;
+    }
+    #name {
+      padding-left: 16px;
+      border-left: 1px solid #42434d;
+      margin-left: 4px;
+      color: #d3d4dc;
+    }
+    .grow {
+      flex: 1;
+    }
+    .outline,
+    select {
+      background: #282931;
+      border-color: #41414b;
+    }
+    .cta {
+      background: #d1c5ff;
+      color: #221f33;
+      font-weight: 650;
+      padding: 9px 15px;
+    }
+    .cta:hover {
+      background: #e3dbff;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 408px);
+      min-height: 0;
+    }
+    .workspace {
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 54px 1fr 40px;
+      background: radial-gradient(ellipse at 50% 46%, #292a32, #141519 82%);
+      isolation: isolate;
+    }
+    .bar,
+    footer {
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 12px;
+      color: #c4c4d0;
+    }
+    .group {
+      border-radius: 9px;
+      background: #1d1e24;
+      padding: 3px;
+      gap: 2px;
+      border: 1px solid var(--line);
+    }
+    .group button {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      color: #c4c5d2;
+    }
+    button.active,
+    .group button.active {
+      background: #41404d;
+      color: white;
+    }
+    #compare {
+      user-select: none;
+      touch-action: none;
+      -webkit-user-select: none;
+    }
+    #viewport {
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      min-height: 0;
+    }
+    #paper {
+      position: absolute;
+      box-shadow: 0 4px 32px #0005;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+    }
+    #base {
+      visibility: hidden;
+    }
+    #paper.peek #base {
+      visibility: visible;
+    }
+    #paper.peek .pin {
+      display: none;
+    }
+    .pin {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid white;
+      background: var(--tone);
+      box-shadow:
+        0 0 0 5px #15152155,
+        0 0 0 1px #15152180 inset;
+      cursor: move;
+      touch-action: none;
+      padding: 0;
+    }
+    .pin:active {
+      transform: translate(-50%, -50%);
+    }
+    .pin:hover {
+      background: var(--tone);
+    }
+    .pin::after {
+      content: "";
+      border: 1px solid white;
+      border-radius: 50%;
+      width: 5px;
+      height: 5px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    #msg {
+      font-weight: 500;
+    }
+    aside {
+      background: #1d1e24;
+      border-left: 1px solid var(--line);
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    section {
+      padding: 17px 21px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2 svg {
+      color: var(--accent);
+    }
+    .minor {
+      color: var(--accent);
+      font-size: 12px;
+      padding: 5px 8px;
+    }
+    .row {
+      justify-content: space-between;
+    }
+    .weights {
+      display: flex;
+      height: 5px;
+      overflow: hidden;
+      border-radius: 4px;
+      margin: 13px 0;
+    }
+    .weights i {
+      transition: none;
+    }
+    .control {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 74px minmax(70px, 1fr) 67px;
+      gap: 11px;
+      min-height: 35px;
+      --tone: var(--accent);
+    }
+    .control label {
+      color: #dedee7;
+      font-size: 12px;
+    }
+    .control input[type="range"] {
+      height: 5px;
+      margin: 0;
+      width: 100%;
+      appearance: none;
+      border-radius: 99px;
+      cursor: pointer;
+      background: linear-gradient(to right, var(--tone) var(--fill), #42434f var(--fill));
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #faf9ff;
+      border: 2px solid var(--tone);
+      box-shadow: 0 1px 5px #0006;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--tone);
+    }
+    .read {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border-radius: 6px;
+      background: #292a32;
+      border: 1px solid #383943;
+      padding: 4px 6px 4px 2px;
+      gap: 3px;
+      font-size: 11px;
+      color: #adadbe;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-width: 0;
+      appearance: textfield;
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #f4f4fc;
+      text-align: right;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    input::-webkit-inner-spin-button {
+      appearance: none;
+    }
+    .source {
+      font-size: 14px;
+      justify-content: flex-start;
+      padding: 3px 4px 3px 0;
+      gap: 10px;
+      color: var(--tone);
+      font-weight: 700;
+    }
+    .source img {
+      width: 33px;
+      height: 33px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+    .source.active {
+      background: none;
+    }
+    .source.active img {
+      outline: 2px solid var(--tone);
+    }
+    small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 7px;
+    }
+    #looks {
+      display: flex;
+      gap: 6px;
+      margin: 13px 0 8px;
+    }
+    #looks button {
+      flex: 1;
+      font-size: 12px;
+      padding: 7px 4px;
+      border: 1px solid #3f404c;
+      background: #272830;
+    }
+    #looks button.active {
+      border-color: #b8a6ff;
+      color: #dfd7ff;
+      background: #363048;
+    }
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #ffffff24 inset;
+    }
+    .light {
+      padding-top: 11px;
+      margin-top: 8px;
+      border-top: 1px solid #34343f;
+    }
+    .light b {
+      font-size: 12px;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      font-weight: 550;
+    }
+    .light input[type="color"] {
+      padding: 0;
+      border: 0;
+      background: none;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 0;
+      border-radius: 50%;
+    }
+    #place {
+      font-size: 12px;
+      padding: 5px 9px;
+    }
+    #place.active {
+      background: #484064;
+      color: #e3d9ff;
+      border-color: #a692fc;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .actions button {
+      font-size: 12px;
+      flex: 1;
+      background: #292a31;
+      border-color: #393942;
+    }
+    .actions button:hover {
+      background: #383945;
+    }
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid #595563;
+      padding: 12px 20px;
+      background: #272733;
+      box-shadow: 0 5px 25px #0004;
+      border-radius: 12px;
+      z-index: 5;
+    }
+    @media (max-height: 830px) {
+      section {
+        padding: 11px 18px;
+      }
+      .control {
+        min-height: 31px;
+      }
+      .light {
+        margin-top: 5px;
+        padding-top: 7px;
+      }
+      #looks {
+        margin-top: 9px;
+      }
+      .weights {
+        margin: 9px 0;
+      }
+      body {
+        grid-template-rows: 54px 1fr;
+      }
+    }
+    @media (max-width: 770px) {
+      body {
+        grid-template-rows: 52px 1fr;
+      }
+      header {
+        padding: 0 10px;
+        gap: 5px;
+      }
+      .brand {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      #reset, #undo { padding: 5px; }
+      #name,
+      .optional {
+        display: none;
+      }
+      main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 49% 51%;
+      }
+      .workspace {
+        grid-template-rows: 41px 1fr 25px;
+      }
+      .bar,
+      footer {
+        padding: 0 8px;
+      }
+      .bar button,
+      .group button {
+        padding: 4px 7px;
+      }
+      .cta {
+        padding: 7px 10px;
+      }
+      aside {
+        border-left: 0;
+        border-top: 1px solid #44454e;
+      }
+      section {
+        padding: 12px 18px;
+      }
+      .control {
+        min-height: 36px;
+      }
+    }
+    @media (max-width: 365px) {
+      .brand { display: none; }
+    }
+    .control.withLock {
+      grid-template-columns: 54px 25px minmax(48px, 1fr) 67px;
+      gap: 8px;
+    }
+    .lock {
+      padding: 4px;
+      color: #8f90a4;
+    }
+    .lock.active {
+      color: #d5c7ff;
+      background: #413854;
+    }
+    .lock svg {
+      width: 14px;
+      height: 14px;
+    }
+    input:disabled {
+      opacity: 0.55;
+      cursor: default !important;
+    }
+  </style>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg>
+    </div>
+    <div class="brand">Rough Mixer</div>
+    <span id="name"></span>
+    <div class="grow"></div>
+    <button id="undo" title="元に戻す" aria-label="元に戻す" disabled>
+      <svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H9" /></svg>
+    </button>
+    <button id="reset">リセット</button
+    ><button class="cta" id="package" disabled title="原寸画像と設定を一緒に保存">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>設定付きPNG
+    </button>
+  </header>
+  <main>
+    <div class="workspace">
+      <div class="bar">
+        <div class="group">
+          <button id="fit" class="active">全体</button><button id="detail">拡大</button>
+        </div>
+        <button id="compare" class="outline">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v18M8 5H3v14h5M16 5h5v14h-5" />
+            <path fill="currentColor" d="M16 8h2v8h-2z" /></svg
+          >長押しで均等平均
+        </button>
+      </div>
+      <div id="viewport">
+        <div id="paper">
+          <canvas id="work"></canvas><canvas id="base"></canvas>
+          <button class="pin" id="pin0" aria-label="光源 1" hidden></button
+          ><button class="pin" id="pin1" aria-label="光源 2" hidden></button>
+        </div>
+      </div>
+      <footer><span id="resolution"></span><span id="msg" role="status">読み込み中…</span></footer>
+    </div>
+    <aside>
+      <section>
+        <div class="row">
+          <h2>
+            <svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
+            >ブレンド比率
+          </h2>
+          <button class="minor" id="equal">均等に戻す</button>
+        </div>
+        <div class="weights"><i></i><i></i><i></i></div>
+        <div id="mix"></div>
+        <small>合計 100% ・ 鍵で比率を固定 ・ サムネイルで単独表示</small>
+      </section>
+      <section>
+        <div class="row">
+          <h2>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" /></svg
+            >ライティング
+          </h2>
+          <button id="place" class="outline">光源を移動</button>
+        </div>
+        <div id="looks">
+          <button><i class="swatch" style="background: #eddfce"></i>自然光</button
+          ><button>
+            <i class="swatch" style="background: linear-gradient(120deg, #548bff, #f19aba)"></i>薄暮</button
+          ><button>
+            <i class="swatch" style="background: linear-gradient(120deg, #104ddb, #462e78, #ff478e)"></i
+            >ネオン
+          </button>
+        </div>
+        <div id="tone"></div>
+        <div class="light" id="l0"></div>
+        <div class="light" id="l1"></div>
+        <small>色の丸をクリックすると色を変更できます。</small>
+      </section>
+      <section>
+        <div class="actions">
+          <button id="load">設定を読み込む</button><button id="copy">設定をコピー</button>
+          <button id="dump">JSON 保存</button><button id="save" disabled>画像のみ</button>
+        </div>
+        <small>清書用の候補は「設定付きPNG」で保存。設定付きPNG または JSON から調整を再開できます。</small>
+        <input type="file" accept=".json,.png" id="file" hidden />
+      </section>
+    </aside>
+  </main>
+  <div id="toast" hidden role="status"></div>
+  <script>
+    "use strict";
+    /*__ENGINE__*/
+    const src = __MIX_DATA__;
+    const $ = (s) => document.getElementById(s),
+      [W, H] = src.frame,
+      hasMask = !!src.fields.length;
+    $("name").textContent = src.title;
+    document.title = src.title + " · Rough Mixer";
+    $("resolution").textContent = W + " × " + H + " · sRGB · " + src.revision.slice(-6);
+    $("resolution").title = src.revision;
+    const looks = [
+      neutral,
+      { ...neutral, ev: -1.3, shadow: 58, bounce: 49, p0: 59, p1: 48 },
+      {
+        ...neutral,
+        ev: -2.5,
+        shadow: 82,
+        bounce: 87,
+        p0: 103,
+        p1: 83,
+        r0: 78,
+        r1: 62,
+        x0: 16,
+        y0: 42,
+        x1: 87,
+        y1: 64,
+        c0: "#386eff",
+        c1: "#ff348a",
+      },
+    ];
+    let st = initial(),
+      last = JSON.stringify(st),
+      history = [],
+      ready = false,
+      moving = false,
+      zoom = 1,
+      cx = 0.5,
+      cy = 0.5;
+    let locked = -1;
+    let full, small, frame, timer, toastTimer;
+    const controls = {},
+      chips = ["#bba6ff", "#77cbd0", "#ffb389"];
+    function notify(t) {
+      $("toast").textContent = t;
+      $("toast").hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => ($("toast").hidden = true), 2500);
+    }
+    function commit() {
+      const next = JSON.stringify(st);
+      if (next !== last) {
+        history.push(last);
+        if (history.length > 80) history.shift();
+        last = next;
+        $("undo").disabled = false;
+      }
+    }
+    function apply(s) {
+      if (s.weights !== st.weights) locked = -1;
+      st = s;
+      commit();
+      refresh();
+    }
+    function weights(i, value) {
+      if (locked === i) return;
+      if (locked !== -1) {
+        const w = st.weights,
+          available = 1 - w[locked];
+        w[i] = Math.min(available, value / 100);
+        w[3 - i - locked] = available - w[i];
+        return;
+      }
+      const w = st.weights,
+        j = (i + 1) % 3,
+        k = (i + 2) % 3,
+        sum = w[j] + w[k];
+      w[i] = value / 100;
+      w[j] = (1 - w[i]) * (sum ? w[j] / sum : 0.5);
+      w[k] = Math.max(0, 1 - w[i] - w[j]);
+    }
+    function control(parent, key, name, min, max, step, unit, tone, index) {
+      const el = document.createElement("div");
+      el.className = "control";
+      el.innerHTML =
+        '<label for="' +
+        key +
+        '">' +
+        name +
+        '</label><input type="range" id="' +
+        key +
+        '"><div class="read"><input type="number" aria-label="' +
+        name +
+        ' 数値">' +
+        unit +
+        "</div>";
+      const [range, num] = el.querySelectorAll("input");
+      if (index !== undefined) {
+        let b = document.createElement("button");
+        b.className = "source";
+        b.title = name + " のみ表示";
+        b.innerHTML = '<img alt="">' + name;
+        b.onclick = () => {
+          locked = -1;
+          weights(index, 100);
+          commit();
+          refresh();
+        };
+        el.firstChild.replaceWith(b);
+        el.classList.add("withLock");
+        const lock = document.createElement("button");
+        lock.className = "lock";
+        lock.title = name + "の比率を固定";
+        lock.setAttribute("aria-label", lock.title);
+        lock.onclick = () => {
+          locked = locked === index ? -1 : index;
+          sync();
+        };
+        b.after(lock);
+      }
+      range.setAttribute("aria-label", name);
+      for (const n of [range, num]) Object.assign(n, { min, max, step });
+      function set(val) {
+        if (index !== undefined) weights(index, val);
+        else st[key] = val;
+        refresh();
+      }
+      range.oninput = () => set(+range.value);
+      range.onchange = commit;
+      num.onchange = () => {
+        const limit = index !== undefined && locked !== -1 ? (1 - st.weights[locked]) * 100 : max;
+        if (num.value !== "" && +num.value >= min && +num.value <= limit + 1e-9) {
+          set(+num.value);
+          commit();
+        } else {
+          sync();
+          const maxInput = Math.floor((limit + 1e-9) / step) * step;
+          notify(min + " 〜 " + Number(maxInput.toFixed(2)) + " の値を入力してください");
+        }
+      };
+      num.onkeydown = (e) => {
+        if (e.key === "Enter") num.blur();
+      };
+      el.ondblclick = (e) => {
+        if (e.target === range) {
+          set(index === undefined ? neutral[key] : 100 / 3);
+          commit();
+        }
+      };
+      controls[key] = { el, range, num, min, max, step, index, tone };
+      $(parent).append(el);
+    }
+    chips.forEach((c, i) => control("mix", "w" + i, "ABC"[i], 0, 100, 0.1, "%", c, i));
+    control("tone", "ev", "露光量", -4, 2, 0.05, "EV");
+    if (hasMask) {
+      control("tone", "shadow", "落ち影", 0, 100, 1, "%");
+      control("tone", "bounce", "照り返し", 0, 100, 1, "%");
+    }
+    for (const i of [0, 1]) {
+      const label = "光源 " + (i + 1),
+        id = "c" + i;
+      $("l" + i).innerHTML =
+        '<div class="row"><b><input type="color" id="' +
+        id +
+        '" aria-label="' +
+        label +
+        'の色">' +
+        label +
+        '</b><span id="xy' +
+        i +
+        '" style="font-size:11px;color:var(--muted)"></span></div>';
+      $(id).oninput = (e) => {
+        st[id] = e.target.value;
+        refresh();
+      };
+      $(id).onchange = commit;
+      control("l" + i, "p" + i, "強さ", 0, 150, 1, "%");
+      control("l" + i, "r" + i, "広がり", 12, 160, 1, "%");
+      for (const k of ["p", "r"])
+        controls[k + i].range.setAttribute(
+          "aria-label",
+          label + " " + controls[k + i].range.getAttribute("aria-label"),
+        );
+    }
+    function sync() {
+      for (const [k, c] of Object.entries(controls)) {
+        const v = c.index === undefined ? st[k] : st.weights[c.index] * 100;
+        c.range.value = v;
+        c.num.value = v.toFixed(c.step === 1 ? 0 : c.step === 0.1 ? 1 : 2);
+        c.range.style.setProperty("--fill", (100 * (v - c.min)) / (c.max - c.min) + "%");
+        c.el.style.setProperty(
+          "--tone",
+          c.tone || ("pr".includes(k[0]) ? st["c" + k[1]] : "var(--accent)"),
+        );
+        if (c.index !== undefined) {
+          const lock = c.el.querySelector(".lock"),
+            fixed = locked === c.index;
+          lock.classList.toggle("active", fixed);
+          lock.setAttribute("aria-pressed", fixed);
+          lock.innerHTML =
+            '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0' +
+            (fixed ? "v3" : "") +
+            'M12 14v3"/></svg>';
+          c.range.disabled = c.num.disabled = fixed;
+          let item = document.querySelectorAll(".weights i")[c.index];
+          item.style.background = c.tone;
+          item.style.width = v + "%";
+          c.el.firstChild.classList.toggle("active", v === 100);
+        }
+      }
+      for (const i of [0, 1]) {
+        const pin = $("pin" + i),
+          x = st["x" + i],
+          y = st["y" + i];
+        pin.hidden = !moving;
+        pin.style.cssText = "left:" + x + "%;top:" + y + "%;--tone:" + st["c" + i];
+        $("c" + i).value = st["c" + i];
+        $("xy" + i).textContent = "X " + x + "   Y " + y;
+      }
+      document.querySelectorAll("#looks button").forEach((b, i) =>
+        b.classList.toggle(
+          "active",
+          Object.keys(neutral).every((k) => st[k] === looks[i][k]),
+        ),
+      );
+      $("place").classList.toggle("active", moving);
+      $("place").textContent = moving ? "配置を完了" : "光源を移動";
+    }
+    function refresh() {
+      sync();
+      queue();
+    }
+    $("undo").onclick = () => {
+      if (!history.length) return;
+      locked = -1;
+      last = history.pop();
+      st = JSON.parse(last);
+      $("undo").disabled = !history.length;
+      refresh();
+    };
+    $("equal").onclick = () => apply({ ...st, weights: initial().weights });
+    $("reset").onclick = () => {
+      moving = false;
+      fit();
+      apply(initial());
+    };
+    document
+      .querySelectorAll("#looks button")
+      .forEach((b, i) => (b.onclick = () => apply({ ...st, ...looks[i] })));
+    $("place").onclick = () => {
+      moving = !moving;
+      if (moving) {
+        fit();
+        notify("画像の丸をドラッグして光源を移動");
+      }
+      sync();
+    };
+    function layout() {
+      const v = $("viewport"),
+        w = Math.min((v.clientWidth - 8) / W, (v.clientHeight - 4) / H) * W * zoom,
+        h = (w * H) / W;
+      const shift = (size, space, c) =>
+        size <= space ? (space - size) / 2 : Math.max(space - size, Math.min(0, space / 2 - c * size));
+      $("paper").style.cssText =
+        "width:" +
+        w +
+        "px;height:" +
+        h +
+        "px;top:" +
+        shift(h, v.clientHeight, cy) +
+        "px;left:" +
+        shift(w, v.clientWidth, cx) +
+        "px;cursor:" +
+        (zoom > 1 ? "grab" : "default");
+      $("fit").classList.toggle("active", zoom === 1);
+      $("detail").classList.toggle("active", zoom > 1);
+    }
+    function fit() {
+      cx = cy = 0.5;
+      zoom = 1;
+      layout();
+    }
+    $("fit").onclick = fit;
+    $("detail").onclick = () => {
+      [cx, cy, zoom] = src.detail;
+      layout();
+    };
+    new ResizeObserver(layout).observe($("viewport"));
+    let drag;
+    $("viewport").onpointerdown = (e) => {
+      const pin = e.target.classList.contains("pin");
+      if (!pin && zoom === 1) return;
+      e.preventDefault();
+      $("viewport").setPointerCapture(e.pointerId);
+      drag = {
+        i: pin ? e.target.id.slice(-1) : null,
+        x: e.clientX,
+        y: e.clientY,
+        cx,
+        cy,
+        rect: $("paper").getBoundingClientRect(),
+      };
+    };
+    $("viewport").onpointermove = (e) => {
+      if (!drag) return;
+      const { i, rect: r } = drag;
+      if (i !== null) {
+        st["x" + i] = clamp(Math.round(((e.clientX - r.left) * 100) / r.width), 0, 100);
+        st["y" + i] = clamp(Math.round(((e.clientY - r.top) * 100) / r.height), 0, 100);
+        refresh();
+      } else {
+        cx = clamp(drag.cx - (e.clientX - drag.x) / r.width, 0, 1);
+        cy = clamp(drag.cy - (e.clientY - drag.y) / r.height, 0, 1);
+        layout();
+      }
+    };
+    $("viewport").onlostpointercapture = () => {
+      drag = null;
+      commit();
+    };
+    function peek(on) {
+      $("paper").classList.toggle("peek", on);
+      $("compare").classList.toggle("active", on);
+    }
+    $("compare").onpointerdown = (e) => {
+      $("compare").setPointerCapture(e.pointerId);
+      peek(true);
+    };
+    $("compare").onlostpointercapture = () => peek(false);
+    window.onblur = () => peek(false);
+    window.onkeydown = (e) => {
+      if (e.code === "Space" && !e.target.matches("input,button")) {
+        e.preventDefault();
+        peek(true);
+      }
+    };
+    window.onkeyup = (e) => {
+      if (e.code === "Space") peek(false);
+    };
+    function dataFor(images, w, h) {
+      const tmp = document.createElement("canvas");
+      tmp.width = w;
+      tmp.height = h;
+      const ctx = tmp.getContext("2d", { willReadFrequently: true });
+      const arrays = images.map((img) => {
+        ctx.drawImage(img, 0, 0, w, h);
+        return ctx.getImageData(0, 0, w, h).data;
+      });
+      return {
+        w,
+        h,
+        arrays,
+        out: ctx.createImageData(w, h),
+        mask: new Uint8Array(w * h),
+        rim: new Uint8Array(w * h),
+        cover: new Uint8Array(w * h),
+        weights: "",
+      };
+    }
+    function paint(buf, s, canvas) {
+      const {w,h}=buf;
+      const out=renderPixels(buf,s);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      canvas.getContext("2d").putImageData(out, 0, 0);
+    }
+    function queue() {
+      if (!ready) return;
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        paint(small, st, $("work"));
+        $("msg").textContent = "プレビュー";
+        timer = setTimeout(finalRender, 155);
+      });
+    }
+    function finalRender() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      paint(full, st, $("work"));
+      $("msg").textContent =
+        JSON.stringify(st) === JSON.stringify(initial()) ? "均等平均 ・ 補正なし" : "原寸レンダー";
+    }
+    function download(blob, ext, prefix = "rough") {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = prefix + "-" + src.revision + "-" + Date.now() + "." + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+    function settings() {
+      return JSON.stringify({ revision: src.revision, settings: st });
+    }
+    // A single PNG tEXt chunk carries the ASCII settings, never the source images.
+    const keyword = "RoughMixer\0";
+    function crc32(bytes) {
+      let crc = -1;
+      for (const b of bytes) {
+        crc ^= b;
+        for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+      }
+      return (crc ^ -1) >>> 0;
+    }
+    function withSettings(png, json) {
+      const text = new TextEncoder().encode("tEXt" + keyword + json);
+      const chunk = new Uint8Array(text.length + 8);
+      const view = new DataView(chunk.buffer);
+      view.setUint32(0, text.length - 4);
+      chunk.set(text, 4);
+      view.setUint32(chunk.length - 4, crc32(text));
+      // Canvas PNGs start with the signature and the fixed-size IHDR chunk.
+      return new Blob([png.slice(0, 33), chunk, png.slice(33)], {type:"image/png"});
+    }
+    async function readSettings(file) {
+      if (!/\.png$/i.test(file.name)) return JSON.parse(await file.text());
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const view = new DataView(bytes.buffer);
+      const decoder = new TextDecoder();
+      for (let pos = 8; pos + 12 <= bytes.length;) {
+        const size = view.getUint32(pos), end = pos + 8 + size;
+        if (end + 4 > bytes.length) break;
+        if (view.getUint32(pos + 4) === 0x74455874 && size < 16384) {
+          const text = decoder.decode(bytes.subarray(pos + 8, end));
+          if (text.startsWith(keyword)) {
+            if (view.getUint32(end) !== crc32(bytes.subarray(pos + 4, end))) throw Error();
+            return JSON.parse(text.slice(keyword.length));
+          }
+        }
+        pos = end + 4;
+      }
+      throw Error("設定付きPNG または JSON を選んでください");
+    }
+    function saveImage(includeSettings) {
+      finalRender();
+      const snapshot = settings();
+      $("work").toBlob((blob) => {
+        if (!blob) return notify("PNG を書き出せませんでした");
+        if (includeSettings) download(withSettings(blob, snapshot), "png", "mix");
+        else download(blob, "png");
+      }, "image/png");
+    }
+    $("save").onclick = () => saveImage(false);
+    $("package").onclick = () => saveImage(true);
+    $("dump").onclick = () => {
+      download(new Blob([settings()], { type: "application/json" }), "json");
+      notify("清書用の設定を書き出しました。採用する場合はチャットでお知らせください。");
+    };
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(settings());
+        notify("設定をコピーしました");
+      } catch {
+        prompt("設定をコピーしてください", settings());
+      }
+    };
+    $("load").onclick = () => $("file").click();
+    $("file").onchange = async (e) => {
+      try {
+        const { revision, settings: s } = await readSettings(e.target.files[0]);
+        if (revision !== src.revision) throw Error("作品の版が異なります");
+        apply(validateSettings(s));
+        notify("設定を読み込みました");
+      } catch (err) {
+        notify(/^(作品の版|設定付きPNG)/.test(err.message) ? err.message : "設定ファイルを確認してください");
+      } finally {
+        e.target.value = "";
+      }
+    };
+    async function run() {
+      sync();
+      layout();
+      const images = await Promise.all(
+        [...src.photos, ...src.fields].map(async (url) => {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          return img;
+        }),
+      );
+      document.querySelectorAll(".source img").forEach((node, i) => {
+        const t = document.createElement("canvas");
+        t.width = t.height = 100;
+        const size = W / src.detail[2];
+        t.getContext("2d").drawImage(
+          images[i],
+          W * src.detail[0] - size / 2,
+          H * src.detail[1] - size / 2,
+          size,
+          size,
+          0,
+          0,
+          100,
+          100,
+        );
+        node.src = t.toDataURL();
+      });
+      full = dataFor(images, W, H);
+      const scale = Math.min(1, 600 / W, 900 / H);
+      small = dataFor(images, Math.round(W * scale), Math.round(H * scale));
+      paint(full, initial(), $("base"));
+      ready = true;
+      finalRender();
+      $("save").disabled = false;
+      $("package").disabled = false;
+    }
+    run().catch((e) => {
+      $("msg").textContent = "読み込みに失敗しました";
+      console.error(e);
+    });
+  </script>
+</html>

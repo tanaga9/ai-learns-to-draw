@@ -6,6 +6,7 @@ on:
       - 'library/workflow/*.py'
       - 'library/mannequin/approval.py'
       - 'library/visual_review/**'
+      - 'library/rough_mixer/**'
       - 'library/reference_board/**'
       - 'library/python-svg/review.py'
       - 'pyproject.toml'
@@ -17,6 +18,7 @@ on:
       - 'library/workflow/*.py'
       - 'library/mannequin/approval.py'
       - 'library/visual_review/**'
+      - 'library/rough_mixer/**'
       - 'library/reference_board/**'
       - 'library/python-svg/review.py'
       - 'pyproject.toml'
@@ -42,3 +44,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
       - run: uv run --locked --no-default-groups --group imaging python -B -m unittest discover -s library/visual_review/tests -v
       - run: uv run --locked --no-default-groups --group imaging python -B -m unittest discover -s library/reference_board/tests -v
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: uv run --locked --no-default-groups --group imaging python -B -m unittest discover -s library/rough_mixer -v

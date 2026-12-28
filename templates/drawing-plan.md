@@ -10,7 +10,7 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **Intent** — Study or artwork? Who is the picture for? What should they notice or feel at delivery size? Which pose, framing or other constraints must survive? Where are you guessing about the audience?
 
-**[00 · Visual Brief](visual-brief.md)** — What is already agreed? If a [Mood Board](../techniques/visual-brief.md) is needed, which version and combination did the user select? Which required cues, freedoms and exclusions will the roughs share? Which images may contributors see?
+**[00 · Visual Brief](visual-brief.md)** — What is already agreed? Which [Visual Development Board](../techniques/visual-brief.md) page, snapshot and user guides define the intended result? Which required cues, freedoms and exclusions will the roughs share? Which images may contributors see?
 
 **[Priorities](../techniques/visual-brief.md#priorities-and-visible-evidence)** — What must survive? How would a plausible error change the reading? When can you check it? Record essential exclusions, trade-offs and flexible details.
 
@@ -18,7 +18,11 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Direction approval](../WORKFLOW.md#from-brief-to-delivery)** — Which choices are fixed? What work does the recorded decision cover? When using 3D, identify the chosen render and its separate approval. [Verify on resume](../WORKFLOW.md#who-decides).
 
+**[Layout choice](../techniques/3d-reference.md#when-to-use-3d)** — What does the 2D layout already settle? If 3D is required or needed, which spatial question will it answer and which parts must be modelled?
+
 **[Figure checks](figure/brief.md) (if applicable)** — Identify the design cues, pose, support and any provisional mannequin features. For another subject, name its defining relationships.
+
+**[02 · Return to the same board](../techniques/visual-brief.md#return-to-the-board-at-02) (3D)** — Identify the 00 page, the approved render ID and revision, and the saved comparison. What did the user mark or say? What stays fixed, what should the artists redraw and which choices remain open? Record any renewed approvals and link the updated rough brief.
 
 **[02a · Direct 3DCG preview](../techniques/3d-reference.md#direct-cleanup-preview) (optional)** — What would a preview clarify before the roughs? Which approved camera render may the selected backend receive? Which matched crops would reveal a change in support or expression? What should the roughs clarify?
 
@@ -50,13 +54,15 @@ If a choice belongs to the user, [plan the comparison or control](../techniques/
 
 **[03 · Starting from scratch](../techniques/production-planning.md#starting-from-scratch)** — What goes into the [common rough brief](rough-brief.md)? For a figure, which design cues and landmarks must survive the pose? Where does the brief call for more or less than [moderate detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs)? Link a [Character Design Sheet](character-design.md) if useful. What choices remain open to three independent artists? Where will you save the three originals and their unblurred equal-weight blend? What will you compare across all four? Record any exception.
 
+**[04–05 · Rough Mixer](../techniques/ensemble-rough-sketching.md#choose-a-mix)** — Which three source versions, equal mean and page revision belong together? Record the user’s choice or delegation, settings and reviewed full-size PNG. Does the chosen mix preserve the required cues?
+
 **[Cleanup backend](../techniques/model-assisted-cleanup.md#cleanup-backends)** — For each pass, ImageGen (default) or explicitly selected Forge Neo? May this backend receive the guide and all visible context? For Forge Neo, is the private profile usable? If unavailable, record the blocker and keep the guide. Omit connection details, model settings and prompts.
 
 **[img2img check](../techniques/model-assisted-cleanup.md#check-an-img2img-pass) (if used)** — Which guide did the lead verify for submission? How will its framing survive resizing? For a comparison, which inputs stay fixed and which vary together?
 
 **[Stage 1 exploration](../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) (optional)** — What may be redrawn? What must survive? Where supported, how will you vary seeds at the starting strength? Which loss would justify a lower strength with matched seeds? How will the user compare whole images? When will you stop?
 
-**[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For Stage 1 of original work from scratch, submit the reviewed mean, a locally repaired copy or a [layer guide](../techniques/model-assisted-cleanup.md#prepare-layer-guides). How does each input map back to the full mean? If using another Stage 1 guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
+**[Production route](../DRAWING_AS_CODE.md#production-framework)** — Which parts need a shared pass? For Stage 1 of original work from scratch, submit the selected Rough Mixer guide, a locally repaired copy or a [layer guide](../techniques/model-assisted-cleanup.md#prepare-layer-guides). How does each input map back to the selected full frame? If using another Stage 1 guide or skipping cleanup, which [exception](../WORKFLOW.md#route-choices-and-exceptions) applies? Record the repair tried or restriction and the actual input.
 
 | Part or group | Guide selected at 05 | Cleanup backend and planned raster or editable output | Evidence needed before assembly or delivery |
 | --- | --- | --- | --- |

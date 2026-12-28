@@ -14,7 +14,56 @@ Refined Anime is the default [project style](../README.md) for new [figure illus
 
 [Overview and step guide](workflow.md) · [Goal map](workflow.goals.svg) · [Workflow diagram](workflow.svg) · [YAML](workflow.yaml) · [Figure stages](../../workflows/figure-illustration.md) · [Review checklist](review-checklist.md)
 
-Apply these checks alongside the figure workflow. The [shared decisions](../../WORKFLOW.md#who-decides) cover the brief and any 3D render. No extra style approval is needed. For an edit, start at the first affected stage.
+Apply these checks alongside the figure workflow. Use the [shared approvals](../../WORKFLOW.md#who-decides) for exploration, the full brief and any 3D render. For an edit, start at the first affected stage.
+
+### From references to the brief at 00
+
+Follow the [figure workflow](../../workflows/figure-illustration.md). When visual choices are open, the user asks for a board or 3D is planned, compare existing references in the Mood Board area of the [Visual Development Board](../../techniques/visual-brief.md). Invite the user to mark a detail or draw a guide. Read back the marks and record the agreed cues in one Visual Brief. A settled 2D direction can go straight to the brief unless a board was requested.
+
+Agree on the character, gesture, essential contacts, mood and framing constraints. Leave the exact camera and crop open for 02 where appropriate. After direction approval, plan at 01 and [choose the layout at 02](../../techniques/3d-reference.md#when-to-use-3d). A clear 2D guide often suffices for expression or hair flow. If using 3D, obtain explicit approval of the camera render and [return to the same board](../../techniques/visual-brief.md#return-to-the-board-at-02) before the optional preview or the three independent roughs.
+
+Before assignment, consolidate either route in the [shared rough brief](../../templates/rough-brief.md). Record the pose, expression, silhouette, hair, clothing, light and the source for each. Preserve what conveys composure and where the softer detail should survive. Reuse settled decisions without requesting another approval.
+
+### Optional composition sketches at 00
+
+Draw new compositions **only when the user explicitly requests sketches**. An open camera choice, a Mood Board request or a hand-drawn guide alone leaves the standard route unchanged.
+
+For a requested [Concept Board](../../techniques/concept-board.md#compare-compositions), agree on the limited scope and pass `concepts` first. The lead normally draws three [DaC](../../DRAWING_AS_CODE.md) sketches. Compare them side by side, accept [freehand guides](../../techniques/concept-board.md#freehand-guides) and wait for a selection. For production, [bind the chosen version](../../library/project_state/README.md#explore-and-select-a-concept) to the full brief. One explicit reply may settle both.
+
+Within that comparison, [ImageGen](../../techniques/concept-board.md#optional-imagegen-at-00) is available only on user request or when DaC work stalls on a specific visual problem. The [cleanup default at 06](../../techniques/model-assisted-cleanup.md#cleanup-backends) stays the same.
+
+### Share the selected image
+
+If the brief includes a selected composition sketch, give the 3D artist and **all three rough artists the same full image** selected at 00. If the user chose B2, use B2 throughout. Match the file to the [approved selection](../../library/project_state/README.md#explore-and-select-a-concept) by artifact ID and revision. Supply the file or an accessible project-relative path and have each artist open it before starting. Keep the other candidates and marked board with the decision record.
+
+| Stage | What to do with the image |
+| --- | --- |
+| **02 · 3D blockout, if used** | Model the parts needed to test the uncertain relationship. Show the render beside the selected image, explain its scope and wait for explicit render approval. Revisit the same board with the approved view. |
+| **03 · Independent roughs** | Give each artist the selected image and the approved camera render. Apply the [priorities by feature](#reference-priorities-by-feature) below. Without 3D, use the agreed 2D layout for the structural cues. Each artist designs their own contours. |
+| **03 · Revisions** | Return even a small expression or gaze change to [each affected artist](../../techniques/ensemble-rough-sketching.md#revise-the-independent-passes). Share the intended reading and let each artist resolve the contours independently. |
+| **04 · Rough Mixer** | [Open the mixer](../../library/rough_mixer/README.md#prepare-a-round) when the three current roughs arrive. Preserve the equal mean. Let the user keep it or tune weights and lighting, including after revisions. |
+| **05–06 · Guide and cleanup** | Check the chosen PNG against all three roughs and their mean. Verify gaze, expression, silhouette and contacts under the selected light. Use the reviewed guide for Stage 1. Keep the reference image out of the blend and cleanup inputs. |
+
+Record the shared reference in the [rough brief](../../templates/rough-brief.md). The passes are independent interpretations of a common image. Never trace it. If the selection changes, renew direction approval and recheck affected layouts and assignments.
+
+### Reference priorities by feature
+
+Follow the current agreed brief and any explicit decisions about individual features first. Use the agreed design cues from the brief and permitted references, including a selected composition sketch when available. Without 3D, use the agreed 2D layout for structure. **The render governs only the features approved at 02.** Treat mannequin hair, clothing, face and colours as provisional unless the user adopted them for the design.
+
+| Feature | Primary reference | What each artist preserves or redraws |
+| --- | --- | --- |
+| Camera, field of view, crop and perspective | Approved 3D render | Match the horizon, projected scale, frame edges and depth order. Keep the focal point agreed in the brief. |
+| Pose, skeleton and weight | Approved 3D render | Place the head, spine, joints and supporting limbs. Fit the character's proportions and contours to those anchors. |
+| Grip, support and object contact | Approved 3D render | Keep the contact surfaces and which form passes in front. Recheck the grip after adding sleeves. |
+| Facial identity, gaze and expression | Agreed design references and brief | Preserve the face, gaze target and emotion. Rebuild the features for the approved head turn and eye line. |
+| Hairstyle, length and volume | Agreed design references and brief | Keep the part, fringe, ties and characteristic silhouette. Redraw the fall and overlaps around the posed head, shoulders and clothing. |
+| Outfit, layers and garment silhouette | Agreed design references and brief | Keep the cut, fit, fullness, hem length and defining details. Rebuild the drape, tension and folds around the posed body and supports. |
+| Palette, mood and emphasis | Agreed design references and brief | Preserve local colours, warm and cool balance and the order of accents. Replace temporary mannequin colours. |
+| Light direction and shadows | Approved 3D lighting, when fixed | Use the agreed key direction and softness. Recalculate cast and contact shadows for the actual hair and clothes. If lighting was provisional, follow the brief and lighting references. |
+
+For example, if the brief specifies long hair and a flared skirt on a seated figure, keep both even when the mannequin has short hair and fitted shorts. Draw the hair falling past the turned shoulder and the skirt spreading over the thighs and seat. Check that the seated weight still reads.
+
+At **02** the lead marks stand-ins and any exceptions in the shared brief. If a required detail conflicts with the approved structure, such as a sleeve hiding a required grip, settle the overlap before assigning **03**. Reopen the [affected decision](../../WORKFLOW.md#who-decides) if the solution changes the direction or approved view. At **04–05** check each rough and the mean against the agreed design and layout. Look for inherited mannequin details even when all three artists agree.
 
 ### Intermediate goals
 
@@ -28,7 +77,7 @@ Follow the conditions in the [step guide](workflow.md) generated from [workflow.
 
 Use 10 only when refinement is needed. If a hair highlight competes with the eyes, try [reducing its intensity](../../WORKFLOW.md#choose-parts-and-tune-the-finish) and compare the face and the whole picture. Keep [trial values](../../library/workflow/README.md#local-progress) separate from accepted settings. At 11, judge the whole picture afresh.
 
-![Refined Anime from the paired cues in the brief through roughs, cleanup, optional edits and review at delivery size](workflow.svg)
+![Refined Anime from the Visual Development Board through layout and design review, independent roughs, cleanup, optional edits and review at delivery size](workflow.svg)
 
 ### Where to return
 

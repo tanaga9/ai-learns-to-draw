@@ -20,7 +20,7 @@ Use `uv run --locked python` in place of `python3` for project scripts. No shell
 
 The individual requirements files below the library directories still support isolated installs and the existing CI jobs. When changing shared requirements, update the corresponding group and run `uv lock`. Commit [uv.lock](../uv.lock) with the configuration. Keep `.venv/` local. The lock covers the current tools under the [compatibility policy](#compatibility).
 
-Run all seven offline suites from the repository root.
+Run the offline suites from the repository root. Rough Mixer also uses Node.js to reproduce the browser export.
 
 ```sh
 uv run --locked python -B -m unittest discover -s library/python-svg
@@ -28,6 +28,7 @@ uv run --locked python -B -m unittest discover -s library/forge_neo/tests
 uv run --locked python -B -m unittest discover -s library/project_state/tests
 uv run --locked python -B -m unittest discover -s library/visual_review/tests
 uv run --locked python -B -m unittest discover -s library/reference_board/tests
+uv run --locked python -B -m unittest discover -s library/rough_mixer
 (cd library/python-svg && uv run --locked python -B -m unittest discover -s linework/tests)
 (cd library/python-svg && uv run --locked python -B -m unittest discover -s render_tests)
 ```
@@ -55,6 +56,8 @@ Use [Reference Board](reference_board/README.md) to find registered references b
 Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, gradients, shared clip geometry, colour adjustments and motif placement. [Combine registered raster layers with vector shapes](python-svg/drawing/README.md#combine-cleanup-images) in one SVG. [Compare matched crops](python-svg/drawing/README.md#compare-local-changes) and check changes outside the intended edit.
 
 Use [Finish Studio](python-svg/drawing/STUDIO.md) for offline A/B review, color, texture, masks and pins on an SVG or PNG. The [panel API](python-svg/drawing/README.md#interactive-finish-controls) adds artwork-specific part switches and sliders.
+
+For three registered roughs, [Rough Mixer](rough_mixer/README.md) computes the equal mean in the browser and lets the user test other weights and two movable lights before cleanup.
 
 ## SVG linework
 

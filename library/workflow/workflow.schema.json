@@ -29,7 +29,7 @@
     },
     "mandatoryRule": {
       "type": "object", "additionalProperties": false, "required": ["rule"],
-      "properties": {"rule": {"const": "repair-mean-on-copy"}}
+      "properties": {"rule": {"enum": ["choose-layout", "finalize-rough-brief", "revise-independent-roughs", "open-rough-mixer", "use-selected-guide", "repair-mean-on-copy"]}}
     },
     "cleanupComparison": {
       "type": "object", "additionalProperties": false, "required": ["min_cleanup_candidates"],

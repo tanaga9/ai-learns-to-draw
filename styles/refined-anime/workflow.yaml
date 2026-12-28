@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../library/workflow/workflow.schema.json
-# Apply within the figure workflow. Brief and camera approvals are shared.
+# Apply within the figure workflow. Use the shared brief and camera approvals.
 version: 2
 title: Refined Anime
 phases:
@@ -8,17 +8,21 @@ phases:
     steps:
       - id: board
         stage: "00"
-        title: Compare references
+        title: Visual Development Board
         icon: mood
-        when: visual choices are open or a board is requested
+        when: visual comparison, a user sketch or a board is needed, or 3D is planned
         agent:
-          action: Show different ways to combine presence and charm on the Mood Board.
+          action: Compare existing references and user guides. Keep space for sketches and any approved render.
+          must:
+            - Use the board for an unclear direction, combining reference details, a user drawing, an explicit request or planned 3D. Reuse an existing board for local edits. Settled 2D work can go straight to the brief.
+            - Keep the editable board location and a snapshot of the agreed cues. Read back saved marks within their scope.
           must_not:
-            - Treat an unmarked option as rejection or a selection as approval of the full brief.
+            - Start a new drawing just because a board is open.
+            - Treat a mark as approval or infer a preference from an unmarked option.
         goal:
           id: references
           number: 1
-          title: Selectable references
+          title: Visual Development Board
           outcome: Users can mark individual features on the reference board.
           criteria:
             - Each mark identifies one feature and its source on the board.
@@ -38,8 +42,11 @@ phases:
         agent:
           action: Name what gives the figure presence and where a quieter charm will show.
           must:
+            - Use the agreed reference cues and any user guides. Leave open camera choices for layout at 02.
             - Include pose, contacts, framing, lighting, exclusions and choices left open.
             - Register the agreed brief and verify the direction gate before 01.
+          may:
+            - Draw composition sketches only on explicit user request. Agree on the scope and pass the concepts gate first. For production, bind the chosen version to the full brief.
         goal:
           id: direction
           number: 2
@@ -73,7 +80,9 @@ phases:
         title: Stage the gesture
         icon: camera
         agent:
-          action: Group the silhouette and broad shadows. Test the pose at thumbnail size.
+          action: Check silhouette and support at thumbnail size. Identify any spatial question that still needs 3D.
+          must:
+            - rule: choose-layout
           check: Is the intended action clear before adding facial detail?
         done_when: The action and support read at thumbnail size.
 
@@ -81,12 +90,15 @@ phases:
         stage: "02"
         title: Check the camera
         icon: cube
-        when: using a 3D blockout
+        when: the brief requires 3D or a spatial question needs it
+        group: camera-review
         gate: layout
         agent:
-          action: Check the head turn, overlaps and support in the chosen crop.
+          action: Check the head turn, overlaps and support in the chosen crop. Show the camera render for approval.
           must:
-            - Show the chosen render and wait for approval before previews or roughs.
+            - If the user selected a composition sketch, give the 3D artist that exact version before staging the scene.
+            - Mark provisional face, hair, clothing, colours and lighting. Record the scope of each approved feature.
+            - Show the chosen render alongside any selected image. Explain differences and wait for render approval before previews or roughs.
           must_not:
             - Treat a chosen camera angle as approval of the crop.
         goal:
@@ -97,51 +109,104 @@ phases:
           criteria:
             - Moving the camera alone leaves pose and lighting intact.
             - The saved view reproduces the crop and visible contacts shown to the user.
+            - The brief distinguishes approved structure from mannequin details to replace.
           reopen_if:
             - The view, pose or lighting changes materially.
         user:
           approval: Adjust the view if needed and approve the rendered crop before roughs or previews.
         done_when: The user has approved the exact camera render and its scope is recorded.
 
+      - id: board-review
+        stage: "02"
+        title: Return to the same board
+        icon: board
+        when: the brief requires 3D or a spatial question needs it
+        group: camera-review
+        requires_approval: blockout
+        agent:
+          action: Compare the approved render with the original guides. Refine expression, hair, clothing and light.
+          must:
+            - Place the exact approved render on the same Visual Development Board. Preserve earlier marks and versions.
+            - Show the comparison and read back any changes. Reopen affected approvals if the brief or layout changes materially.
+            - Record the reviewed board and render versions and the scope of each approved cue.
+        goal:
+          id: design-review
+          number: 4
+          title: Design review on the same board
+          outcome: The rough artists know what to keep from the render and what to redraw.
+          criteria:
+            - The approved structure, provisional details and agreed refinements are distinct.
+            - The review matches the current render and saved guides.
+          reopen_if:
+            - The render changes or a new mark affects the design.
+        user:
+          choice: Mark what to keep or change, or describe it in chat.
+        done_when: The review is recorded and no blocking design decision remains.
+
   - id: guide
     title: Prepare the cleanup guide
     steps:
+      - id: rough-brief
+        stage: "03"
+        title: Finalize the rough brief
+        icon: brief
+        inputs: [silhouette, board-review]
+        requires_approval: direction
+        agent:
+          action: Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+          must:
+            - rule: finalize-rough-brief
+        done_when: Every artist can use the same anchors and knows what remains open.
+
       - id: roughs
         stage: "03"
         title: Direct all three roughs
         icon: share
         kind: dark
-        inputs:
-          - silhouette
-          - blockout
+        inputs: [rough-brief]
         requires_approval: direction
         gate: rough
         agent:
-          action: Give three independent artists the same gesture, gaze and expression. Leave local contours open.
+          action: Give all three artists the same brief, design references and layout. Each draws and revises independently.
           must:
-            - Verify current approval of the camera render when using 3D.
+            - If a composition sketch was selected, verify that each artist opens the same image ID and revision used for layout.
+            - Record agreed exceptions first. Apply the render only within its approved scope.
+            - Use the agreed 2D layout for structure. When using 3D, verify approval and share the render only for the camera, pose or contacts it establishes.
+            - Follow the brief and agreed design references for identity, gaze target, expression, hairstyle, hair volume, garment design, silhouette, palette and mood.
+            - Redraw hair flow, folds and overlaps around the posed body and supports. Rebuild shadows using the approved light or the agreed design if lighting is provisional.
+            - Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
             - Keep the three passes isolated and save each original.
+            - rule: revise-independent-roughs
+          must_not:
+            - Trace the reference or share other candidates, board annotations or peer roughs.
+          check: Do the chosen hair and clothing designs fit the approved pose and contacts?
         goal:
           id: rough
-          number: 4
+          number: 5
           title: One matching rough per artist
           outcome: Each rough matches the chosen pose and framing.
           criteria:
+            - When a composition image was selected, all three artists used that exact version.
             - Each original matches the approved view or 2D layout in pose, contacts and crop.
+            - Each rough preserves the agreed hair and clothing silhouettes in the new pose.
           reopen_if:
+            - A selected reference is missing or differs between artists.
             - A required anchor drifts in any rough.
-        done_when: Three independent originals share the intended anchors.
+        done_when: The three current independent passes share the intended anchors.
 
       - id: mean
         stage: "04"
-        title: Compare the mean
+        title: Open Rough Mixer
         icon: average
         agent:
-          action: Average the roughs equally without blur. View all four at the same scale.
+          action: Compare the three roughs with their equal mean. Try weights and lighting.
           must:
-            - Preserve the mean before testing a repair.
+            - Include only the three roughs in the mean. Keep the composition image and layout out of cleanup inputs.
+            - rule: open-rough-mixer
           check: Do the roughs agree on the key gesture and gaze?
-        done_when: The unblurred mean is saved and the roughs agree on the required anchors.
+        user:
+          choice: Keep the equal mean or choose a mix for cleanup.
+        done_when: The equal mean is saved and the intended mix is identified for review.
         resume_at: roughs
 
       - id: inspect
@@ -150,14 +215,14 @@ phases:
         icon: inspect
         type: parallel
         agent:
-          action: Trace the expression and the pose through the mean.
+          action: Compare each rough, the mean and the chosen mix with the design and layout.
         branches:
           - id: gaze
             title: Eyes and face
             action: Check lid angles, iris overlap and how the cheeks follow the mouth.
           - id: shapes
             title: Hair and cloth
-            action: Check the locks around the skull and how folds follow the pose.
+            action: Check hair volume and garment cut against the design, then hair flow and folds against the pose.
         done_when: Both checks identify which cues survived and which need repair.
 
       - id: guide
@@ -171,6 +236,7 @@ phases:
           action: Name the cue that carries warmth, such as a lifted lower lid. Preserve it along with weight and contact.
           must:
             - rule: repair-mean-on-copy
+            - rule: use-selected-guide
         done_when: The guide preserves the required expression, weight and contacts.
 
   - id: cleanup
@@ -184,9 +250,9 @@ phases:
         requires_approval: direction
         gate: cleanup
         agent:
-          action: Use the reviewed mean. Keep the gesture clear. Group light and shadow before adding glints.
+          action: Use the chosen mix. Preserve gesture and the balance of light and shadow.
           must:
-            - Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
+            - Verify the submitted image against the saved guide or its documented derivative.
         done_when: The submitted guide and the unedited return are available for review.
 
       - id: compare
@@ -202,7 +268,7 @@ phases:
           check: Did cleanup preserve the warmth visible in the guide?
         goal:
           id: comparison
-          number: 5
+          number: 6
           title: Cleanup comparison viewer
           outcome: Users can compare full images and matching close-ups.
           when: {min_cleanup_candidates: 2}
@@ -229,7 +295,7 @@ phases:
           check: Do the same overlaps and expression survive the redraw?
         goal:
           id: redraw
-          number: 6
+          number: 7
           title: Editable vector redraw
           outcome: The chosen parts can be edited as vector paths.
           criteria:
@@ -252,7 +318,7 @@ phases:
           check: Do the edges and shadows agree across layers?
         goal:
           id: regions
-          number: 7
+          number: 8
           title: Source picker by region
           outcome: Switching one region’s source leaves the rest unchanged.
           when: the user wants to mix sources by region
@@ -276,7 +342,7 @@ phases:
           check: Does the focal point read more clearly without losing warmth?
         goal:
           id: controls
-          number: 8
+          number: 9
           title: Independent adjustments
           outcome: Users can preview each effect and share its settings.
           when: the user wants sliders or the strength is undecided

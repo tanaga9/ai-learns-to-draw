@@ -20,19 +20,21 @@ phases:
 
       - id: mood
         stage: "00"
-        title: Mood Board
+        title: Visual Development Board
         icon: mood
-        when: key choices are open or a board is requested
+        when: visual comparison, a user sketch or a board is needed, or 3D is planned
         agent:
-          action: Compare permitted references in tldraw.
+          action: Compare existing references and user guides. Keep space for sketches and any approved render.
           must:
-            - Use an editable Mood Board and read back the saved marks.
+            - Use the board for an unclear direction, combining reference details, a user drawing, an explicit request or planned 3D. Reuse an existing board for local edits. Settled 2D work can go straight to the brief.
+            - Keep the editable board location and a snapshot of the agreed cues. Read back saved marks within their scope.
           must_not:
-            - Infer preferences from unmarked options.
+            - Start a new drawing just because a board is open.
+            - Treat a mark as approval or infer a preference from an unmarked option.
         goal:
           id: references
           number: 1
-          title: Selectable references
+          title: Visual Development Board
           outcome: The user can point to a feature without adopting the whole example.
           criteria:
             - Each mark identifies a source and the feature it applies to.
@@ -121,7 +123,6 @@ phases:
           action: Choose tools, layers and early tests.
           should:
             - Test uncertain relationships with serious consequences first.
-            - Recommend a 3D blockout for uncertain camera, pose, contact or light.
         done_when: The plan names critical relationships, early tests and who can judge them.
 
       - id: layout
@@ -129,7 +130,9 @@ phases:
         title: Set the composition
         icon: camera
         agent:
-          action: Fix the camera, crop and lighting.
+          action: Set crop and lighting. Identify any spatial question that still needs 3D.
+          must:
+            - rule: choose-layout
         goal:
           id: composition
           number: 4
@@ -144,7 +147,8 @@ phases:
       - id: render
         stage: "02"
         title: Review the 3D view
-        when: using a 3D blockout
+        when: the brief requires 3D or a spatial question needs it
+        group: camera-review
         icon: cube
         kind: keep
         gate: layout
@@ -167,13 +171,50 @@ phases:
           approval: Approve this exact camera render.
         done_when: The user has approved this version of the render and the decision is recorded.
 
+      - id: board-review
+        stage: "02"
+        title: Return to the same board
+        icon: board
+        when: the brief requires 3D or a spatial question needs it
+        group: camera-review
+        requires_approval: render
+        agent:
+          action: Compare the approved render with the original references and user guides. Resolve the remaining design choices.
+          must:
+            - Place the exact approved render on the same Visual Development Board. Preserve earlier marks and versions.
+            - Show the comparison and read back any changes. Reopen affected approvals if the brief or layout changes materially.
+            - Record the reviewed board and render versions and the scope of each approved cue.
+        goal:
+          id: design-review
+          number: 6
+          title: Design review on the same board
+          outcome: The rough artists know what to keep from the render and what to redraw.
+          criteria:
+            - The approved structure, provisional details and agreed refinements are distinct.
+            - The review matches the current render and saved guides.
+          reopen_if:
+            - The render changes or a new mark affects the design.
+        user:
+          choice: Mark what to keep or change, or describe it in chat.
+        done_when: The review is recorded and no blocking design decision remains.
+
   - id: guide
     title: Build a reliable guide
     steps:
+      - id: rough-brief
+        stage: "03"
+        title: Finalize the rough brief
+        icon: brief
+        inputs: [layout, board-review]
+        requires_approval: direction
+        agent:
+          action: Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+          must:
+            - rule: finalize-rough-brief
+        done_when: Every artist can use the same anchors and knows what remains open.
+
       - id: roughs
-        inputs:
-          - layout
-          - render
+        inputs: [rough-brief]
         requires_approval: direction
         stage: "03"
         title: Draw one composition
@@ -182,10 +223,11 @@ phases:
         kind: dark
         gate: rough
         agent:
-          action: Give three independent artists the same anchors.
+          action: Each artist draws and revises one rough using the shared anchors.
           must:
             - Check current render approval when using 3D.
             - Keep the three passes isolated and preserve each original.
+            - rule: revise-independent-roughs
         branches:
           - id: rough-a
             title: Rough A
@@ -198,48 +240,52 @@ phases:
             action: Artist 3
         goal:
           id: rough
-          number: 6
+          number: 7
           title: One rough per artist
           outcome: Each pass tests a different rendering of the same composition.
           criteria:
             - Each original matches the shared anchors, contacts and crop.
           reopen_if:
             - An artist changes the composition or sees another pass.
-        done_when: All three originals are available in the same frame.
+        done_when: The three current passes share a frame and meet the latest brief.
 
       - id: mean
         stage: "04"
-        title: Blend the roughs
+        title: Open Rough Mixer
         inputs:
           - rough-a
           - rough-b
           - rough-c
         icon: average
         agent:
-          action: Average all three equally without blur.
+          action: Compare the three roughs with their equal mean. Try weights and lighting.
           must:
             - Register all three in the same frame before averaging.
-        done_when: The unblurred equal-weight mean is saved alongside the originals.
+            - rule: open-rough-mixer
+        user:
+          choice: Keep the equal mean or choose a mix for cleanup.
+        done_when: The equal mean is saved and the intended mix is identified for review.
 
       - id: guide
         stage: "05"
         title: Inspect the guide
         icon: inspect
         agent:
-          action: Compare the mean with all three originals at the same scale. Check shared landmarks against the layout and any permitted references.
+          action: Check the chosen mix against the layout, references and all three passes at the same scale.
           must:
             - rule: repair-mean-on-copy
+            - rule: use-selected-guide
           check: Do the independent passes offer enough alternatives?
         goal:
           id: guide
-          number: 7
+          number: 8
           title: Reviewed cleanup guide
           outcome: The guide separates fixed relationships from shapes cleanup may refine.
           criteria:
             - Required contacts remain clear in the guide even where the three originals differ in contour.
             - Landmarks shared by all three roughs match the agreed layout and any relevant permitted references.
           reopen_if:
-            - A required cue is obscured or the originals share a structural error.
+            - A rough or mix changes, a required cue is obscured or the originals share a structural error.
         done_when: The guide preserves required relationships and any documented exceptions are resolved.
         resume_at: roughs
 
@@ -254,10 +300,10 @@ phases:
         kind: dark
         gate: cleanup
         agent:
-          action: Use the reviewed mean for the first model pass.
+          action: Use the reviewed Rough Mixer selection for the first model pass.
           must:
             - Verify current approvals, input permissions, framing and the selected backend before each submission.
-            - Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
+            - Verify the submitted image against the saved guide or its documented derivative.
         done_when: The exact guide and each unedited return are available for comparison.
 
       - id: select
@@ -273,7 +319,7 @@ phases:
           check: Does the cleanup preserve the relationships in a sound guide?
         goal:
           id: comparison
-          number: 8
+          number: 9
           title: Cleanup comparison viewer
           outcome: The user can switch between candidates at the same scale.
           criteria:
@@ -322,7 +368,7 @@ phases:
             - Record actual human feedback separately from agent judgments and automated checks.
         goal:
           id: final-review
-          number: 9
+          number: 10
           title: Whole-picture review
           outcome: The finished image can be judged independently of the intermediate checks.
           criteria:
@@ -342,7 +388,7 @@ phases:
             - Keep the artwork, a representative preview and the study notes.
         goal:
           id: delivery
-          number: 10
+          number: 11
           title: Delivery files
           outcome: The recipient can open the artwork and make any required edits.
           criteria:

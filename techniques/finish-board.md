@@ -2,7 +2,7 @@
 
 [Workflow](../WORKFLOW.md#standard-route) · 07–11 · Choose a finish with the user
 
-The [Mood Board](visual-brief.md) records what the user wanted. The **Finish Board** shows what the actual candidates deliver. Keep the original board and Visual Brief intact. The **working SVG** holds the reversible assembly. A board card points to a saved version of that SVG or to a source image.
+The [Visual Development Board](visual-brief.md) preserves the initial Mood Board and any design refinements agreed after 3D layout. The **Finish Board** shows what the actual candidates deliver. Keep the original board and Visual Brief intact. The **working SVG** holds the reversible assembly. A board card points to a saved version of that SVG or to a source image.
 
 ## When to use it
 
@@ -22,7 +22,7 @@ For an [optional finishing pass](model-assisted-cleanup.md#optional-finishing-pa
 2. When the user requests a board or visual comparison would help, use [the same editor order and safeguards as at 00](visual-brief.md#editor-order-and-stop-condition). Try Obsidian Tldraw Bridge first, then tldraw Offline. If neither is usable, notify the user and stop **at the current decision**. Preserve the working files. Never substitute another board or silently proceed. Use a separate page or board. If the new images have tighter sharing limits, use a separate file in an authorized destination.
 3. Place movable, labelled previews of A, B and any further candidates at the same scale. Line up a tight crop and a wider view for the disputed detail. Include the last accepted version and any working mix. Use [Reference Board](../library/reference_board/README.md) for permitted supporting material and [Visual Review](../library/visual_review/README.md) for matched registered views. Never embed the working SVG or its hidden sources in a board that may receive only the visible preview.
 4. Ask a concrete question in the user's language. “B's weave is clearer, but its folds change the elbow. Keep the whole sleeve, only the cuff, or A throughout?” Let the user rearrange or annotate the options. Inspect their edits before updating the mix. Show the result in the whole picture and record the user's actual choice separately from the lead's recommendation. Wait for the requested selection when a choice is pending.
-5. After standalone review, optionally bring back the agreed Mood Board snapshot beside the selected image or mix. Compare it with the original intent, required cues and exclusions. Identify useful departures and accidental drift. Record accepted changes in a new brief revision. A major change of direction reopens 00 and any affected 3D approval.
+5. After standalone review, optionally bring back the relevant Visual Development Board snapshot beside the selected image or mix. Compare it with the original intent, required cues and exclusions. Identify useful departures and accidental drift. Record accepted changes in a new brief revision. A major change of direction reopens 00 and any affected 3D approval.
 
 Use the [selection badges](visual-brief.md#selection-badges) on this board too. Label whole images and detail crops with their source versions. A check on whole A and another on B's cuff suggests A as the base with B's cuff. Confirm the scope before mixing. Keep the original Stage 1 intact and show the resulting assembly for review. Leave badges out of the artwork, model inputs and delivery files.
 

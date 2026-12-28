@@ -96,9 +96,12 @@ phases:
 
 ### Shared safeguards
 
-Most rules and conditions are plain text. Two production checks use structured values.
+Most rules and conditions are plain text. These production checks use structured values.
 
-- In `agent.must`, use a list item `- rule: repair-mean-on-copy` for the rough guide. If the mean obscures a required cue or relationship, preserve the original and try the repair on a copy. Edit the shared wording in [the compiler](definition.mjs). The tests verify the rule ID, its placement and its appearance in the views. Review changes to the meaning of the wording directly.
+- In `agent.must`, use `- rule: choose-layout` before the optional 3D group and `- rule: finalize-rough-brief` where both routes rejoin before assignment.
+- In `agent.must`, use `- rule: revise-independent-roughs` at the rough assignment to keep revisions with each artist and repeat blending and review.
+- Use `- rule: open-rough-mixer` at 04 and `- rule: use-selected-guide` at 05. The figure summary combines these in its 03–05 step. The lead runs the [mixer command](../rough_mixer/README.md) when the current set is complete. Rendering the workflow only describes this action.
+- Use `- rule: repair-mean-on-copy` for the guide check. If the mean obscures a required cue or relationship, preserve the original and try the repair on a copy. Edit the shared wording in [the compiler](definition.mjs). The tests verify the rule ID, its placement and its appearance in the views. Review changes to the meaning of the wording directly.
 - For a cleanup comparison, use `goal.when: {min_cleanup_candidates: 2}` as in the example. The number determines the offer label. The schema rejects values below two. Both published cleanup viewers use two and still require the agent to review a single return.
 
 ### Updating an earlier v2 file
@@ -156,7 +159,7 @@ steps:
 - Give the diagram a `title` and a nonempty `steps` list. Each step and lane needs a unique lowercase `id` beginning with a letter, a `title` and an `action`. IDs can include digits and hyphens. Duplicate keys, aliases and unknown fields fail validation.
 - List steps in reading order. A plain step continues downwards. A `type: parallel` step runs all two to four branches. A `type: choice` step takes one. Each branch is a single card. A branch with `stop: true` ends there. The next step joins all continuing parallel results or accepts any one continuing choice. For deeper branches, use a separate detail diagram.
 - Use `when` to describe a condition. Adjacent steps with identical `when` text form one unit. Run them together when it holds. Otherwise follow the dashed **SKIP** path around the entire unit, including its branches. Each different condition creates a separate decision. The renderer draws both routes and leaves evaluation of the condition to the reader.
-- Optionally list every possible immediate predecessor in `inputs`. Include both the bypass and the continuing lanes, excluding stopped lanes. For instance, `roughs` accepts `[layout, render]` because a 2D layout needs no 3D render. These are possible connections. Only a parallel join requires every active lane. A step that can be first has `data-entry="true"` in the SVG. Keep earlier evidence and file dependencies in [Project State](../project_state/README.md).
+- Optionally list every possible immediate predecessor in `inputs`. Include both the bypass and the continuing lanes, excluding stopped lanes. For instance, the common `rough-brief` step accepts `[layout, board-review]`. A 2D layout goes directly to the shared brief. The 3D route groups render approval and the return to the same board. These are possible connections. Only a parallel join requires every active lane. A step that can be first has `data-entry="true"` in the SVG. Keep earlier evidence and file dependencies in [Project State](../project_state/README.md).
 - Use `choice` for **USER CHOICE**, `approval` for **APPROVAL REQUIRED** and `check` for **AGENT CHECK**. Stop for agreement at an applicable approval. A preference or agent check cannot grant it. A step can declare `requires_approval` for an earlier unconditional approval or an earlier approval in the same conditional unit. The latter cannot satisfy a requirement outside that unit.
 - The `gate` field names the applicable Project State check. Only Project State verifies the recorded decision for a work. The renderer never runs commands from YAML.
 - Pair a specific `check` with an earlier step ID in `on_failure` for a recovery case. The SVG includes these notes and gate details in its step descriptions. Keep the full [retry guidance](../../WORKFLOW.md#where-to-resume) separate from the forward diagram.

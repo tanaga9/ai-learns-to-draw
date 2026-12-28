@@ -12,13 +12,16 @@ The lead records the user's decision for the exact version and scope. Check [Pro
 
 | Decision | Scope and stopping point |
 | --- | --- |
-| References at 00 | For open visual choices or a requested board, gather permitted references with [Reference Board](library/reference_board/README.md) and agree on the cues to use. A settled direction can proceed without a board if none was requested. |
-| Exploration at 00 | For an open explanation, agree on limited 2D exploration and pass `concepts` before [Concept Board](techniques/concept-board.md) thumbnails. Record first readings alone and in context, separately from preference. Stop for a comparison-only study. For production, [bind one chosen sketch](library/project_state/README.md#explore-and-select-a-concept) to the full brief. Use existing 3D views or agree on a separate limited layout before building one. |
+| Visual Development Board at 00 | [Use one editable board](techniques/visual-brief.md#00a--identify-the-open-choices) to clarify an uncertain direction, combine references or let the user sketch. Also use it when requested or when planning 3D. Reuse the existing page for local edits. A settled 2D brief can proceed without a board. Opening a board does not initiate drawing. |
+| Optional exploration at 00 | Use a [Concept Board](techniques/concept-board.md) for an open explanation or when the user explicitly requests composition sketches. Agree on limited 2D exploration and pass `concepts` before drawing. For explanations, record first readings separately from preference. Stop for a comparison-only study. For production, [bind the chosen sketch](library/project_state/README.md#explore-and-select-a-concept) to the full brief. Use existing 3D views or agree on a separate limited layout before building one. |
 | Direction before 01 | Present one [Visual Brief](techniques/visual-brief.md#confirm-the-direction). A clear user instruction covering the combination counts. Otherwise wait for explicit agreement on the whole, including what the artist may decide. A provisional choice covers only its stated scope. Pass `direction` before 01. |
-| 3DCG at 02 | Recommend a [blockout](techniques/3d-reference.md) for new illustrations. It is optional unless required by the brief. Check `layout` before building. Follow the [figure setup](workflows/figure-illustration.md#stage-the-gesture) when applicable. Show the chosen camera render as soon as it is ready, explain which choices it establishes and include a second view if helpful. Wait for explicit approval of the render before preview, roughs or cleanup. |
+| 3DCG at 02 | [Choose the smallest useful layout](techniques/3d-reference.md#when-to-use-3d). Stay in 2D if the intended view, overlaps and supports are clear. Use 3D when the brief requires it or a consequential spatial question remains that 3D can resolve. Check `layout` before building. Even for one part, show the exact render and its scope and wait for explicit approval before preview, roughs or cleanup. |
+| Return to the board at 02 | After explicit production render approval, [return to the same Visual Development Board](techniques/visual-brief.md#return-to-the-board-at-02) before any 02a preview or rough assignment. Show the render beside the original cues and guides. Settle design differences with the user and record what to keep, replace and leave open in the shared rough brief. |
+| Shared rough brief at 03 | Both routes use [one brief](templates/rough-brief.md) before assignment. Carry forward the agreed 2D layout and any approved 3D evidence within its scope. Name the source for each feature, resolve remaining conflicts and leave local drawing choices to the artists. Reuse settled decisions without asking again. |
+| Rough Mixer at 04 | Once the three current production roughs are ready, the lead [opens Rough Mixer](library/rough_mixer/README.md#prepare-a-round). Let the user keep the equal mean, adjust the mix or delegate the choice. Wait for the choice before cleanup unless already settled or delegated. Saving a trial alone does not choose it. |
 | Guide at 05 and returns at 07 | The lead reviews these. Ask for further approval only when the brief requires it or a choice reopens the agreed direction or setup. Keep human selection separate from the lead's judgment. |
 
-**Boards.** For Mood, Concept and Finish Boards, follow the [editor order](techniques/visual-brief.md#editor-order-and-stop-condition). Try Obsidian Tldraw Bridge first, then tldraw Offline only if unavailable. If neither works, notify the user and stop at the current step. Never substitute another format or bypass the board. Offer [movable badges](techniques/visual-brief.md#selection-badges), read back the saved marks within their scope and leave unmarked options neutral. Record explicit agreement separately. A clear answer in chat suffices.
+**Boards.** For the Visual Development Board, including its Mood Board area, and for Concept and Finish Boards, follow the [editor order](techniques/visual-brief.md#editor-order-and-stop-condition). Try Obsidian Tldraw Bridge first, then tldraw Offline only if unavailable. If neither works, notify the user and stop at the current step. Never substitute another format or bypass the board. Offer [movable badges](techniques/visual-brief.md#selection-badges), read back the saved marks within their scope and leave unmarked options neutral. Record explicit agreement separately. A clear answer in chat suffices.
 
 **Changes.** Pause affected work immediately on a material change. Preserve earlier versions and unaffected choices, update the brief, advance the direction revision and confirm the new combination. If only the chosen render changes within scope, reopen 02 alone. For a [user-adjusted Blender camera](techniques/3d-reference.md#user-adjusted-blender-camera), verify the saved active view. If missing or unsaved, wait for the user to save it. Never silently save, recover or revert. Selecting an angle leaves approval of the rendered crop open.
 
@@ -32,7 +35,7 @@ Use the [overview and step guide](workflows/diagrams/common.md) for actions, bra
 
 ### Optional 3DCG preview before roughs
 
-After the user approves the production camera render at 02, go straight to 03 unless the user requests a preview or a quick test would guide the roughs. For example, will the hand still read against the coat once the model adds folds? Skip 02a if the project uses no blockout or the brief excludes model assistance.
+After reviewing the approved render on the same board at 02, continue to 03 unless the user requests a preview or a quick test would guide the roughs. For example, will the hand still read against the coat once the model adds folds? Skip 02a if the project uses no blockout or the brief excludes model assistance.
 
 At **02a**, [try a direct cleanup preview](techniques/3d-reference.md#direct-cleanup-preview) using only that render. Show the labelled result beside the approved view. Carry useful observations into the brief at 03. Keep the generated image separate from the three independent roughs, their mean and both production cleanup stages. If the proposed direction or setup changes substantially, [renew the relevant approval](#who-decides) before continuing.
 
@@ -52,7 +55,7 @@ When requested or when there is a specific improvement to test, an [optional Sta
 
 Use existing results when they answer the question. For an authorized [different base model](techniques/model-assisted-cleanup.md#another-base-model), preserve A and run a separate 06–07 from the same guide for B. Judge each independently.
 
-At 07–11, offer a [Finish Board](techniques/finish-board.md) for open choices. Use it when requested, following the [board rules](#who-decides). Keep the Mood Board. Record the selection and repeat affected checks through 11 after any change.
+At 07–11, offer a [Finish Board](techniques/finish-board.md) for open choices. Use it when requested, following the [board rules](#who-decides). Preserve the Visual Development Board and its review snapshots. Record the selection and repeat affected checks through 11 after any change.
 
 ### Choose parts and tune the finish
 
@@ -98,7 +101,7 @@ Respect a request to stop. A known failure or an unchecked requirement keeps its
 
 ## Carry the style through production
 
-Keep the intended impression and its visible cues in the brief across roughs, cleanup, reconstruction and assembly. Check the combined result in context. For [Refined Anime](styles/refined-anime/README.md#workflow), apply the style checks alongside the figure workflow under the same approvals. Preserve the existing direction for local edits.
+Keep the intended impression and its visible cues in the brief across roughs, cleanup, reconstruction and assembly. Check the combined result in context. For [Refined Anime](styles/refined-anime/README.md#workflow), apply the style checks alongside the figure workflow under the same approvals. Leave open camera choices for 02. If the user requests [composition sketches](styles/refined-anime/README.md#optional-composition-sketches-at-00), share the selected version with the 3D artist and all three rough artists. Preserve the existing direction for local edits.
 
 ## What to check at each step
 
@@ -108,12 +111,12 @@ Use the [generated guide](workflows/diagrams/common.md) to decide when to move o
 | --- | --- |
 | 00 | [Priorities, exclusions and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence) · [Exploration and approval limits](#who-decides) |
 | 01 | [Plan](templates/drawing-plan.md) for the viewer, delivery size, format and reference limits. Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Test the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md) early and name a fallback. |
-| 02 | Check the silhouette and action at thumbnail size, perspective, contact, value groups, [lighting](library/mannequin/scene-builder.md#lighting-guides) and layer order. |
-| 02a | [Optional preview](#optional-3dcg-preview-before-roughs) after render approval. Check permissions, crop, pose, contacts and light before 03. |
+| 02 | Check the silhouette and action at thumbnail size, perspective, contact, value groups, [lighting](library/mannequin/scene-builder.md#lighting-guides) and layer order. When using 3D, obtain render approval and [revisit the board](techniques/visual-brief.md#return-to-the-board-at-02) before roughs. |
+| 02a | [Optional preview](#optional-3dcg-preview-before-roughs) after the board review. Check permissions, crop, pose, contacts and light before 03. |
 | 03 | [Plan independent passes](techniques/production-planning.md#starting-from-scratch) with one [rough brief](templates/rough-brief.md). Share [anchors, design cues, detail and shadow requirements](techniques/ensemble-rough-sketching.md#design-the-independent-passes). Flag provisional mannequin features. |
-| 04 | [Blend and compare](techniques/ensemble-rough-sketching.md#blend-without-losing-the-originals) at matching scale. Check [identity](techniques/figure-drawing.md#check-the-design-across-passes), doubled shadows, lost contacts and shared errors. |
-| 05 | The lead confirms [cleanup groups](techniques/model-assisted-cleanup.md#prepare-layer-guides), essential relationships, likely misreadings and allowed redraws. Check visible Musts, crop and backend dimensions. Keep lighting passes out of the guide. Schedule remaining checks. |
-| 06 | Set [delegation limits and fallback](techniques/specialist-model-delegation.md). Verify the [actual guide, frame and permissions](techniques/model-assisted-cleanup.md#check-an-img2img-pass) before every submission. Save inputs and returns. |
+| 04 | [Open Rough Mixer](techniques/ensemble-rough-sketching.md#choose-a-mix) with the three registered passes. Compare the equal mean with the chosen mix. Check [identity](techniques/figure-drawing.md#check-the-design-across-passes), doubled shadows, lost contacts and shared errors. |
+| 05 | Verify the selected PNG, [cleanup groups](techniques/model-assisted-cleanup.md#prepare-layer-guides), essential relationships and allowed redraws. Check visible Musts, crop and backend dimensions. Preserve the chosen lighting and exclude separate 3D construction passes. |
+| 06 | Set [delegation limits and fallback](techniques/specialist-model-delegation.md). For a mixer round, [verify the chosen PNG](library/rough_mixer/README.md#verify-before-cleanup) against the current roughs and selection. Check the [actual guide, frame and permissions](techniques/model-assisted-cleanup.md#check-an-img2img-pass) before every submission. Save inputs and returns. |
 | 07 | [Review the return](#choosing-a-cleanup) in context and against its own guide at matched bounds. Check anatomy, contacts, surrounding forms, perspective, crop and [shadows](techniques/materials-and-lighting.md#from-layout-to-cleanup). |
 | 08 | For [reconstruction](techniques/code-reconstruction.md#generated-outputs), test and undo a local edit. Render rebuilt marks without the source. Disclose retained raster. |
 | 09 | For [assembly](techniques/finish-board.md#assemble-in-one-svg), save the first composite. Toggle contributions and check boundaries, scale, occlusion, light and shadows. |
@@ -124,7 +127,9 @@ Use the [generated guide](workflows/diagrams/common.md) to decide when to move o
 ## Route choices and exceptions
 
 - **Original illustration.** For [work from scratch](techniques/production-planning.md#starting-from-scratch), select one composition and assign three independent roughs to three isolated subagents. Preserve the originals and their unblurred equal-weight [ERS mean](techniques/ensemble-rough-sketching.md#blend-without-losing-the-originals). Compare all four at matching scale. Use Model-Assisted Cleanup (MAC) and visual review by default.
-- **Stage 1 guide.** Use that mean as the actual Stage 1 MAC input, including for ImageGen. When the mean obscures a brief-critical relationship, keep the original and test a local repair on a copy. For separate passes, [prepare layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) from that mean or average the corresponding layers of all three roughs. Use another guide only if the repair still leaves a brief-critical problem or the brief restricts use or preparation of the mean. Record the visible problem, the repair attempted or applicable restriction, and the image actually submitted. For [Stage 2](#choosing-a-cleanup), the selected Stage 1 output is the guide by design.
+- **Rough revisions.** Each subagent owns [revisions to its rough](techniques/ensemble-rough-sketching.md#revise-the-independent-passes), including small adjustments. Return a shared change to all three artists and a local defect to the affected artist. The lead coordinates feedback, preserves each round and repeats 04–05 with the current three passes. Keep lead edits separate from the independent set.
+- **Rough Mixer.** [Open the mixer at 04](techniques/ensemble-rough-sketching.md#choose-a-mix) for each complete set, including after revisions. Preserve the three sources and their unblurred equal mean. Keep the page, settings and full-size exports local to that round. The mean is the starting view. An intentional change of weights or lighting is a normal guide choice.
+- **Stage 1 guide.** At 05 compare the selected full-size PNG with the mean and each rough. Use the reviewed selection as the actual Stage 1 MAC input, including for ImageGen. When the user or backend requires a smaller frame, [fit and verify a smaller guide](library/rough_mixer/README.md#fit-a-smaller-cleanup-frame) from the full-size selection. Record the actual input separately. If the blend obscures a required relationship, preserve it and test a local repair on a copy. Record the exact version used. For separate passes, [prepare layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) from that selection. Use an unrelated guide only if repair still leaves a brief-critical problem or the brief restricts the guide. Record the problem or restriction and the actual input. For [Stage 2](#choosing-a-cleanup), the selected Stage 1 output remains the guide.
 
 - **Cleanup backend.** At 01, plan for ImageGen unless Forge Neo is explicitly selected for local img2img. Before 06, follow the [backend selection rules](techniques/model-assisted-cleanup.md#cleanup-backends). Use the [shared client](library/forge_neo/README.md) for Forge Neo. It is unsupported without a usable `private/forge-neo/PROFILE.md`. Preserve the guide and report an unavailable selection. Never switch backends or sharing scope silently.
 
@@ -150,14 +155,18 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | Readers see the objects but miss the idea or infer an impossible action | 00 or the first lost cue | Compare the chosen concept with its first reading and intended context. Reopen the mechanism if already unclear there. Otherwise repair the first version that lost it. |
 | The picture fails as a whole | 05, 07, 08 or 11 | Compare the guide, cleanup, redraw and assembly to locate the first failure. If unclear, record the rejection and test one suspected cause. |
 | A convincing picture depicts a different action, structure or effect | First affected step | Identify the failed Must and trace its visible evidence back through the versions. Restore the last sound relationship and recheck the whole. If only a text-only comparison fails, record the result there. |
-| Composition, camera or pose | 02 | Recheck the silhouette and spatial guide. |
+| The concept or intended impression changes | 00 | Update the Visual Brief and revisit the Visual Development Board for any open visual decisions. Preserve unaffected cues. |
+| Composition, camera or pose | 02 | Recheck the 2D layout. Use 3D only as needed for the affected structure. Renew approval for a changed production render. |
 | A disputed proportion or contact already appears in the mannequin | 02 | Correct the form or replace the figure in a copy of the selected setup. Compare both views and obtain approval of the revised render. Remove superseded cues from later instructions. |
+| The board review reveals a conflict | 00 or 02 | Reopen 00 for a changed direction or 02 for a changed layout. Repeat the board review after renewed render approval. Keep in-scope design refinements in the rough brief. |
 | Only the 3DCG preview loses a cue | 02a → 03 | Keep the approved setup. Describe the lost cue in the rough brief. If the render itself is at fault, revisit 02. |
 | The roughs lack useful alternatives | 03 | Clarify anchors and reopen the disputed choice for independent passes. |
-| Misregistration or unequal weights | 04 | Check frame, dimensions and the averaging operation. |
+| Expression, gaze, hair, clothing or contours need drawing changes in the roughs | 03 → 04–05 | Update the affected cues and return each source to its artist. Reopen Rough Mixer with the current three. Reopen direction or layout first if affected. |
+| Only the rough weights, exposure or lighting effects change | 04 → 05 | Reuse the same three passes in Rough Mixer. Review the chosen image before cleanup. |
+| Misregistration, an incorrect baseline or a stale mix | 04 | Check the three input versions, frame and equal mean. Reopen the current mixer. Recheck the chosen weights, lighting and full export at 05. |
 | Anatomy or contact already fails in the guide | 05 | Check the landmarks and supporting structure against permitted evidence. |
 | An img2img pass ignores or crops the guide | 06 | [Check the actual input](techniques/model-assisted-cleanup.md#check-an-img2img-pass), resize mode and frame before tuning the prompt. |
-| Cleanup departs from a sound guide | 06 | Identify the lost cue. Narrow the delegated change or [test lower strength](techniques/model-assisted-cleanup.md#explore-stage-1-candidates) with a matched seed. Recheck the whole picture and the cue at 07. |
+| Cleanup loses a cue or introduces a line or paint defect | 06 | Keep the sound guide. Adjust the MAC instructions or [test lower strength](techniques/model-assisted-cleanup.md#explore-stage-1-candidates) with a matched seed. Recheck the whole picture and the cue at 07. |
 | Stage 2 changes a required cue or adds no visible benefit | 07 | Restore the intact Stage 1 image. If the fault was already present there, trace it back to the guide or first cleanup. |
 | A contour aligns but the expression changes in the redraw | 08 | [Compare edge softness](techniques/code-reconstruction.md#preserve-edge-softness) and visible stroke length at matched scale. Keep confirmed landmarks fixed. |
 | The redraw loses a feature or depends on a raster where editable marks are required | 08 | Compare the isolated marks with the source and rebuild missing forms. When the raster already meets the brief and file requirements, it remains a delivery candidate. |
@@ -166,7 +175,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | The parts match their targets but the interaction reads incorrectly | First affected step | Compare the pair across layout, guide, cleanup, redraw and assembly. Revisit the choice of target if needed. Recheck the interaction and the full scene. |
 | The intended impression is lost | 00, 01, 05, 06, 08 or 10 | Clarify an unclear brief at 00. Otherwise compare guide, cleanup, redraw and finish to locate the first change in expression or emphasis. |
 | The edit meets the criterion but viewers repeatedly reject the result | 01 | Revisit the criterion against the original brief and feedback. Keep the rejected examples. [Test the revised criterion](CAPABILITIES.md#testing-a-review-criterion) on new work before relying on it. |
-| Line weight, colour or light distracts | 10 | Isolate the treatment and compare it with the previous version. |
+| A local finish adjustment is needed in a completed image | 10 | Use [Finish Studio](library/python-svg/drawing/STUDIO.md) to isolate the change in line weight, colour or light. Compare the whole before and after. |
 | The export alone differs from the reviewed picture | 12 | Check bounds, fonts, dependencies and renderer settings. Recheck the exported image at 11. |
 
 ### When to stop retrying
@@ -183,7 +192,7 @@ Choose the project folder before saving board material at 00 or running scripts.
 artworks/<title>/
 ├── visual-brief.md  # When recording a board decision
 ├── plan.md
-├── rough/       # A, B, C, unblurred mean and Stage 1 guide
+├── rough/       # A, B, C, equal mean, mixer rounds and selected Stage 1 guide
 ├── cleanup/     # Stage 1 originals, optional Stage 2 and comparisons
 ├── src/         # Optional production scripts
 ├── artwork.svg  # When an editable SVG is part of delivery

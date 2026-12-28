@@ -7,6 +7,11 @@ const validate = ajv.compile(JSON.parse(readFileSync(schema,'utf8')))
 
 // Shared safeguards have one description across the guide and all diagrams.
 export const mandatoryRules = {
+  'choose-layout': 'Use the agreed 2D layout when it resolves perspective, foreshortening, overlap and support. Use 3D when required or when it can resolve a remaining spatial question. Model only the necessary parts. Arrange the board before building.',
+  'finalize-rough-brief': 'Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.',
+  'revise-independent-roughs': 'Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.',
+  'open-rough-mixer': 'As soon as all three current roughs are registered, save their unblurred equal mean and open Rough Mixer. Repeat after revisions. Let the user adjust weights and lighting or keep the mean.',
+  'use-selected-guide': 'Review the selected full-resolution PNG against the three roughs and mean. Record its revision and settings. For Stage 1 use that guide or verify and document the smaller frame or layer guides derived from it.',
   'repair-mean-on-copy': 'If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.'
 }
 

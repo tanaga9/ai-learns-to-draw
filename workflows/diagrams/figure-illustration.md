@@ -12,10 +12,10 @@ config:
     rankSpacing: 32
 ---
 flowchart TB
-  p_character["00 · Agree on identity and action<br/>GOAL 01 · Character brief — approval required"]:::approval
-  p_pose["01–02 · Make the gesture readable<br/>GOAL 02 · Gesture study<br/>GOAL 03 · Camera render<br/>Approval required when using 3D"]:::approval
-  p_guide["03–05 · Keep the figure consistent across roughs<br/>GOAL 04 · Aligned figure roughs"]:::standard
-  p_finish["06–12 · Check the character in the finished frame<br/>GOAL 05 · Contact comparison<br/>GOAL 06 · Character review"]:::standard
+  p_character["00 · Agree on identity and action<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned<br/>GOAL 02 · Character brief — approval required"]:::approval
+  p_pose["01–02 · Make the gesture readable<br/>GOAL 03 · Gesture study<br/>GOAL 04 · Camera render<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 05 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
+  p_guide["03–05 · Keep the figure consistent across roughs<br/>GOAL 06 · Aligned figure roughs"]:::standard
+  p_finish["06–12 · Check the character in the finished frame<br/>GOAL 07 · Contact comparison<br/>GOAL 08 · Character review"]:::standard
   p_character --> p_pose
   p_pose --> p_guide
   p_guide --> p_finish
@@ -28,6 +28,33 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ## 00 · Agree on identity and action
 
+### 00 · Visual Development Board (`board`)
+
+**Run when** visual comparison, a user sketch or a board is needed, or 3D is planned
+
+**Agent** Compare existing references and user guides. Keep space for sketches and any approved render.
+
+- **MUST** Use the board for an unclear direction, combining reference details, a user drawing, an explicit request or planned 3D. Reuse an existing board for local edits. Settled 2D work can go straight to the brief.
+- **MUST** Keep the editable board location and a snapshot of the agreed cues. Read back saved marks within their scope.
+- **MUST NOT** Start a new drawing just because a board is open.
+- **MUST NOT** Treat a mark as approval or infer a preference from an unmarked option.
+
+**GOAL 01 · Visual Development Board** (`references`)
+
+**Outcome** The user can identify the pose, expression and design cues to keep.
+
+**Criteria**
+
+- Each cue identifies the reference or guide and its intended use.
+
+**Reopen if**
+
+- A new mark changes the intended pose or design.
+
+**User choice** Mark details or sketch a guide.
+
+**Done when** The agreed cues and open choices are recorded.
+
 ### 00 · Define the character (`identity`)
 
 **Project State gate** `direction`
@@ -38,7 +65,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST NOT** Treat a reference choice or an exploration decision as production approval.
 - **SHOULD** Use permitted pose references to resolve an open technique. Respect the requested style.
 
-**GOAL 01 · Character brief** (`direction`)
+**GOAL 02 · Character brief** (`direction`)
 
 **Outcome** The pose, expression and key contacts describe one character in action.
 
@@ -60,11 +87,11 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Requires approval at** `identity`
 
-**Agent** Check the silhouette, weight and overlaps in the intended crop.
+**Agent** Check silhouette, weight and overlap. Use 2D if the crop settles the spatial relationships.
 
-- **SHOULD** Recommend a 3D blockout when viewpoint, light or contact is uncertain.
+- **MUST** Use the agreed 2D layout when it resolves perspective, foreshortening, overlap and support. Use 3D when required or when it can resolve a remaining spatial question. Model only the necessary parts. Arrange the board before building.
 
-**GOAL 02 · Gesture study** (`pose`)
+**GOAL 03 · Gesture study** (`pose`)
 
 **Outcome** The silhouette shows where the weight falls.
 
@@ -80,7 +107,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 02 · Verify the blockout (`blockout`)
 
-**Run when** using 3D
+**Run when** the brief requires 3D or a spatial question needs it (group `camera-review`)
 
 **Project State gate** `layout`
 
@@ -89,7 +116,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Wait for explicit approval of the shown render before previews, roughs or cleanup.
 - **MUST NOT** Treat a camera adjustment as approval of the rendered crop.
 
-**GOAL 03 · Camera render** (`layout-approval`)
+**GOAL 04 · Camera render** (`layout-approval`)
 
 **Outcome** The user can judge the exact crop, pose and lighting together.
 
@@ -105,32 +132,75 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Done when** The user has approved this version of the render and the decision is recorded.
 
+### 02 · Return to the same board (`board-review`)
+
+**Run when** the brief requires 3D or a spatial question needs it (group `camera-review`)
+
+**Requires approval at** `blockout`
+
+**Agent** Compare the approved pose and contacts with the original guides. Settle expression, hair and clothing.
+
+- **MUST** Place the exact approved render on the same Visual Development Board. Preserve earlier marks and versions.
+- **MUST** Show the comparison and read back any changes. Reopen affected approvals if the brief or layout changes materially.
+- **MUST** Record the reviewed board and render versions and the scope of each approved cue.
+
+**GOAL 05 · Design review on the same board** (`design-review`)
+
+**Outcome** The rough artists know what to keep from the render and what to redraw.
+
+**Criteria**
+
+- The approved structure, provisional details and agreed refinements are distinct.
+- The review matches the current render and saved guides.
+
+**Reopen if**
+
+- The render changes or a new mark affects the design.
+
+**User choice** Mark what to keep or change, or describe it in chat.
+
+**Done when** The review is recorded and no blocking design decision remains.
+
 ## 03–05 · Keep the figure consistent across roughs
 
-### 03–05 · Check the roughs (`roughs`)
+### 03 · Finalize the rough brief (`rough-brief`)
 
-**Agent** Compare the three independent passes with their mean. Inspect the face and supports.
+**Requires approval at** `identity`
+
+**Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+
+- **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+
+**Done when** Every artist can use the same anchors and knows what remains open.
+
+### 03–05 · Review in Rough Mixer (`roughs`)
+
+**Agent** Open Rough Mixer when all three passes arrive. Inspect the face and supports in the chosen mix.
 
 - **MUST** Check current render approval when using 3D.
 - **MUST** Keep the three passes isolated and preserve each original.
-- **MUST** Average the three passes equally without blur.
+- **MUST** Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
+- **MUST** As soon as all three current roughs are registered, save their unblurred equal mean and open Rough Mixer. Repeat after revisions. Let the user adjust weights and lighting or keep the mean.
 - **MUST** If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
+- **MUST** Review the selected full-resolution PNG against the three roughs and mean. Record its revision and settings. For Stage 1 use that guide or verify and document the smaller frame or layer guides derived from it.
 - **SHOULD** Flag provisional mannequin shapes and colours in the rough brief.
 
-**GOAL 04 · Aligned figure roughs** (`rough`)
+**GOAL 06 · Aligned figure roughs** (`rough`)
 
 **Outcome** Each artist keeps the same gaze, contact landmarks and crop.
 
 **Criteria**
 
 - Each original matches the gaze, contact points and crop in the chosen layout.
-- In the unblurred mean, gaze, joint structure and contacts remain clear even where contours double.
+- Compare gaze, joint structure and contacts in the equal mean and the chosen guide.
 
 **Reopen if**
 
 - The gaze shifts, a joint becomes ambiguous or a required contact is lost.
 
-**Done when** The reviewed mean preserves the expression, weight and supports.
+**User choice** Keep the equal mean or choose a mix for cleanup.
+
+**Done when** The selected guide preserves the expression, weight and supports.
 
 ## 06–12 · Check the character in the finished frame
 
@@ -140,7 +210,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Follow the common cleanup and delivery routes. Locate the first version that lost a required cue.
 
-**GOAL 05 · Contact comparison** (`contact`)
+**GOAL 07 · Contact comparison** (`contact`)
 
 **Outcome** Matching views show whether the figure still touches the intended surface.
 
@@ -160,7 +230,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Record actual human feedback separately from agent judgments and automated checks.
 
-**GOAL 06 · Character review** (`figure-review`)
+**GOAL 08 · Character review** (`figure-review`)
 
 **Outcome** The full picture conveys the intended identity and action.
 

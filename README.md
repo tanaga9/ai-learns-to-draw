@@ -12,9 +12,11 @@ An agent draws with code, inspects the result and revises individual marks. We c
 
 [Choose a workflow](workflows/README.md) for a character, an explanation, an information graphic or a study. For other subjects, start with the [common guide](workflows/diagrams/common.md). The [glossary](GLOSSARY.md) explains the terms used in the diagrams.
 
-At 00, write a [Visual Brief](templates/visual-brief.md). A [Mood Board](techniques/visual-brief.md) helps settle the look. A [Concept Board](techniques/concept-board.md) helps test which action communicates the idea. Check [what needs agreement](WORKFLOW.md#who-decides) before drawing.
+At 00, write a [Visual Brief](templates/visual-brief.md). Use the [Visual Development Board](techniques/visual-brief.md) to compare references and user sketches. After 3D render approval, return to that board to refine the design before roughs. A [Concept Board](techniques/concept-board.md) helps test which action communicates the idea. Check [what needs agreement](WORKFLOW.md#who-decides) before drawing.
 
 ## Produce a selected illustration
+
+Once the three independent roughs are ready, open [Rough Mixer](library/rough_mixer/README.md#prepare-a-round). Compare their equal mean with adjustments to weights and light, then review the chosen image before cleanup.
 
 Follow the [workflow diagram](workflows/diagrams/common.svg) for the sequence and the [goal map](workflows/diagrams/common.goals.svg) for what to check. See the [production policy](WORKFLOW.md#route-choices-and-exceptions) for delivery options and [where to resume](WORKFLOW.md#where-to-resume) if a check fails.
 

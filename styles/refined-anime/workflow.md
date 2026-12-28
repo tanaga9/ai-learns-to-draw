@@ -12,11 +12,11 @@ config:
     rankSpacing: 32
 ---
 flowchart TB
-  p_brief["00 · Agree on what to draw<br/>GOAL 01 · Selectable references<br/>Run when visual choices are open or a board is requested<br/>GOAL 02 · Written visual brief — approval required"]:::approval
-  p_composition["01–02 · Stage the gesture and camera<br/>GOAL 03 · Adjustable 3D layout<br/>Approval required when using a 3D blockout"]:::approval
-  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 04 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
-  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 05 · Cleanup comparison viewer<br/>Offer when two or more cleanups need comparison"]:::standard
-  p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when reconstructing editable marks<br/>GOAL 06 · Editable vector redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 07 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 08 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
+  p_brief["00 · Agree on what to draw<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned<br/>GOAL 02 · Written visual brief — approval required"]:::approval
+  p_composition["01–02 · Stage the gesture and camera<br/>GOAL 03 · Adjustable 3D layout<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 04 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
+  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 05 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
+  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 06 · Cleanup comparison viewer<br/>Offer when two or more cleanups need comparison"]:::standard
+  p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when reconstructing editable marks<br/>GOAL 07 · Editable vector redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 08 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 09 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
   p_delivery["11–12 · Review and deliver the whole picture"]:::standard
   p_brief --> p_composition
   p_composition --> p_guide
@@ -33,15 +33,18 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ## 00 · Agree on what to draw
 
-### 00 · Compare references (`board`)
+### 00 · Visual Development Board (`board`)
 
-**Run when** visual choices are open or a board is requested
+**Run when** visual comparison, a user sketch or a board is needed, or 3D is planned
 
-**Agent** Show different ways to combine presence and charm on the Mood Board.
+**Agent** Compare existing references and user guides. Keep space for sketches and any approved render.
 
-- **MUST NOT** Treat an unmarked option as rejection or a selection as approval of the full brief.
+- **MUST** Use the board for an unclear direction, combining reference details, a user drawing, an explicit request or planned 3D. Reuse an existing board for local edits. Settled 2D work can go straight to the brief.
+- **MUST** Keep the editable board location and a snapshot of the agreed cues. Read back saved marks within their scope.
+- **MUST NOT** Start a new drawing just because a board is open.
+- **MUST NOT** Treat a mark as approval or infer a preference from an unmarked option.
 
-**GOAL 01 · Selectable references** (`references`)
+**GOAL 01 · Visual Development Board** (`references`)
 
 **Outcome** Users can mark individual features on the reference board.
 
@@ -64,8 +67,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Name what gives the figure presence and where a quieter charm will show.
 
+- **MUST** Use the agreed reference cues and any user guides. Leave open camera choices for layout at 02.
 - **MUST** Include pose, contacts, framing, lighting, exclusions and choices left open.
 - **MUST** Register the agreed brief and verify the direction gate before 01.
+- **MAY** Draw composition sketches only on explicit user request. Agree on the scope and pass the concepts gate first. For production, bind the chosen version to the full brief.
 
 **GOAL 02 · Written visual brief** (`direction`)
 
@@ -98,7 +103,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 02 · Stage the gesture (`silhouette`)
 
-**Agent** Group the silhouette and broad shadows. Test the pose at thumbnail size.
+**Agent** Check silhouette and support at thumbnail size. Identify any spatial question that still needs 3D.
+
+- **MUST** Use the agreed 2D layout when it resolves perspective, foreshortening, overlap and support. Use 3D when required or when it can resolve a remaining spatial question. Model only the necessary parts. Arrange the board before building.
 
 **Agent check** Is the intended action clear before adding facial detail?
 
@@ -106,13 +113,15 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 02 · Check the camera (`blockout`)
 
-**Run when** using a 3D blockout
+**Run when** the brief requires 3D or a spatial question needs it (group `camera-review`)
 
 **Project State gate** `layout`
 
-**Agent** Check the head turn, overlaps and support in the chosen crop.
+**Agent** Check the head turn, overlaps and support in the chosen crop. Show the camera render for approval.
 
-- **MUST** Show the chosen render and wait for approval before previews or roughs.
+- **MUST** If the user selected a composition sketch, give the 3D artist that exact version before staging the scene.
+- **MUST** Mark provisional face, hair, clothing, colours and lighting. Record the scope of each approved feature.
+- **MUST** Show the chosen render alongside any selected image. Explain differences and wait for render approval before previews or roughs.
 - **MUST NOT** Treat a chosen camera angle as approval of the crop.
 
 **GOAL 03 · Adjustable 3D layout** (`layout-approval`)
@@ -123,6 +132,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - Moving the camera alone leaves pose and lighting intact.
 - The saved view reproduces the crop and visible contacts shown to the user.
+- The brief distinguishes approved structure from mannequin details to replace.
 
 **Reopen if**
 
@@ -132,7 +142,46 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Done when** The user has approved the exact camera render and its scope is recorded.
 
+### 02 · Return to the same board (`board-review`)
+
+**Run when** the brief requires 3D or a spatial question needs it (group `camera-review`)
+
+**Requires approval at** `blockout`
+
+**Agent** Compare the approved render with the original guides. Refine expression, hair, clothing and light.
+
+- **MUST** Place the exact approved render on the same Visual Development Board. Preserve earlier marks and versions.
+- **MUST** Show the comparison and read back any changes. Reopen affected approvals if the brief or layout changes materially.
+- **MUST** Record the reviewed board and render versions and the scope of each approved cue.
+
+**GOAL 04 · Design review on the same board** (`design-review`)
+
+**Outcome** The rough artists know what to keep from the render and what to redraw.
+
+**Criteria**
+
+- The approved structure, provisional details and agreed refinements are distinct.
+- The review matches the current render and saved guides.
+
+**Reopen if**
+
+- The render changes or a new mark affects the design.
+
+**User choice** Mark what to keep or change, or describe it in chat.
+
+**Done when** The review is recorded and no blocking design decision remains.
+
 ## 03–05 · Prepare the cleanup guide
+
+### 03 · Finalize the rough brief (`rough-brief`)
+
+**Requires approval at** `direction`
+
+**Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+
+- **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+
+**Done when** Every artist can use the same anchors and knows what remains open.
 
 ### 03 · Direct all three roughs (`roughs`)
 
@@ -140,43 +189,58 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Project State gate** `rough`
 
-**Agent** Give three independent artists the same gesture, gaze and expression. Leave local contours open.
+**Agent** Give all three artists the same brief, design references and layout. Each draws and revises independently.
 
-- **MUST** Verify current approval of the camera render when using 3D.
+- **MUST** If a composition sketch was selected, verify that each artist opens the same image ID and revision used for layout.
+- **MUST** Record agreed exceptions first. Apply the render only within its approved scope.
+- **MUST** Use the agreed 2D layout for structure. When using 3D, verify approval and share the render only for the camera, pose or contacts it establishes.
+- **MUST** Follow the brief and agreed design references for identity, gaze target, expression, hairstyle, hair volume, garment design, silhouette, palette and mood.
+- **MUST** Redraw hair flow, folds and overlaps around the posed body and supports. Rebuild shadows using the approved light or the agreed design if lighting is provisional.
+- **MUST** Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
 - **MUST** Keep the three passes isolated and save each original.
+- **MUST** Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
+- **MUST NOT** Trace the reference or share other candidates, board annotations or peer roughs.
 
-**GOAL 04 · One matching rough per artist** (`rough`)
+**Agent check** Do the chosen hair and clothing designs fit the approved pose and contacts?
+
+**GOAL 05 · One matching rough per artist** (`rough`)
 
 **Outcome** Each rough matches the chosen pose and framing.
 
 **Criteria**
 
+- When a composition image was selected, all three artists used that exact version.
 - Each original matches the approved view or 2D layout in pose, contacts and crop.
+- Each rough preserves the agreed hair and clothing silhouettes in the new pose.
 
 **Reopen if**
 
+- A selected reference is missing or differs between artists.
 - A required anchor drifts in any rough.
 
-**Done when** Three independent originals share the intended anchors.
+**Done when** The three current independent passes share the intended anchors.
 
-### 04 · Compare the mean (`mean`)
+### 04 · Open Rough Mixer (`mean`)
 
-**Agent** Average the roughs equally without blur. View all four at the same scale.
+**Agent** Compare the three roughs with their equal mean. Try weights and lighting.
 
-- **MUST** Preserve the mean before testing a repair.
+- **MUST** Include only the three roughs in the mean. Keep the composition image and layout out of cleanup inputs.
+- **MUST** As soon as all three current roughs are registered, save their unblurred equal mean and open Rough Mixer. Repeat after revisions. Let the user adjust weights and lighting or keep the mean.
 
 **Agent check** Do the roughs agree on the key gesture and gaze?
 
-**Done when** The unblurred mean is saved and the roughs agree on the required anchors.
+**User choice** Keep the equal mean or choose a mix for cleanup.
+
+**Done when** The equal mean is saved and the intended mix is identified for review.
 
 ### 05 · Check the guide (`inspect`)
 
-**Agent** Trace the expression and the pose through the mean.
+**Agent** Compare each rough, the mean and the chosen mix with the design and layout.
 
 **In parallel**
 
 - **Eyes and face** Check lid angles, iris overlap and how the cheeks follow the mouth.
-- **Hair and cloth** Check the locks around the skull and how folds follow the pose.
+- **Hair and cloth** Check hair volume and garment cut against the design, then hair flow and folds against the pose.
 
 **Done when** Both checks identify which cues survived and which need repair.
 
@@ -185,6 +249,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Name the cue that carries warmth, such as a lifted lower lid. Preserve it along with weight and contact.
 
 - **MUST** If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
+- **MUST** Review the selected full-resolution PNG against the three roughs and mean. Record its revision and settings. For Stage 1 use that guide or verify and document the smaller frame or layer guides derived from it.
 
 **Done when** The guide preserves the required expression, weight and contacts.
 
@@ -196,9 +261,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Project State gate** `cleanup`
 
-**Agent** Use the reviewed mean. Keep the gesture clear. Group light and shadow before adding glints.
+**Agent** Use the chosen mix. Preserve gesture and the balance of light and shadow.
 
-- **MUST** Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
+- **MUST** Verify the submitted image against the saved guide or its documented derivative.
 
 **Done when** The submitted guide and the unedited return are available for review.
 
@@ -211,7 +276,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Did cleanup preserve the warmth visible in the guide?
 
-**GOAL 05 · Cleanup comparison viewer** (`comparison`)
+**GOAL 06 · Cleanup comparison viewer** (`comparison`)
 
 **Outcome** Users can compare full images and matching close-ups.
 
@@ -240,7 +305,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Do the same overlaps and expression survive the redraw?
 
-**GOAL 06 · Editable vector redraw** (`redraw`)
+**GOAL 07 · Editable vector redraw** (`redraw`)
 
 **Outcome** The chosen parts can be edited as vector paths.
 
@@ -266,7 +331,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Do the edges and shadows agree across layers?
 
-**GOAL 07 · Source picker by region** (`regions`)
+**GOAL 08 · Source picker by region** (`regions`)
 
 **Outcome** Switching one region’s source leaves the rest unchanged.
 
@@ -294,7 +359,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Does the focal point read more clearly without losing warmth?
 
-**GOAL 08 · Independent adjustments** (`controls`)
+**GOAL 09 · Independent adjustments** (`controls`)
 
 **Outcome** Users can preview each effect and share its settings.
 
@@ -334,5 +399,5 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ## Where to resume
 
-- **04 · Compare the mean** If the agent check fails, resume at **03 · Direct all three roughs** (`roughs`).
+- **04 · Open Rough Mixer** If the agent check fails, resume at **03 · Direct all three roughs** (`roughs`).
 - **07 · Inspect each result** If the agent check fails, resume at **06 · Direct the cleanup** (`cleanup`).

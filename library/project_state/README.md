@@ -76,6 +76,10 @@ A visual decision is `keep`, `revise`, `reject` or `uncertain`. The last require
 
 The writer locks the project directory, checks the request ID and revision again under the lock, flushes a temporary file and replaces the manifest atomically. A stale revision requires a fresh review. Reusing an ID with different content is a conflict. If the writer stops before replacement, the old manifest remains authoritative. After a lost response, retry the same request. This assumes a local filesystem with POSIX advisory locks and atomic rename. External editors must cooperate.
 
+### Record a Rough Mixer round
+
+For [three production roughs](../../techniques/ensemble-rough-sketching.md#choose-a-mix), track the current A, B and C as inputs to both the unblurred mean and the mixer page. Include any mask dependencies for the page. Record the selected guide as the mean or a separate full-resolution PNG with the page revision and exact settings. Keep the observed choice and the lead's review distinct. Cite the actual guide revision in the cleanup attempt. If a source changes, reopen the mix and guide checks. The cleanup gate checks the brief and applicable render approval. Verify guide selection and sharing separately.
+
 ### Check user approval
 
 Use this gate for [new illustrations](../../WORKFLOW.md#who-decides), with or without a board. Reference gathering, discussion and recording decisions stay available while production is paused.
@@ -125,9 +129,15 @@ uv run --locked python -B -m library.project_state gate ROOT direction
 
 The [scene builder](../mannequin/scene-builder.md) and [Forge Neo client](../forge_neo/README.md) run checks automatically for artwork projects. The lead must run the gate before other tools, including ImageGen, and verify that the recorded decision matches the user's actual words and the planned action. The tool cannot authenticate a conversation or authorize sharing.
 
+### Record the board review
+
+For 3D production, [return to the original Visual Development Board](../../techniques/visual-brief.md#return-to-the-board-at-02) after render approval. Store the editable location and page with an immutable snapshot at 00. Register the later snapshot as a separate artifact with the earlier snapshot, the exact approved render and any new visual inputs as dependencies. Keep its board revision in the settings. Preserve the files and revisions bound to `direction` and `layout-approval`.
+
+Use a separate `design-review` goal with the snapshots and render in `parts`. Record refinements and outstanding questions separately from the frozen brief. Check the current board and `production.render` against the review before a preview or rough assignment. The existing gates verify approvals. The lead checks this review separately. Renew affected approvals for material changes and repeat the review for a replacement render. A review or badge cannot approve a render.
+
 ### Explore and select a concept
 
-Skip this branch for an already settled explanation. Existing projects can omit `concept`. The selected sketch, the commissioner's decision and an independent reader's interpretation are different evidence.
+Use this branch for alternative explanations or [explicitly requested composition sketches](../../styles/refined-anime/README.md#optional-composition-sketches-at-00). For the usual Mood Board and Visual Brief, register the agreed reference evidence under `direction` and omit `concept`. The selected sketch, the commissioner's decision and an independent reader's interpretation are different evidence.
 
 1. **Limit the scope at 00.** Use the [exploration brief](../../templates/concept/exploration.md) as `visual-brief.md`. Set the following production fields. Use the same direction goal, status, explicit human decision and digest procedure as above. Record only the permission actually granted. Resolve questions about the scope before recording. The final concept is deliberately open.
 
@@ -136,6 +146,8 @@ Skip this branch for an already settled explanation. Existing projects can omit 
    ```
 
    Run `uv run --locked python -B -m library.project_state gate ROOT concepts`. Only this gate can pass in this mode. Changing `use_3d` to true selects the existing limited 3D layout route and requires agreement to that different scope.
+
+   For [Refined Anime compositions](../../techniques/concept-board.md#compare-compositions), default to DaC. If [optional ImageGen](../../techniques/concept-board.md#optional-imagegen-at-00) changes the scope, revise the limited brief and record agreement on the new version. Run `concepts` before each submission. The lead verifies the actual scope and sharing permissions separately. The `comparison` gate is for a later text-only study.
 2. **Compare.** Register separate thumbnail artifacts, the [Concept Board](../../techniques/concept-board.md) snapshot and its inputs. Use a separate goal such as `concept-reading` for evaluating the candidates. Preserve the limited direction while reviewing them. Log the agent's prediction, any reader evidence and the actual user choice separately. If exploration was the deliverable, end here.
 3. **Adopt a candidate.** Archive the limited brief and replace it with the proposed production brief. Advance the direction and project revisions. Set `exploration_only` to false, choose the production `use_3d` value and set `production.concept` to the selected artifact ID. Include that ID in `goals.direction.parts` along with the board evidence used for this decision. For a mixed proposal register its own approved composition. Example for a selected thumbnail named `crossing-b` without 3D.
 

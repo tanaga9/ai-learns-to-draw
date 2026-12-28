@@ -5,6 +5,32 @@ phases:
   - id: character
     title: Agree on identity and action
     steps:
+      - id: board
+        stage: "00"
+        title: Visual Development Board
+        icon: mood
+        when: visual comparison, a user sketch or a board is needed, or 3D is planned
+        agent:
+          action: Compare existing references and user guides. Keep space for sketches and any approved render.
+          must:
+            - Use the board for an unclear direction, combining reference details, a user drawing, an explicit request or planned 3D. Reuse an existing board for local edits. Settled 2D work can go straight to the brief.
+            - Keep the editable board location and a snapshot of the agreed cues. Read back saved marks within their scope.
+          must_not:
+            - Start a new drawing just because a board is open.
+            - Treat a mark as approval or infer a preference from an unmarked option.
+        goal:
+          id: references
+          number: 1
+          title: Visual Development Board
+          outcome: The user can identify the pose, expression and design cues to keep.
+          criteria:
+            - Each cue identifies the reference or guide and its intended use.
+          reopen_if:
+            - A new mark changes the intended pose or design.
+        user:
+          choice: Mark details or sketch a guide.
+        done_when: The agreed cues and open choices are recorded.
+
       - id: identity
         stage: "00"
         title: Define the character
@@ -21,7 +47,7 @@ phases:
             - Use permitted pose references to resolve an open technique. Respect the requested style.
         goal:
           id: direction
-          number: 1
+          number: 2
           title: Character brief
           outcome: The pose, expression and key contacts describe one character in action.
           criteria:
@@ -41,12 +67,12 @@ phases:
         title: Stage the gesture
         icon: camera
         agent:
-          action: Check the silhouette, weight and overlaps in the intended crop.
-          should:
-            - Recommend a 3D blockout when viewpoint, light or contact is uncertain.
+          action: Check silhouette, weight and overlap. Use 2D if the crop settles the spatial relationships.
+          must:
+            - rule: choose-layout
         goal:
           id: pose
-          number: 2
+          number: 3
           title: Gesture study
           outcome: The silhouette shows where the weight falls.
           criteria:
@@ -59,7 +85,8 @@ phases:
         stage: "02"
         title: Verify the blockout
         icon: cube
-        when: using 3D
+        when: the brief requires 3D or a spatial question needs it
+        group: camera-review
         gate: layout
         agent:
           action: Show the chosen view. Check the contact from another angle.
@@ -69,7 +96,7 @@ phases:
             - Treat a camera adjustment as approval of the rendered crop.
         goal:
           id: layout-approval
-          number: 3
+          number: 4
           title: Camera render
           outcome: The user can judge the exact crop, pose and lighting together.
           criteria:
@@ -80,36 +107,77 @@ phases:
           approval: Approve the camera render.
         done_when: The user has approved this version of the render and the decision is recorded.
 
+      - id: board-review
+        stage: "02"
+        title: Return to the same board
+        icon: board
+        when: the brief requires 3D or a spatial question needs it
+        group: camera-review
+        requires_approval: blockout
+        agent:
+          action: Compare the approved pose and contacts with the original guides. Settle expression, hair and clothing.
+          must:
+            - Place the exact approved render on the same Visual Development Board. Preserve earlier marks and versions.
+            - Show the comparison and read back any changes. Reopen affected approvals if the brief or layout changes materially.
+            - Record the reviewed board and render versions and the scope of each approved cue.
+        goal:
+          id: design-review
+          number: 5
+          title: Design review on the same board
+          outcome: The rough artists know what to keep from the render and what to redraw.
+          criteria:
+            - The approved structure, provisional details and agreed refinements are distinct.
+            - The review matches the current render and saved guides.
+          reopen_if:
+            - The render changes or a new mark affects the design.
+        user:
+          choice: Mark what to keep or change, or describe it in chat.
+        done_when: The review is recorded and no blocking design decision remains.
+
   - id: guide
     title: Keep the figure consistent across roughs
     steps:
+      - id: rough-brief
+        stage: "03"
+        title: Finalize the rough brief
+        icon: brief
+        inputs: [pose, board-review]
+        requires_approval: identity
+        agent:
+          action: Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+          must:
+            - rule: finalize-rough-brief
+        done_when: Every artist can use the same anchors and knows what remains open.
+
       - id: roughs
-        inputs:
-          - pose
-          - blockout
+        inputs: [rough-brief]
         stage: "03–05"
-        title: Check the roughs
+        title: Review in Rough Mixer
         icon: average
         agent:
-          action: Compare the three independent passes with their mean. Inspect the face and supports.
+          action: Open Rough Mixer when all three passes arrive. Inspect the face and supports in the chosen mix.
           must:
             - Check current render approval when using 3D.
             - Keep the three passes isolated and preserve each original.
-            - Average the three passes equally without blur.
+            - rule: revise-independent-roughs
+            - rule: open-rough-mixer
             - rule: repair-mean-on-copy
+            - rule: use-selected-guide
           should:
             - Flag provisional mannequin shapes and colours in the rough brief.
         goal:
           id: rough
-          number: 4
+          number: 6
           title: Aligned figure roughs
           outcome: Each artist keeps the same gaze, contact landmarks and crop.
           criteria:
             - Each original matches the gaze, contact points and crop in the chosen layout.
-            - In the unblurred mean, gaze, joint structure and contacts remain clear even where contours double.
+            - Compare gaze, joint structure and contacts in the equal mean and the chosen guide.
           reopen_if:
             - The gaze shifts, a joint becomes ambiguous or a required contact is lost.
-        done_when: The reviewed mean preserves the expression, weight and supports.
+        user:
+          choice: Keep the equal mean or choose a mix for cleanup.
+        done_when: The selected guide preserves the expression, weight and supports.
 
   - id: finish
     title: Check the character in the finished frame
@@ -124,7 +192,7 @@ phases:
             - Follow the common cleanup and delivery routes. Locate the first version that lost a required cue.
         goal:
           id: contact
-          number: 5
+          number: 7
           title: Contact comparison
           outcome: Matching views show whether the figure still touches the intended surface.
           criteria:
@@ -144,7 +212,7 @@ phases:
             - Record actual human feedback separately from agent judgments and automated checks.
         goal:
           id: figure-review
-          number: 6
+          number: 8
           title: Character review
           outcome: The full picture conveys the intended identity and action.
           criteria:

@@ -4,7 +4,23 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 
 **Goal** — State the intended action, focus, style and one reason to reject a pass at delivery size. List Must, Should, May and exclusions from the agreed brief.
 
-**Selected explanation (when applicable)** — Which event makes the idea visible? What plausible wrong reading should the drawing prevent? Keep rejected explanations and comparison images out of the shared packet.
+**[Revision](../techniques/ensemble-rough-sketching.md#revise-the-independent-passes) if applicable** — What changes across the affected passes? What must stay fixed? Give each returning artist their own starting version, local feedback and new destination privately. Compare the revised whole and matching details with that starting version.
+
+**Selected explanation (when applicable)** — Which event makes the idea visible? What plausible wrong reading should the drawing prevent? Exclude rejected explanations and comparison sheets.
+
+**Shared layout · all routes** — Carry forward the settled composition, framing, pose and contacts from the brief or agreed 2D guide. Identify any approved render and exactly which features it establishes. For 3D, link the [board review](../techniques/visual-brief.md#return-to-the-board-at-02) in the lead's record. Keep the annotated board with the lead. Give artists only the permitted sources.
+
+**[Refined Anime composition](../styles/refined-anime/README.md#share-the-selected-image) (if selected)** — Attach the same full image used for layout to all three assignments. Record its artifact ID, revision and project-relative path. Open it alongside the approved camera render or agreed 2D layout. Draw your own contours without tracing. Report the reference version used.
+
+**[Reference priorities](../styles/refined-anime/README.md#reference-priorities-by-feature)** — The lead fills in the relevant rows once for all three artists. Use the agreed brief and permitted design references, including any selected composition sketch. Record any agreed exceptions and resolve conflicting anchors before assignment.
+
+| Default source | Features | Fixed cues, stand-ins to replace and agreed exceptions |
+| --- | --- | --- |
+| Agreed 2D layout and any approved 3D evidence within scope | Camera, crop, perspective, head turn, joints, weight and contacts | … |
+| Agreed design | Facial identity, gaze target, expression, palette and mood | … |
+| Agreed design fitted to the pose | Hair length and volume, outfit cut, layers and silhouette | … |
+| Agreed flow guides fitted to posed forms and supports | Hair flow, cloth folds, overlaps and contact shadows | … |
+| Approved lighting or, if provisional, the brief and lighting references | Key direction and softness | … |
 
 **Inputs** — List the permitted files and the question each answers. Identify the approved layout version and scope if used. Carry written observations from any direct preview. Exclude preview images, peer work, previous cleanups and unapproved sources. Respect each source's limits on sharing and tracing.
 

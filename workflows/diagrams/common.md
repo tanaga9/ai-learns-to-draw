@@ -12,15 +12,15 @@ config:
     rankSpacing: 32
 ---
 flowchart TB
-  p_brief["00 · Define the purpose and visual references<br/>GOAL 01 · Selectable references<br/>Run when key choices are open or a board is requested"]:::standard
+  p_brief["00 · Define the purpose and visual references<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned"]:::standard
   p_explore["00 · Compare explanations<br/>Run when the explanation is open<br/>GOAL 02 · Concept Board — approval required"]:::optional
   p_explore --> stop_study(["Comparison only · END"])
   p_direction["00 · Agree on the production direction<br/>GOAL 03 · Production brief — approval required"]:::approval
-  p_layout["01–02 · Set the composition<br/>GOAL 04 · Composition study<br/>GOAL 05 · Camera render<br/>Approval required when using a 3D blockout"]:::approval
-  p_guide["03–05 · Build a reliable guide<br/>GOAL 06 · One rough per artist<br/>In parallel · Rough A / Rough B / Rough C<br/>GOAL 07 · Reviewed cleanup guide"]:::standard
-  p_cleanup["06–07 · Choose a sound cleanup<br/>GOAL 08 · Cleanup comparison viewer<br/>Offer when two or more cleanups need comparison"]:::standard
+  p_layout["01–02 · Set the composition<br/>GOAL 04 · Composition study<br/>GOAL 05 · Camera render<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 06 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
+  p_guide["03–05 · Build a reliable guide<br/>GOAL 07 · One rough per artist<br/>In parallel · Rough A / Rough B / Rough C<br/>GOAL 08 · Reviewed cleanup guide"]:::standard
+  p_cleanup["06–07 · Choose a sound cleanup<br/>GOAL 09 · Cleanup comparison viewer<br/>Offer when two or more cleanups need comparison"]:::standard
   p_finish["08–10 · Match the delivery requirements<br/>Choose one · Raster / Editable"]:::standard
-  p_delivery["11–12 · Check the whole picture and files<br/>GOAL 09 · Whole-picture review<br/>GOAL 10 · Delivery files"]:::standard
+  p_delivery["11–12 · Check the whole picture and files<br/>GOAL 10 · Whole-picture review<br/>GOAL 11 · Delivery files"]:::standard
   p_brief --> p_explore
   p_brief -. skip .-> p_direction
   p_explore -->|"Production"| p_direction
@@ -47,16 +47,18 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Done when** The intended effect, audience and evidence to look for are clear.
 
-### 00 · Mood Board (`mood`)
+### 00 · Visual Development Board (`mood`)
 
-**Run when** key choices are open or a board is requested
+**Run when** visual comparison, a user sketch or a board is needed, or 3D is planned
 
-**Agent** Compare permitted references in tldraw.
+**Agent** Compare existing references and user guides. Keep space for sketches and any approved render.
 
-- **MUST** Use an editable Mood Board and read back the saved marks.
-- **MUST NOT** Infer preferences from unmarked options.
+- **MUST** Use the board for an unclear direction, combining reference details, a user drawing, an explicit request or planned 3D. Reuse an existing board for local edits. Settled 2D work can go straight to the brief.
+- **MUST** Keep the editable board location and a snapshot of the agreed cues. Read back saved marks within their scope.
+- **MUST NOT** Start a new drawing just because a board is open.
+- **MUST NOT** Treat a mark as approval or infer a preference from an unmarked option.
 
-**GOAL 01 · Selectable references** (`references`)
+**GOAL 01 · Visual Development Board** (`references`)
 
 **Outcome** The user can point to a feature without adopting the whole example.
 
@@ -143,13 +145,14 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Choose tools, layers and early tests.
 
 - **SHOULD** Test uncertain relationships with serious consequences first.
-- **SHOULD** Recommend a 3D blockout for uncertain camera, pose, contact or light.
 
 **Done when** The plan names critical relationships, early tests and who can judge them.
 
 ### 02 · Set the composition (`layout`)
 
-**Agent** Fix the camera, crop and lighting.
+**Agent** Set crop and lighting. Identify any spatial question that still needs 3D.
+
+- **MUST** Use the agreed 2D layout when it resolves perspective, foreshortening, overlap and support. Use 3D when required or when it can resolve a remaining spatial question. Model only the necessary parts. Arrange the board before building.
 
 **GOAL 04 · Composition study** (`composition`)
 
@@ -167,7 +170,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 02 · Review the 3D view (`render`)
 
-**Run when** using a 3D blockout
+**Run when** the brief requires 3D or a spatial question needs it (group `camera-review`)
 
 **Project State gate** `layout`
 
@@ -192,7 +195,46 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Done when** The user has approved this version of the render and the decision is recorded.
 
+### 02 · Return to the same board (`board-review`)
+
+**Run when** the brief requires 3D or a spatial question needs it (group `camera-review`)
+
+**Requires approval at** `render`
+
+**Agent** Compare the approved render with the original references and user guides. Resolve the remaining design choices.
+
+- **MUST** Place the exact approved render on the same Visual Development Board. Preserve earlier marks and versions.
+- **MUST** Show the comparison and read back any changes. Reopen affected approvals if the brief or layout changes materially.
+- **MUST** Record the reviewed board and render versions and the scope of each approved cue.
+
+**GOAL 06 · Design review on the same board** (`design-review`)
+
+**Outcome** The rough artists know what to keep from the render and what to redraw.
+
+**Criteria**
+
+- The approved structure, provisional details and agreed refinements are distinct.
+- The review matches the current render and saved guides.
+
+**Reopen if**
+
+- The render changes or a new mark affects the design.
+
+**User choice** Mark what to keep or change, or describe it in chat.
+
+**Done when** The review is recorded and no blocking design decision remains.
+
 ## 03–05 · Build a reliable guide
+
+### 03 · Finalize the rough brief (`rough-brief`)
+
+**Requires approval at** `direction`
+
+**Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+
+- **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+
+**Done when** Every artist can use the same anchors and knows what remains open.
 
 ### 03 · Draw one composition (`roughs`)
 
@@ -200,10 +242,11 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Project State gate** `rough`
 
-**Agent** Give three independent artists the same anchors.
+**Agent** Each artist draws and revises one rough using the shared anchors.
 
 - **MUST** Check current render approval when using 3D.
 - **MUST** Keep the three passes isolated and preserve each original.
+- **MUST** Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
 
 **In parallel**
 
@@ -211,7 +254,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **Rough B** Artist 2
 - **Rough C** Artist 3
 
-**GOAL 06 · One rough per artist** (`rough`)
+**GOAL 07 · One rough per artist** (`rough`)
 
 **Outcome** Each pass tests a different rendering of the same composition.
 
@@ -223,25 +266,29 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - An artist changes the composition or sees another pass.
 
-**Done when** All three originals are available in the same frame.
+**Done when** The three current passes share a frame and meet the latest brief.
 
-### 04 · Blend the roughs (`mean`)
+### 04 · Open Rough Mixer (`mean`)
 
-**Agent** Average all three equally without blur.
+**Agent** Compare the three roughs with their equal mean. Try weights and lighting.
 
 - **MUST** Register all three in the same frame before averaging.
+- **MUST** As soon as all three current roughs are registered, save their unblurred equal mean and open Rough Mixer. Repeat after revisions. Let the user adjust weights and lighting or keep the mean.
 
-**Done when** The unblurred equal-weight mean is saved alongside the originals.
+**User choice** Keep the equal mean or choose a mix for cleanup.
+
+**Done when** The equal mean is saved and the intended mix is identified for review.
 
 ### 05 · Inspect the guide (`guide`)
 
-**Agent** Compare the mean with all three originals at the same scale. Check shared landmarks against the layout and any permitted references.
+**Agent** Check the chosen mix against the layout, references and all three passes at the same scale.
 
 - **MUST** If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
+- **MUST** Review the selected full-resolution PNG against the three roughs and mean. Record its revision and settings. For Stage 1 use that guide or verify and document the smaller frame or layer guides derived from it.
 
 **Agent check** Do the independent passes offer enough alternatives?
 
-**GOAL 07 · Reviewed cleanup guide** (`guide`)
+**GOAL 08 · Reviewed cleanup guide** (`guide`)
 
 **Outcome** The guide separates fixed relationships from shapes cleanup may refine.
 
@@ -252,7 +299,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Reopen if**
 
-- A required cue is obscured or the originals share a structural error.
+- A rough or mix changes, a required cue is obscured or the originals share a structural error.
 
 **Done when** The guide preserves required relationships and any documented exceptions are resolved.
 
@@ -264,10 +311,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Project State gate** `cleanup`
 
-**Agent** Use the reviewed mean for the first model pass.
+**Agent** Use the reviewed Rough Mixer selection for the first model pass.
 
 - **MUST** Verify current approvals, input permissions, framing and the selected backend before each submission.
-- **MUST** Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
+- **MUST** Verify the submitted image against the saved guide or its documented derivative.
 
 **Done when** The exact guide and each unedited return are available for comparison.
 
@@ -280,7 +327,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Does the cleanup preserve the relationships in a sound guide?
 
-**GOAL 08 · Cleanup comparison viewer** (`comparison`)
+**GOAL 09 · Cleanup comparison viewer** (`comparison`)
 
 **Outcome** The user can switch between candidates at the same scale.
 
@@ -323,7 +370,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Record actual human feedback separately from agent judgments and automated checks.
 
-**GOAL 09 · Whole-picture review** (`final-review`)
+**GOAL 10 · Whole-picture review** (`final-review`)
 
 **Outcome** The finished image can be judged independently of the intermediate checks.
 
@@ -343,7 +390,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Keep the artwork, a representative preview and the study notes.
 
-**GOAL 10 · Delivery files** (`delivery`)
+**GOAL 11 · Delivery files** (`delivery`)
 
 **Outcome** The recipient can open the artwork and make any required edits.
 

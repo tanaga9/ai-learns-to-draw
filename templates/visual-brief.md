@@ -6,7 +6,7 @@
 
 **Intent** — What is already settled? Which visual question needs a comparison? Which plausible interpretation would fail?
 
-**Boards** — Identify the purpose of each board. For an open explanation, use the [limited exploration brief](concept/exploration.md) before thumbnails. Record the chosen sketch ID and the [reading evidence](concept/reading.md) separately. Include the editor, editable location, revision or saved snapshot and permitted audience. If a board was unnecessary, cite the concrete direction or applicable restriction instead.
+**Boards** — For the [Visual Development Board](../techniques/visual-brief.md), identify the editable document and page, the 00 snapshot and the agreed reference details and user guides. Keep the later 3D comparison in the drawing plan. For an open explanation, use the [limited exploration brief](concept/exploration.md) before thumbnails. Record the chosen sketch ID and the [reading evidence](concept/reading.md) separately. Include the editor, editable location, revision or saved snapshot and permitted audience. If a board was unnecessary, cite the concrete direction or applicable restriction instead.
 
 ## Direction for confirmation
 

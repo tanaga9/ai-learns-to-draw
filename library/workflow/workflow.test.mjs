@@ -106,7 +106,7 @@ function changeStep(name,id,change) {
 test('a conditional step contributes a direct route around the card', () => {
   const data = definition('common')
   const step = id => data.steps.find(s => s.id === id)
-  assert.deepEqual(step('roughs').inputs,['layout','render'])
+  assert.deepEqual(step('rough-brief').inputs,['layout','board-review'])
   assert.deepEqual(step('direction').inputs,['intent','mood','develop'])
   assert.equal(step('concepts').type,'choice')
   assert.deepEqual(step('concepts').branches.filter(b => b.stop).map(b => b.id),['study'])
@@ -114,8 +114,8 @@ test('a conditional step contributes a direct route around the card', () => {
   const svg = renderWorkflow(data)
   assert.match(svg, /data-skip="concepts" data-resume="direction"/)
   assert.match(svg, />END</)
-  assert.match(svg, /data-skip="render" data-resume="roughs"/)
-  assert.match(svg, /id="roughs" data-type="parallel" data-inputs="layout render"/)
+  assert.match(svg, /data-skip="render" data-resume="rough-brief"/)
+  assert.match(svg, /id="roughs" data-type="parallel" data-inputs="rough-brief"/)
   assert.throws(() => changeStep('common','roughs',s => s.inputs = ['render']),/expected inputs/)
 })
 
@@ -165,8 +165,8 @@ test('a leading or trailing condition can skip to the next entry or end', () => 
 })
 
 test('an unchanged caption has different output for approval, choice and agent review', () => {
-  const render = role => renderWorkflow(changeStep('common','render',s => {
-    const text = s.user.approval
+  const render = role => renderWorkflow(changeStep('common','mood',s => {
+    const text = s.user.choice
     if (role === 'check') {
       delete s.user
       s.agent.check = text
@@ -200,6 +200,36 @@ test('published definitions retain their user approvals and stage order', () => 
   assert.deepEqual(steps.find(s => s.id === 'mean').inputs,['rough-a','rough-b','rough-c'])
 })
 
+test('2D and approved 3D converge on one rough brief without another approval', () => {
+  const style = readWorkflow(readFileSync(join(dir,'..','styles','refined-anime','workflow.yaml'),'utf8'))
+  for (const workflow of [definition('common'),definition('figure-illustration'),style]) {
+    const {steps} = workflow
+    const board = steps.find(s => s.goals?.includes('references'))
+    const camera = steps.find(s => s.gate === 'layout')
+    const review = steps.find(s => s.id === 'board-review')
+    assert.equal(board.stage,'00')
+    assert.match(board.when,/3D is planned/)
+    assert.equal(review.stage,'02')
+    assert.ok(camera.group && camera.approval)
+    assert.equal(review.group,camera.group)
+    assert.equal(review.requires_approval,camera.id)
+    assert.deepEqual(review.inputs,[camera.id])
+    assert.ok(review.choice)
+    assert.ok(review.rules.must.some(rule => rule.includes('same Visual Development Board')))
+    const roughs = steps.find(s => s.id === 'roughs')
+    const brief = steps.find(s => s.id === 'rough-brief')
+    assert.equal(brief.when,undefined)
+    assert.equal(brief.approval,undefined)
+    assert.deepEqual(brief.inputs,[...camera.inputs,review.id])
+    assert.deepEqual(roughs.inputs,[brief.id])
+    assert.equal(steps.indexOf(brief),steps.indexOf(roughs)-1)
+    assert.match(camera.when,/spatial question/)
+    const svg = renderWorkflow(workflow)
+    assert.match(svg,new RegExp('data-skip="'+camera.id+'" data-resume="rough-brief"'))
+    assert.doesNotMatch(svg,/data-skip="board-review"/)
+  }
+})
+
 test('Refined Anime follows the shared stages and approvals', () => {
   const source = join(dir,'..','styles','refined-anime','workflow.yaml')
   assert.ok(projectSources(join(dir,'..'),true).includes(source))
@@ -209,7 +239,17 @@ test('Refined Anime follows the shared stages and approvals', () => {
     Array.from({length:13},(_,i) => String(i).padStart(2,'0')))
   assert.deepEqual(steps.filter(s => s.approval).map(s => [s.gate,Boolean(s.when)]),
     [['direction',false],['layout',true]])
-  assert.deepEqual(steps.find(s => s.gate === 'rough').inputs,['silhouette','blockout'])
+  const start = steps.filter(s => s.stage === '00')
+  assert.deepEqual(start.map(s => s.id),['board','direction'])
+  assert.ok(start[0].when)
+  assert.deepEqual(start[1].inputs,['board'])
+  assert.ok(start[1].rules.may.some(rule => /composition sketches only on explicit user request/.test(rule)))
+  const layout = steps.find(s => s.gate === 'layout')
+  const roughs = steps.find(s => s.gate === 'rough')
+  assert.ok(layout.rules.must.some(rule => /If .*selected.*3D artist/.test(rule)))
+  assert.deepEqual(roughs.inputs,['rough-brief'])
+  assert.match(roughs.action,/all three artists.*same brief/)
+  assert.ok(roughs.rules.must.some(rule => rule.includes('image ID and revision')))
   assert.deepEqual(steps.find(s => s.stage === '11').inputs,['compare','redraw','assemble','refine'])
 })
 

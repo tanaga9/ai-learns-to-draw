@@ -12,6 +12,8 @@ For a new figure illustration with no other direction, start with [Refined Anime
 
 Use [the figure supplement](../templates/figure/brief.md) with the shared [Visual Brief](../templates/visual-brief.md). Resolve the specific version and contacts of a recognizable pose using permitted, sourced options when the choice is open. A selected pose reference settles only the features the user chose.
 
+For open choices, a requested board or planned 3D, compare references in the Mood Board area of one [Visual Development Board](../techniques/visual-brief.md). Carry the agreed details and any user guides into the brief. Resolve open framing at 02. Draw [composition sketches at 00](../styles/refined-anime/README.md#optional-composition-sketches-at-00) only on explicit user request.
+
 ## Priorities
 
 Start in the order below unless the brief changes it. Every applicable Must must pass. Omit hidden or irrelevant features and add the actual action and exclusions. A prop that carries the character's weight belongs among the Musts.
@@ -27,9 +29,11 @@ Start in the order below unless the brief changes it. Every applicable Must must
 
 ## Stage the gesture
 
-At 01–05 test the most consequential overlap at thumbnail size. Recommend a [3D blockout](../techniques/3d-reference.md) when pose, light or contact is uncertain. Use a copy of the standard mannequin when suitable. Check the saved camera, the intended crop and the key contact from a second angle. [Obtain render approval](../WORKFLOW.md#who-decides) before preview, roughs or cleanup if using 3D.
+At 01–05 test the most consequential overlap at thumbnail size. [Choose the layout](../techniques/3d-reference.md#when-to-use-3d) according to what the 2D guide leaves uncertain. A hand and its support can answer a local question. Stage the whole pose when several joints determine the weight. If using 3D, check the saved camera, intended crop and any key contact from a second angle. [Obtain render approval](../WORKFLOW.md#who-decides) before preview, roughs or cleanup.
 
-Give the rough artists the same [character cues](../templates/character-design.md), contact landmarks and crop. Mark provisional mannequin shapes and colours. Use [moderate figure detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs) in each colour rough. Keep local contours open. Inspect expression, support, gesture and essential props in every rough and the mean.
+After render approval, [return to the same board](../techniques/visual-brief.md#return-to-the-board-at-02) before previews or roughs. Show the approved view beside the original guides. Refine the face, hair and garment shapes around the approved pose. Resolve conflicting contacts before assignment and record the choices in the shared rough brief.
+
+Give the rough artists the same [character cues](../templates/character-design.md), contact landmarks and crop. Mark provisional mannequin shapes and colours. Use [moderate figure detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs) in each colour rough. Keep local contours open. When all three are ready, [open Rough Mixer](../techniques/ensemble-rough-sketching.md#choose-a-mix). Inspect expression, support, gesture and essential props in every rough, the equal mean and the selected guide.
 
 ## 06–12 · Preserve presence
 

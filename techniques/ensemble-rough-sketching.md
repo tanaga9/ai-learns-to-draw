@@ -36,11 +36,20 @@ For [original work](production-planning.md#starting-from-scratch), follow the [r
 
 Use the same permitted references for every pass. A shared [3D guide](3d-reference.md) can constrain the viewpoint. Label the guided features when interpreting agreement. Sharing final contours would remove the choice under study.
 
+For a [selected Refined Anime composition](../styles/refined-anime/README.md#share-the-selected-image), each artist opens the same image used for layout alongside the approved render or agreed 2D layout. Record this shared influence and check for errors inherited from the image. Each artist constructs the forms independently. Keep reference pixels out of all three passes and the mean.
+
 Freeze the [common rough brief](../templates/rough-brief.md) before the first pass. For figures, [separate fixed design cues from pose-dependent changes](figure-drawing.md#carry-a-design-into-the-roughs). Share attachment points and required overlaps while leaving the exact contours to each artist.
 
 For independent agent drawings, assign one drawing subagent per pass. Use separate sessions without inherited conversation, peer files or critiques. Assign distinct output paths. For solo studies or restricted delegation, follow the [agreed limits](../workflows/study.md).
 
-Each artist may inspect their own drawing. Collect the results before showing anyone the other versions. Record shared models, guides or other dependencies. If earlier drawings were visible, label the results as informed variations. Jittering or blurring one drawing does not produce independent proposals.
+Each artist may inspect their own drawing. Keep comparisons with the lead and user while independent revisions remain possible. Record shared models, guides or other dependencies. If an artist saw another production pass, label their subsequent work as an informed variation. Jittering or blurring one drawing does not produce independent proposals.
+
+## Revise the independent passes
+
+1. At 03, identify the requested starting version for each affected pass. Otherwise use that artist's latest independent source. State the effect to change, what must survive and how to check it. Resolve any change to approved direction or layout first and [check the rough gate](../library/project_state/README.md#check-user-approval) again.
+2. Resume each affected artist's isolated session. Give all affected artists the same shared change and permitted anchors. Send pass-specific issues privately. Supply only that artist's own source and a new destination. Keep the other passes, the mean, comparison board and lead's edits out of the session. If the original session is unavailable or has seen another solution, use a fresh isolated subagent for that pass and record the handoff.
+3. Each artist saves a separate revision and checks the whole and matching details against their own starting version. The lead collects the returns and checks the change and preserved areas. Send remaining drawing issues back to the responsible artist.
+4. Repeat 04–05. Use one current version per pass, retaining unaffected passes unchanged. Save a new unblurred equal-weight mean, record its three inputs and [open a new mixer round](#choose-a-mix). Review all four at matching scale. Preserve prior sets. A repair on a copy of the mean addresses a problem introduced by blending and leaves the artists' sources intact.
 
 ## Blend without losing the originals
 
@@ -58,9 +67,19 @@ magick r1.png r2.png r3.png -colorspace sRGB -background white -alpha remove -al
 
 A quick check is to reverse the input order and compare the pixels. With black lines on white, a pixel covered by one of three opaque lines is light grey. Three matching black marks stay black. Different colours, stroke widths and antialiasing also change the result. Darkness is an unreliable measure of anatomical correctness.
 
+## Choose a mix
+
+**04 · Open the page.** As soon as A, B and C of the same composition are ready, the lead [prepares a new round](../library/rough_mixer/README.md#prepare-a-round) and opens it in the local browser. Include only the three current passes, in order. Keep the equal mean as the unchanged baseline. Show the user how to compare it with changes to weights, exposure and lighting. The lead may supply separate silhouette masks for shadow and reflected light. Keep these trials out of the artists' sessions.
+
+**04 · Settle the choice.** The user may keep the mean, choose settings or delegate the choice. Honour an existing instruction. Otherwise leave cleanup pending while they adjust. A download or copied value alone records a trial. A change to the agreed direction or setup follows [Who decides](../WORKFLOW.md#who-decides). Repeat 04 after a rough changes. Keep earlier pages and choices with their rounds.
+
+**05 · Verify the handoff.** For the untouched mean, use the saved mean PNG. For a mix, [render the selected settings](../library/rough_mixer/README.md#render-a-selection) against the matching page and current sources. Compare the full image and critical crops with the preview, mean and independent drawings. Recheck contacts, contour separation and the readability of details in shadow. Save the selected PNG, page revision, settings, source versions and actual choice. Keep permission to send the image separate. Pass only the reviewed guide or its documented derivatives to Stage 1.
+
 ## Decide what to pass on
 
-Compare the originals and the mean side by side at delivery size. Use the [sensitivity map](perceptual-sensitivity-map.md) to check consequential details against each proposal. Preserve the mean and test repairs on a copy. For separate passes, [prepare layer guides](model-assisted-cleanup.md#prepare-layer-guides).
+Before 06 or on resume, [verify the saved full-frame guide](../library/rough_mixer/README.md#verify-before-cleanup) against the three current roughs and the selected settings or equal mean. Keep the settings PNG with the local mixer page. Send only the clean image or its documented derivative within the authorized scope.
+
+Compare the chosen guide, originals and mean side by side at delivery size. Use the [sensitivity map](perceptual-sensitivity-map.md) to check consequential details against each proposal. Preserve the mean and test repairs on a copy. For separate passes, [prepare layer guides](model-assisted-cleanup.md#prepare-layer-guides).
 
 | What you see | Decision |
 | --- | --- |
@@ -69,7 +88,7 @@ Compare the originals and the mean side by side at delivery size. Use the [sensi
 | A faint accessory or extra seam | Verify the count and attachment against the brief. A minority mark can survive cleanup. |
 | A strong contour shared by every rough | Check it against the pose and reference. Shared construction errors can also reinforce one another. |
 
-For direct drawing, use the mean as a guide and inspect the chosen strokes. For MAC, specify which relationships must survive and where local corrections are welcome. Compare the Stage 1 return with the blend **and** the individual roughs. Judge an [optional finishing pass](model-assisted-cleanup.md#optional-finishing-pass) against the intact Stage 1 selection. If [CR](code-reconstruction.md) follows, identify the selected reference and compare the redraw with that version.
+For direct drawing, use the mean as a guide and inspect the chosen strokes. For MAC, specify which relationships must survive and where local corrections are welcome. Compare the Stage 1 return with the submitted guide, the mean and each rough. Judge an [optional finishing pass](model-assisted-cleanup.md#optional-finishing-pass) against the intact Stage 1 selection. If [CR](code-reconstruction.md) follows, identify the selected reference and compare the redraw with that version.
 
 ## Test whether ERS helped
 

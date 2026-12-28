@@ -2,7 +2,7 @@
 
 Search project references by intended use, sharing destination and exact tags. The board reads the [Project State manifest](../project_state/README.md) and works without a catalogue service.
 
-At [00 · Visual Brief & Mood Board](../../techniques/visual-brief.md), use this tool to find candidates for each decision. Transfer permitted images to the [selected tldraw editor](../../techniques/visual-brief.md#editor-order-and-stop-condition). The search and optional sheet do not create an editable board or record user approval.
+At [00 · Visual Development Board](../../techniques/visual-brief.md), use this tool to find candidates for each decision. Place permitted images in the Mood Board area of the [selected tldraw editor](../../techniques/visual-brief.md#editor-order-and-stop-condition). Preserve this page for the [return after render approval](../../techniques/visual-brief.md#return-to-the-board-at-02). The search and optional sheet do not create an editable board or record user approval.
 
 ## Search for a reference
 

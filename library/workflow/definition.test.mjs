@@ -256,17 +256,36 @@ for (const [path,guideId,reviewId] of [
   const raw = readFileSync(path,'utf8')
   const workflow = readWorkflow(raw)
   const steps = parse(raw).phases.flatMap(p => p.steps)
-  test(workflow.title+' requires repairs on a copy at the guide check', () => {
-    const step = steps.find(s => s.id === guideId)
-    const key = 'repair-mean-on-copy'
-    assert.ok(step.agent.must?.some(item => item.rule === key),guideId+' requires '+key)
-    const rule = mandatoryRules[key]
-    assert.ok(rule)
-    const section = guideText(renderGuide(workflow)).split('(`'+guideId+'`)')[1].split('\n### ')[0]
-    const card = renderWorkflow(workflow).split('<g id="'+guideId+'"')[1].split('</desc>')[0]
-    assert.ok(section.includes('**MUST** '+rule))
-    assert.ok(card.includes('MUST '+escape(rule)))
+  const mixerId = guideId === 'roughs' ? 'roughs' : 'mean'
+  test(workflow.title+' lets the user choose a guide before cleanup', () => {
+    const ids = steps.map(s => s.id)
+    const mixer = steps.find(s => s.id === mixerId)
+    assert.ok(ids.indexOf('roughs') <= ids.indexOf(mixerId))
+    assert.ok(ids.indexOf(mixerId) <= ids.indexOf(guideId))
+    assert.ok(ids.indexOf(guideId) < ids.indexOf('cleanup'))
+    assert.match(mixer.title, /Rough Mixer/)
+    assert.match(mixer.user.choice, /equal mean.*mix/)
+    assert.equal(mixer.when, undefined)
   })
+  for (const [id,key] of [
+    [steps.find(s => s.id === 'rough-brief').inputs[0],'choose-layout'],
+    ['rough-brief','finalize-rough-brief'],
+    ['roughs','revise-independent-roughs'],
+    [mixerId,'open-rough-mixer'],
+    [guideId,'repair-mean-on-copy'],
+    [guideId,'use-selected-guide']
+  ]) {
+    test(workflow.title+' requires '+key+' at '+id, () => {
+      const step = steps.find(s => s.id === id)
+      assert.ok(step.agent.must?.some(item => item.rule === key),id+' requires '+key)
+      const rule = mandatoryRules[key]
+      assert.ok(rule)
+      const section = guideText(renderGuide(workflow)).split('(`'+id+'`)')[1].split('\n### ')[0]
+      const card = renderWorkflow(workflow).split('<g id="'+id+'"')[1].split('</desc>')[0]
+      assert.ok(section.includes('**MUST** '+rule))
+      assert.ok(card.includes('MUST '+escape(rule)))
+    })
+  }
   if (!reviewId) continue
   test(workflow.title+' reviews one cleanup and offers comparison starting at two', () => {
     const step = steps.find(s => s.id === reviewId)
