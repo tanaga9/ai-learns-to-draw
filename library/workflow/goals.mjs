@@ -63,10 +63,13 @@ export function renderGoalMap({title,goals,steps}, snapshot) {
       const stageInfo = shared ? stage + (linked[0].when ? '   ·   When '+linked[0].when : '')
         : linked.map(s => 'STAGE '+s.stage+(s.when ? '   ·   When '+s.when : '')).join('\n')
       const meta = goal.when ? stageInfo+'\nOffer when '+goal.when : stageInfo
-      const effect = wrap(goal.effect,575,27,true)
-      const check = wrap(goal.check,575,24)
-      const user = wrap(role.join('\n') || 'No decision needed.',348,26)
-      const reopen = wrap(goal.reopen_if,792,23)
+      const outcome = wrap(goal.outcome,575,27,true)
+      const criteria = wrap(goal.criteria.join('\n'),575,24)
+      const approval = linked.some(s => s.approval)
+      const choice = goal.choice || linked.some(s => s.choice)
+      const userLabel = approval && !choice ? 'USER APPROVAL' : choice && !approval ? 'USER CHOICE' : 'USER'
+      const user = wrap(role.join('\n') || 'No choice or approval needed.',348,26)
+      const reopen = wrap(goal.reopen_if.join('\n'),792,23)
       y += 10
       add(`<g id="goal-${goal.id}">`)
       const background = parts.length
@@ -74,15 +77,15 @@ export function renderGoalMap({title,goals,steps}, snapshot) {
       label(70,y+50,goalLabel(goal),26)
       let top = paragraph(232,y+20,wrap(goal.title,785,32,true),32,navy,700)+8
       top = paragraph(50,top,wrap(meta,977,22,true),22,grey,700)+16
-      const height = Math.max(56+effect.length*34+check.length*31,64+user.length*33)
+      const height = Math.max(56+outcome.length*34+criteria.length*31,64+user.length*33)
       box(44,top,607,height,'#edf4fd',12)
       box(661,top,375,height,'#e1f5ef',12)
       add(icon('inspect',60,top+11,26,blue))
-      label(95,top+32,'AGENT OUTPUT AND CHECK',21,blue)
+      label(95,top+32,'OUTCOME AND CRITERIA',21,blue)
       add(icon('pick',677,top+11,26,teal))
-      label(711,top+32,'USER',21,teal)
-      const end = paragraph(60,top+40,effect,27,navy,700)
-      paragraph(60,end+4,check,24,blue)
+      label(711,top+32,userLabel,21,teal)
+      const end = paragraph(60,top+40,outcome,27,navy,700)
+      paragraph(60,end+4,criteria,24,blue)
       paragraph(677,top+40,user,26,teal)
       let bottom = top+height+12
       label(50,bottom+23,'REOPEN IF',21,grey)

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="6944" viewBox="0 0 1080 6944" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="7076" viewBox="0 0 1080 7076" font-family="Arial, Hiragino Sans, sans-serif" role="img">
 <title>From brief to delivery</title>
 <rect width="100%" height="100%" fill="#f0f4f8"/>
 <text x="28" y="72" text-anchor="start" font-size="54" font-weight="700" fill="#192e46">From brief to delivery</text>
@@ -261,153 +261,156 @@ Done when The unblurred equal-weight mean is saved alongside the originals.</des
 <path transform="translate(494 4198) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="guide" data-type="step" data-inputs="mean">
 <desc>Do the independent passes offer enough alternatives?
-If this check fails, revisit roughs
+If this check fails, resume at roughs
 MUST Keep the original mean and test a local repair on a copy if a required relationship is unclear.
 Done when The guide preserves required relationships and any documented exceptions are resolved.</desc>
-<rect x="24" y="4198" width="940" height="450" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<rect x="24" y="4198" width="940" height="582" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 4230) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
 <text x="156" y="4259" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">05 · Inspect the guide</text>
-<text x="156" y="4311" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Check the mean against all three originals.</text>
+<text x="156" y="4311" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Compare the mean with all three</text>
+<text x="156" y="4355" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">originals at the same scale. Check</text>
+<text x="156" y="4399" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">shared landmarks against the layout</text>
+<text x="156" y="4443" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">and any permitted references.</text>
 <g data-goal="guide">
-<rect x="28" y="4344" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
-<rect x="40" y="4388" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
-<path transform="translate(62 4400)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
-<text x="104" y="4428" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 07</text>
-<text x="278" y="4391" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Reviewed cleanup guide</text>
-<text x="278" y="4427" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The guide separates fixed relationships</text>
-<text x="278" y="4463" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">from shapes cleanup may refine.</text>
+<rect x="28" y="4476" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="4520" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 4532)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="4560" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 07</text>
+<text x="278" y="4523" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Reviewed cleanup guide</text>
+<text x="278" y="4559" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The guide separates fixed relationships</text>
+<text x="278" y="4595" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">from shapes cleanup may refine.</text>
 </g>
 <g data-role="check">
-<rect x="28" y="4494" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
-<g transform="translate(50 4516) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="128" y="4533" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
-<text x="128" y="4576" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Do the independent passes</text>
-<text x="128" y="4620" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">offer enough alternatives?</text>
+<rect x="28" y="4626" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
+<g transform="translate(50 4648) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="128" y="4665" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
+<text x="128" y="4708" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Do the independent passes</text>
+<text x="128" y="4752" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">offer enough alternatives?</text>
 </g>
 </g>
-<path d="M494 4648V4688" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 4702) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 4780V4820" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 4834) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="cleanup" data-type="step" data-inputs="guide">
 <desc>Gate cleanup
 Requires approval at direction
 MUST Verify current approvals, input permissions, framing and the selected backend before each submission.
 MUST Use the equal-weight mean for Stage 1 unless a documented guide exception applies.
 Done when The exact guide and each unedited return are available for comparison.</desc>
-<rect x="24" y="4702" width="940" height="190" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
-<g transform="translate(50 4734) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20H10M5 16C1 13 3 7 10 5"/><path d="M8 16L9 12L19 2L22 5L12 15Z" fill="currentColor" fill-opacity=".10"/><path d="M16 5L19 8M15 20H21"/></g>
-<text x="156" y="4763" text-anchor="start" font-size="44" font-weight="700" fill="white">06 · Clean up the guide</text>
-<text x="156" y="4815" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Use the reviewed mean</text>
-<text x="156" y="4859" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">for the first model pass.</text>
+<rect x="24" y="4834" width="940" height="190" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
+<g transform="translate(50 4866) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20H10M5 16C1 13 3 7 10 5"/><path d="M8 16L9 12L19 2L22 5L12 15Z" fill="currentColor" fill-opacity=".10"/><path d="M16 5L19 8M15 20H21"/></g>
+<text x="156" y="4895" text-anchor="start" font-size="44" font-weight="700" fill="white">06 · Clean up the guide</text>
+<text x="156" y="4947" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Use the reviewed mean</text>
+<text x="156" y="4991" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">for the first model pass.</text>
 </g>
-<path d="M494 4892V4932" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 4946) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 5024V5064" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 5078) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="select" data-type="step" data-inputs="cleanup">
 <desc>Does the cleanup preserve the relationships in a sound guide?
-If this check fails, revisit cleanup
+If this check fails, resume at cleanup
 MUST Inspect even a single return. Compare critical details at matching bounds.
 MAY Keep a passing raster for final review if it meets the delivery requirements.
 Done when A passing image is preserved and any requested comparison is resolved.</desc>
-<rect x="24" y="4946" width="940" height="716" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 4978) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
-<text x="156" y="5007" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">07 · Review each return</text>
-<text x="156" y="5059" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Judge the whole, then check the</text>
-<text x="156" y="5103" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">guide. Save the chosen image intact.</text>
+<rect x="24" y="5078" width="940" height="716" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 5110) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="156" y="5139" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">07 · Review each return</text>
+<text x="156" y="5191" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Judge the whole, then check the</text>
+<text x="156" y="5235" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">guide. Save the chosen image intact.</text>
 <g data-goal="comparison">
-<rect x="28" y="5136" width="932" height="214" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
-<rect x="40" y="5214" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
-<path transform="translate(62 5226)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
-<text x="104" y="5254" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 08</text>
-<text x="278" y="5183" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Cleanup comparison viewer</text>
-<text x="278" y="5219" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The user can switch between</text>
-<text x="278" y="5255" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">candidates at the same scale.</text>
-<text x="278" y="5291" text-anchor="start" font-size="27" font-weight="700" fill="#784309">Offer when two or more</text>
-<text x="278" y="5325" text-anchor="start" font-size="27" font-weight="700" fill="#784309">cleanups need comparison</text>
+<rect x="28" y="5268" width="932" height="214" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="5346" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 5358)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="5386" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 08</text>
+<text x="278" y="5315" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Cleanup comparison viewer</text>
+<text x="278" y="5351" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The user can switch between</text>
+<text x="278" y="5387" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">candidates at the same scale.</text>
+<text x="278" y="5423" text-anchor="start" font-size="27" font-weight="700" fill="#784309">Offer when two or more</text>
+<text x="278" y="5457" text-anchor="start" font-size="27" font-weight="700" fill="#784309">cleanups need comparison</text>
 <g data-role="choice">
-<rect x="28" y="5354" width="932" height="150" rx="15" fill="#d5f1e9" stroke="#d5f1e9" stroke-width="3"/>
-<g transform="translate(50 5376) scale(2.2916666666666665)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="128" y="5393" text-anchor="start" font-size="29" font-weight="700" fill="#086354">USER CHOICE</text>
-<text x="128" y="5436" text-anchor="start" font-size="35" font-weight="500" fill="#086354">Select a candidate or request</text>
-<text x="128" y="5480" text-anchor="start" font-size="35" font-weight="500" fill="#086354">a different treatment.</text>
+<rect x="28" y="5486" width="932" height="150" rx="15" fill="#d5f1e9" stroke="#d5f1e9" stroke-width="3"/>
+<g transform="translate(50 5508) scale(2.2916666666666665)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="128" y="5525" text-anchor="start" font-size="29" font-weight="700" fill="#086354">USER CHOICE</text>
+<text x="128" y="5568" text-anchor="start" font-size="35" font-weight="500" fill="#086354">Select a candidate or request</text>
+<text x="128" y="5612" text-anchor="start" font-size="35" font-weight="500" fill="#086354">a different treatment.</text>
 </g>
 </g>
 <g data-role="check">
-<rect x="28" y="5508" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
-<g transform="translate(50 5530) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="128" y="5547" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
-<text x="128" y="5590" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Does the cleanup preserve the</text>
-<text x="128" y="5634" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">relationships in a sound guide?</text>
+<rect x="28" y="5640" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
+<g transform="translate(50 5662) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="128" y="5679" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
+<text x="128" y="5722" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Does the cleanup preserve the</text>
+<text x="128" y="5766" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">relationships in a sound guide?</text>
 </g>
 </g>
-<path d="M494 5662V5702" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 5716) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 5794V5834" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 5848) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="finish" data-type="choice" data-inputs="select">
 <desc>MUST Reconstruct all visible marks for a fully vector delivery.
 MUST Recheck affected regions and the whole after assembly or adjustment.
 MUST Offer a region picker for a requested mix and sliders when the user wants them or the strength is open.
 Done when The selected route meets the requested format and editing needs.</desc>
-<rect x="24" y="5716" width="940" height="182" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 5784) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13Z" fill="currentColor" fill-opacity=".10"/><path d="M2 12L12 17L22 12M2 16L12 21L22 16"/></g>
-<text x="156" y="5760" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">CHOOSE ONE</text>
-<text x="156" y="5813" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">08–10 · Choose the finish</text>
-<text x="156" y="5865" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Match the requested file and editing needs.</text>
+<rect x="24" y="5848" width="940" height="182" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 5916) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L12 3L22 8L12 13Z" fill="currentColor" fill-opacity=".10"/><path d="M2 12L12 17L22 12M2 16L12 21L22 16"/></g>
+<text x="156" y="5892" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">CHOOSE ONE</text>
+<text x="156" y="5945" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">08–10 · Choose the finish</text>
+<text x="156" y="5997" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Match the requested file and editing needs.</text>
 </g>
-<path d="M494 5898v30 M253 5928H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M253 5928V5960" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(253 5974) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
-<path d="M735 5928V5960" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(735 5974) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 6030v30 M253 6060H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 6060V6092" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(253 6106) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M735 6060V6092" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(735 6106) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="raster">
-<rect x="24" y="5974" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="253" y="6029" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Raster</text>
-<text x="253" y="6074" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Keep the</text>
-<text x="253" y="6115" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">reviewed image.</text>
+<rect x="24" y="6106" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="253" y="6161" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Raster</text>
+<text x="253" y="6206" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Keep the</text>
+<text x="253" y="6247" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">reviewed image.</text>
 </g>
 <g id="edit">
-<rect x="506" y="5974" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
-<text x="735" y="6029" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Editable</text>
-<text x="735" y="6074" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Redraw, assemble</text>
-<text x="735" y="6115" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">or refine as needed.</text>
+<rect x="506" y="6106" width="458" height="170" rx="18" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
+<text x="735" y="6161" text-anchor="middle" font-size="38" font-weight="700" fill="#174f8b">Editable</text>
+<text x="735" y="6206" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">Redraw, assemble</text>
+<text x="735" y="6247" text-anchor="middle" font-size="33" font-weight="400" fill="#174f8b">or refine as needed.</text>
 </g>
-<path d="M253 6144v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M735 6144v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M253 6176H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path d="M494 6176V6216" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 6230) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M253 6276v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M735 6276v32" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M253 6308H735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path d="M494 6308V6348" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 6362) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="review" data-type="step" data-inputs="raster edit">
 <desc>MUST Record actual human feedback separately from agent judgments and automated checks.
 Done when The picture holds up on its own and meets the brief at delivery size.</desc>
-<rect x="24" y="6230" width="940" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
-<g transform="translate(50 6262) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
-<text x="156" y="6291" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">11 · Review at delivery size</text>
-<text x="156" y="6343" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Judge the whole first. Then verify</text>
-<text x="156" y="6387" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">the brief, exclusions and style.</text>
+<rect x="24" y="6362" width="940" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<g transform="translate(50 6394) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
+<text x="156" y="6423" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">11 · Review at delivery size</text>
+<text x="156" y="6475" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Judge the whole first. Then verify</text>
+<text x="156" y="6519" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">the brief, exclusions and style.</text>
 <g data-goal="final-review">
-<rect x="28" y="6420" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
-<rect x="40" y="6464" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
-<path transform="translate(62 6476)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
-<text x="104" y="6504" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 09</text>
-<text x="278" y="6467" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Whole-picture review</text>
-<text x="278" y="6503" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The finished image can be judged</text>
-<text x="278" y="6539" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">independently of the intermediate checks.</text>
+<rect x="28" y="6552" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="6596" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 6608)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="6636" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 09</text>
+<text x="278" y="6599" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Whole-picture review</text>
+<text x="278" y="6635" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The finished image can be judged</text>
+<text x="278" y="6671" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">independently of the intermediate checks.</text>
 </g>
 </g>
-<path d="M494 6570V6610" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 6624) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 6702V6742" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 6756) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="deliver" data-type="step" data-inputs="review">
 <desc>MUST Keep the artwork, a representative preview and the study notes.
 Done when The reopened files meet the agreed format, dimensions and sharing limits.</desc>
-<rect x="24" y="6624" width="940" height="296" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
-<g transform="translate(50 6656) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V21H21V14M12 16V2M7 7L12 2L17 7"/></g>
-<text x="156" y="6685" text-anchor="start" font-size="44" font-weight="700" fill="white">12 · Deliver and record</text>
-<text x="156" y="6737" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Verify files. Save the preview and notes.</text>
+<rect x="24" y="6756" width="940" height="296" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
+<g transform="translate(50 6788) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V21H21V14M12 16V2M7 7L12 2L17 7"/></g>
+<text x="156" y="6817" text-anchor="start" font-size="44" font-weight="700" fill="white">12 · Deliver and record</text>
+<text x="156" y="6869" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Verify files. Save the preview and notes.</text>
 <g data-goal="delivery">
-<rect x="28" y="6770" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
-<rect x="40" y="6814" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
-<path transform="translate(62 6826)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
-<text x="104" y="6854" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 10</text>
-<text x="278" y="6817" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Delivery files</text>
-<text x="278" y="6853" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The recipient can open the artwork</text>
-<text x="278" y="6889" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">and make any required edits.</text>
+<rect x="28" y="6902" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
+<rect x="40" y="6946" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
+<path transform="translate(62 6958)" d="M0 34V0H29L22 10L29 20H1" stroke="#192e46" fill="#192e46" stroke-width="4" stroke-linejoin="round"/>
+<text x="104" y="6986" text-anchor="start" font-size="31" font-weight="700" fill="#192e46">GOAL 10</text>
+<text x="278" y="6949" text-anchor="start" font-size="32" font-weight="700" fill="#192e46">Delivery files</text>
+<text x="278" y="6985" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">The recipient can open the artwork</text>
+<text x="278" y="7021" text-anchor="start" font-size="29" font-weight="400" fill="#20374f">and make any required edits.</text>
 </g>
 </g>
 </svg>

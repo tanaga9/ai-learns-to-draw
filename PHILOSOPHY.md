@@ -36,7 +36,7 @@ Can we get closer to the picture an audience wants by settling smaller questions
 
 A 3D pose can show where a hand meets a shoulder. A viewer might pick a drawing for the expression alone. Each gives us a target we can draw towards. We still need to see the two people together to judge whether the gesture feels reassuring or intrusive. Even a convincing gesture can get lost in a crowded scene.
 
-We call this way of planning [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition). We can test a part, its relationships and the whole picture at different times. Whether those smaller decisions help us anticipate the audience’s response remains an open question. A tally of successful checks cannot answer it.
+We call this way of planning [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition). We can test a part, its relationships and the whole picture at different times. For each [goal](GLOSSARY.md#reading-a-workflow), agree on an intended outcome and how to recognise it. Whether those smaller decisions help us anticipate the audience’s response remains an open question. A tally of successful checks cannot answer it.
 
 **When the agent cannot tell which result the user wants, its goal can be to [give the user a way to decide](techniques/production-planning.md#help-the-user-decide).** A user who cannot specify the right amount of light in advance may recognise it as soon as they see it. The agent can check that adjusting the light on a face leaves the rest of the scene intact. The user can then judge the effect in context.
 

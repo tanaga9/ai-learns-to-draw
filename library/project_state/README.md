@@ -51,6 +51,8 @@ preview = plan(root, "pair", info["artifacts"]["pair"]["revision"])
 
 ## Maintain a manifest
 
+Use the [workflow glossary](../../GLOSSARY.md#recording-a-review) to translate a reusable goal into a project record. Put the intended outcome in `effect`, a question testing its criteria in `check` and a reason to reassess it in `reopen_if`. These are text fields in the manifest. A review records what happened in `observation` with the artifact IDs in `evidence`. Its `decision` is the reviewer’s verdict. A user choice in a workflow does not by itself grant approval.
+
 Start with [project-state.json](example/project-state.json) in the project root. Phase 0 uses explicit files and IDs. The lead prepares the initial manifest and registers later revisions manually between commands. Keep the previous artwork under a separate filename. Preserve IDs and decision history. Use the [Visual Review Toolkit](../visual_review/README.md) for registered files. Use the [Reference Board](../reference_board/README.md) to search registered references.
 
 - **Project.** Use format `version` 1. Begin each revision counter at 1. Increment the project revision for every manual update. A recorded decision does this automatically. Coordinate manual edits with the single lead writer.

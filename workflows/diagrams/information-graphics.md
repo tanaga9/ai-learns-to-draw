@@ -2,7 +2,7 @@
 
 # Can the reader follow the rule?
 
-Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.
+Follow the steps in each phase. Stage numbers follow the shared production sequence. Goals are numbered within this workflow and have their own outcomes and criteria. Skip unused routes without marking their goals complete.
 
 ```mermaid
 ---
@@ -35,10 +35,15 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **GOAL 01 · Source check** (`claim`)
 
-Each required visual relationship has a factual basis.
+**Outcome** Each required visual relationship has a factual basis.
 
-- **Verify** Match each claim to the specification, observation or data. Check units and baselines where relevant.
-- **Reopen if** The source changes or a simplification alters the claim.
+**Criteria**
+
+- Each claim matches the specification, observation or data, including relevant units and baselines.
+
+**Reopen if**
+
+- The source changes or a simplification alters the claim.
 
 **Done when** The source, reader task, invariants and misleading alternative are stated.
 
@@ -54,10 +59,15 @@ Each required visual relationship has a factual basis.
 
 **GOAL 02 · Representation brief** (`direction`)
 
-Readers can tell what varies and what stays fixed.
+**Outcome** Readers can tell what varies and what stays fixed.
 
-- **Verify** Trace an example from source to marks and check the permitted simplifications.
-- **Reopen if** The analogy permits an impossible action or distorts a comparison.
+**Criteria**
+
+- A worked example links the marks to the source with only the permitted simplifications.
+
+**Reopen if**
+
+- The analogy permits an impossible action or distorts a comparison.
 
 **User approval required** Approve the full direction.
 
@@ -69,7 +79,7 @@ Readers can tell what varies and what stays fixed.
 
 **Requires approval at** `design`
 
-**Agent** Read the values or trace the relationships at the intended width and a narrow width.
+**Agent** At the intended width and a narrow width, trace each connection and check every quantity shown.
 
 - **MUST** For a static comparison, derive the conclusion from the marks and compare it with the source.
 - **MUST** Check the labels, units, scale and baseline wherever they affect the reading.
@@ -78,11 +88,17 @@ Readers can tell what varies and what stays fixed.
 
 **GOAL 03 · Representation check** (`representation-test`)
 
-The marks support the same conclusion as the source at both widths.
+**Outcome** The marks support the same conclusion as the source at both widths.
 
-- **Verify** Trace each important connection in both directions or compare the encoded quantities.
-- **Verify** Check that resizing preserves the order, labels and distinctions needed for the task.
-- **Reopen if** A misleading reading fits the marks or a key difference disappears.
+**Criteria**
+
+- Each connection shown can be traced in both directions between the correct endpoints.
+- Each quantity shown matches the source, including scale and units where applicable.
+- Resizing preserves the order, labels and distinctions needed for the task.
+
+**Reopen if**
+
+- A misleading reading fits the marks or a key difference disappears.
 
 **Done when** The source and the reading agree at both widths before surface rendering.
 
@@ -105,11 +121,16 @@ The marks support the same conclusion as the source at both widths.
 
 **GOAL 04 · Allowed and forbidden cases** (`rule-test`)
 
-The permitted change and the constraint are visible in separate examples.
+**Outcome** The permitted change and the constraint are visible in separate examples.
 
-- **Verify** Only the intended part changes in the allowed case.
-- **Verify** The forbidden case shows what prevents the action.
-- **Reopen if** An unchanged part moves or a forbidden action looks possible.
+**Criteria**
+
+- Only the intended part changes in the allowed case.
+- The forbidden case shows what prevents the action.
+
+**Reopen if**
+
+- An unchanged part moves or a forbidden action looks possible.
 
 **Done when** Both cases have been checked against the specification.
 
@@ -126,10 +147,15 @@ The permitted change and the constraint are visible in separate examples.
 
 **GOAL 05 · Verified connections** (`encoding`)
 
-Labels and marks point to the intended values, parts and destinations.
+**Outcome** Labels and marks point to the intended values, parts and destinations.
 
-- **Verify** Trace both directions, check counts and endpoints, and compare lengths with the stated scale.
-- **Reopen if** An endpoint moves or the encoding supports a false conclusion.
+**Criteria**
+
+- Connections trace both ways to the correct endpoints. Counts match the source and lengths match the scale.
+
+**Reopen if**
+
+- An endpoint moves or the encoding supports a false conclusion.
 
 **Done when** Each connection and quantity matches the source after rendering.
 
@@ -142,14 +168,19 @@ Labels and marks point to the intended values, parts and destinations.
 
 **GOAL 06 · Export proof** (`export`)
 
-The rule or comparison survives resizing and export.
+**Outcome** The rule or comparison survives resizing and export.
 
-- **Verify** Reopen the export at both widths and check labels, gaps, occlusion and order.
-- **Reopen if** A narrow view hides a label or changes the apparent relationship.
+**Criteria**
+
+- At both widths, the reopened export preserves labels, gaps and order without hiding required marks.
+
+**Reopen if**
+
+- A narrow view hides a label or changes the apparent relationship.
 
 **Done when** The exported file has been checked at both widths and the limits of reader testing are recorded.
 
 ## Where to resume
 
-- **01–05 · Read the graphic against the source** If the agent check fails, revisit **00 · Choose the representation** (`design`).
-- **06–10 · Trace every connection** If the agent check fails, revisit **00 · Choose the representation** (`design`).
+- **01–05 · Read the graphic against the source** If the agent check fails, resume at **00 · Choose the representation** (`design`).
+- **06–10 · Trace every connection** If the agent check fails, resume at **00 · Choose the representation** (`design`).

@@ -88,7 +88,7 @@ export function renderGuide(data) {
   const lines = [
     '<!-- Generated from workflow YAML. Edit the definition and rebuild. -->','',
     '# '+md(data.title)+(data.title.endsWith('?') ? '' : ' workflow'),'',
-    'Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.','',
+    'Follow the steps in each phase. Stage numbers follow the shared production sequence. Goals are numbered within this workflow and have their own outcomes and criteria. Skip unused routes without marking their goals complete.','',
     '```mermaid',renderOverview(data).trimEnd(),'```','',
     'Use Project State to verify applicable gates. Stop on a failed gate. A check or a preference cannot grant approval.',''
   ]
@@ -117,19 +117,18 @@ export function renderGuide(data) {
       }
       if (step.check) lines.push('**Agent check** '+md(step.check),'')
       if (goal) {
-        lines.push('**'+goalLabel(goal)+' · '+md(goal.title)+'** (`'+goal.id+'`)','',md(goal.effect),'')
+        lines.push('**'+goalLabel(goal)+' · '+md(goal.title)+'** (`'+goal.id+'`)','','**Outcome** '+md(goal.outcome),'')
         if (goal.when) lines.push('**Offer when** '+md(goal.when),'')
-        for (const check of goal.check.split('\n')) lines.push('- **Verify** '+md(check))
-        for (const reason of goal.reopen_if.split('\n')) lines.push('- **Reopen if** '+md(reason))
-        lines.push('')
-        if (goal.choice) lines.push('**User decision for this offer** '+md(goal.choice),'')
+        lines.push('**Criteria**','',...goal.criteria.map(line => '- '+md(line)),'')
+        lines.push('**Reopen if**','',...goal.reopen_if.map(line => '- '+md(line)),'')
+        if (goal.choice) lines.push('**User choice for this offer** '+md(goal.choice),'')
       }
-      if (step.choice) lines.push('**User decision** '+md(step.choice),'')
+      if (step.choice) lines.push('**User choice** '+md(step.choice),'')
       if (step.approval) lines.push('**User approval required** '+md(step.approval),'')
       lines.push('**Done when** '+md(step.done_when),'')
-      if (step.on_failure) {
-        const target = data.steps.find(s => s.id === step.on_failure)
-        retries.push('- **'+step.stage+' · '+md(step.title)+'** If the agent check fails, revisit **'+target.stage+' · '+md(target.title)+'** (`'+target.id+'`).')
+      if (step.resume_at) {
+        const target = data.steps.find(s => s.id === step.resume_at)
+        retries.push('- **'+step.stage+' · '+md(step.title)+'** If the agent check fails, resume at **'+target.stage+' · '+md(target.title)+'** (`'+target.id+'`).')
       }
     }
   }

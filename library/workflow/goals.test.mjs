@@ -26,7 +26,10 @@ test('the map shares stage and user roles with the workflow', () => {
   assert.equal(map,readFileSync(goalOutput(source),'utf8'))
   assert.deepEqual(data.goals.flatMap(g => g.outputs.map(o => o.number)),[1,2,3,4,5,6,7,8])
   assert.equal(map.match(/Approval required/g).length,2)
-  assert.match(map,/No decision needed/)
+  assert.match(visibleText(map),/No choice or approval needed/)
+  for (const label of ['OUTCOME AND CRITERIA','USER CHOICE','USER APPROVAL']) {
+    assert.ok(map.includes('>'+label+'</text>'))
+  }
   assert.equal(map.match(/id="goal-comparison"/g).length,1)
   assert.doesNotMatch(map,/No project record|undefined|NaN/)
 })
@@ -59,18 +62,18 @@ function checkGoalDescriptions(data) {
     const goal = outputs.find(o => card.startsWith(o.id+'"'))
     const text = visibleText(card.split('</g>')[0])
     const offer = goal.when ? ' Offer when '+goal.when : ''
-    assert.ok(text.includes((goal.title+' '+goal.effect+offer).replace(/\s+/g,' ')),goal.id)
+    assert.ok(text.includes((goal.title+' '+goal.outcome+offer).replace(/\s+/g,' ')),goal.id)
   }
 }
 
-test('every workflow goal shows its effect below the title and before any offer', () => {
+test('every workflow goal shows its outcome below the title and before any offer', () => {
   checkGoalDescriptions(data)
 })
 
 test('goal text preserves XML characters and decodes entities only once', () => {
   const special = structuredClone(data)
   const goal = special.goals[0].outputs[0]
-  goal.effect = 'Compare hair & clothing.\nUse <A> &amp; <B>.'
+  goal.outcome = 'Compare hair & clothing.\nUse <A> &amp; <B>.'
   checkGoalDescriptions(special)
   for (const svg of [renderWorkflow(special),renderGoalMap(special)]) {
     assert.match(svg,/&lt;A&gt; &amp;amp; &lt;B&gt;/)
@@ -89,6 +92,13 @@ function legacy(change = () => {}) {
   change(steps,outputs)
   return readWorkflow(JSON.stringify({title:'Demo',goals:[{aim:'Compare',outputs}],steps}))
 }
+
+test('unversioned goals use the same outcome and lists in both views', () => {
+  const goal = legacy().goals[0].outputs[0]
+  assert.equal(goal.outcome,'Visible')
+  assert.deepEqual(goal.criteria,['Check'])
+  assert.deepEqual(goal.reopen_if,['Changed'])
+})
 
 test('multiple outputs per stage, no global goal or approval needed', () => {
   const shared = legacy((steps,outputs) => {

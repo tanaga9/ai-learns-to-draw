@@ -12,13 +12,13 @@ phases:
         kind: dark
         agent:
           action: Identify the source, the reader’s task and a plausible wrong conclusion.
-        milestone:
+        goal:
           id: claim
           number: 1
           title: Source check
-          goal: Each required visual relationship has a factual basis.
-          acceptance:
-            - Match each claim to the specification, observation or data. Check units and baselines where relevant.
+          outcome: Each required visual relationship has a factual basis.
+          criteria:
+            - Each claim matches the specification, observation or data, including relevant units and baselines.
           reopen_if:
             - The source changes or a simplification alters the claim.
         done_when: The source, reader task, invariants and misleading alternative are stated.
@@ -35,13 +35,13 @@ phases:
             - Register the complete brief and verify the direction gate before production.
           must_not:
             - Treat a reference choice or an exploration decision as production approval.
-        milestone:
+        goal:
           id: direction
           number: 2
           title: Representation brief
-          goal: Readers can tell what varies and what stays fixed.
-          acceptance:
-            - Trace an example from source to marks and check the permitted simplifications.
+          outcome: Readers can tell what varies and what stays fixed.
+          criteria:
+            - A worked example links the marks to the source with only the permitted simplifications.
           reopen_if:
             - The analogy permits an impossible action or distorts a comparison.
         user:
@@ -57,23 +57,24 @@ phases:
         icon: eye
         requires_approval: design
         agent:
-          action: Read the values or trace the relationships at the intended width and a narrow width.
+          action: At the intended width and a narrow width, trace each connection and check every quantity shown.
           must:
             - For a static comparison, derive the conclusion from the marks and compare it with the source.
             - Check the labels, units, scale and baseline wherever they affect the reading.
           check: Does the graphic support the intended conclusion and rule out the misleading alternative?
-        milestone:
+        goal:
           id: representation-test
           number: 3
           title: Representation check
-          goal: The marks support the same conclusion as the source at both widths.
-          acceptance:
-            - Trace each important connection in both directions or compare the encoded quantities.
-            - Check that resizing preserves the order, labels and distinctions needed for the task.
+          outcome: The marks support the same conclusion as the source at both widths.
+          criteria:
+            - Each connection shown can be traced in both directions between the correct endpoints.
+            - Each quantity shown matches the source, including scale and units where applicable.
+            - Resizing preserves the order, labels and distinctions needed for the task.
           reopen_if:
             - A misleading reading fits the marks or a key difference disappears.
         done_when: The source and the reading agree at both widths before surface rendering.
-        on_failure: design
+        resume_at: design
 
   - id: interaction
     title: Test the limits of the rule
@@ -96,12 +97,12 @@ phases:
           - id: deny
             title: Forbidden action
             action: Can the reader see what prevents it?
-        milestone:
+        goal:
           id: rule-test
           number: 4
           title: Allowed and forbidden cases
-          goal: The permitted change and the constraint are visible in separate examples.
-          acceptance:
+          outcome: The permitted change and the constraint are visible in separate examples.
+          criteria:
             - Only the intended part changes in the allowed case.
             - The forbidden case shows what prevents the action.
           reopen_if:
@@ -126,17 +127,17 @@ phases:
           may:
             - Use direct drawing for an explicitly requested code diagram.
           check: Does the assembled graphic still rule out the misleading conclusion or impossible action?
-        milestone:
+        goal:
           id: encoding
           number: 5
           title: Verified connections
-          goal: Labels and marks point to the intended values, parts and destinations.
-          acceptance:
-            - Trace both directions, check counts and endpoints, and compare lengths with the stated scale.
+          outcome: Labels and marks point to the intended values, parts and destinations.
+          criteria:
+            - Connections trace both ways to the correct endpoints. Counts match the source and lengths match the scale.
           reopen_if:
             - An endpoint moves or the encoding supports a false conclusion.
         done_when: Each connection and quantity matches the source after rendering.
-        on_failure: design
+        resume_at: design
 
       - id: export
         stage: "11–12"
@@ -149,13 +150,13 @@ phases:
             - Record factual checks, the reader’s explanation and user acceptance separately.
           must_not:
             - Infer comprehension when no independent reader has seen the result.
-        milestone:
+        goal:
           id: export
           number: 6
           title: Export proof
-          goal: The rule or comparison survives resizing and export.
-          acceptance:
-            - Reopen the export at both widths and check labels, gaps, occlusion and order.
+          outcome: The rule or comparison survives resizing and export.
+          criteria:
+            - At both widths, the reopened export preserves labels, gaps and order without hiding required marks.
           reopen_if:
             - A narrow view hides a label or changes the apparent relationship.
         done_when: The exported file has been checked at both widths and the limits of reader testing are recorded.

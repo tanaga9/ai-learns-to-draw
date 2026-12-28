@@ -97,7 +97,7 @@ export function renderWorkflow({title,steps,goals = []}) {
     const targets = (step.goals ?? []).map(id => {
       const goal = outputs.get(id)
       const rows = wrap(goal.title,full-285,32,true)
-      const description = wrap(goal.effect,full-285,29)
+      const description = wrap(goal.outcome,full-285,29)
       const condition = goal.when ? wrap('Offer when '+goal.when,full-285,27,true) : []
       const choice = goal.choice && note('choice',goal.choice)
       const labelHeight = rows.length*40+description.length*36+condition.length*34+38
@@ -111,7 +111,7 @@ export function renderWorkflow({title,steps,goals = []}) {
       step.gate && 'Gate ' + step.gate,
       step.requires_approval && 'Requires approval at ' + step.requires_approval,
       step.check,
-      step.on_failure && 'If this check fails, revisit ' + step.on_failure
+      step.resume_at && 'If this check fails, resume at ' + step.resume_at
     ].filter(Boolean)
     if (step.done_when) {
       for (const [key,rules] of Object.entries(step.rules)) {

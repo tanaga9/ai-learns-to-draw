@@ -2,7 +2,7 @@
 
 # Refined Anime workflow
 
-Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.
+Follow the steps in each phase. Stage numbers follow the shared production sequence. Goals are numbered within this workflow and have their own outcomes and criteria. Skip unused routes without marking their goals complete.
 
 ```mermaid
 ---
@@ -43,13 +43,18 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **GOAL 01 · Selectable references** (`references`)
 
-Users can mark individual features on the reference board.
+**Outcome** Users can mark individual features on the reference board.
 
-- **Verify** Each mark identifies one feature and its source on the board.
-- **Verify** The readback distinguishes preferences from exclusions.
-- **Reopen if** A mark could refer to several features.
+**Criteria**
 
-**User decision** Mark preferred features and exclusions.
+- Each mark identifies one feature and its source on the board.
+- The readback distinguishes preferences from exclusions.
+
+**Reopen if**
+
+- A mark could refer to several features.
+
+**User choice** Mark preferred features and exclusions.
 
 **Done when** The user can identify what carries into the brief and what remains open.
 
@@ -64,11 +69,16 @@ Users can mark individual features on the reference board.
 
 **GOAL 02 · Written visual brief** (`direction`)
 
-The brief separates requirements from open choices.
+**Outcome** The brief separates requirements from open choices.
 
-- **Verify** The combined brief names both the source of poise and the cue for warmth.
-- **Verify** Fixed details and open choices are distinct.
-- **Reopen if** A required condition changes or conflicts with another.
+**Criteria**
+
+- The combined brief names both the source of poise and the cue for warmth.
+- Fixed details and open choices are distinct.
+
+**Reopen if**
+
+- A required condition changes or conflicts with another.
 
 **User approval required** Agree on the full brief, including poise and warmth.
 
@@ -107,11 +117,16 @@ The brief separates requirements from open choices.
 
 **GOAL 03 · Adjustable 3D layout** (`layout-approval`)
 
-The camera can move while pose and lighting stay fixed.
+**Outcome** The camera can move while pose and lighting stay fixed.
 
-- **Verify** Moving the camera alone leaves pose and lighting intact.
-- **Verify** The saved view reproduces the crop and visible contacts shown to the user.
-- **Reopen if** The view, pose or lighting changes materially.
+**Criteria**
+
+- Moving the camera alone leaves pose and lighting intact.
+- The saved view reproduces the crop and visible contacts shown to the user.
+
+**Reopen if**
+
+- The view, pose or lighting changes materially.
 
 **User approval required** Adjust the view if needed and approve the rendered crop before roughs or previews.
 
@@ -132,10 +147,15 @@ The camera can move while pose and lighting stay fixed.
 
 **GOAL 04 · One matching rough per artist** (`rough`)
 
-Each rough matches the chosen pose and framing.
+**Outcome** Each rough matches the chosen pose and framing.
 
-- **Verify** Each original matches the approved view or 2D layout in pose, contacts and crop.
-- **Reopen if** A required anchor drifts in any rough.
+**Criteria**
+
+- Each original matches the approved view or 2D layout in pose, contacts and crop.
+
+**Reopen if**
+
+- A required anchor drifts in any rough.
 
 **Done when** Three independent originals share the intended anchors.
 
@@ -193,15 +213,20 @@ Each rough matches the chosen pose and framing.
 
 **GOAL 05 · Cleanup comparison viewer** (`comparison`)
 
-Users can compare full images and matching close-ups.
+**Outcome** Users can compare full images and matching close-ups.
 
 **Offer when** two or more cleanups need comparison
 
-- **Verify** At fixed zoom, switching images keeps the same detail in view.
-- **Verify** The selected ID matches the visible candidate.
-- **Reopen if** The crops differ or no candidate works.
+**Criteria**
 
-**User decision for this offer** Choose a cleanup or request a different degree of change.
+- At fixed zoom, switching images keeps the same detail in view.
+- The selected ID matches the visible candidate.
+
+**Reopen if**
+
+- The crops differ or no candidate works.
+
+**User choice for this offer** Choose a cleanup or request a different degree of change.
 
 **Done when** A passing candidate is preserved and any requested comparison is resolved.
 
@@ -217,12 +242,17 @@ Users can compare full images and matching close-ups.
 
 **GOAL 06 · Editable vector redraw** (`redraw`)
 
-The chosen parts can be edited as vector paths.
+**Outcome** The chosen parts can be edited as vector paths.
 
-- **Verify** Editing one mark changes the intended region without shifting the rest of the picture.
-- **Reopen if** A required edit fails or another part shifts.
+**Criteria**
 
-**User decision** Specify which parts need editable marks.
+- Editing one mark changes the intended region without shifting the rest of the picture.
+
+**Reopen if**
+
+- A required edit fails or another part shifts.
+
+**User choice** Specify which parts need editable marks.
 
 **Done when** The required marks remain editable and the redraw holds up at delivery size.
 
@@ -238,14 +268,19 @@ The chosen parts can be edited as vector paths.
 
 **GOAL 07 · Source picker by region** (`regions`)
 
-Switching one region’s source leaves the rest unchanged.
+**Outcome** Switching one region’s source leaves the rest unchanged.
 
 **Offer when** the user wants to mix sources by region
 
-- **Verify** Switching a region leaves neighbouring sources and edges intact.
-- **Reopen if** A seam appears or the switch alters another region.
+**Criteria**
 
-**User decision for this offer** Switch sources in the preview and choose each region.
+- Switching a region leaves neighbouring sources and edges intact.
+
+**Reopen if**
+
+- A seam appears or the switch alters another region.
+
+**User choice for this offer** Switch sources in the preview and choose each region.
 
 **Done when** Lighting and edges agree across the assembled picture.
 
@@ -261,14 +296,19 @@ Switching one region’s source leaves the rest unchanged.
 
 **GOAL 08 · Independent adjustments** (`controls`)
 
-Users can preview each effect and share its settings.
+**Outcome** Users can preview each effect and share its settings.
 
 **Offer when** the user wants sliders or the strength is undecided
 
-- **Verify** Replaying the chosen values reproduces the effect and preserves earlier choices.
-- **Reopen if** An effect cannot be isolated or reproduced.
+**Criteria**
 
-**User decision for this offer** Try the controls, return the values and decide when to stop.
+- Replaying the chosen values reproduces the effect and preserves earlier choices.
+
+**Reopen if**
+
+- An effect cannot be isolated or reproduced.
+
+**User choice for this offer** Try the controls, return the values and decide when to stop.
 
 **Done when** The chosen treatment preserves the focal cue and any accepted settings.
 
@@ -294,5 +334,5 @@ Users can preview each effect and share its settings.
 
 ## Where to resume
 
-- **04 · Compare the mean** If the agent check fails, revisit **03 · Direct all three roughs** (`roughs`).
-- **07 · Inspect each result** If the agent check fails, revisit **06 · Direct the cleanup** (`cleanup`).
+- **04 · Compare the mean** If the agent check fails, resume at **03 · Direct all three roughs** (`roughs`).
+- **07 · Inspect each result** If the agent check fails, resume at **06 · Direct the cleanup** (`cleanup`).

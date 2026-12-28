@@ -29,7 +29,7 @@ Carry the selected mechanism, essential contacts and one misleading reading to g
 
 **Hierarchical Goal Decomposition (HGD)** is a planning strategy for drawings where we know some of the answers before others. Start with the intended effect, however tentative. Break out only the decisions that benefit from their own target or check. A goal can span several layers or cover a single mark.
 
-| Goal | Question | Example evidence |
+| Goal scope | Question | Example evidence |
 | --- | --- | --- |
 | **Local** | What can we settle about one part? | A pose guide shows the wrist angle. A selected face gives a reference for the next redraw. |
 | **Relational** | What must read when the parts meet? | With both figures visible, the palm rests on the shoulder and the recipient turns towards the speaker. |
@@ -37,13 +37,13 @@ Carry the selected mechanism, essential contacts and one misleading reading to g
 
 These are scopes of judgment. Move between them as evidence becomes available. Decide **what needs to hold** before using [SMD](specialist-model-delegation.md) to decide **who could help**. For each consequential choice, note the source, what it can establish, when to check it and what would reopen the choice. A short note on the rough can suffice.
 
-The [Refined Anime goal map](../styles/refined-anime/workflow.goals.svg) groups reusable outputs by purpose. Each output has a stage, an agent check and a reason to revisit it. Choose the scope of judgment for the actual work. For instance, a comparison viewer can support a local check of an eyelid, a relational check of gaze direction or a global choice between two pictures.
+The [Refined Anime goal map](../styles/refined-anime/workflow.goals.svg) groups reusable goals by phase. Each [goal](../GLOSSARY.md#reading-a-workflow) has an intended outcome, observable criteria and reasons to reopen it. The linked step tells the agent what to do and when. Choose the scope of judgment for the actual work. For instance, a comparison viewer can support a local check of an eyelid, a relational check of gaze direction or a global choice between two pictures.
 
 ### Help the user decide
 
-When a choice depends on seeing the alternatives, define an intermediate goal as **something the user can inspect or adjust**. Name the decision, what must stay fixed and how the agent will verify the result. Use the simplest option that makes the difference visible. A matched pair may be enough.
+When a choice depends on seeing the alternatives, state **what the user should be able to compare or adjust** as the outcome. Choose an output that supports that goal. Name the decision, what must stay fixed and how the agent will verify the result. Use the simplest option that makes the difference visible. A matched pair may be enough.
 
-| User decision | Intermediate output | What the agent can check |
+| User choice | Output | Criteria |
 | --- | --- | --- |
 | Which framing keeps the gesture clear? | Two views of the same [3D layout](3d-reference.md) | Only the camera changes. Both views show the relevant contact at the intended crop. |
 | Which cleanup works as a whole? | [Comparable candidates](../library/visual_review/README.md#compare-cleanup-candidates) with matching detail views | Switching candidates preserves the view and the returned ID identifies the image shown. |

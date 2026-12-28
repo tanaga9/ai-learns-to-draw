@@ -2,7 +2,7 @@
 
 # What does the study establish?
 
-Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.
+Follow the steps in each phase. Stage numbers follow the shared production sequence. Goals are numbered within this workflow and have their own outcomes and criteria. Skip unused routes without marking their goals complete.
 
 ```mermaid
 ---
@@ -34,12 +34,17 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **GOAL 01 · Test question** (`question`)
 
-The comparison can distinguish between two possible conclusions.
+**Outcome** The comparison can distinguish between two possible conclusions.
 
-- **Verify** Name a result that would change the conclusion.
-- **Reopen if** No observable difference could answer the question.
+**Criteria**
 
-**User decision** Set the scope, assistance limits and stopping point.
+- The question identifies a result that would change the conclusion.
+
+**Reopen if**
+
+- No observable difference could answer the question.
+
+**User choice** Set the scope, assistance limits and stopping point.
 
 **Done when** The question, evaluation method, reviewer and stopping point are stated.
 
@@ -51,10 +56,15 @@ The comparison can distinguish between two possible conclusions.
 
 **GOAL 02 · Comparison plan** (`study-controls`)
 
-Both versions use the same inputs except for the factor under test.
+**Outcome** Both versions use the same inputs except for the factor under test.
 
-- **Verify** Check the shared geometry or subject, frame, scale, viewing order and assistance limits.
-- **Reopen if** A second factor changes or assistance performs the skill being studied.
+**Criteria**
+
+- The plan fixes the shared geometry or subject, framing, scale, viewing order and limits on assistance.
+
+**Reopen if**
+
+- A second factor changes or assistance performs the skill being studied.
 
 **Done when** The factor to vary and the conditions to hold fixed are recorded.
 
@@ -75,10 +85,15 @@ Both versions use the same inputs except for the factor under test.
 
 **GOAL 03 · Matched examples** (`trial-pair`)
 
-The compared versions isolate the chosen change.
+**Outcome** The compared versions isolate the chosen change.
 
-- **Verify** Compare the inputs and settings alongside the two results.
-- **Reopen if** Unrelated changes prevent a fair comparison.
+**Criteria**
+
+- The inputs and settings shown with both results differ only in the factor under test.
+
+**Reopen if**
+
+- Unrelated changes prevent a fair comparison.
 
 **Done when** The baseline and variant are saved with any deviations from the controls.
 
@@ -93,10 +108,15 @@ The compared versions isolate the chosen change.
 
 **GOAL 04 · Observation record** (`observations`)
 
-The record separates visible differences, predictions and human responses.
+**Outcome** The record separates visible differences, predictions and human responses.
 
-- **Verify** Read each judgment on its own and check what was known before feedback.
-- **Reopen if** The viewing order or a prompt could explain the difference.
+**Criteria**
+
+- Each judgment stands on its own and shows what the reviewer knew before feedback.
+
+**Reopen if**
+
+- The viewing order or a prompt could explain the difference.
 
 **Done when** Individual judgments and matched comparisons are recorded with any disagreements.
 
@@ -109,9 +129,14 @@ The record separates visible differences, predictions and human responses.
 
 **GOAL 05 · Study record** (`study-result`)
 
-A reader can trace each conclusion to the examples and see its limits.
+**Outcome** A reader can trace each conclusion to the examples and see its limits.
 
-- **Verify** Identify the supporting observation and any factors that also changed.
-- **Reopen if** The conclusion extends beyond the tested conditions.
+**Criteria**
+
+- Each conclusion cites a supporting observation and identifies any other factors that changed.
+
+**Reopen if**
+
+- The conclusion extends beyond the tested conditions.
 
 **Done when** The files, preview, findings and unresolved questions are saved.

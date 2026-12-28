@@ -21,7 +21,7 @@ export function compileDefinition(source) {
     const phase = {id,title,steps:[]}
     phases.push(phase)
     const outputs = []
-    for (const {agent,user,milestone,group,...step} of steps) {
+    for (const {agent,user,goal,group,...step} of steps) {
       const previous = phase.steps.at(-1)
       if (group) {
         if (previous?.group === group) {
@@ -35,16 +35,13 @@ export function compileDefinition(source) {
       step.rules = rules
       if (check) step.check = check
       if (user?.approval) {
-        if (milestone?.when) throw Error(step.id + ' cannot put an approval on an optional offer')
+        if (goal?.when) throw Error(step.id + ' cannot put an approval on an optional offer')
         step.approval = user.approval
       }
-      if (user?.decision && !milestone?.when) step.choice = user.decision
-      if (milestone) {
-        const {goal,acceptance,reopen_if,...output} = milestone
-        output.effect = goal
-        output.check = acceptance.join('\n')
-        output.reopen_if = reopen_if.join('\n')
-        if (user?.decision && output.when) output.choice = user.decision
+      if (user?.choice && !goal?.when) step.choice = user.choice
+      if (goal) {
+        const output = {...goal}
+        if (user?.choice && output.when) output.choice = user.choice
         outputs.push(output)
         step.goals = [output.id]
       }

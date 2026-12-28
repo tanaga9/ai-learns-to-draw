@@ -40,7 +40,7 @@ Without a destination or a view flag the CLI builds or checks every view for the
 
 ## Write a definition
 
-Use [version 2](workflow.schema.json) to put a step's instructions, user role and optional milestone together. A phase states the shared purpose. Its ordered steps define the route. The milestone names an output with its own tests. This applies [Hierarchical Goal Decomposition](../../techniques/production-planning.md#hierarchical-goal-decomposition) without requiring a fixed target for the whole picture.
+Use [version 2](workflow.schema.json) to put a step's instructions, user role and optional goal together. A phase states the shared purpose. Its ordered steps define the route. Each [goal](../../GLOSSARY.md#reading-a-workflow) describes an independently testable outcome. This applies [Hierarchical Goal Decomposition](../../techniques/production-planning.md#hierarchical-goal-decomposition) without requiring a fixed target for the whole picture.
 
 ```yaml
 version: 2
@@ -57,28 +57,41 @@ phases:
           must:
             - Inspect even a single candidate.
           check: Did the expression survive cleanup?
-        milestone:
+        goal:
           id: comparison
           number: 5
           title: Comparison viewer
-          goal: Users can see the same detail in each image.
+          outcome: Users can see the same detail in each image.
           when: two or more cleanups need comparison
-          acceptance:
+          criteria:
             - Switching candidates keeps the crop fixed.
             - The selected ID matches the visible image.
           reopen_if:
             - The crops differ or no candidate works.
         user:
-          decision: Pick one or request another comparison.
+          choice: Pick one or request another comparison.
         done_when: A passing image is saved and any requested comparison is resolved.
 ```
 
-- Use a stable phase ID and a unique step ID. Quote the stage. Several steps can share a stage. Each step has one `agent.action`, a `done_when` condition and at most one milestone. Keep these sentences on one logical line. Use a folded YAML scalar with `>-` for long prose.
-- Use `agent.must` and `agent.must_not` for constraints, `should` for a recommended default and `may` for an option. Each is a list. Pair `agent.check` with `on_failure` to name an earlier step to revisit. The guide keeps recovery separate from the forward route.
+- Use a stable phase ID and a unique step ID. Quote the stage. Several steps can share a stage. Each step has one `agent.action`, a `done_when` condition and at most one goal. Keep these sentences on one logical line. Use a folded YAML scalar with `>-` for long prose.
+- Use `agent.must` and `agent.must_not` for constraints, `should` for a recommended default and `may` for an option. Each is a list. Use `agent.check` for a question to test. Add `resume_at` to name the earlier step to resume if that check fails. The guide keeps recovery separate from the forward route.
 - A step's `when` controls entry. Adjacent steps share a bypass only when they have the same explicit `group` ID and condition in the same phase. Otherwise even identical conditions are independent. Use `inputs`, `type`, `branches`, `gate` and `requires_approval` as in the [shared definitions](#shared-definitions).
-- Give each milestone a stable ID, a unique number from 1 to 99, a title and a short `goal` describing the effect. List observable checks under `acceptance` and reasons to revisit the output under `reopen_if`. The map groups these outputs by phase. A phase without milestones still appears in the route and guide.
-- A milestone's `when` scopes the offer and its `user.decision`. In the example the single-image review still runs. Write `done_when` to cover both paths. Use `user.approval` for a required human decision on the step. A conditional approval belongs on a conditional step, as at 02 for 3D. A passing check cannot supply that decision.
+- Give each goal a stable ID, a unique number from 1 to 99, a title and a short `outcome` displayed below it. List observable conditions under `criteria` and reasons to reassess the goal under `reopen_if`. The map groups goals by phase. A phase without goals still appears in the route and guide.
+- `goal.when` scopes the offer and its `user.choice`. In the example the single-image review still runs. Write `done_when` to cover both paths. Use `user.approval` for a required human decision on the step. A conditional approval belongs on a conditional step, as at 02 for 3D. A passing check cannot supply that decision.
 - The [schema](workflow.schema.json) checks structure and field types. The [compiler](definition.mjs) and [graph validator](model.mjs) check identities, group boundaries, joins and approval dependencies. Conditions are plain language for the user and agent. Rendering never executes them or records approval.
+
+### Updating an earlier v2 file
+
+Keep `version: 2`, all IDs and the existing values. Rename the keys together before rebuilding. The schema rejects mixed spellings. [Unversioned input](#unversioned-input) and [Project State](../project_state/README.md#maintain-a-manifest) have separate formats.
+
+| Earlier step field | Current step field |
+| --- | --- |
+| `milestone` | `goal` |
+| `milestone.goal` | `goal.outcome` |
+| `milestone.acceptance` | `goal.criteria` |
+| `milestone.when`, `milestone.reopen_if` | `goal.when`, `goal.reopen_if` |
+| `user.decision` | `user.choice` |
+| `on_failure` | `resume_at` |
 
 ## Shared definitions
 
@@ -86,7 +99,7 @@ phases:
 
 - Put two to four lanes on a branching card. Use `type: parallel` for all lanes or `type: choice` for one. A lane marked `stop: true` ends there. Group steps that must run together with a shared `group` and `when` inside one phase.
 - List possible immediate predecessors in `inputs` to check a join, including bypasses and excluding stopped lanes. A parallel join waits for all active lanes. Use `requires_approval` for an earlier unconditional approval or an earlier one in the same conditional group. A `gate` names the applicable Project State check.
-- Keep stage numbers aligned across workflows. Number goals within each definition. Reuse the same milestone ID only when the evidence applies to the same output. For example, the character brief uses `direction` and the approved camera render uses `layout-approval` across the figure and style guides.
+- Keep stage numbers aligned across workflows. Number goals within each definition. Reuse a goal ID only when the evidence applies to the same outcome. For example, the character brief uses `direction` and the approved camera render uses `layout-approval` across the figure and style guides.
 
 ### Unversioned input
 
@@ -126,13 +139,13 @@ steps:
 - Use `choice` for **USER CHOICE**, `approval` for **APPROVAL REQUIRED** and `check` for **AGENT CHECK**. Stop for agreement at an applicable approval. A preference or agent check cannot grant it. A step can declare `requires_approval` for an earlier unconditional approval or an earlier approval in the same conditional unit. The latter cannot satisfy a requirement outside that unit.
 - The `gate` field names the applicable Project State check. Only Project State verifies the recorded decision for a work. The renderer never runs commands from YAML.
 - Pair a specific `check` with an earlier step ID in `on_failure` for a recovery case. The SVG includes these notes and gate details in its step descriptions. Keep the full [retry guidance](../../WORKFLOW.md#where-to-resume) separate from the forward diagram.
-- Optional fields include a quoted `stage` such as `"00"`, `"02a"` or `"08–10"`, an independent `goal` badge from 1 to 99, an [icon name](pictograms.mjs) and a card `kind` of `main`, `dark`, `keep` or `ref`. Stages may repeat. Reserve goal badges for separately numbered deliverables.
+- Optional fields include a quoted `stage` such as `"00"`, `"02a"` or `"08–10"`, an independent `goal` badge from 1 to 99, an [icon name](pictograms.mjs) and a card `kind` of `main`, `dark`, `keep` or `ref`. Stages may repeat. Reserve goal badges for independently testable goals.
 
 [Model validation](model.mjs) and [drawing](workflow.mjs) run locally. The SVG primitives and icons were adapted from the author's earlier Zenn figures. This library has no dependency on the article checkout. [Line wrapping](wrap.mjs) estimates character widths for repeatable layout and supports explicit line breaks. Inspect changes at full and narrow widths, especially with different fonts. Follow every arrow and confirm which lanes end.
 
 ## Intermediate goals
 
-Unversioned definitions can also link a separate goal tree to several steps. For version 2, use the [inline milestone](#write-a-definition) instead.
+Unversioned definitions can also link a separate goal tree to several steps. For version 2, use the [inline goal](#write-a-definition) instead.
 
 ```yaml
 title: Cleanup review
@@ -167,7 +180,7 @@ node library/workflow/render.mjs --goals styles/refined-anime/workflow.yaml scra
 
 ## Local progress
 
-Use [Project State](../project_state/README.md) to track individual checks. Keep a work's scope (`local`, `relational` or `global`), effect, evidence and decisions in its own manifest. Match an output ID exactly, or append an underscore and an instance name such as `rough_a`, `rough_b` or `controls_reflection`. Keep the approval IDs `direction` and `layout-approval` exact. Unrelated IDs are ignored. No manifest changes are needed to build the shared diagrams.
+Use [Project State](../project_state/README.md) to track individual checks. Keep a work's scope (`local`, `relational` or `global`), effect, evidence and decisions in its own manifest. Match a goal ID exactly, or append an underscore and an instance name such as `rough_a`, `rough_b` or `controls_reflection`. Keep the approval IDs `direction` and `layout-approval` exact. Unrelated IDs are ignored. No manifest changes are needed to build the shared diagrams.
 
 With Node dependencies installed and `uv` available, set `ROOT` to the project directory. Choose any workflow YAML. The example uses the common production route. Save the preview inside that project's scratch folder. The file contains local IDs and decisions and inherits the project's sharing limits.
 
@@ -177,6 +190,6 @@ node library/workflow/progress.mjs workflows/common.yaml "$ROOT" > "$ROOT/scratc
 uv run --locked python -B -m unittest library.workflow.test_progress
 ```
 
-The preview reads the verified status for each matching instance. It shows agent, human and automated decisions separately. A dash means no current verdict is shown. Blocked attempts and missing or changed evidence suppress verdicts. A pending rejection remains visible. An absent record can mean the route was unused. No child result settles an aim or the final picture.
+The preview reads the verified status for each matching instance. It shows agent, human and automated decisions separately. A dash means no current verdict is shown. Blocked attempts and missing or changed evidence suppress verdicts. A pending rejection remains visible. An absent record can mean the route was unused. Judge the whole picture independently.
 
 Check the scope in the preview header. While `production.exploration_only` is true or the project has no registered production brief, the header lists any direction and camera reviews separately. Only production reviews appear in those two goal cards. Refresh after changes and use the actual [production gates](../project_state/README.md#check-user-approval) before proceeding.

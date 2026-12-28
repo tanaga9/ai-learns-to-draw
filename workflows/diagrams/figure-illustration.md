@@ -2,7 +2,7 @@
 
 # Character, gesture and contact workflow
 
-Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.
+Follow the steps in each phase. Stage numbers follow the shared production sequence. Goals are numbered within this workflow and have their own outcomes and criteria. Skip unused routes without marking their goals complete.
 
 ```mermaid
 ---
@@ -40,10 +40,15 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **GOAL 01 · Character brief** (`direction`)
 
-The pose, expression and key contacts describe one character in action.
+**Outcome** The pose, expression and key contacts describe one character in action.
 
-- **Verify** The combined brief identifies the defining features and which surfaces meet.
-- **Reopen if** The identity, gesture or required contact changes.
+**Criteria**
+
+- The combined brief identifies the defining features and which surfaces meet.
+
+**Reopen if**
+
+- The identity, gesture or required contact changes.
 
 **User approval required** Approve the full direction.
 
@@ -61,10 +66,15 @@ The pose, expression and key contacts describe one character in action.
 
 **GOAL 02 · Gesture study** (`pose`)
 
-The silhouette shows where the weight falls.
+**Outcome** The silhouette shows where the weight falls.
 
-- **Verify** Trace the limbs to the support and inspect the key overlap at thumbnail size.
-- **Reopen if** The pose reads as floating or an essential prop is hidden.
+**Criteria**
+
+- The limbs lead to the support and the key overlap reads at thumbnail size.
+
+**Reopen if**
+
+- The pose reads as floating or an essential prop is hidden.
 
 **Done when** The crop shows the action and how the figure is supported.
 
@@ -81,10 +91,15 @@ The silhouette shows where the weight falls.
 
 **GOAL 03 · Camera render** (`layout-approval`)
 
-The user can judge the exact crop, pose and lighting together.
+**Outcome** The user can judge the exact crop, pose and lighting together.
 
-- **Verify** The saved view reproduces the shown frame and required contacts.
-- **Reopen if** The camera, crop, pose or lighting changes materially.
+**Criteria**
+
+- The saved view reproduces the shown frame and required contacts.
+
+**Reopen if**
+
+- The camera, crop, pose or lighting changes materially.
 
 **User approval required** Approve the camera render.
 
@@ -104,11 +119,16 @@ The user can judge the exact crop, pose and lighting together.
 
 **GOAL 04 · Aligned figure roughs** (`rough`)
 
-Each artist keeps the same gaze, contact landmarks and crop.
+**Outcome** Each artist keeps the same gaze, contact landmarks and crop.
 
-- **Verify** Compare each original with the chosen layout.
-- **Verify** Check the unblurred mean for a lost gaze or doubled edge at a joint.
-- **Reopen if** The gaze shifts or a support no longer meets the body.
+**Criteria**
+
+- Each original matches the gaze, contact points and crop in the chosen layout.
+- In the unblurred mean, gaze, joint structure and contacts remain clear even where contours double.
+
+**Reopen if**
+
+- The gaze shifts, a joint becomes ambiguous or a required contact is lost.
 
 **Done when** The reviewed mean preserves the expression, weight and supports.
 
@@ -122,10 +142,15 @@ Each artist keeps the same gaze, contact landmarks and crop.
 
 **GOAL 05 · Contact comparison** (`contact`)
 
-Matching views show whether the figure still touches the intended surface.
+**Outcome** Matching views show whether the figure still touches the intended surface.
 
-- **Verify** Inspect both sides of the contact, the supporting forms and the full pose.
-- **Reopen if** A hand misses its object or a joint shifts against its support.
+**Criteria**
+
+- Both sides of the contact align with the supporting forms in close-up and in the full pose.
+
+**Reopen if**
+
+- A hand misses its object or a joint shifts against its support.
 
 **Done when** The chosen version retains the expression, grip, support and crop after any edits.
 
@@ -137,9 +162,14 @@ Matching views show whether the figure still touches the intended surface.
 
 **GOAL 06 · Character review** (`figure-review`)
 
-The full picture conveys the intended identity and action.
+**Outcome** The full picture conveys the intended identity and action.
 
-- **Verify** Judge the picture first, then check gaze, anatomy, hair, clothing and any essential prop in context.
-- **Reopen if** The face works in isolation but the whole gesture fails.
+**Criteria**
+
+- The first impression holds when gaze, anatomy, hair, clothing and any essential prop are checked in context.
+
+**Reopen if**
+
+- The face works in isolation but the whole gesture fails.
 
 **Done when** The delivered figure meets the agreed direction and the review records any uncertainty.

@@ -29,17 +29,17 @@ phases:
             - Use an editable Mood Board and read back the saved marks.
           must_not:
             - Infer preferences from unmarked options.
-        milestone:
+        goal:
           id: references
           number: 1
           title: Selectable references
-          goal: The user can point to a feature without adopting the whole example.
-          acceptance:
+          outcome: The user can point to a feature without adopting the whole example.
+          criteria:
             - Each mark identifies a source and the feature it applies to.
           reopen_if:
             - A mark is ambiguous or a reference restriction changes.
         user:
-          decision: Mark the cues to keep or exclude.
+          choice: Mark the cues to keep or exclude.
         done_when: The readback identifies chosen features, exclusions and open choices.
 
   - id: explore
@@ -66,12 +66,12 @@ phases:
           - id: develop
             title: Production
             action: Select one sketch for the full brief.
-        milestone:
+        goal:
           id: concept-board
           number: 2
           title: Concept Board
-          goal: The user can compare different actions before committing to a composition.
-          acceptance:
+          outcome: The user can compare different actions before committing to a composition.
+          criteria:
             - The alternatives address the same message at comparable size and finish.
           reopen_if:
             - The actions read alike or all need the same explanation.
@@ -96,12 +96,12 @@ phases:
             - Register the complete brief and verify the direction gate before production.
           must_not:
             - Treat a reference choice or an exploration decision as production approval.
-        milestone:
+        goal:
           id: direction
           number: 3
           title: Production brief
-          goal: The user can distinguish fixed requirements from choices left open.
-          acceptance:
+          outcome: The user can distinguish fixed requirements from choices left open.
+          criteria:
             - The combined brief covers the subject, action, framing, light, mood and exclusions.
           reopen_if:
             - A requirement or the chosen combination changes.
@@ -130,12 +130,12 @@ phases:
         icon: camera
         agent:
           action: Fix the camera, crop and lighting.
-        milestone:
+        goal:
           id: composition
           number: 4
           title: Composition study
-          goal: A small view shows the focal point and spatial relationships.
-          acceptance:
+          outcome: A small view shows the focal point and spatial relationships.
+          criteria:
             - The important overlap or separation reads at thumbnail size.
           reopen_if:
             - The crop hides a required cue or changes the apparent action.
@@ -154,12 +154,12 @@ phases:
             - Wait for explicit approval of the shown render before previews, roughs or cleanup.
           must_not:
             - Treat a camera adjustment as approval of the rendered crop.
-        milestone:
+        goal:
           id: layout-approval
           number: 5
           title: Camera render
-          goal: The user can judge the exact crop, pose and lighting together.
-          acceptance:
+          outcome: The user can judge the exact crop, pose and lighting together.
+          criteria:
             - The saved view reproduces the shown frame and required contacts.
           reopen_if:
             - The camera, crop, pose or lighting changes materially.
@@ -196,13 +196,13 @@ phases:
           - id: rough-c
             title: Rough C
             action: Artist 3
-        milestone:
+        goal:
           id: rough
           number: 6
           title: One rough per artist
-          goal: Each pass tests a different rendering of the same composition.
-          acceptance:
-            - Compare each original with the shared anchors, contacts and crop.
+          outcome: Each pass tests a different rendering of the same composition.
+          criteria:
+            - Each original matches the shared anchors, contacts and crop.
           reopen_if:
             - An artist changes the composition or sees another pass.
         done_when: All three originals are available in the same frame.
@@ -226,21 +226,22 @@ phases:
         title: Inspect the guide
         icon: inspect
         agent:
-          action: Check the mean against all three originals.
+          action: Compare the mean with all three originals at the same scale. Check shared landmarks against the layout and any permitted references.
           must:
             - Keep the original mean and test a local repair on a copy if a required relationship is unclear.
           check: Do the independent passes offer enough alternatives?
-        milestone:
+        goal:
           id: guide
           number: 7
           title: Reviewed cleanup guide
-          goal: The guide separates fixed relationships from shapes cleanup may refine.
-          acceptance:
-            - Compare all four images at the same scale for doubled edges, lost contacts and shared errors.
+          outcome: The guide separates fixed relationships from shapes cleanup may refine.
+          criteria:
+            - Required contacts remain clear in the guide even where the three originals differ in contour.
+            - Landmarks shared by all three roughs match the agreed layout and any relevant permitted references.
           reopen_if:
             - A required cue is obscured or the originals share a structural error.
         done_when: The guide preserves required relationships and any documented exceptions are resolved.
-        on_failure: roughs
+        resume_at: roughs
 
   - id: cleanup
     title: Choose a sound cleanup
@@ -270,20 +271,20 @@ phases:
           may:
             - Keep a passing raster for final review if it meets the delivery requirements.
           check: Does the cleanup preserve the relationships in a sound guide?
-        milestone:
+        goal:
           id: comparison
           number: 8
           title: Cleanup comparison viewer
-          goal: The user can switch between candidates at the same scale.
-          acceptance:
+          outcome: The user can switch between candidates at the same scale.
+          criteria:
             - The crop stays fixed and the visible image matches the selected ID.
           reopen_if:
             - The view shifts or no candidate meets the brief.
           when: two or more cleanups need comparison
         user:
-          decision: Select a candidate or request a different treatment.
+          choice: Select a candidate or request a different treatment.
         done_when: A passing image is preserved and any requested comparison is resolved.
-        on_failure: cleanup
+        resume_at: cleanup
 
   - id: finish
     title: Match the delivery requirements
@@ -319,13 +320,13 @@ phases:
           action: Judge the whole first. Then verify the brief, exclusions and style.
           must:
             - Record actual human feedback separately from agent judgments and automated checks.
-        milestone:
+        goal:
           id: final-review
           number: 9
           title: Whole-picture review
-          goal: The finished image can be judged independently of the intermediate checks.
-          acceptance:
-            - Check the full image, a thumbnail and critical details with their surroundings.
+          outcome: The finished image can be judged independently of the intermediate checks.
+          criteria:
+            - The intended impression holds at full size and in a thumbnail. Critical details read in context.
           reopen_if:
             - The combined impression fails or a required cue disappears.
         done_when: The picture holds up on its own and meets the brief at delivery size.
@@ -339,13 +340,13 @@ phases:
           action: Verify files. Save the preview and notes.
           must:
             - Keep the artwork, a representative preview and the study notes.
-        milestone:
+        goal:
           id: delivery
           number: 10
           title: Delivery files
-          goal: The recipient can open the artwork and make any required edits.
-          acceptance:
-            - Reopen the export and test the intended edit without undeclared source files.
+          outcome: The recipient can open the artwork and make any required edits.
+          criteria:
+            - The export reopens and the intended edit works without undeclared source files.
           reopen_if:
             - A dependency is missing or a restricted asset remains embedded.
         done_when: The reopened files meet the agreed format, dimensions and sharing limits.

@@ -1,6 +1,6 @@
 # Standard production workflow
 
-Start with the [project question](PHILOSOPHY.md) and choose a [workflow by purpose](workflows/README.md). This page owns the shared stage numbers, production decisions and recovery points. [Drawing as Code](DRAWING_AS_CODE.md) describes how to make a visible change and test it.
+Start with the [project question](PHILOSOPHY.md) and choose a [workflow by purpose](workflows/README.md). This page defines the shared stage numbers, production decisions and recovery points. See the [glossary](GLOSSARY.md) for the terms used in the diagrams and project records. [Drawing as Code](DRAWING_AS_CODE.md) describes how to make a visible change and test it.
 
 | Purpose | First decision | Evidence at review |
 | --- | --- | --- |
@@ -37,11 +37,11 @@ If the user changes a key condition, pause affected work immediately. Preserve e
 
 The lead checks the guide at 05 and judges each return at 07. These checks need no additional user approval unless the brief requires it or a choice reopens the agreed direction or setup. Permission to share inputs is a separate check. Record the lead's final assessment and any user selection separately.
 
-When the user needs to see the options to decide, [make a comparison or an adjustable preview the intermediate goal](techniques/production-planning.md#help-the-user-decide). Verify that the user can judge the intended difference and recover the chosen result. Keep delegated choices with the lead.
+When the user needs to see the options to decide, [define what the comparison or adjustable preview should let them judge](techniques/production-planning.md#help-the-user-decide). Verify that the user can judge the intended difference and recover the chosen result. Keep delegated choices with the lead.
 
 ### Standard route
 
-The [overview and step guide](workflows/diagrams/common.md) follow the main route for a new illustration. The [goal map](workflows/diagrams/common.goals.svg) shows the outputs, checks and decisions from the same [YAML definition](workflows/common.yaml). Read each condition at the start of its group. Follow the dashed **SKIP** path only if the condition is false. Amber requires user approval. Mint marks a user choice and blue bands mark agent checks. The [purpose guides](workflows/README.md) cover the checks specific to each assignment.
+The [overview and step guide](workflows/diagrams/common.md) follow the main route for a new illustration. The [goal map](workflows/diagrams/common.goals.svg) shows intended outcomes, criteria, user choices and approvals from the same [YAML definition](workflows/common.yaml). Read each condition at the start of its group. Follow the dashed **SKIP** path only if the condition is false. Amber requires user approval. Mint marks a user choice and blue bands mark agent checks. The [purpose guides](workflows/README.md) cover the checks specific to each assignment.
 
 ![The shared production route from a visual brief through independent roughs, cleanup, review and delivery](workflows/diagrams/common.svg)
 
@@ -225,7 +225,7 @@ Respect a request to stop. A known failure or an unchecked requirement keeps its
 
 ## Carry the style through production
 
-For Refined Anime, use the [style workflow](styles/refined-anime/README.md#workflow) alongside the figure workflow. The [overview and step guide](styles/refined-anime/workflow.md) come from one [YAML definition](styles/refined-anime/workflow.yaml) with the same stage numbers and approvals. The [goal map](styles/refined-anime/workflow.goals.svg) shows what the agent delivers, how to check it and which decisions belong to the user.
+For Refined Anime, use the [style workflow](styles/refined-anime/README.md#workflow) alongside the figure workflow. The [overview and step guide](styles/refined-anime/workflow.md) come from one [YAML definition](styles/refined-anime/workflow.yaml) with the same stage numbers and approvals. The [goal map](styles/refined-anime/workflow.goals.svg) shows each goal’s outcome, criteria and reasons to reopen it, along with any user choice or approval.
 
 - **01–05.** Describe the intended impression and visible cues in the shared brief. Keep the selected action readable at thumbnail size. Identify which choices may vary between passes.
 - **06–08.** Give cleanup the same stylistic goal. Check emphasis and meaning against the guide, including any reconstruction or direct pass.

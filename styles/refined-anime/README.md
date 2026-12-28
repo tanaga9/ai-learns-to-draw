@@ -16,13 +16,13 @@ Refined Anime is the default [project style](../README.md) for new [figure illus
 
 Use these checks at the corresponding [production stages](../../WORKFLOW.md#what-to-check-at-each-step). The brief at 00 and the camera render at 02, when using 3D, are the same decisions recorded for the figure. No extra style approval is needed. For an edit, start at the first affected stage.
 
-Use the [Mermaid overview](workflow.mmd) at the top of the [guide](workflow.md) to find a phase. Read the step for the agent action, any user decision and the condition for moving on. To change the procedure, edit [workflow.yaml](workflow.yaml) and [rebuild the views](../../library/workflow/README.md#build-and-check). Keep decisions about a particular picture in [local progress](../../library/workflow/README.md#local-progress).
+Use the [Mermaid overview](workflow.mmd) at the top of the [guide](workflow.md) to find a phase. Read the step for the agent action, any user choice or required approval and the condition for moving on. To change the procedure, edit [workflow.yaml](workflow.yaml) and [rebuild the views](../../library/workflow/README.md#build-and-check). Keep decisions about a particular picture in [local progress](../../library/workflow/README.md#local-progress).
 
 ### Intermediate goals
 
-Start with the next decision. A **stage** says when to work. A **goal** names something the agent can deliver and test. A stage can have several steps, each with its own goal. A step can also have a completion condition alone. The dark headings group them by purpose. Follow each condition in the map. Skip an unused route without marking it complete.
+Start with the next [goal](../../GLOSSARY.md#reading-a-workflow) you can judge independently. The dark headings group goals by phase. Each card names the shared production stage, the intended outcome and its criteria. The right column shows any user choice or required approval. Follow each condition in the map. Skip an unused route without marking it complete.
 
-![Eight intermediate outputs, agent checks, user decisions and reasons to revisit them](workflow.goals.svg)
+![Eight goals with outcomes, criteria, user choices, approvals and reasons to reopen them](workflow.goals.svg)
 
 At 07 judge every cleanup on its own and against its guide. One passing image can go straight to final review. With two or more comparable candidates, [offer the viewer](../../WORKFLOW.md#choosing-a-cleanup) if the user wants to compare them or a single sheet is hard to read. Verify that switching images keeps the same crop and returns the correct ID. The user can choose a candidate or request another comparison.
 
@@ -30,7 +30,7 @@ At 10, repeat the control goal for a new adjustment while preserving the previou
 
 ### Stage sequence
 
-The yellow labels connect outputs to their stages. Planning, averaging, guide inspection, final review and delivery still matter even without separate goal numbers. At 09 check lighting whenever layers come together. Offer the region picker for a requested mix. At 10 check emphasis after any refinement. A precise instruction can be applied directly. Offer sliders when the user requests them or the strength is still open. At 11 judge the whole independently, even if every intermediate check passed.
+The yellow labels connect goals to their stages. Planning, averaging, guide inspection, final review and delivery still matter even without separate goal numbers. At 09 check lighting whenever layers come together. Offer the region picker for a requested mix. At 10 check emphasis after any refinement. A precise instruction can be applied directly. Offer sliders when the user requests them or the strength is still open. At 11 judge the whole independently, even if every intermediate check passed.
 
 ![Refined Anime from the paired cues in the brief through roughs, cleanup, optional edits and review at delivery size](workflow.svg)
 

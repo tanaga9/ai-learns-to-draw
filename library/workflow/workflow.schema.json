@@ -31,7 +31,7 @@
       "type": "object", "additionalProperties": false, "required": ["action"],
       "properties": {
         "action": {"$ref": "#/definitions/text"},
-        "check": {"$ref": "#/definitions/text"},
+        "check": {"$ref": "#/definitions/text", "description": "Question the agent tests while doing this step."},
         "must": {"$ref": "#/definitions/lines"},
         "should": {"$ref": "#/definitions/lines"},
         "may": {"$ref": "#/definitions/lines"},
@@ -41,21 +41,21 @@
     "user": {
       "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 1,
       "properties": {
-        "approval": {"$ref": "#/definitions/text"},
-        "decision": {"$ref": "#/definitions/text"}
+        "approval": {"$ref": "#/definitions/text", "description": "Explicit human agreement required for this step."},
+        "choice": {"$ref": "#/definitions/text", "description": "Selection or preference to ask the user about."}
       }
     },
-    "milestone": {
+    "goal": {
       "type": "object", "additionalProperties": false,
-      "required": ["id", "number", "title", "goal", "acceptance", "reopen_if"],
+      "required": ["id", "number", "title", "outcome", "criteria", "reopen_if"],
       "properties": {
         "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,79}$"},
         "number": {"type": "integer", "minimum": 1, "maximum": 99},
         "title": {"$ref": "#/definitions/text"},
-        "goal": {"$ref": "#/definitions/text", "description": "One visible effect, shown below the goal title."},
-        "when": {"$ref": "#/definitions/text", "description": "Offer this output and its user decision only under this condition."},
-        "acceptance": {"$ref": "#/definitions/lines"},
-        "reopen_if": {"$ref": "#/definitions/lines"}
+        "outcome": {"$ref": "#/definitions/text", "description": "The intended result, shown below the goal title."},
+        "when": {"$ref": "#/definitions/text", "description": "Offer this goal and its user choice only under this condition."},
+        "criteria": {"$ref": "#/definitions/lines", "description": "Observable conditions for judging the outcome."},
+        "reopen_if": {"$ref": "#/definitions/lines", "description": "Reasons to reassess a previously reviewed goal."}
       }
     },
     "branch": {
@@ -81,13 +81,13 @@
         "inputs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/id"}},
         "type": {"enum": ["step", "parallel", "choice"]},
         "branches": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"$ref": "#/definitions/branch"}},
-        "gate": {"$ref": "#/definitions/id"},
-        "requires_approval": {"$ref": "#/definitions/id"},
+        "gate": {"$ref": "#/definitions/id", "description": "Project State check to run for this work."},
+        "requires_approval": {"$ref": "#/definitions/id", "description": "Earlier step whose approval is required."},
         "agent": {"$ref": "#/definitions/agent"},
         "user": {"$ref": "#/definitions/user"},
-        "milestone": {"$ref": "#/definitions/milestone"},
+        "goal": {"$ref": "#/definitions/goal"},
         "done_when": {"$ref": "#/definitions/text", "description": "Exit condition for the step, including the route without any optional offer."},
-        "on_failure": {"$ref": "#/definitions/id"}
+        "resume_at": {"$ref": "#/definitions/id", "description": "Earlier step to resume if the agent check fails."}
       },
       "dependencies": {"group": ["when"]}
     }

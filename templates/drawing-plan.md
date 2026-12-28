@@ -24,14 +24,15 @@ Use only the prompts that affect the work. A short plan can live in the [study n
 
 **[Text-only comparison](../WORKFLOW.md#optional-text-only-comparison) (optional)** — Which question warrants a separate run? Matched settings or exploration? Record the permitted tool, shared controls, allowed changes, trial limit and stopping condition. Keep these results out of the independent roughs.
 
-**[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Start with the next decision you can test. The intended effect can remain tentative. Use the stage and goal ID from the workflow where available. Add a row for each independent check, including repeated instances such as separate roughs. Judge the whole independently at delivery size.
+**[Hierarchical Goal Decomposition](../techniques/production-planning.md#hierarchical-goal-decomposition)** — Start with the next [goal](../GLOSSARY.md#reading-a-workflow) you can test. The overall effect can remain tentative. Use the stage and goal ID from the workflow where available. Add a row for each independently testable goal, including repeated instances such as separate roughs. Judge the whole independently at delivery size.
 
-If a choice belongs to the user, [plan the comparison or control](../techniques/production-planning.md#help-the-user-decide) that would help them decide. What can the agent verify before asking? What stays fixed while the user explores?
+If a choice belongs to the user, [plan the comparison or control](../techniques/production-planning.md#help-the-user-decide) that would help them decide. What can the agent verify before asking? What stays fixed while the user explores? Record any required approval separately from the choice.
 
-| Scope | What should hold? | Source and limits | When and how to check | Reopen if… |
-| --- | --- | --- | --- | --- |
-| Local · one feature | … | … | … | … |
-| Relational · parts seen together | … | … | … | … |
+| Stage and goal ID | Scope | Intended outcome | Criteria | Source and limits | Agent check | Reopen if… |
+| --- | --- | --- | --- | --- | --- | --- |
+| … | Local · one feature | … | … | … | … | … |
+| … | Relational · parts seen together | … | … | … | … | … |
+| … | Global · whole picture | … | … | … | … | … |
 
 **[Goal for a revision](../techniques/production-planning.md#define-the-goal)** — What visible change would help? What must survive? What would make you undo the edit, try another approach or stop?
 

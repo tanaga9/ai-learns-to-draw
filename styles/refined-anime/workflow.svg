@@ -162,7 +162,7 @@ Done when Three independent originals share the intended anchors.</desc>
 <path transform="translate(494 3018) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="mean" data-type="step" data-inputs="roughs">
 <desc>Do the roughs agree on the key gesture and gaze?
-If this check fails, revisit roughs
+If this check fails, resume at roughs
 MUST Preserve the mean before testing a repair.
 Done when The unblurred mean is saved and the roughs agree on the required anchors.</desc>
 <rect x="24" y="3018" width="940" height="344" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
@@ -241,7 +241,7 @@ Done when The submitted guide and the unedited return are available for review.<
 <path transform="translate(494 4591) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="compare" data-type="step" data-inputs="cleanup">
 <desc>Did cleanup preserve the warmth visible in the guide?
-If this check fails, revisit cleanup
+If this check fails, resume at cleanup
 MUST Inspect each return even when there is only one.
 MAY Send one passing image directly to final review.
 Done when A passing candidate is preserved and any requested comparison is resolved.</desc>

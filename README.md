@@ -10,7 +10,7 @@ An agent draws with code, inspects the result and revises individual marks. We c
 
 ## Choose a starting point
 
-Choose the [workflow](workflows/README.md) by what the picture must achieve. The [shared stages](WORKFLOW.md) cover other subjects as well.
+Choose the [workflow](workflows/README.md) by what the picture must achieve. The [shared stages](WORKFLOW.md) cover other subjects as well. The [glossary](GLOSSARY.md) explains how to read a step, its goal and any required approval.
 
 | I want to… | Start here |
 | --- | --- |

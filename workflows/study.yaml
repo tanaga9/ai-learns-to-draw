@@ -14,17 +14,17 @@ phases:
           action: Define what would change the conclusion and when to stop.
           must:
             - Agree on the scope and reference limits before making examples.
-        milestone:
+        goal:
           id: question
           number: 1
           title: Test question
-          goal: The comparison can distinguish between two possible conclusions.
-          acceptance:
-            - Name a result that would change the conclusion.
+          outcome: The comparison can distinguish between two possible conclusions.
+          criteria:
+            - The question identifies a result that would change the conclusion.
           reopen_if:
             - No observable difference could answer the question.
         user:
-          decision: Set the scope, assistance limits and stopping point.
+          choice: Set the scope, assistance limits and stopping point.
         done_when: The question, evaluation method, reviewer and stopping point are stated.
 
       - id: controls
@@ -35,13 +35,13 @@ phases:
           action: Set the permitted assistance, shared inputs, viewing size and evaluation criteria.
           must_not:
             - Delegate the skill that the study is testing.
-        milestone:
+        goal:
           id: study-controls
           number: 2
           title: Comparison plan
-          goal: Both versions use the same inputs except for the factor under test.
-          acceptance:
-            - Check the shared geometry or subject, frame, scale, viewing order and assistance limits.
+          outcome: Both versions use the same inputs except for the factor under test.
+          criteria:
+            - The plan fixes the shared geometry or subject, framing, scale, viewing order and limits on assistance.
           reopen_if:
             - A second factor changes or assistance performs the skill being studied.
         done_when: The factor to vary and the conditions to hold fixed are recorded.
@@ -68,13 +68,13 @@ phases:
           - id: trial
             title: Variant
             action: Change the tested feature.
-        milestone:
+        goal:
           id: trial-pair
           number: 3
           title: Matched examples
-          goal: The compared versions isolate the chosen change.
-          acceptance:
-            - Compare the inputs and settings alongside the two results.
+          outcome: The compared versions isolate the chosen change.
+          criteria:
+            - The inputs and settings shown with both results differ only in the factor under test.
           reopen_if:
             - Unrelated changes prevent a fair comparison.
         done_when: The baseline and variant are saved with any deviations from the controls.
@@ -92,13 +92,13 @@ phases:
             - Record the agent’s prediction before collecting feedback.
           must_not:
             - Treat a measured change as proof of preference.
-        milestone:
+        goal:
           id: observations
           number: 4
           title: Observation record
-          goal: The record separates visible differences, predictions and human responses.
-          acceptance:
-            - Read each judgment on its own and check what was known before feedback.
+          outcome: The record separates visible differences, predictions and human responses.
+          criteria:
+            - Each judgment stands on its own and shows what the reviewer knew before feedback.
           reopen_if:
             - The viewing order or a prompt could explain the difference.
         done_when: Individual judgments and matched comparisons are recorded with any disagreements.
@@ -114,13 +114,13 @@ phases:
             - Keep private examples and verdicts with their project.
           should:
             - Update capability claims only to the level the evidence supports.
-        milestone:
+        goal:
           id: study-result
           number: 5
           title: Study record
-          goal: A reader can trace each conclusion to the examples and see its limits.
-          acceptance:
-            - Identify the supporting observation and any factors that also changed.
+          outcome: A reader can trace each conclusion to the examples and see its limits.
+          criteria:
+            - Each conclusion cites a supporting observation and identifies any other factors that changed.
           reopen_if:
             - The conclusion extends beyond the tested conditions.
         done_when: The files, preview, findings and unresolved questions are saved.

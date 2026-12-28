@@ -44,7 +44,8 @@ test('derive edges and escape visible text', () => {
   assert.match(svg, /GOAL 02/)
   assert.match(svg, /00  ·  Agree|00 · Agree/)
   assert.match(svg, /id="mean" data-type="step" data-inputs="a b"/)
-  assert.match(svg, /revisit rough/)
+  assert.equal(data.steps.at(-1).resume_at,'rough')
+  assert.match(svg, /resume at rough/)
 })
 
 test('an ending lane does not feed the join', () => {
@@ -142,7 +143,7 @@ test('optional parallel lanes and choices keep their skip route and exclude stop
   assert.match(svg, /data-skip="scope" data-resume="direction"/)
   assert.equal(svg.match(/data-skip=/g).length,1)
   assert.throws(() => changeStep('conceptual-illustration','scope',s => {
-    s.user = {decision:s.user.approval}
+    s.user = {choice:s.user.approval}
   }),/sketches requires an earlier unconditional approval/)
 })
 
@@ -171,9 +172,9 @@ test('an unchanged caption has different output for approval, choice and agent r
     } else s.user = {[role]:text}
   }))
   const svg = render('approval')
-  assert.notEqual(svg,render('decision'))
+  assert.notEqual(svg,render('choice'))
   assert.notEqual(svg,render('check'))
-  assert.notEqual(render('decision'),render('check'))
+  assert.notEqual(render('choice'),render('check'))
   for (const label of ['APPROVAL REQUIRED','USER CHOICE','AGENT CHECK']) {
     assert.ok(svg.includes('>'+label+'</text>'))
   }

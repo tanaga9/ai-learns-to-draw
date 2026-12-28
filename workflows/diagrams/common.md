@@ -2,7 +2,7 @@
 
 # From brief to delivery workflow
 
-Read down the phases. Stage numbers refer to production steps. Goal numbers identify outputs that can be checked separately. Skip unused routes without marking their goals complete.
+Follow the steps in each phase. Stage numbers follow the shared production sequence. Goals are numbered within this workflow and have their own outcomes and criteria. Skip unused routes without marking their goals complete.
 
 ```mermaid
 ---
@@ -58,12 +58,17 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **GOAL 01 · Selectable references** (`references`)
 
-The user can point to a feature without adopting the whole example.
+**Outcome** The user can point to a feature without adopting the whole example.
 
-- **Verify** Each mark identifies a source and the feature it applies to.
-- **Reopen if** A mark is ambiguous or a reference restriction changes.
+**Criteria**
 
-**User decision** Mark the cues to keep or exclude.
+- Each mark identifies a source and the feature it applies to.
+
+**Reopen if**
+
+- A mark is ambiguous or a reference restriction changes.
+
+**User choice** Mark the cues to keep or exclude.
 
 **Done when** The readback identifies chosen features, exclusions and open choices.
 
@@ -87,10 +92,15 @@ The user can point to a feature without adopting the whole example.
 
 **GOAL 02 · Concept Board** (`concept-board`)
 
-The user can compare different actions before committing to a composition.
+**Outcome** The user can compare different actions before committing to a composition.
 
-- **Verify** The alternatives address the same message at comparable size and finish.
-- **Reopen if** The actions read alike or all need the same explanation.
+**Criteria**
+
+- The alternatives address the same message at comparable size and finish.
+
+**Reopen if**
+
+- The actions read alike or all need the same explanation.
 
 **User approval required** Agree on the limits before sketching.
 
@@ -110,10 +120,15 @@ The user can compare different actions before committing to a composition.
 
 **GOAL 03 · Production brief** (`direction`)
 
-The user can distinguish fixed requirements from choices left open.
+**Outcome** The user can distinguish fixed requirements from choices left open.
 
-- **Verify** The combined brief covers the subject, action, framing, light, mood and exclusions.
-- **Reopen if** A requirement or the chosen combination changes.
+**Criteria**
+
+- The combined brief covers the subject, action, framing, light, mood and exclusions.
+
+**Reopen if**
+
+- A requirement or the chosen combination changes.
 
 **User approval required** Approve the full direction.
 
@@ -138,10 +153,15 @@ The user can distinguish fixed requirements from choices left open.
 
 **GOAL 04 · Composition study** (`composition`)
 
-A small view shows the focal point and spatial relationships.
+**Outcome** A small view shows the focal point and spatial relationships.
 
-- **Verify** The important overlap or separation reads at thumbnail size.
-- **Reopen if** The crop hides a required cue or changes the apparent action.
+**Criteria**
+
+- The important overlap or separation reads at thumbnail size.
+
+**Reopen if**
+
+- The crop hides a required cue or changes the apparent action.
 
 **Done when** The framing and major shapes support the intended action.
 
@@ -158,10 +178,15 @@ A small view shows the focal point and spatial relationships.
 
 **GOAL 05 · Camera render** (`layout-approval`)
 
-The user can judge the exact crop, pose and lighting together.
+**Outcome** The user can judge the exact crop, pose and lighting together.
 
-- **Verify** The saved view reproduces the shown frame and required contacts.
-- **Reopen if** The camera, crop, pose or lighting changes materially.
+**Criteria**
+
+- The saved view reproduces the shown frame and required contacts.
+
+**Reopen if**
+
+- The camera, crop, pose or lighting changes materially.
 
 **User approval required** Approve this exact camera render.
 
@@ -188,10 +213,15 @@ The user can judge the exact crop, pose and lighting together.
 
 **GOAL 06 · One rough per artist** (`rough`)
 
-Each pass tests a different rendering of the same composition.
+**Outcome** Each pass tests a different rendering of the same composition.
 
-- **Verify** Compare each original with the shared anchors, contacts and crop.
-- **Reopen if** An artist changes the composition or sees another pass.
+**Criteria**
+
+- Each original matches the shared anchors, contacts and crop.
+
+**Reopen if**
+
+- An artist changes the composition or sees another pass.
 
 **Done when** All three originals are available in the same frame.
 
@@ -205,7 +235,7 @@ Each pass tests a different rendering of the same composition.
 
 ### 05 · Inspect the guide (`guide`)
 
-**Agent** Check the mean against all three originals.
+**Agent** Compare the mean with all three originals at the same scale. Check shared landmarks against the layout and any permitted references.
 
 - **MUST** Keep the original mean and test a local repair on a copy if a required relationship is unclear.
 
@@ -213,10 +243,16 @@ Each pass tests a different rendering of the same composition.
 
 **GOAL 07 · Reviewed cleanup guide** (`guide`)
 
-The guide separates fixed relationships from shapes cleanup may refine.
+**Outcome** The guide separates fixed relationships from shapes cleanup may refine.
 
-- **Verify** Compare all four images at the same scale for doubled edges, lost contacts and shared errors.
-- **Reopen if** A required cue is obscured or the originals share a structural error.
+**Criteria**
+
+- Required contacts remain clear in the guide even where the three originals differ in contour.
+- Landmarks shared by all three roughs match the agreed layout and any relevant permitted references.
+
+**Reopen if**
+
+- A required cue is obscured or the originals share a structural error.
 
 **Done when** The guide preserves required relationships and any documented exceptions are resolved.
 
@@ -246,14 +282,19 @@ The guide separates fixed relationships from shapes cleanup may refine.
 
 **GOAL 08 · Cleanup comparison viewer** (`comparison`)
 
-The user can switch between candidates at the same scale.
+**Outcome** The user can switch between candidates at the same scale.
 
 **Offer when** two or more cleanups need comparison
 
-- **Verify** The crop stays fixed and the visible image matches the selected ID.
-- **Reopen if** The view shifts or no candidate meets the brief.
+**Criteria**
 
-**User decision for this offer** Select a candidate or request a different treatment.
+- The crop stays fixed and the visible image matches the selected ID.
+
+**Reopen if**
+
+- The view shifts or no candidate meets the brief.
+
+**User choice for this offer** Select a candidate or request a different treatment.
 
 **Done when** A passing image is preserved and any requested comparison is resolved.
 
@@ -284,10 +325,15 @@ The user can switch between candidates at the same scale.
 
 **GOAL 09 · Whole-picture review** (`final-review`)
 
-The finished image can be judged independently of the intermediate checks.
+**Outcome** The finished image can be judged independently of the intermediate checks.
 
-- **Verify** Check the full image, a thumbnail and critical details with their surroundings.
-- **Reopen if** The combined impression fails or a required cue disappears.
+**Criteria**
+
+- The intended impression holds at full size and in a thumbnail. Critical details read in context.
+
+**Reopen if**
+
+- The combined impression fails or a required cue disappears.
 
 **Done when** The picture holds up on its own and meets the brief at delivery size.
 
@@ -299,14 +345,19 @@ The finished image can be judged independently of the intermediate checks.
 
 **GOAL 10 · Delivery files** (`delivery`)
 
-The recipient can open the artwork and make any required edits.
+**Outcome** The recipient can open the artwork and make any required edits.
 
-- **Verify** Reopen the export and test the intended edit without undeclared source files.
-- **Reopen if** A dependency is missing or a restricted asset remains embedded.
+**Criteria**
+
+- The export reopens and the intended edit works without undeclared source files.
+
+**Reopen if**
+
+- A dependency is missing or a restricted asset remains embedded.
 
 **Done when** The reopened files meet the agreed format, dimensions and sharing limits.
 
 ## Where to resume
 
-- **05 · Inspect the guide** If the agent check fails, revisit **03 · Draw one composition** (`roughs`).
-- **07 · Review each return** If the agent check fails, revisit **06 · Clean up the guide** (`cleanup`).
+- **05 · Inspect the guide** If the agent check fails, resume at **03 · Draw one composition** (`roughs`).
+- **07 · Review each return** If the agent check fails, resume at **06 · Clean up the guide** (`cleanup`).

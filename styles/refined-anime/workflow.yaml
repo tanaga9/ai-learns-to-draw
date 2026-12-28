@@ -15,18 +15,18 @@ phases:
           action: Show different ways to combine presence and charm on the Mood Board.
           must_not:
             - Treat an unmarked option as rejection or a selection as approval of the full brief.
-        milestone:
+        goal:
           id: references
           number: 1
           title: Selectable references
-          goal: Users can mark individual features on the reference board.
-          acceptance:
+          outcome: Users can mark individual features on the reference board.
+          criteria:
             - Each mark identifies one feature and its source on the board.
             - The readback distinguishes preferences from exclusions.
           reopen_if:
             - A mark could refer to several features.
         user:
-          decision: Mark preferred features and exclusions.
+          choice: Mark preferred features and exclusions.
         done_when: The user can identify what carries into the brief and what remains open.
 
       - id: direction
@@ -40,12 +40,12 @@ phases:
           must:
             - Include pose, contacts, framing, lighting, exclusions and choices left open.
             - Register the agreed brief and verify the direction gate before 01.
-        milestone:
+        goal:
           id: direction
           number: 2
           title: Written visual brief
-          goal: The brief separates requirements from open choices.
-          acceptance:
+          outcome: The brief separates requirements from open choices.
+          criteria:
             - The combined brief names both the source of poise and the cue for warmth.
             - Fixed details and open choices are distinct.
           reopen_if:
@@ -89,12 +89,12 @@ phases:
             - Show the chosen render and wait for approval before previews or roughs.
           must_not:
             - Treat a chosen camera angle as approval of the crop.
-        milestone:
+        goal:
           id: layout-approval
           number: 3
           title: Adjustable 3D layout
-          goal: The camera can move while pose and lighting stay fixed.
-          acceptance:
+          outcome: The camera can move while pose and lighting stay fixed.
+          criteria:
             - Moving the camera alone leaves pose and lighting intact.
             - The saved view reproduces the crop and visible contacts shown to the user.
           reopen_if:
@@ -121,12 +121,12 @@ phases:
           must:
             - Verify current approval of the camera render when using 3D.
             - Keep the three passes isolated and save each original.
-        milestone:
+        goal:
           id: rough
           number: 4
           title: One matching rough per artist
-          goal: Each rough matches the chosen pose and framing.
-          acceptance:
+          outcome: Each rough matches the chosen pose and framing.
+          criteria:
             - Each original matches the approved view or 2D layout in pose, contacts and crop.
           reopen_if:
             - A required anchor drifts in any rough.
@@ -142,7 +142,7 @@ phases:
             - Preserve the mean before testing a repair.
           check: Do the roughs agree on the key gesture and gaze?
         done_when: The unblurred mean is saved and the roughs agree on the required anchors.
-        on_failure: roughs
+        resume_at: roughs
 
       - id: inspect
         stage: "05"
@@ -200,21 +200,21 @@ phases:
           may:
             - Send one passing image directly to final review.
           check: Did cleanup preserve the warmth visible in the guide?
-        milestone:
+        goal:
           id: comparison
           number: 5
           title: Cleanup comparison viewer
-          goal: Users can compare full images and matching close-ups.
+          outcome: Users can compare full images and matching close-ups.
           when: two or more cleanups need comparison
-          acceptance:
+          criteria:
             - At fixed zoom, switching images keeps the same detail in view.
             - The selected ID matches the visible candidate.
           reopen_if:
             - The crops differ or no candidate works.
         user:
-          decision: Choose a cleanup or request a different degree of change.
+          choice: Choose a cleanup or request a different degree of change.
         done_when: A passing candidate is preserved and any requested comparison is resolved.
-        on_failure: cleanup
+        resume_at: cleanup
 
   - id: finish
     title: Give the user control over the finish
@@ -227,17 +227,17 @@ phases:
         agent:
           action: Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
           check: Do the same overlaps and expression survive the redraw?
-        milestone:
+        goal:
           id: redraw
           number: 6
           title: Editable vector redraw
-          goal: The chosen parts can be edited as vector paths.
-          acceptance:
+          outcome: The chosen parts can be edited as vector paths.
+          criteria:
             - Editing one mark changes the intended region without shifting the rest of the picture.
           reopen_if:
             - A required edit fails or another part shifts.
         user:
-          decision: Specify which parts need editable marks.
+          choice: Specify which parts need editable marks.
         done_when: The required marks remain editable and the redraw holds up at delivery size.
 
       - id: assemble
@@ -250,18 +250,18 @@ phases:
           must:
             - Keep accepted regions fixed while testing a replacement.
           check: Do the edges and shadows agree across layers?
-        milestone:
+        goal:
           id: regions
           number: 7
           title: Source picker by region
-          goal: Switching one region’s source leaves the rest unchanged.
+          outcome: Switching one region’s source leaves the rest unchanged.
           when: the user wants to mix sources by region
-          acceptance:
+          criteria:
             - Switching a region leaves neighbouring sources and edges intact.
           reopen_if:
             - A seam appears or the switch alters another region.
         user:
-          decision: Switch sources in the preview and choose each region.
+          choice: Switch sources in the preview and choose each region.
         done_when: Lighting and edges agree across the assembled picture.
 
       - id: refine
@@ -274,18 +274,18 @@ phases:
           must_not:
             - Count a trial value as an accepted setting.
           check: Does the focal point read more clearly without losing warmth?
-        milestone:
+        goal:
           id: controls
           number: 8
           title: Independent adjustments
-          goal: Users can preview each effect and share its settings.
+          outcome: Users can preview each effect and share its settings.
           when: the user wants sliders or the strength is undecided
-          acceptance:
+          criteria:
             - Replaying the chosen values reproduces the effect and preserves earlier choices.
           reopen_if:
             - An effect cannot be isolated or reproduced.
         user:
-          decision: Try the controls, return the values and decide when to stop.
+          choice: Try the controls, return the values and decide when to stop.
         done_when: The chosen treatment preserves the focal cue and any accepted settings.
 
   - id: delivery

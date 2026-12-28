@@ -14,7 +14,7 @@ For a new design that another artist must build, define their decision first. A 
 
 ## Read the diagrams
 
-Start with the overview in each guide. Read the step for the agent’s instructions, the user’s role and the condition for moving on. The goal map shows what can be checked independently and when to revisit it.
+Start with the overview to find a **phase** by purpose. Read each **step** for the agent’s action, any user choice or approval and the condition for moving on. The goal map shows each independently testable **goal**, its intended outcome, criteria and reasons to reopen it. See the [glossary](../GLOSSARY.md) for a worked example.
 
 | Workflow | Guide with overview | Detailed stages | Goal map | Source |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Start with the overview in each guide. Read the step for the agent’s instructi
 | Information graphics | [Guide](diagrams/information-graphics.md) · [Mermaid](diagrams/information-graphics.mmd) | [Workflow](diagrams/information-graphics.svg) | [Goals](diagrams/information-graphics.goals.svg) | [YAML](information-graphics.yaml) |
 | Focused study | [Guide](diagrams/study.md) · [Mermaid](diagrams/study.mmd) | [Workflow](diagrams/study.svg) | [Goals](diagrams/study.goals.svg) | [YAML](study.yaml) |
 
-**Stage numbers** refer to the common production sequence. **Goal numbers** are local to each workflow. Use the goal ID in the guide to match the same output across workflows or in [local progress](../library/workflow/README.md#local-progress). Skip unused routes without counting their goals as completed.
+**Stage numbers** refer to the common production sequence. **Goal numbers** are local to each workflow. Use the goal ID in the guide to match the same goal across workflows or in [local progress](../library/workflow/README.md#local-progress). Skip unused routes without counting their goals as completed.
 
 On the detailed diagram, follow the dashed **SKIP** path when the condition is false. Mint marks a user choice, amber requires explicit approval and blue bands mark agent checks. An **END** lane stops without contributing to the next step. For example, the concept comparison can end at 00. Its limited approval never authorizes production.
 

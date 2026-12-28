@@ -19,8 +19,7 @@ function fields(obj, names, required, at) {
 }
 
 const common = ['id', 'title', 'action']
-const labels = ['stage', 'icon', 'when', 'approval', 'choice', 'gate', 'on_failure', 'check', 'requires_approval']
-const stepKeys = [...common, ...labels, 'goal', 'goals', 'type', 'kind', 'inputs', 'branches']
+const labels = ['stage', 'icon', 'when', 'approval', 'choice', 'gate', 'check', 'requires_approval']
 
 // V2 joins only explicitly grouped cards. Legacy definitions group by prose.
 export function blocks(steps) {
@@ -43,7 +42,9 @@ export function readWorkflow(source) {
   const versioned = raw?.version !== undefined
   const data = versioned ? compileDefinition(raw) : raw
   if (!versioned) fields(data, ['title','steps','goals'], ['title'], 'workflow')
-  const allowed = versioned ? [...stepKeys,'group','rules','done_when'] : stepKeys
+  const textKeys = [...labels, versioned ? 'resume_at' : 'on_failure']
+  const allowed = [...common, ...textKeys, 'goal', 'goals', 'type', 'kind', 'inputs', 'branches']
+  if (versioned) allowed.push('group','rules','done_when')
   assert(Array.isArray(data.steps) && data.steps.length, 'Expected a nonempty steps list')
   const ids = new Set()
   const resumable = new Set()
@@ -56,14 +57,18 @@ export function readWorkflow(source) {
     fields(step, allowed, common, 'steps[' + index + ']')
     const {id, branches, goal, stage} = step
     register(id)
-    fields(step, allowed, labels.filter(k => Object.hasOwn(step,k)), id)
+    fields(step, allowed, textKeys.filter(k => Object.hasOwn(step,k)), id)
+    if (!versioned && step.on_failure) {
+      step.resume_at = step.on_failure
+      delete step.on_failure
+    }
     assert(!stage || /^\d\d[a-z]?(?:–\d\d)?$/.test(stage), id + ' needs a quoted stage like "00"')
     assert(goal === undefined || (Number.isInteger(goal) && goal >= 1 && goal <= 99),
       id + ' needs an integer goal from 1 to 99')
     assert(!step.approval || !step.choice, id + ' cannot have both approval and choice')
     assert(!step.gate || /^[a-z][a-z0-9-]*$/.test(step.gate), id + ' needs a gate name')
-    assert(!step.on_failure || step.check, id + ' needs a check for its recovery rule')
-    assert(!step.on_failure || resumable.has(step.on_failure),
+    assert(!step.resume_at || step.check, id + ' needs a check for its recovery rule')
+    assert(!step.resume_at || resumable.has(step.resume_at),
       id + ' must resume at an earlier step')
     resumable.add(id)
     if (step.type === undefined) step.type = 'step'
@@ -118,19 +123,26 @@ function connect(steps) {
 }
 
 // The tree expresses purpose. The ordered steps alone define execution.
-function linkGoals({goals,steps}) {
+function linkGoals({version,goals,steps}) {
   const byId = new Map()
   const numbers = new Set()
-  const required = ['id','title','effect','check','reopen_if']
   if (goals !== undefined) {
     assert(Array.isArray(goals) && goals.length, 'Expected a nonempty goals list')
     for (const group of goals) {
       fields(group,['aim','outputs'],['aim'],'goal group')
       assert(Array.isArray(group.outputs) && group.outputs.length, 'Expected outputs for ' + group.aim)
       for (const goal of group.outputs) {
-        const optional = ['when','choice']
-        fields(goal,[...required,'number',...optional],
-          [...required,...optional.filter(k => Object.hasOwn(goal,k))],'goal')
+        if (version === undefined) {
+          const required = ['id','title','effect','check','reopen_if']
+          const optional = ['when','choice']
+          fields(goal,[...required,'number',...optional],
+            [...required,...optional.filter(k => Object.hasOwn(goal,k))],'goal')
+          goal.outcome = goal.effect
+          goal.criteria = [goal.check]
+          goal.reopen_if = [goal.reopen_if]
+          delete goal.effect
+          delete goal.check
+        }
         const {id,number} = goal
         assert(/^[a-z][a-z0-9-]{0,79}$/.test(id) && !byId.has(id),'Invalid or duplicate goal id ' + id)
         assert(Number.isInteger(number) && number >= 1 && number <= 99 && !numbers.has(number),
