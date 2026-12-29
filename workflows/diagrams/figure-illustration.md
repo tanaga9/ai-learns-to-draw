@@ -59,8 +59,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Project State gate** `direction`
 
-**Agent** Fix the expression, gesture, pose and essential points of contact.
+**Agent** Choose a route that preserves the expression, gesture, pose and essential contacts.
 
+- **MUST** Propose the least complex route that can preserve the fixed cues. Name the unresolved spatial question, editing needs, permissions, reason and fallback. A recommendation grants no approval.
 - **MUST** Register the complete brief and verify the direction gate before production.
 - **MUST NOT** Treat a reference choice or an exploration decision as production approval.
 - **SHOULD** Use permitted pose references to resolve an open technique. Respect the requested style.
@@ -235,8 +236,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 06–10 · Preserve the pose (`cleanup`)
 
-**Agent** Compare the cleanup with the guide at matching scale. Recheck after any edits.
+**Agent** Compare the cleanup with the guide at matching scale. Test edits separately and together.
 
+- **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
+- **MUST** Keep the original. Compare each edit at matching bounds and in context. Restore weaker or neutral changes, show uncertain alternatives and test the improved parts together. Review the new whole before selection.
 - **MUST** Follow the common cleanup and delivery routes. Locate the first version that lost a required cue.
 
 **GOAL 08 · Contact comparison** (`contact`)
@@ -257,6 +260,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Check presence, likeness and gesture at delivery size. Evaluate style separately.
 
+- **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 - **MUST** Record actual human feedback separately from agent judgments and automated checks.
 
 **GOAL 09 · Character review** (`figure-review`)

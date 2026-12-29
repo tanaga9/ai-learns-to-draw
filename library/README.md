@@ -26,6 +26,7 @@ Run the offline suites from the repository root. Rough Mixer also uses Node.js t
 uv run --locked python -B -m unittest discover -s library/python-svg
 uv run --locked python -B -m unittest discover -s library/forge_neo/tests
 uv run --locked python -B -m unittest discover -s library/project_state/tests
+uv run --locked python -B -m unittest library.workflow.test_route library.workflow.test_progress
 uv run --locked python -B -m unittest discover -s library/visual_review/tests
 uv run --locked python -B -m unittest discover -s library/reference_board/tests
 uv run --locked python -B -m unittest discover -s library/rough_mixer
@@ -34,6 +35,8 @@ uv run --locked python -B -m unittest discover -s library/rough_mixer
 ```
 
 ## Workflow diagrams
+
+At 00 [compare route constraints](workflow/README.md#route-advice) to propose text-only generation, 2D or 3D layout or a local redraw.
 
 [Build and check the workflow diagrams](workflow/README.md) with Node.js. Each YAML v2 definition in the [workflow catalogue](../workflows/README.md#read-the-diagrams) and [Refined Anime](../styles/refined-anime/workflow.md) generates a Mermaid overview, a step guide, a detailed workflow and a goal map.
 
@@ -44,6 +47,8 @@ For a requested process history, [enable the local production log](project_state
 Use [Project State](project_state/README.md) to resume a drawing, check the evidence for a goal, preview the impact of a change or record a decision. The [example](project_state/README.md#run-a-small-example) runs locally without generation or a private profile.
 
 ## Visual Review Toolkit
+
+At 00a and 07–11 [review pictures on separate axes and test partial redraws](visual_review/quality.md). Keep user preference separate and preserve the original.
 
 For 03, [transfer the approved camera and check each rough](visual_review/structure.md). Compare projected landmarks, supports and light before and after colour.
 

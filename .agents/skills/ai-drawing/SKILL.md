@@ -89,6 +89,8 @@ Review each original independently and show the labelled set. Wait for the user'
 
 ## Choose a production route
 
+At 00 use the [route adviser](../../../library/workflow/README.md#route-advice) when the choice needs explanation. Propose a route, the cue it protects and a fallback before direction approval. Classify any required guide and unresolved spatial question explicitly. An offer never authorizes generation.
+
 On the full route, [choose the layout](../../../techniques/3d-reference.md#when-to-use-3d) by the spatial question in the intended crop. Stay in 2D when the references settle perspective, depth and contacts. Use 3D when the brief requires it or the remaining uncertainty calls for it. A head, hand or prop and its support can suffice. Use the same render approval and board review for partial 3D, limited to its scope.
 
 At 03, both routes converge on [one rough brief](../../../templates/rough-brief.md). Carry forward settled cues without asking again. Give each feature its controlling reference and settle consequential conflicts before assigning artists. Keep unaffected features anchored to the agreed 2D layout and design.
@@ -196,6 +198,8 @@ For version comparisons, tone, texture or local corrections, generate [Finish St
 Show the whole and matching details. Test each choice, the slider limits and reset. Give the user an easy way to copy the region map and values into chat. Apply a clear reply directly to the matching master, keeping other decisions fixed. Check the replay against the preview at 11 and record the scope at 12. A preview is a trial until selected. When the user ends refinement, save that exact finish.
 
 ## Code Reconstruction
+
+At 00a, 07, 08 and 11 use [separate findings](../../../library/visual_review/quality.md). Evaluate the picture first, then brief, structure, applicable style, editing tests and each Must. Keep user preference independent. For a redraw preserve the original, test each change and its protected details, restore weaker or neutral edits and show uncertain pairs. Recheck a partial mix as a new whole before proposing it.
 
 Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to rebuild a permitted reference, including a MAC return, as editable drawing operations. Choose the regions that need editable controls and record which areas remain raster. For fully vector delivery, rebuild all visible adopted material. When both a cleanup and a redraw exist, compare them at matching scale and preserve the user's selection. Where the required format permits it, deliver the reviewed raster if it better meets the brief.
 

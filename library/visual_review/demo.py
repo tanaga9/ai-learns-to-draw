@@ -17,8 +17,9 @@ def prepare(root):
     candidate = candidate.replace('cx="253" cy="69"', 'cx="260" cy="69"')
     data = candidate.encode()
     (root / "candidate.svg").write_bytes(data)
-    state["artifacts"]["candidate"] = dict(state["artifacts"]["scene"],
-                                         path="candidate.svg", sha256=sha256(data).hexdigest())
+    source = state["artifacts"]["scene"]
+    state["artifacts"]["candidate"] = dict(source, inputs={"scene": source["revision"]},
+                                            path="candidate.svg", sha256=sha256(data).hexdigest())
     manifest.write_text(json.dumps(state), encoding="utf-8")
 
 

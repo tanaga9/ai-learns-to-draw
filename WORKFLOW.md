@@ -36,6 +36,19 @@ Use the [overview and step guide](workflows/diagrams/common.md) for actions, bra
 
 ![The shared production route from a visual brief through independent roughs, cleanup, review and delivery](workflows/diagrams/common.svg)
 
+### Recommend a route at 00
+
+Before confirming direction, name the fixed cues, allowed variation, delivery format and any unresolved spatial question. Consider what earlier work actually showed under comparable conditions. Propose the simplest route that meets those constraints and name a fallback. The [route adviser](library/workflow/README.md#route-advice) makes these reasons visible. The user decides the scope. Record it in the brief and pass the applicable [Project State gates](library/project_state/README.md#check-user-approval).
+
+| What controls the choice? | Proposal | When to reconsider |
+| --- | --- | --- |
+| Required 3D or uncertain depth, support or contact | Plan the [smallest useful 3D check](techniques/3d-reference.md#when-to-use-3d) at 01–02 | Reopen a spatial question if the render cannot settle it |
+| Local correction to an agreed image with settled layout | Resume at the affected step, usually [08](techniques/code-reconstruction.md) for changed forms | Replan if the change affects the composition |
+| New Refined Anime work with freedom to interpret the frame and no compulsory image guide | Offer 00a if generation is allowed or permission remains to be discussed | Consider a scoped redraw for a local defect or 01 for tighter control |
+| A required 2D guide, independent construction, a declined trial or other settled 2D work | Plan the 2D layout at 01–02 | Return to the board if 3D becomes necessary |
+
+An exact likeness, pose or garment may require a visual guide even with free framing. For editable or vector work identify the marks to rebuild before proposing a raster trial. Respect existing approvals and [production defaults](#route-choices-and-exceptions) throughout.
+
 ### 00a Early txt2img
 
 For [Refined Anime](styles/refined-anime/README.md#00a-early-txt2img), offer a small set of finished candidates when the Visual Brief is ready, after reading back the Visual Development Board where used. Include the offer in the direction decision. Skip to 01 for independent drawing, required 3D, exact spatial control, missing permission or a user who prefers the full route. A draft concept, limited exploration or permission to run a comparison cannot authorize 00a.
@@ -97,7 +110,9 @@ At 03–05, test relationships with rough neighbours in place. At 06–08, group
 
 ## Visual quality first
 
-At 07, 08 and 11, inspect the whole at delivery size before discussing style, method or comparisons. Place isolated work in a provisional assembly. Record what you are judging.
+At 00a, 07, 08 and 11, inspect the whole at delivery size before discussing style, method or comparisons. Place isolated work in a provisional assembly. Record what you are judging.
+
+Keep [separate findings](library/visual_review/quality.md) for picture quality, fidelity to the brief, structure, style and editability. Cite visible evidence or an edit test. Mark inapplicable checks explicitly. Record user preference separately after the agent's judgment. Never average these findings. A beautiful image can miss a required gesture and an exact reconstruction can still be a weak picture.
 
 Then judge **fidelity to the brief** separately. Describe what the subject, action or scene actually communicates. Check each [Must, Should and May](techniques/visual-brief.md#priorities-and-visible-evidence) against the agreed version, even if the first impression was strong. Trace the relationships that distinguish it from a plausible alternative. Record visible evidence for each Must, including exclusions. A failed Must blocks selection and an uncertain Must needs evidence or a draft label. State trade-offs on Should cues. Leave May choices free. Keep human selection distinct from both judgments.
 

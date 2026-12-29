@@ -118,6 +118,10 @@ If a choice belongs to the user, [plan the comparison or control](../techniques/
 
 **[Fallback](../WORKFLOW.md#where-to-resume)** — Which step will you return to, and which checks must you repeat? If that check fails, what will you change while preserving the intent? Which challenge must remain visible? What new hypothesis justifies a retry, and [when will you stop](../WORKFLOW.md#when-to-stop-retrying)?
 
+**[Separate findings](../library/visual_review/quality.md)** — Record picture quality first, then brief, structure, applicable style, editability and each Must with evidence. Keep the agent's assessment, technical checks and user response distinct.
+
+**[Redraw comparison](../techniques/code-reconstruction.md#keep-improvements-by-part)** — Pin source and candidate. For each control record the gain, protected detail, effect, evidence and restore value. Which parts deserve a combined trial? What remains uncertain?
+
 **Final check** — [Judge the whole](../techniques/production-planning.md#review-the-result) at delivery size against the original intent. After independent review, does the combined effect still fit the agreed Visual Brief? Did any successful local change weaken the scene? What should you keep, reopen or undo? Which judgments still need human feedback?
 
 **[Delivery](../WORKFLOW.md#working-files)** — Which raster or editable deliverable was selected and by whom? Where will you keep it, any alternatives and the decision notes? Which references and intermediates must stay private?

@@ -28,6 +28,8 @@ Use the [drawing skill](.agents/skills/ai-drawing/SKILL.md) for drawing tasks. D
 
 ### Planning and drawing
 
+At 00 [recommend a route and fallback](WORKFLOW.md#recommend-a-route-at-00). Identify fixed and flexible features, required guides, unresolved spatial relationships and editing needs. Confirm the actual scope separately.
+
 Before assigning roughs on either route, finalize [one shared brief](templates/rough-brief.md) from the agreed layout, design cues and permitted guides. Apply an approved partial render only to the features it establishes. Carry settled choices forward without asking again.
 
 - Define [priorities and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence) by [purpose](workflows/README.md). Apply [figure priorities](workflows/figure-illustration.md#priorities) for characters. Test explanations alone and in context, check misleading alternatives for information graphics and preserve the question in a study.
@@ -56,6 +58,8 @@ Before assigning roughs on either route, finalize [one shared brief](templates/r
 - Start experiments with the [study template](templates/study.md). Separate observations from hypotheses. For comparisons, consider a [drawing decision](templates/study.md#drawing-decision-optional) and link transferable findings to technique notes.
 
 ## Artwork review
+
+- At 00a, 07, 08 and 11 [separate the findings](library/visual_review/quality.md) for the picture, brief, structure, style, editability and each Must. Record user preference independently. For [redraws](techniques/code-reconstruction.md#keep-improvements-by-part) compare each edit with the preserved source, restore weaker or neutral changes, show uncertain alternatives and review any new mix as a whole.
 
 - The lead [reviews each stage](WORKFLOW.md#visual-quality-first) at delivery size, including treatment and structure at 07, fidelity and editability at 08, and the complete picture at 11 or whenever a finished candidate exists. Judge each independently before comparisons or style. Check the combined impression, required cues and exclusions against the brief. For explanations separate construction, predicted reading, actual comprehension and author approval. Mark untested readings.
 - [Locate changes](techniques/code-reconstruction.md#locate-a-change) between like stages. Compare returns with their submitted guides and adjusted composites with the first assembly. Check crop, contacts and [landmarks](techniques/perceptual-sensitivity-map.md#compare-landmarks) relative to frame and support. Check edge contrast and softness even if positions match. Inspect [tight crops and surrounding forms](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) at matched scale and recheck the whole. Separate spontaneous observations from prompted or zoomed findings.

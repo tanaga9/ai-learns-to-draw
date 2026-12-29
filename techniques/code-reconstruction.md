@@ -24,6 +24,13 @@ When [ERS](ensemble-rough-sketching.md) precedes cleanup, record which proposal 
 
 After [specialist assistance](specialist-model-delegation.md), check the chosen reference against the brief before reconstructing it. Record any corrected faults. A faithful redraw demonstrates reconstruction under those conditions and can reproduce a flaw in the source.
 
+## Keep improvements by part
+
+1. Freeze the approved source. For each independent control name the intended gain, the nearby relationship to protect and the source value that restores it. Keep coupled marks such as a hand and its contact edge together. Choose direct drawing for shape changes, lighting controls for tone or a permitted local model edit with separate authorization. Keep 00a sources out of MAC.
+2. Inspect both whole images independently at delivery size. Compare matched crops, context and any changes outside the intended region. Use the same [review criteria](../library/visual_review/quality.md) on both versions. Test the requested control and its undo.
+3. Try a change only if it improves the intended effect and passes the protection check. Restore the original value for a weaker, neutral or damaging edit. Show both versions for uncertainty. Keep required repairs open if restoring the source also restores a defect.
+4. Use [FinishPanel or Finish Studio](../library/visual_review/quality.md#test-a-partial-redraw) for a reversible mix. Start with the source settings, retain gains by part, save a new revision and repeat the whole review at 11. Check seams, lighting continuity, overlaps and all Musts. A successful patch can weaken the assembled picture. Preserve both alternatives and await the user's decision.
+
 ## Choose the scope by the next edit
 
 | Intended change | What to keep editable | How to check it |

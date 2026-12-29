@@ -1,5 +1,7 @@
 # Review checklist · Refined Anime
 
+At 00a, 07, 08 and 11 [record independent findings](../../library/visual_review/quality.md) for picture quality, brief, structure, style, editability and each Must. Judge composure and warmth together. Keep the user's preference separate. For [partial redraws](../../techniques/code-reconstruction.md#keep-improvements-by-part), check whether a more accurate pose lost the expression or a sharper contour weakened the gesture.
+
 First [judge the picture on its own](../../WORKFLOW.md#visual-quality-first). If it fails or remains uncertain, address that result before assessing style. Select the questions that matter for the [plan](../../templates/drawing-plan.md). Describe what you see before suggesting a cause.
 
 1. **Whole image.** At delivery size, what impression comes first? Where does the warmth or charm come through? Does the intended action still read?

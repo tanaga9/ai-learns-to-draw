@@ -38,8 +38,9 @@ phases:
         kind: dark
         gate: direction
         agent:
-          action: Fix the expression, gesture, pose and essential points of contact.
+          action: Choose a route that preserves the expression, gesture, pose and essential contacts.
           must:
+            - rule: recommend-route
             - Register the complete brief and verify the direction gate before production.
           must_not:
             - Treat a reference choice or an exploration decision as production approval.
@@ -213,8 +214,10 @@ phases:
         title: Preserve the pose
         icon: cleanup
         agent:
-          action: Compare the cleanup with the guide at matching scale. Recheck after any edits.
+          action: Compare the cleanup with the guide at matching scale. Test edits separately and together.
           must:
+            - rule: separate-verdicts
+            - rule: review-redraw
             - Follow the common cleanup and delivery routes. Locate the first version that lost a required cue.
         goal:
           id: contact
@@ -235,6 +238,7 @@ phases:
         agent:
           action: Check presence, likeness and gesture at delivery size. Evaluate style separately.
           must:
+            - rule: separate-verdicts
             - Record actual human feedback separately from agent judgments and automated checks.
         goal:
           id: figure-review

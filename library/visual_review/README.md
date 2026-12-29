@@ -1,5 +1,7 @@
 # Visual Review Toolkit
 
+Use [separate findings and redraw comparisons](quality.md) at 00a, 07, 08 and 11. Check the exact files before proposing a mix of original and edited parts.
+
 Use [Project State](../project_state/README.md) to select the artwork and its revision. Run the demonstration from the repository root with the [shared environment](../README.md#agent-environment).
 
 ```sh

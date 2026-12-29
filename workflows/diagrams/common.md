@@ -114,8 +114,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Project State gate** `direction`
 
-**Agent** Combine the idea, framing and priorities.
+**Agent** Combine the idea, framing and priorities. Propose a route and fallback.
 
+- **MUST** Propose the least complex route that can preserve the fixed cues. Name the unresolved spatial question, editing needs, permissions, reason and fallback. A recommendation grants no approval.
 - **MUST** Bind any selected sketch to the full production brief.
 - **MUST** Register the complete brief and verify the direction gate before production.
 - **MUST NOT** Treat a reference choice or an exploration decision as production approval.
@@ -349,6 +350,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Judge the whole, then check the guide. Save the chosen image intact.
 
+- **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 - **MUST** Inspect even a single return. Compare critical details at matching bounds.
 - **MUST** Once two returns are comparable, open the project gallery and append later batches.
 - **MAY** Keep a passing raster for final review if it meets the delivery requirements.
@@ -378,8 +380,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 08–10 · Choose the finish (`finish`)
 
-**Agent** Match the requested file and editing needs.
+**Agent** Match the requested format. Test each edit against the original and keep only gains.
 
+- **MUST** Keep the original. Compare each edit at matching bounds and in context. Restore weaker or neutral changes, show uncertain alternatives and test the improved parts together. Review the new whole before selection.
 - **MUST** Reconstruct all visible marks for a fully vector delivery.
 - **MUST** Recheck affected regions and the whole after assembly or adjustment.
 - **MUST** Offer a region picker for a requested mix and sliders when the user wants them or the strength is open.
@@ -395,8 +398,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 11 · Review at delivery size (`review`)
 
-**Agent** Judge the whole first. Then verify the brief, exclusions and style.
+**Agent** Judge the whole first. Check the brief, structure, style and editing needs separately.
 
+- **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 - **MUST** Record actual human feedback separately from agent judgments and automated checks.
 
 **GOAL 11 · Whole-picture review** (`final-review`)

@@ -10,6 +10,35 @@ Each [workflow definition](../../workflows/README.md#read-the-diagrams) uses the
 | What can we check separately and when should we reopen it? | [Goal map](../../styles/refined-anime/workflow.goals.svg) |
 | What has actually been reviewed on this picture? | [Local progress](#local-progress) from a project manifest |
 
+## Route advice
+
+At [00](../../WORKFLOW.md#recommend-a-route-at-00), use this offline adviser to explain a recommendation. Enter only known constraints. Keep the input and result in the owning project when recording a proposal. The command reads stdin and writes JSON to stdout.
+
+```sh
+uv run --locked python -B -m library.workflow.route <<'JSON'
+{
+  "task": "new", "refined_anime": true, "framing": "open",
+  "required_guides": [], "spatial": "resolved", "required_3d": false,
+  "independent": false, "text_trial": "undecided", "delivery": "raster",
+  "fixed": ["quiet smile", "green scarf"], "flexible": ["crop"],
+  "precedents": ["A previous wide crop lost the expression. Check at thumbnail size."]
+}
+JSON
+```
+
+This example produces `offer-00a`. It grants no approval. Discuss the route, confirm the brief and use the [actual gates](../project_state/README.md#check-user-approval) before production.
+
+| Field | Choices and interpretation |
+| --- | --- |
+| `task` | `new`, `local-edit` for a selected permitted source, or `recompose` when the existing layout must change |
+| `spatial` | `resolved` when 2D suffices, `detail` for an isolated unresolved contact or `scene` for connected forms. A spatial question or `required_3d` takes precedence over a local edit. |
+| `framing`, `required_guides` | `open`, `guided` or `fixed`. List any compulsory visual guides by feature using `pose`, `contact`, `identity`, `costume` or `other`. A fixed camera or required image rules out 00a. |
+| `text_trial` | `permitted` or `undecided` allows an offer. `declined`, `unavailable`, independent drawing or a different style skips the offer. |
+| `delivery` | `raster`, `editable` or `vector`. The latter two require additional edit checks or reconstruction even after an excellent early trial. |
+| `fixed`, `flexible`, optional `precedents` | Record required cues, room for interpretation and relevant observations. The adviser carries these notes forward verbatim. Classify any actual constraint in the fields above. |
+
+The possible suggestions are `layout-3d`, `redraw`, `offer-00a` and `layout-2d`. Revisit the reasons and fallback if the crop or intent changes. The adviser never calls a model or edits the manifest.
+
 ## Build and check
 
 Use Node.js 20 or newer and npm. From the repository root, install the locked dependencies once with `npm --prefix library/workflow ci --ignore-scripts`. Repeat after a lockfile change.
@@ -97,6 +126,8 @@ phases:
 ### Shared safeguards
 
 Most rules and conditions are plain text. These production checks use structured values.
+
+- Use `recommend-route` at direction, `separate-verdicts` at 00a and cleanup and final reviews, and `review-redraw` at the redraw or its enclosing finish step. See [picture review](../visual_review/quality.md).
 
 - In `agent.must`, use `- rule: choose-layout` before the optional 3D group and `- rule: finalize-rough-brief` where both routes rejoin before assignment.
 - Use `transfer-layout` at the shared brief, `review-structure` at the internal `structure` goal with the rough gate, then `check-colour` at the roughs. The lead [verifies each review](../visual_review/structure.md) before colour. Rendering the diagram does not run the check.

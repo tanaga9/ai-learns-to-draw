@@ -40,8 +40,9 @@ phases:
         kind: dark
         gate: direction
         agent:
-          action: Name what gives the figure presence and where a quieter charm will show.
+          action: Name the cues for presence and charm. Propose a route that protects them.
           must:
+            - rule: recommend-route
             - Use the agreed reference cues and any user guides. Leave open camera choices for layout at 02.
             - Include pose, contacts, framing, lighting, exclusions and choices left open.
             - Register the agreed brief and verify the direction gate before 00a or 01.
@@ -74,6 +75,7 @@ phases:
         agent:
           action: Generate from the agreed text alone. Review each original and show all candidates at equal size.
           must:
+            - rule: separate-verdicts
             - Offer this route at 00. Skip for independent drawing, required 3D or exact spatial control.
             - Verify backend and sharing permission. Use text alone and multiple seeds where supported. Save every original and its settings privately.
             - Review each whole at delivery size for quality, poise, warmth, contacts and exclusions. Distinguish local repairs from a failed premise.
@@ -335,6 +337,7 @@ phases:
         agent:
           action: Judge the whole first. Compare gaze and contact with the guide. Check that glints leave the pupils readable.
           must:
+            - rule: separate-verdicts
             - Inspect each return even when there is only one.
             - Once two returns are comparable, open the project gallery and append later batches.
           may:
@@ -367,8 +370,10 @@ phases:
         inputs: [compare, early-edit]
         when: the user selects a redraw at 00a or a correction or editable marks are needed
         agent:
-          action: Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
+          action: Compare each change with the original. Test only the improvements together.
           must:
+            - rule: review-redraw
+            - Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
             - For 00a, recheck early-redraw and preserve the original. Register the revision with that parent and compare the agreed changes and protected details.
             - Check the revised whole at 11. Approval of the source leaves the redraw open.
           check: Do the same overlaps and expression survive the redraw?
@@ -447,8 +452,10 @@ phases:
           - refine
           - early-original
         agent:
-          action: Check the picture and brief first. Then read the anime silhouette, expression and order of emphasis.
+          action: Judge the picture first. Check the brief, structure, style and editability separately.
           must:
+            - rule: separate-verdicts
+            - Check the anime silhouette, expression and order of emphasis.
             - For an unchanged 00a original, recheck early-delivery before handoff. Verify any requested redraw separately.
             - Judge the complete illustration independently of its intermediate results.
           check: Does the character feel composed and quietly charming at the same time?

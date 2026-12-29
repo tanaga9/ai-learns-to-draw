@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="12051" viewBox="0 0 1080 12051" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="12007" viewBox="0 0 1080 12007" font-family="Arial, Hiragino Sans, sans-serif" role="img">
 <title>Refined Anime</title>
 <rect width="100%" height="100%" fill="#f0f4f8"/>
 <text x="28" y="72" text-anchor="start" font-size="54" font-weight="700" fill="#192e46">Refined Anime</text>
@@ -46,6 +46,7 @@ Done when The user can identify what carries into the brief and what remains ope
 <path transform="translate(494 832) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="direction" data-type="step" data-inputs="board" data-entry="true">
 <desc>Gate direction
+MUST Propose the least complex route that can preserve the fixed cues. Name the unresolved spatial question, editing needs, permissions, reason and fallback. A recommendation grants no approval.
 MUST Use the agreed reference cues and any user guides. Leave open camera choices for layout at 02.
 MUST Include pose, contacts, framing, lighting, exclusions and choices left open.
 MUST Register the agreed brief and verify the direction gate before 00a or 01.
@@ -54,8 +55,8 @@ Done when The user has approved the full current brief and the decision is recor
 <rect x="24" y="832" width="940" height="494" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 864) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="893" text-anchor="start" font-size="44" font-weight="700" fill="white">00 · Pair poise with warmth</text>
-<text x="156" y="945" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Name what gives the figure presence</text>
-<text x="156" y="989" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">and where a quieter charm will show.</text>
+<text x="156" y="945" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Name the cues for presence and charm.</text>
+<text x="156" y="989" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Propose a route that protects them.</text>
 <g data-goal="direction">
 <rect x="28" y="1022" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
 <rect x="40" y="1066" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
@@ -81,6 +82,7 @@ Done when The user has approved the full current brief and the decision is recor
 Requires approval at direction
 Does one image meet the brief and format, or can a specific redraw resolve the gap?
 If this check fails, resume at direction
+MUST Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 MUST Offer this route at 00. Skip for independent drawing, required 3D or exact spatial control.
 MUST Verify backend and sharing permission. Use text alone and multiple seeds where supported. Save every original and its settings privately.
 MUST Review each whole at delivery size for quality, poise, warmth, contacts and exclusions. Distinguish local repairs from a failed premise.
@@ -445,6 +447,7 @@ Done when The submitted guide and the unedited return are available for review.<
 <g id="compare" data-type="step" data-inputs="cleanup">
 <desc>Did cleanup preserve the warmth visible in the guide?
 If this check fails, resume at cleanup
+MUST Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 MUST Inspect each return even when there is only one.
 MUST Once two returns are comparable, open the project gallery and append later batches.
 MAY Send one passing image directly to final review.
@@ -486,6 +489,8 @@ Done when A passing candidate is preserved and any requested comparison is resol
 <path transform="translate(494 8781) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="redraw" data-type="step" data-inputs="compare early-edit">
 <desc>Do the same overlaps and expression survive the redraw?
+MUST Keep the original. Compare each edit at matching bounds and in context. Restore weaker or neutral changes, show uncertain alternatives and test the improved parts together. Review the new whole before selection.
+MUST Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
 MUST For 00a, recheck early-redraw and preserve the original. Register the revision with that parent and compare the agreed changes and protected details.
 MUST Check the revised whole at 11. Approval of the source leaves the redraw open.
 Done when The agreed corrections and editability hold up at delivery size.</desc>
@@ -494,8 +499,8 @@ Done when The agreed corrections and editability hold up at delivery size.</desc
 <text x="156" y="8825" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">When the user selects a redraw at 00a or</text>
 <text x="156" y="8861" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">a correction or editable marks are needed</text>
 <text x="156" y="8914" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">08 · Redraw selected forms</text>
-<text x="156" y="8966" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Vary line weight around lids and sleeves.</text>
-<text x="156" y="9010" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Keep intentional gaps and turns at joints.</text>
+<text x="156" y="8966" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Compare each change with the original.</text>
+<text x="156" y="9010" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Test only the improvements together.</text>
 <g data-goal="redraw">
 <rect x="28" y="9043" width="932" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
 <rect x="40" y="9087" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
@@ -624,33 +629,34 @@ Done when The chosen treatment preserves the focal cue and any accepted settings
 <path transform="translate(494 11351) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="review" data-type="step" data-inputs="compare redraw assemble refine early-original">
 <desc>Does the character feel composed and quietly charming at the same time?
+MUST Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
+MUST Check the anime silhouette, expression and order of emphasis.
 MUST For an unchanged 00a original, recheck early-delivery before handoff. Verify any requested redraw separately.
 MUST Judge the complete illustration independently of its intermediate results.
 Done when The whole picture meets the brief and conveys both composure and charm.</desc>
-<rect x="24" y="11351" width="940" height="388" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
+<rect x="24" y="11351" width="940" height="344" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 11383) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
 <text x="156" y="11412" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">11 · Judge at delivery size</text>
-<text x="156" y="11464" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Check the picture and brief first.</text>
-<text x="156" y="11508" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Then read the anime silhouette,</text>
-<text x="156" y="11552" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">expression and order of emphasis.</text>
+<text x="156" y="11464" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Judge the picture first. Check the brief,</text>
+<text x="156" y="11508" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">structure, style and editability separately.</text>
 <g data-role="check">
-<rect x="28" y="11585" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
-<g transform="translate(50 11607) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="128" y="11624" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
-<text x="128" y="11667" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Does the character feel composed and</text>
-<text x="128" y="11711" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">quietly charming at the same time?</text>
+<rect x="28" y="11541" width="932" height="150" rx="15" fill="#e2ecfa" stroke="#e2ecfa" stroke-width="3"/>
+<g transform="translate(50 11563) scale(2.2916666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="128" y="11580" text-anchor="start" font-size="29" font-weight="700" fill="#174f8b">AGENT CHECK</text>
+<text x="128" y="11623" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">Does the character feel composed and</text>
+<text x="128" y="11667" text-anchor="start" font-size="35" font-weight="500" fill="#174f8b">quietly charming at the same time?</text>
 </g>
 </g>
-<path d="M494 11739V11779" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
-<path transform="translate(494 11793) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
+<path d="M494 11695V11735" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path transform="translate(494 11749) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="record" data-type="step" data-inputs="review">
 <desc>MUST NOT Infer human acceptance from an agent review or an automated check.
 Done when The artwork, preview and review notes are saved with any open decisions identified.</desc>
-<rect x="24" y="11793" width="940" height="234" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
-<g transform="translate(50 11825) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V21H21V14M12 16V2M7 7L12 2L17 7"/></g>
-<text x="156" y="11854" text-anchor="start" font-size="44" font-weight="700" fill="white">12 · Record the decision</text>
-<text x="156" y="11906" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Save the result and the cues that</text>
-<text x="156" y="11950" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">worked. Separate style fit, personal</text>
-<text x="156" y="11994" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">preference and user acceptance.</text>
+<rect x="24" y="11749" width="940" height="234" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
+<g transform="translate(50 11781) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V21H21V14M12 16V2M7 7L12 2L17 7"/></g>
+<text x="156" y="11810" text-anchor="start" font-size="44" font-weight="700" fill="white">12 · Record the decision</text>
+<text x="156" y="11862" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">Save the result and the cues that</text>
+<text x="156" y="11906" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">worked. Separate style fit, personal</text>
+<text x="156" y="11950" text-anchor="start" font-size="35" font-weight="400" fill="#d9e7f3">preference and user acceptance.</text>
 </g>
 </svg>

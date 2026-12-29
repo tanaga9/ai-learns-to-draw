@@ -70,8 +70,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Project State gate** `direction`
 
-**Agent** Name what gives the figure presence and where a quieter charm will show.
+**Agent** Name the cues for presence and charm. Propose a route that protects them.
 
+- **MUST** Propose the least complex route that can preserve the fixed cues. Name the unresolved spatial question, editing needs, permissions, reason and fallback. A recommendation grants no approval.
 - **MUST** Use the agreed reference cues and any user guides. Leave open camera choices for layout at 02.
 - **MUST** Include pose, contacts, framing, lighting, exclusions and choices left open.
 - **MUST** Register the agreed brief and verify the direction gate before 00a or 01.
@@ -106,6 +107,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Generate from the agreed text alone. Review each original and show all candidates at equal size.
 
+- **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 - **MUST** Offer this route at 00. Skip for independent drawing, required 3D or exact spatial control.
 - **MUST** Verify backend and sharing permission. Use text alone and multiple seeds where supported. Save every original and its settings privately.
 - **MUST** Review each whole at delivery size for quality, poise, warmth, contacts and exclusions. Distinguish local repairs from a failed premise.
@@ -346,6 +348,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Judge the whole first. Compare gaze and contact with the guide. Check that glints leave the pupils readable.
 
+- **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 - **MUST** Inspect each return even when there is only one.
 - **MUST** Once two returns are comparable, open the project gallery and append later batches.
 - **MAY** Send one passing image directly to final review.
@@ -378,8 +381,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Run when** the user selects a redraw at 00a or a correction or editable marks are needed
 
-**Agent** Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
+**Agent** Compare each change with the original. Test only the improvements together.
 
+- **MUST** Keep the original. Compare each edit at matching bounds and in context. Restore weaker or neutral changes, show uncertain alternatives and test the improved parts together. Review the new whole before selection.
+- **MUST** Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
 - **MUST** For 00a, recheck early-redraw and preserve the original. Register the revision with that parent and compare the agreed changes and protected details.
 - **MUST** Check the revised whole at 11. Approval of the source leaves the redraw open.
 
@@ -461,8 +466,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 11 · Judge at delivery size (`review`)
 
-**Agent** Check the picture and brief first. Then read the anime silhouette, expression and order of emphasis.
+**Agent** Judge the picture first. Check the brief, structure, style and editability separately.
 
+- **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
+- **MUST** Check the anime silhouette, expression and order of emphasis.
 - **MUST** For an unchanged 00a original, recheck early-delivery before handoff. Verify any requested redraw separately.
 - **MUST** Judge the complete illustration independently of its intermediate results.
 

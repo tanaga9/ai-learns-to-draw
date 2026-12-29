@@ -92,8 +92,9 @@ phases:
         kind: dark
         gate: direction
         agent:
-          action: Combine the idea, framing and priorities.
+          action: Combine the idea, framing and priorities. Propose a route and fallback.
           must:
+            - rule: recommend-route
             - Bind any selected sketch to the full production brief.
             - Register the complete brief and verify the direction gate before production.
           must_not:
@@ -338,6 +339,7 @@ phases:
         agent:
           action: Judge the whole, then check the guide. Save the chosen image intact.
           must:
+            - rule: separate-verdicts
             - Inspect even a single return. Compare critical details at matching bounds.
             - Once two returns are comparable, open the project gallery and append later batches.
           may:
@@ -368,8 +370,9 @@ phases:
         icon: layers
         type: choice
         agent:
-          action: Match the requested file and editing needs.
+          action: Match the requested format. Test each edit against the original and keep only gains.
           must:
+            - rule: review-redraw
             - Reconstruct all visible marks for a fully vector delivery.
             - Recheck affected regions and the whole after assembly or adjustment.
             - Offer a region picker for a requested mix and sliders when the user wants them or the strength is open.
@@ -390,8 +393,9 @@ phases:
         title: Review at delivery size
         icon: review
         agent:
-          action: Judge the whole first. Then verify the brief, exclusions and style.
+          action: Judge the whole first. Check the brief, structure, style and editing needs separately.
           must:
+            - rule: separate-verdicts
             - Record actual human feedback separately from agent judgments and automated checks.
         goal:
           id: final-review

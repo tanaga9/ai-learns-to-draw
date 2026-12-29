@@ -10,6 +10,8 @@
 
 ## Direction for confirmation
 
+**[Route proposal](../WORKFLOW.md#recommend-a-route-at-00)** — What may vary? Which pose, contact, likeness or costume detail needs an exact guide? Which spatial question remains? Include editing needs, any relevant prior result and its limits, generation permissions, the proposed route, why it fits and the fallback.
+
 **Read back together** — Intended reading, subject and appearance, action or relationship, pose and contacts where relevant, camera and crop, lighting and mood, exclusions, choices left to the artist and the next step. Omit inapplicable items.
 
 **Next goal** — Share the [intended outcome](../techniques/production-planning.md#help-the-user-decide) in one sentence. “If we compare cleanups at 07, I’ll show matching crops so you can choose one or request another comparison.” Keep later results and changes in the drawing plan.

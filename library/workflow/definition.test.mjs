@@ -268,6 +268,11 @@ for (const [path,guideId,reviewId] of [
     assert.equal(mixer.when, undefined)
   })
   for (const [id,key] of [
+    [steps.find(s => s.gate === 'direction').id,'recommend-route'],
+    [reviewId ?? 'cleanup','separate-verdicts'],
+    [reviewId ? 'review' : 'finish','separate-verdicts'],
+    [path === source ? 'redraw' : reviewId ? 'finish' : 'cleanup','review-redraw'],
+    ...(path === source ? [['early-txt2img','separate-verdicts']] : []),
     [steps.find(s => s.id === 'rough-brief').inputs[0],'choose-layout'],
     ['rough-brief','finalize-rough-brief'],
     ['rough-brief','transfer-layout'],
