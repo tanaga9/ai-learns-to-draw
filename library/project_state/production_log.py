@@ -8,6 +8,7 @@ from html import escape
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
@@ -55,8 +56,6 @@ def comparison_stage(path):
 
 
 def inventory(root, project, extra, known):
-    from PIL import Image
-
     registered = {asset.path: (key, asset) for key, asset in project.artifacts.items()}
     paths = set(registered) | set(known)
     for directory, dirs, names in os.walk(root):
@@ -94,6 +93,8 @@ def inventory(root, project, extra, known):
             source = ""
         pixels = "vector" if path.suffix.lower() == ".svg" else ""
         if path.suffix.lower() in IMAGES - {".svg"}:
+            from PIL import Image
+
             try:
                 with Image.open(path) as image:
                     pixels = f"{image.width}x{image.height}"
@@ -125,7 +126,9 @@ def timeline(project, rows, current):
             return f"[{label}](../{quote(asset.path)})"
         return label
 
-    lines = ["# Production log", "", "Private working notes. Check rights before sharing.",
+    lines = ["# Production log", "", "Local only. Keep this log out of Git. "
+             "Manage articles in the dedicated publishing repository. "
+             "Transfer edited material only at the user's explicit request.",
              "", f"Project revision {project.revision} · [Asset history](assets.csv)", "",
              "## Decisions", ""]
     for entry in project.decisions:
@@ -159,17 +162,41 @@ def replace(path, write):
             Path(temp.name).unlink(missing_ok=True)
 
 
+class LogProtectionError(ValueError):
+    """A local-only log cannot safely be refreshed."""
+
+
+def protect_log(folder):
+    # Worktrees can have a .git file. Ignore inherited Git paths from callers.
+    if any((parent / ".git").exists() for parent in (folder, *folder.parents)):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        try:
+            tracked = subprocess.check_output(
+                ["git", "ls-files", "-z", "--", "."], cwd=folder, env=env,
+                stderr=subprocess.DEVNULL)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise LogProtectionError("Cannot verify Git tracking for the production log.") from exc
+        if tracked:
+            raise LogProtectionError(
+                "Review the Git-tracked files in production-log/ before syncing.")
+
+    guard = folder / ".gitignore"
+    if guard.is_symlink() or (guard.exists() and not guard.is_file()):
+        raise LogProtectionError("Use a regular production-log/.gitignore file.")
+    previous = guard.read_bytes() if guard.exists() else b""
+    # Put the catch-all after any negations. Preserve existing bytes and line endings.
+    if previous.rstrip(b"\n").rsplit(b"\n", 1)[-1] not in (b"*", b"*\r"):
+        separator = b"\n" if previous and not previous.endswith(b"\n") else b""
+        replace(guard, lambda stream: stream.buffer.write(previous + separator + b"*\n"))
+
+
 def sync(root, *, enable=False, files=()):
     root = Path(root).resolve()
     folder = root / FOLDER
     marker = folder / ".enabled"
     if folder.is_symlink() or marker.is_symlink():
         raise ValueError("Use a real local log folder")
-    if enable and not marker.exists():
-        load(root)
-        folder.mkdir(mode=0o700)
-        marker.touch(exist_ok=False)
-    if not marker.is_file():
+    if not enable and not marker.is_file():
         raise ValueError("Enable this project's production log first")
     extra = {}
     for path, operation in files:
@@ -177,10 +204,16 @@ def sync(root, *, enable=False, files=()):
         if not regular_file(root, path):
             raise ValueError("Log only regular project files")
         extra[path.relative_to(root).as_posix()] = operation
+    if enable and not folder.exists():
+        load(root)
+        folder.mkdir(mode=0o700, exist_ok=True)
     fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
+        if marker.exists() and not marker.is_file():
+            raise ValueError("Use a regular production log marker")
         project = load(root)
+        protect_log(folder)
         ledger, report = folder / "assets.csv", folder / "timeline.md"
         if ledger.is_symlink() or report.is_symlink():
             raise ValueError("Do not redirect log outputs")
@@ -213,6 +246,8 @@ def sync(root, *, enable=False, files=()):
 
         replace(ledger, write_rows)
         replace(report, lambda stream: stream.write(timeline(project, rows, current)))
+        if enable and not marker.exists():
+            marker.touch(exist_ok=False)
         return report
     finally:
         os.close(fd)
@@ -226,6 +261,8 @@ def after_write(root, files=()):
         except FileNotFoundError:
             return
         sync(root, files=files)
+    except LogProtectionError as exc:
+        print(f"Production log update paused. {exc}", file=sys.stderr)
     except Exception as exc:
         print(f"Production log update failed ({type(exc).__name__}). Run production_log sync.",
               file=sys.stderr)

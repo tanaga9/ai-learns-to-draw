@@ -132,6 +132,8 @@ Use [Specialist Model Delegation (SMD)](../../../techniques/specialist-model-del
 
 Set [change limits](../../../library/visual_review/structure.md#change-limits) for each pass in the shared brief. Distinguish fixed cues, adaptations, artist choices and exclusions. For requested process histories, [enable the local log](../../../library/project_state/production-log.md) and check the inventory and decisions before handoff.
 
+Keep production logs local and outside Git. Collecting material for a future article ends with local notes and assets. Follow the [article handoff](../../../library/project_state/production-log.md#article-handoff) only when requested. Manage drafts and publication in the dedicated publishing repository.
+
 At 03, [check structure before colour](../../../techniques/ensemble-rough-sketching.md#check-structure-before-colour). After the rough gate, [transfer the saved camera and compare](../../../library/visual_review/structure.md) for 3D. On either route, collect separate constructions first. Review each whole and matched contact crop, return critical uncertainties to its artist and verify the current review before colour. Recheck against both structure and layout in grayscale and colour. Mix only completed roughs.
 
 Plan for [shape uncertainty](../../../DRAWING_AS_CODE.md#shape-uncertainty) per feature. Keep an approved contour sharp. Blur a copy to soften an edge or use independent proposals to explore alternative shapes. If both matter, compare the unblurred blend with a separately blurred copy.

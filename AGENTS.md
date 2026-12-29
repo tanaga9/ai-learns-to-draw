@@ -64,6 +64,8 @@ Before assigning roughs on either route, finalize [one shared brief](templates/r
 
 ## Publication boundaries
 
+Keep production logs local and outside Git. Manage article drafts, revisions and publication in the user's [dedicated publishing repository](library/project_state/production-log.md#article-handoff) by default. Require explicit instructions to transfer, track or publish edited material. A commit or push request for this repository excludes logs and articles.
+
 Keep three hand-picked studies in the project README. When adding a public study, update the [gallery catalogue](site/build.py) and check the [Pages preview](site/README.md). Change the README selection only when curating the picks.
 
 Before choosing a private destination or assigning output paths, read `private/AGENTS.md` and consult `private/README.md` if present. Follow the [private layout](WORKFLOW.md#private-workspace) even when these local files are absent. Keep new work inside its category and revisions with their project.

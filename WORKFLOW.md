@@ -195,7 +195,9 @@ If the same fault persists, try a local repair or isolate the affected group whi
 
 ## Working files
 
-When the user wants a process history or material for a later article, [enable the local production log](library/project_state/production-log.md) at project setup. Check the asset history and reviewer decisions at each handoff. Sync after work outside the integrated tools. Keep the original files, credits and manual notes. Check publication permission separately.
+When the user wants a process history or material for a later article, [enable the local production log](library/project_state/production-log.md) at project setup. Check the asset history and reviewer decisions at each handoff. Sync after work outside the integrated tools. Keep raw logs and working notes local and outside Git.
+
+By default, the dedicated publishing repository owns article drafts, revisions, previews and publication. A request to collect material for a later article ends with local notes and assets here. Follow the [article handoff](library/project_state/production-log.md#article-handoff) only on explicit instruction. A commit or push request for this repository excludes logs and work in other repositories.
 
 Choose the project folder before saving board material at 00 or running scripts. Keep a permitted snapshot and the Visual Brief with the project. For a bridge note, keep its editable vault location in local notes. At 12, check the saved paths and links. Use `studies/` for experiments and `artworks/` for independent work. For [private work](#private-workspace), place the example below under `private/`. Create folders only when used.
 
@@ -217,6 +219,6 @@ For raster delivery, save the selected PNG or WebP as the artwork. For SVG work,
 
 Read `private/AGENTS.md` for local rules and `private/README.md` for the project index when available. Both are Git-ignored. On a fresh checkout, use the same layout and create directories as needed.
 
-Reserve the root of `private/` for those two files and six categories. Use `artworks/<title>/` for pictures, `studies/<question>/` for standalone experiments, `references/` for originals, `publishing/` for article materials, `notes/` for general notes and `forge-neo/` for local backend configuration. Keep `private/forge-neo/PROFILE.md` at its [designated location](techniques/model-assisted-cleanup.md#forge-neo-profile).
+Reserve the root of `private/` for those two files and six categories. Use `artworks/<title>/` for pictures, `studies/<question>/` for standalone experiments, `references/` for originals, `publishing/` for local source notes, diagram sources and archives, `notes/` for general notes and `forge-neo/` for local backend configuration. Keep `private/forge-neo/PROFILE.md` at its [designated location](techniques/model-assisted-cleanup.md#forge-neo-profile).
 
 Keep versions, comparisons, temporary renders and exports inside the owning project. Give each contributor an explicit output path. Update the local index when a project is added or moved. Share only cleared files.

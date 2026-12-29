@@ -7,11 +7,17 @@ project=private/artworks/example
 uv run --locked python -B -m library.project_state.production_log enable "$project"
 ```
 
-This creates a Git-ignored `production-log/` folder and imports existing decisions and available files. The log stays off for other projects. Successful Project State `record` calls, including replays, and [structure guide exports and comparisons](../visual_review/structure.md) refresh it. A log error leaves the saved decision or output intact. Restore access and run `sync` to retry. It recognizes comparison HTML by its stage marker or the previous viewer's title and data header, even under `scratch/`. Use `--include` for other supplements missed on first export.
+This creates a Git-ignored `production-log/` folder and imports existing decisions and available files. Automatic logging starts only after the first successful write of both files. If initial setup fails, correct the problem and retry `enable`. Other projects stay off.
+
+Successful Project State `record` calls, including replays, and [structure guide exports and comparisons](../visual_review/structure.md) refresh the log. A log error leaves the saved decision or output intact. Restore access and run `sync` to retry. It recognizes comparison HTML by its stage marker or the previous viewer's title and data header, even under `scratch/`. Use `--include` for other supplements missed on first export.
 
 - **timeline.md** lists the project revision, goal, reviewer, verdict, observation, reason and cited versions. Agent, human and automated judgments occupy separate entries. Each refresh rechecks earlier supplements and removes links to missing files and symlinks while retaining the CSV history. Review the latest decision for the relevant version before writing about a result.
 - **assets.csv** retains observations of registered files and unregistered PNG, WebP, JPEG and SVG images outside hidden and scratch directories. Rows include project-relative paths, SHA-256, first observed UTC time for that version, dimensions where available, operation, input revisions, credit and source when recorded. A file whose bytes differ from its registered digest is marked changed. Repeated scans avoid duplicating unchanged rows.
-- **Publication** stays local only. Keep the history private, including user feedback, rejected versions and original references. Review sharing rights and remove identifying details before preparing any public excerpts. No automatic uploads or external requests occur.
+- **Storage** is local only. This repository ignores `production-log/` at every depth. The logger makes no uploads or external requests.
+
+On setup and refresh, the logger checks the Git index in a working tree. If any file under `production-log/` is tracked or Git cannot verify the index, the logger stops before writing and reports the problem. Review the tracking status before retrying. The logger never changes the index or removes tracked files.
+
+Each log has its own `.gitignore`. The logger keeps existing lines and appends a final `*` when needed, overriding earlier exceptions. It rejects symlinked ignore files. Never force-add the log.
 
 For paths that could start a spreadsheet formula, the CSV uses a relative `./` prefix. The history and links use the original filename, including literal apostrophes.
 
@@ -25,3 +31,14 @@ uv run --locked python -B -m library.project_state.production_log sync "$project
 ```
 
 The log indexes files in place. It cannot recover overwritten pixels or infer when historical work was made. Save every revision separately. Add missing credits and sources to the registered artifact, then sync. Keep hand-written notes outside the generated files. To pause automatic updates, rename the local `.enabled` marker and restore it to resume.
+
+## Article handoff
+
+Keep the raw log and working notes local and outside Git. Collecting material for a future article stops here. The logger never copies files to another repository. A general commit or push request for this project excludes logs and articles.
+
+By default, manage the article from first draft through publication in the user's dedicated publishing repository, such as their Zenn repository. Keep a single working manuscript there.
+
+1. Transfer material only on explicit user instruction. Check the destination repository's guidance and select only authorized observations and illustrations. Keep the original log here.
+2. In the publishing repository, edit the selected material for readers. Explain the goal, decisions, changes and outcome. Distinguish observations from hypotheses. Add captions and credits.
+3. Remove private feedback, identifying details, local paths and unapproved references. Check links, image metadata and embedded content. Preview the formatted article and images before staging.
+4. Require explicit instructions for Git tracking and publication. Stage only the edited material and cleared assets in the destination repository. Inspect its staged diff and check whether a push triggers publication. Permission to commit alone does not authorize publication.
