@@ -13,15 +13,20 @@ config:
 ---
 flowchart TB
   p_brief["00 · Agree on what to draw<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned<br/>GOAL 02 · Written visual brief — approval required"]:::approval
-  p_composition["01–02 · Stage the gesture and camera<br/>GOAL 03 · Adjustable 3D layout<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 04 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
-  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 05 · Reviewed structure<br/>GOAL 06 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
-  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 07 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
-  p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when reconstructing editable marks<br/>GOAL 08 · Editable vector redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 09 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 10 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
+  p_early["00a · Early txt2img<br/>Run when the agreed brief permits a text-only result and the user authorizes generation<br/>GOAL 03 · Decision on the original — approval required<br/>Choose one · Deliver original / Redraw / Plan layout"]:::optional
+  p_composition["01–02 · Stage the gesture and camera<br/>GOAL 04 · Adjustable 3D layout<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 05 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
+  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 06 · Reviewed structure<br/>GOAL 07 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
+  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 08 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
+  p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when the user selects a redraw at 00a or a correction or editable marks are needed<br/>GOAL 09 · Selected redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 10 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 11 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
   p_delivery["11–12 · Review and deliver the whole picture"]:::standard
-  p_brief --> p_composition
+  p_brief --> p_early
+  p_brief -. skip .-> p_composition
+  p_early -->|"Plan layout"| p_composition
   p_composition --> p_guide
   p_guide --> p_cleanup
+  p_early -->|"Redraw"| p_finish
   p_cleanup --> p_finish
+  p_early -->|"Deliver original"| p_delivery
   p_cleanup -. skip .-> p_delivery
   p_finish --> p_delivery
   classDef standard fill:#edf4fd,stroke:#174f8b,color:#192e46
@@ -69,7 +74,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Use the agreed reference cues and any user guides. Leave open camera choices for layout at 02.
 - **MUST** Include pose, contacts, framing, lighting, exclusions and choices left open.
-- **MUST** Register the agreed brief and verify the direction gate before 01.
+- **MUST** Register the agreed brief and verify the direction gate before 00a or 01.
 - **MAY** Draw composition sketches only on explicit user request. Agree on the scope and pass the concepts gate first. For production, bind the chosen version to the full brief.
 
 **GOAL 02 · Written visual brief** (`direction`)
@@ -88,6 +93,49 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **User approval required** Agree on the full brief, including poise and warmth.
 
 **Done when** The user has approved the full current brief and the decision is recorded.
+
+## 00a · Early txt2img
+
+### 00a · Early txt2img (`early-txt2img`)
+
+**Run when** the agreed brief permits a text-only result and the user authorizes generation
+
+**Requires approval at** `direction`
+
+**Project State gate** `early-txt2img`
+
+**Agent** Generate from the agreed text alone. Review each original and show all candidates at equal size.
+
+- **MUST** Offer this route at 00. Skip for independent drawing, required 3D or exact spatial control.
+- **MUST** Verify backend and sharing permission. Use text alone and multiple seeds where supported. Save every original and its settings privately.
+- **MUST** Review each whole at delivery size for quality, poise, warmth, contacts and exclusions. Distinguish local repairs from a failed premise.
+- **MUST** Wait for an explicit decision. For more seeds repeat 00a within scope. For a changed brief return to 00.
+- **MUST NOT** Promote a comparison trial, a board mark or a shortlist. Keep these candidates out of roughs, the mean and cleanup guides.
+
+**Choose one**
+
+- **Deliver original** Pass early-delivery for the approved raster. Go to **11 · Judge at delivery size**.
+- **Redraw** Pass early-redraw for the chosen source and scope. Go to **08 · Redraw selected forms**.
+- **Plan layout** Keep the agreed brief and start at 01.
+
+**Agent check** Does one image meet the brief and format, or can a specific redraw resolve the gap?
+
+**GOAL 03 · Decision on the original** (`early-txt2img`)
+
+**Outcome** The user can accept one original, request a redraw or proceed to layout.
+
+**Criteria**
+
+- The review names the exact image, the approved direction and the intended use.
+- Approval for a redraw identifies the change and what must survive it.
+
+**Reopen if**
+
+- The direction, selected file or intended use changes.
+
+**User approval required** Approve one exact original for delivery or redraw, or choose to continue planning.
+
+**Done when** The user chooses a route and any selected original is verified for that use.
 
 ## 01–02 · Stage the gesture and camera
 
@@ -124,7 +172,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Show the chosen render alongside any selected image. Explain differences and wait for render approval before previews or roughs.
 - **MUST NOT** Treat a chosen camera angle as approval of the crop.
 
-**GOAL 03 · Adjustable 3D layout** (`layout-approval`)
+**GOAL 04 · Adjustable 3D layout** (`layout-approval`)
 
 **Outcome** The camera can move while pose and lighting stay fixed.
 
@@ -154,7 +202,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Show the comparison and read back any changes. Reopen affected approvals if the brief or layout changes materially.
 - **MUST** Record the reviewed board and render versions and the scope of each approved cue.
 
-**GOAL 04 · Design review on the same board** (`design-review`)
+**GOAL 05 · Design review on the same board** (`design-review`)
 
 **Outcome** The rough artists know what to keep from the render and what to redraw.
 
@@ -200,7 +248,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Can the viewer follow the forms through overlaps and identify their supports?
 
-**GOAL 05 · Reviewed structure** (`structure`)
+**GOAL 06 · Reviewed structure** (`structure`)
 
 **Outcome** Each pass preserves the approved spatial relationships before colour.
 
@@ -230,7 +278,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Do the chosen hair and clothing designs fit the approved pose and contacts?
 
-**GOAL 06 · One matching rough per artist** (`rough`)
+**GOAL 07 · One matching rough per artist** (`rough`)
 
 **Outcome** Each rough matches the chosen pose and framing.
 
@@ -304,7 +352,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Did cleanup preserve the warmth visible in the guide?
 
-**GOAL 07 · Cleanup gallery** (`comparison`)
+**GOAL 08 · Cleanup gallery** (`comparison`)
 
 **Outcome** Users can compare full images and matching close-ups.
 
@@ -328,15 +376,18 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 08 · Redraw selected forms (`redraw`)
 
-**Run when** reconstructing editable marks
+**Run when** the user selects a redraw at 00a or a correction or editable marks are needed
 
 **Agent** Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
 
+- **MUST** For 00a, recheck early-redraw and preserve the original. Register the revision with that parent and compare the agreed changes and protected details.
+- **MUST** Check the revised whole at 11. Approval of the source leaves the redraw open.
+
 **Agent check** Do the same overlaps and expression survive the redraw?
 
-**GOAL 08 · Editable vector redraw** (`redraw`)
+**GOAL 09 · Selected redraw** (`redraw`)
 
-**Outcome** The chosen parts can be edited as vector paths.
+**Outcome** Corrections preserve the whole and requested marks are editable.
 
 **Criteria**
 
@@ -348,7 +399,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **User choice** Specify which parts need editable marks.
 
-**Done when** The required marks remain editable and the redraw holds up at delivery size.
+**Done when** The agreed corrections and editability hold up at delivery size.
 
 ### 09 · Unify the lighting (`assemble`)
 
@@ -360,7 +411,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Do the edges and shadows agree across layers?
 
-**GOAL 09 · Source picker by region** (`regions`)
+**GOAL 10 · Source picker by region** (`regions`)
 
 **Outcome** Switching one region’s source leaves the rest unchanged.
 
@@ -388,7 +439,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Does the focal point read more clearly without losing warmth?
 
-**GOAL 10 · Independent adjustments** (`controls`)
+**GOAL 11 · Independent adjustments** (`controls`)
 
 **Outcome** Users can preview each effect and share its settings.
 
@@ -412,6 +463,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Check the picture and brief first. Then read the anime silhouette, expression and order of emphasis.
 
+- **MUST** For an unchanged 00a original, recheck early-delivery before handoff. Verify any requested redraw separately.
 - **MUST** Judge the complete illustration independently of its intermediate results.
 
 **Agent check** Does the character feel composed and quietly charming at the same time?
@@ -428,5 +480,6 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ## Where to resume
 
+- **00a · Early txt2img** If the agent check fails, resume at **00 · Pair poise with warmth** (`direction`).
 - **04 · Open Rough Mixer** If the agent check fails, resume at **03 · Draw the colour roughs** (`roughs`).
 - **07 · Inspect each result** If the agent check fails, resume at **06 · Direct the cleanup** (`cleanup`).

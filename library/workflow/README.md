@@ -123,6 +123,7 @@ Keep `version: 2`, all IDs and the existing values. Rename the keys together bef
 [Common production](../../workflows/common.yaml) and [concept exploration](../../workflows/conceptual-illustration.yaml) both allow a comparison to end at 00. Only production requires the full brief. The [concept overview](../../workflows/diagrams/conceptual-illustration.md) groups three steps under one condition. In [information graphics](../../workflows/information-graphics.yaml), every route checks the representation before finishing. Only interactive rules need the two additional tests in parallel.
 
 - Put two to four lanes on a branching card. Use `type: parallel` for all lanes or `type: choice` for one. A lane marked `stop: true` ends there. Group steps that must run together with a shared `group` and `when` inside one phase.
+- In a v2 choice at the end of a phase, give a lane `to: redraw` to enter the first step of a later phase directly. This executes that step even when it is optional on the regular path. The overview draws the labelled edge and the detailed diagram prints the target stage. Leave the ordinary lane without `to` or `stop`. A transfer cannot rely on approvals it bypassed.
 - List possible immediate predecessors in `inputs` to check a join, including bypasses and excluding stopped lanes. A parallel join waits for all active lanes. Use `requires_approval` for an earlier unconditional approval or an earlier one in the same conditional group. A `gate` names the applicable Project State check.
 - Keep stage numbers aligned across workflows. Number goals within each definition. Reuse a goal ID only when the evidence applies to the same outcome. For example, the character brief uses `direction` and the approved camera render uses `layout-approval` across the figure and style guides.
 
@@ -205,7 +206,7 @@ node library/workflow/render.mjs --goals styles/refined-anime/workflow.yaml scra
 
 ## Local progress
 
-Use [Project State](../project_state/README.md) to track individual checks. Keep a work's scope (`local`, `relational` or `global`), effect, evidence and decisions in its own manifest. Match a goal ID exactly, or append an underscore and an instance name such as `rough_a`, `rough_b` or `controls_reflection`. Keep the approval IDs `direction` and `layout-approval` exact. Unrelated IDs are ignored. No manifest changes are needed to build the shared diagrams.
+Use [Project State](../project_state/README.md) to track individual checks. Keep a work's scope (`local`, `relational` or `global`), effect, evidence and decisions in its own manifest. Match a goal ID exactly, or append an underscore and an instance name such as `rough_a`, `rough_b` or `controls_reflection`. Keep the approval IDs `direction`, `early-txt2img` and `layout-approval` exact. Unrelated IDs are ignored. No manifest changes are needed to build the shared diagrams.
 
 With Node dependencies installed and `uv` available, set `ROOT` to the project directory. Choose any workflow YAML. The example uses the common production route. Save the preview inside that project's scratch folder. The file contains local IDs and decisions and inherits the project's sharing limits.
 

@@ -20,15 +20,24 @@ Apply these checks alongside the figure workflow. Use the [shared approvals](../
 
 Follow the [figure workflow](../../workflows/figure-illustration.md). When visual choices are open, the user asks for a board or 3D is planned, compare existing references in the Mood Board area of the [Visual Development Board](../../techniques/visual-brief.md). Invite the user to mark a detail or draw a guide. Read back the marks and record the agreed cues in one Visual Brief. A settled 2D direction can go straight to the brief unless a board was requested.
 
-Agree on the character, gesture, essential contacts, mood and framing constraints. Leave the exact camera and crop open for 02 where appropriate. After direction approval, plan at 01 and [choose the layout at 02](../../techniques/3d-reference.md#when-to-use-3d). A clear 2D guide often suffices for expression or hair flow. If using 3D, obtain explicit approval of the camera render and [return to the same board](../../techniques/visual-brief.md#return-to-the-board-at-02) before the optional preview or the three independent roughs.
+Agree on the character, gesture, essential contacts, mood and framing constraints. Leave the exact camera and crop open for 02 where appropriate. After direction approval, consider [00a](#00a-early-txt2img). On the full route, plan at 01 and [choose the layout at 02](../../techniques/3d-reference.md#when-to-use-3d). A clear 2D guide often suffices for expression or hair flow. If using 3D, obtain explicit approval of the camera render and [return to the same board](../../techniques/visual-brief.md#return-to-the-board-at-02) before the optional preview or the three independent roughs.
 
 Before assignment, consolidate either route in the [shared rough brief](../../templates/rough-brief.md). Record the pose, expression, silhouette, hair, clothing, light and the source for each. Preserve what conveys composure and where the softer detail should survive. Reuse settled decisions without requesting another approval.
 
 At 03, [check each artist's structure before colour](../../techniques/ensemble-rough-sketching.md#check-structure-before-colour). With 3D, [compare against the saved camera](../../library/visual_review/structure.md). Check the head turn against the neck, the far limbs behind nearer forms and both sides of each grip. Fit hair, clothing and footwear to the checked pose. Recheck silhouettes, weight and light in grayscale before mixing.
 
+### 00a Early txt2img
+
+Offer [Early txt2img](../../WORKFLOW.md#00a-early-txt2img) as part of the standard direction discussion when a generated image can meet the brief. State the frame, intended use, permitted backend and number of trials. Skip for a fixed camera or essential contact requiring layout work. Agree on the full brief and run the [00a gate](../../library/project_state/README.md#00a-early-txt2img). No new board is needed for a settled 2D brief.
+
+1. Submit the agreed description alone. Keep the model, frame and wording fixed across a few different seeds where supported. Use stable IDs, retain each original and log available generation settings privately.
+2. Read each whole at delivery size before comparing. Check the focal gesture, identity, anatomy, contact, crop, light and exclusions. Check the [style](review-checklist.md) separately. Can the viewer read composure and warmth together? Show all full frames at the same size and report visible failures.
+3. Ask which version, if any, the user accepts **as finished** or wants **redrawn**. For example, “Keep B's face and pose but redraw the hand on the cup” selects B for 08 only. “I like B's face” leaves the route open. A failed Must prevents direct delivery.
+4. Follow the [selected branch](../../WORKFLOW.md#00a-early-txt2img). For a change to the gesture or perspective that needs construction, return to planning. Preserve the agreed cues in words. Keep the original and its authorship distinct from independently drawn work.
+
 ### Optional composition sketches at 00
 
-Draw new compositions **only when the user explicitly requests sketches**. An open camera choice, a Mood Board request or a hand-drawn guide alone leaves the standard route unchanged.
+Draw composition sketches **only when the user explicitly requests sketches**. An open camera choice, a Mood Board request or a hand-drawn guide alone leaves the standard route unchanged.
 
 For a requested [Concept Board](../../techniques/concept-board.md#compare-compositions), agree on the limited scope and pass `concepts` first. The lead normally draws three [DaC](../../DRAWING_AS_CODE.md) sketches. Compare them side by side, accept [freehand guides](../../techniques/concept-board.md#freehand-guides) and wait for a selection. For production, [bind the chosen version](../../library/project_state/README.md#explore-and-select-a-concept) to the full brief. One explicit reply may settle both.
 

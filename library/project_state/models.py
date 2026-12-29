@@ -86,15 +86,34 @@ class Goal(Model):
 class Attempt(Model):
     goal: ID
     backend: ID
-    guide: ID
-    guide_revision: Revision
+    guide: ID | None = None
+    guide_revision: Revision | None = None
     state: Literal["prepared", "submitted", "unknown", "completed", "failed"]
     output: ID | None = None
 
     @model_validator(mode="after")
     def completed_output(self):
+        if self.goal == "early-txt2img":
+            if self.guide is not None or self.guide_revision is not None:
+                raise ValueError("Text-only attempts have no image guide")
+        elif self.guide is None or self.guide_revision is None:
+            raise ValueError("Record the guide and its revision")
         if (self.state == "completed") != (self.output is not None):
             raise ValueError("Only a completed attempt has a result and it must have one")
+        return self
+
+
+class EarlyUse(Model):
+    route: Literal["deliver", "redraw"]
+    change: Text | None = None
+    preserve: Text | None = None
+
+    @model_validator(mode="after")
+    def check_scope(self):
+        if self.route == "redraw" and not (self.change and self.preserve):
+            raise ValueError("Describe the correction and protected features")
+        if self.route == "deliver" and (self.change or self.preserve):
+            raise ValueError("Delivery covers the unchanged original only")
         return self
 
 
@@ -109,9 +128,15 @@ class RecordRequest(Model):
     decision: Verdict
     reason: Text
     question: Text | None = None
+    early: EarlyUse | None = None
 
     @model_validator(mode="after")
     def check_request(self):
+        if self.goal == "early-txt2img" and self.decision == "keep":
+            if not self.early or len(self.evidence) != 1 or self.question or self.reviewer == "automated":
+                raise ValueError("Specify one reviewed original and its intended use")
+        elif self.early:
+            raise ValueError("Early use belongs to a 00a keep decision")
         if not self.evidence and self.goal != "direction":
             raise ValueError("Cite evidence for this goal")
         if len(set(self.evidence)) != len(self.evidence):
@@ -131,6 +156,7 @@ class Decision(Model):
 
 class Production(Model):
     use_3d: bool
+    early_txt2img: bool = False
     exploration_only: bool = False
     open_questions: list[Text]
     render: ID | None = None
@@ -178,8 +204,9 @@ class Project(Model):
             if crop and (crop.x + crop.width > frame.width or crop.y + crop.height > frame.height):
                 raise ValueError("Crop exceeds source frame")
         for key, goal in self.goals.items():
-            if not goal.parts and not (self.production and key == "direction"):
-                raise ValueError("Only a production direction can use a written brief alone")
+            if not goal.parts and not (self.production and (
+                    key == "direction" or (key == "early-txt2img" and goal.scope == "global"))):
+                raise ValueError("Only direction and a pending 00a round can start without images")
             if len(goal.parts) != len(set(goal.parts)):
                 raise ValueError("Duplicate goal part")
             if set(goal.parts) - self.artifacts.keys() or goal.references.keys() - self.references.keys():
@@ -191,7 +218,8 @@ class Project(Model):
             if not direction or self.production.concept not in direction.parts:
                 raise ValueError("The selected concept must be a part of the direction goal")
         for attempt in self.attempts.values():
-            check_revision(attempt.guide, attempt.guide_revision)
+            if attempt.guide is not None:
+                check_revision(attempt.guide, attempt.guide_revision)
             if attempt.goal not in self.goals or (attempt.output and attempt.output not in self.artifacts):
                 raise ValueError("Unknown attempt goal or output")
         previous, seen = 0, set()

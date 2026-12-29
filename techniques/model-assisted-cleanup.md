@@ -26,6 +26,8 @@ Use only `private/forge-neo/PROFILE.md` relative to the repository root. This Gi
 
 Use the [shared client](../library/forge_neo/README.md) for Forge Neo. It reads the local profile and a project-specific case. Inspect the guide, run the read-only checks and review the prepared request before generating. Keep backend preferences in the local profile. The shared client needs no external skill or notebook.
 
+For [00a Early txt2img](../WORKFLOW.md#00a-early-txt2img), verify production authorization and the intended use separately. Only 00a originals can take that shortcut to delivery or redraw.
+
 The [optional text-only comparison](../WORKFLOW.md#optional-text-only-comparison) is a separate study outside MAC. Use explicit txt2img mode only when authorised. Record which adapter roles are permitted, omitted or unknown. Keep style, subject identity, pose and other purposes distinct. A role describes intended use and cannot predict every effect on the image. If the scope of an exclusion is unclear, settle it before submission. Preserve unrelated adapters and account for any trigger changes.
 
 If the profile is absent, unreadable or lacks the information needed for the requested pass, treat Forge Neo as unsupported. Do not search for other configurations, guess addresses or probe services. If the selected backend is unavailable, keep the guide and report the blocker. Obtain approval before switching backends. Never send a local-only input to a remote service.

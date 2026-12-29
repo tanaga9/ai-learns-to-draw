@@ -19,6 +19,8 @@ def main():
         cmd.add_argument("--exclude-role", action="append", dest="exclude_roles", default=[],
                          help="Omit LoRAs with this explicit profile role and their trigger lines")
         if action != "probe":
+            cmd.add_argument("--early", action="store_true",
+                             help="Use the approved 00a production route with --mode txt2img")
             cmd.add_argument("case", type=Path)
             cmd.add_argument("--seeds", type=int, nargs="+", help="One child case per explicit seed")
     cmd = commands.add_parser("compare", help="Diff prepared cases locally, optionally render outputs")

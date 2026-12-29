@@ -78,7 +78,8 @@
         "id": {"$ref": "#/definitions/id"},
         "title": {"$ref": "#/definitions/text"},
         "action": {"$ref": "#/definitions/text"},
-        "stop": {"type": "boolean"}
+        "stop": {"type": "boolean"},
+        "to": {"$ref": "#/definitions/id", "description": "Enter the first step of a later phase directly."}
       }
     },
     "step": {

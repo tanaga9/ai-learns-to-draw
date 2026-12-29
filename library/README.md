@@ -75,7 +75,7 @@ Use the [optional Blender example](mannequin/README.md) to project chosen joints
 
 ## Forge Neo cleanup
 
-Use the [Forge Neo client](forge_neo/README.md) for reviewed img2img cleanup, explicitly requested text-only comparisons and offline comparisons of prepared cases. It uses Python and Pillow. Configuration and generated files live in the private workspace.
+Use the [Forge Neo client](forge_neo/README.md) for [Early txt2img](forge_neo/README.md#early-txt2img), reviewed img2img cleanup, explicitly requested text-only comparisons and offline comparisons of prepared cases. It uses Python and Pillow. Configuration and generated files live in the private workspace.
 
 ## Canvas brushes
 

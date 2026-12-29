@@ -1,5 +1,6 @@
 """Exercise the public client without a private profile or a GPU."""
 import base64
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ from library.forge_neo.images import evidence
 from library.forge_neo.comparison import case_prompt, compare
 from library.visual_review.gallery import gallery
 from library.forge_neo.workflow import run
-from library.project_state import RecordRequest, record, status
+from library.project_state import RecordRequest, gate, record, status
 
 
 def picture(color="white", size=(256, 320)):
@@ -85,6 +86,25 @@ class ForgeFixture(unittest.TestCase):
                 return io.BytesIO(self.response)
             result = self.response
         return io.BytesIO(json.dumps(result).encode())
+
+    def artwork(self):
+        self.case = self.root / "artworks" / "example" / "trial"
+        self.case.mkdir(parents=True)
+        (self.case / "guide.png").write_bytes(picture())
+        self.write_input()
+        return self.case.parent
+
+    def approve(self, project, early=False):
+        (project / "visual-brief.md").write_text("A tree, front view, daylight.")
+        direction = dict(revision=1, scope="global", effect="A tree", parts=[],
+                         check="Direction agreed?", reopen_if="View changes.")
+        state = dict(version=1, revision=1, goals={"direction": direction}, artifacts={},
+                     production=dict(use_3d=False, open_questions=[], early_txt2img=early))
+        (project / "project-state.json").write_text(json.dumps(state))
+        record(project, RecordRequest(request_id="accept", expected_revision=1, goal="direction",
+                                      expected_approval_digest=status(project, "direction")["approval_digest"],
+                                      reviewer="human", evidence=[], decision="keep",
+                                      observation="Agreed.", reason="Start production."))
 
     def step(self, action="prepare"):
         return run(self.root, action, self.case)
@@ -186,25 +206,6 @@ class InteractiveComparison(ForgeFixture):
 
 
 class Cleanup(ForgeFixture):
-    def artwork(self):
-        self.case = self.root / "artworks" / "example" / "trial"
-        self.case.mkdir(parents=True)
-        (self.case / "guide.png").write_bytes(picture())
-        self.write_input()
-        return self.case.parent
-
-    def approve(self, project):
-        (project / "visual-brief.md").write_text("A tree, front view, daylight.")
-        direction = dict(revision=1, scope="global", effect="A tree", parts=[],
-                         check="Direction agreed?", reopen_if="View changes.")
-        state = dict(version=1, revision=1, goals={"direction": direction}, artifacts={},
-                     production=dict(use_3d=False, open_questions=[]))
-        (project / "project-state.json").write_text(json.dumps(state))
-        record(project, RecordRequest(request_id="accept", expected_revision=1, goal="direction",
-                                      expected_approval_digest=status(project, "direction")["approval_digest"],
-                                      reviewer="human", evidence=[], decision="keep",
-                                      observation="Agreed.", reason="Start production."))
-
     def test_artwork_requires_current_agreement_before_connection(self):
         project = self.artwork()
         for mode in ("img2img", "txt2img"):
@@ -565,6 +566,123 @@ class Comparison(ForgeFixture):
     def text(self, action="prepare", **kwargs):
         return run(self.root, action, self.case, mode="txt2img", **kwargs)
 
+    def new_text_case(self, name):
+        self.case = self.case.parent / name
+        self.case.mkdir()
+        self.write_input()
+
+    def test_first_early_timeout_blocks_other_cases_until_reconciliation(self):
+        project = self.artwork()
+        self.approve(project, early=True)
+        self.text(early=True)
+        first = self.case
+        self.new_text_case("queued")
+        self.text(early=True)
+        queued = self.case
+        self.case = first
+        response, self.response = self.response, None
+        with self.assertRaisesRegex(RuntimeError, "Submission attempted"):
+            self.text("generate", early=True)
+        self.assertTrue((first / "POST.started").exists())
+        self.http.reset_mock()
+        self.case = queued
+        with self.assertRaisesRegex(ValueError, "blocked_attempt"):
+            self.text("generate", early=True)
+        self.new_text_case("fresh")
+        with self.assertRaisesRegex(ValueError, "blocked_attempt"):
+            self.text(early=True)
+        self.http.assert_not_called()
+        self.assertEqual(len(self.posts), 1)
+        # The lead has verified failure and archived the reservation in the original case.
+        (project / ".early-txt2img/pending").rename(first / "reconciled")
+        self.response = response
+        del self.data["seed"]
+        self.write_input()
+        self.text(early=True, seeds=[4, 5])
+        self.text("generate", early=True, seeds=[4, 5])
+        self.assertEqual(len(self.posts), 3)
+        gate(project, "early-txt2img")
+
+    def test_early_result_and_copies_cannot_be_cleanup_guides(self):
+        study = self.case
+        project = self.artwork()
+        self.approve(project, early=True)
+        self.text(early=True)
+        asset = self.text("generate", early=True)["artifact"]
+        original = project / asset["path"]
+        copy = project / "copy.png"
+        copy.write_bytes(original.read_bytes())
+        self.http.reset_mock()
+
+        def blocked(case, path):
+            (case / "input.json").write_text(json.dumps(dict(
+                guide=str(path), prompt="cleanup", negative_prompt="", seed=20)))
+            with self.assertRaisesRegex(ValueError, "00a"):
+                run(self.root, "prepare", case)
+            self.http.assert_not_called()
+
+        blocked(study, original)
+        blocked(study, copy)
+        # A registered non-Forge original and a derivative with distinct bytes.
+        other = project / "other.png"
+        other.write_bytes(picture("blue"))
+        derivative = project / "derived.png"
+        derivative.write_bytes(picture("green"))
+        manifest = project / "project-state.json"
+        data = json.loads(manifest.read_text())
+        for path, inputs, operation in [(other, {}, "early-txt2img"), (derivative, {"other": 1}, "crop")]:
+            data["artifacts"][path.stem] = dict(asset, path=path.name, inputs=inputs,
+                operation=operation, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        manifest.write_text(json.dumps(data))
+        copy.write_bytes(other.read_bytes())
+        blocked(study, copy)
+        blocked(study, derivative)
+        other.write_bytes(picture("pink"))
+        blocked(study, other)
+        self.new_text_case("cleanup")
+        blocked(self.case, copy)
+        (self.case / "input.json").write_text(json.dumps(dict(
+            guide="../trial/guide.png", prompt="cleanup", negative_prompt="", seed=20)))
+        self.step()
+        # Register the previously unclassified guide after preparation.
+        raw = (project / "trial/guide.png").read_bytes()
+        data["artifacts"]["late"] = dict(asset, path="trial/guide.png",
+                                         sha256=hashlib.sha256(raw).hexdigest())
+        manifest.write_text(json.dumps(data))
+        self.http.reset_mock()
+        with self.assertRaisesRegex(ValueError, "invalid_guide"):
+            self.step("generate")
+        self.http.assert_not_called()
+
+    def test_early_reservation_blocks_during_post_and_on_bad_response(self):
+        project = self.artwork()
+        self.approve(project, early=True)
+        self.text(early=True)
+        self.response = b"invalid JSON"
+        reserved = []
+
+        def during_request(request, timeout):
+            if not isinstance(request, str):
+                reserved.append((project / ".early-txt2img/pending").read_text())
+            return self.handle(request, timeout)
+
+        self.http.side_effect = during_request
+        with self.assertRaisesRegex(RuntimeError, "Result validation"):
+            self.text("generate", early=True)
+        self.assertEqual(reserved, ["trial"])
+        self.new_text_case("next")
+        with self.assertRaisesRegex(ValueError, "blocked_attempt"):
+            self.text(early=True)
+        self.assertEqual(len(self.posts), 1)
+
+    def test_early_receipts_cannot_follow_directory_link(self):
+        project = self.artwork()
+        self.approve(project, early=True)
+        (project / ".early-txt2img").symlink_to(self.case)
+        with self.assertRaisesRegex(ValueError, "unsafe_path"):
+            self.text(early=True)
+        self.http.assert_not_called()
+
     def test_text_only_is_explicit_and_has_no_guide_fields(self):
         self.guide.unlink()
         with self.assertRaises(ValueError):
@@ -582,6 +700,65 @@ class Comparison(ForgeFixture):
         self.assertFalse(req["disable_extra_networks"])
         self.assertEqual(req["prompt"], "<lora:test:0.4>, style,\na tree\n")
         self.assertTrue((self.case / "generation.json").is_file())
+
+    def test_early_requires_approved_artwork_and_binds_generation_purpose(self):
+        with self.assertRaisesRegex(ValueError, "artwork project"):
+            self.text(early=True)
+        project = self.artwork()
+        self.approve(project)
+        with self.assertRaisesRegex(ValueError, "wrong_route"):
+            self.text(early=True)
+        with self.assertRaisesRegex(ValueError, "only for txt2img"):
+            run(self.root, "prepare", self.case, early=True)
+        self.http.assert_not_called()
+        self.approve(project, early=True)
+        review = self.text(early=True)
+        self.assertEqual(review["approvals"]["case"]["stage"], "early-txt2img")
+        with self.assertRaisesRegex(ValueError, "Request changed"):
+            self.text("generate")
+        self.assertFalse(self.posts)
+        generated = self.text("generate", early=True)
+        self.assertEqual(self.posts, [review["request"]])
+        self.assertNotIn("init_images", self.posts[0])
+        asset = generated["artifact"]
+        self.assertEqual(asset["operation"], "early-txt2img")
+        self.assertEqual(asset["settings"]["approvals"], review["approvals"]["case"])
+        self.assertEqual(asset["path"], "trial/result.png")
+        self.assertEqual(asset["sha256"], generated["image_sha256"])
+        self.assertEqual(json.loads((self.case / "generation.json").read_text())["artifact"], asset)
+        self.new_text_case("queued")
+        self.text(early=True)
+
+        # The returned fragment is sufficient for the lead to register the original.
+        manifest = project / "project-state.json"
+        data = json.loads(manifest.read_text())
+        data["artifacts"]["option"] = asset
+        data["goals"]["early-txt2img"] = dict(revision=1, scope="global", parts=["option"],
+                                               effect="Original", check="Pose?", reopen_if="New version")
+        data["revision"] += 1
+        manifest.write_text(json.dumps(data))
+        for role in ("agent", "human"):
+            info = status(project, "early-txt2img")
+            record(project, RecordRequest(
+                request_id=role, expected_revision=info["revision"], goal="early-txt2img",
+                expected_approval_digest=info["approval_digest"], reviewer=role, evidence=["option"],
+                decision="keep", early=dict(route="redraw", change="Hand", preserve="Gaze"),
+                observation="Selected for repair", reason="Correct the grip"))
+        result = gate(project, "early-redraw")
+        self.assertEqual(result["approvals"]["sha256"], generated["image_sha256"])
+        self.http.reset_mock()
+        with self.assertRaisesRegex(ValueError, "generation_closed"):
+            self.text("generate", early=True)
+        self.http.assert_not_called()
+        self.assertEqual(len(self.posts), 1)
+
+    def test_comparison_cannot_be_replayed_as_early_production(self):
+        project = self.artwork()
+        self.approve(project, early=True)
+        self.text()
+        with self.assertRaisesRegex(ValueError, "Request changed"):
+            self.text("generate", early=True)
+        self.assertFalse(self.posts)
 
     def test_bad_text_cases_do_not_connect(self):
         for changes in (dict(strength=.4), dict(guide="guide.png"), dict(width=257),

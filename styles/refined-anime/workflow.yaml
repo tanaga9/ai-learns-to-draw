@@ -44,7 +44,7 @@ phases:
           must:
             - Use the agreed reference cues and any user guides. Leave open camera choices for layout at 02.
             - Include pose, contacts, framing, lighting, exclusions and choices left open.
-            - Register the agreed brief and verify the direction gate before 01.
+            - Register the agreed brief and verify the direction gate before 00a or 01.
           may:
             - Draw composition sketches only on explicit user request. Agree on the scope and pass the concepts gate first. For production, bind the chosen version to the full brief.
         goal:
@@ -60,6 +60,54 @@ phases:
         user:
           approval: Agree on the full brief, including poise and warmth.
         done_when: The user has approved the full current brief and the decision is recorded.
+
+  - id: early
+    title: Early txt2img
+    steps:
+      - id: early-txt2img
+        stage: "00a"
+        title: Early txt2img
+        icon: review
+        when: the agreed brief permits a text-only result and the user authorizes generation
+        requires_approval: direction
+        gate: early-txt2img
+        agent:
+          action: Generate from the agreed text alone. Review each original and show all candidates at equal size.
+          must:
+            - Offer this route at 00. Skip for independent drawing, required 3D or exact spatial control.
+            - Verify backend and sharing permission. Use text alone and multiple seeds where supported. Save every original and its settings privately.
+            - Review each whole at delivery size for quality, poise, warmth, contacts and exclusions. Distinguish local repairs from a failed premise.
+            - Wait for an explicit decision. For more seeds repeat 00a within scope. For a changed brief return to 00.
+          must_not:
+            - Promote a comparison trial, a board mark or a shortlist. Keep these candidates out of roughs, the mean and cleanup guides.
+          check: Does one image meet the brief and format, or can a specific redraw resolve the gap?
+        goal:
+          id: early-txt2img
+          number: 3
+          title: Decision on the original
+          outcome: The user can accept one original, request a redraw or proceed to layout.
+          criteria:
+            - The review names the exact image, the approved direction and the intended use.
+            - Approval for a redraw identifies the change and what must survive it.
+          reopen_if:
+            - The direction, selected file or intended use changes.
+        user:
+          approval: Approve one exact original for delivery or redraw, or choose to continue planning.
+        type: choice
+        branches:
+          - id: early-original
+            title: Deliver original
+            action: Pass early-delivery for the approved raster.
+            to: review
+          - id: early-edit
+            title: Redraw
+            action: Pass early-redraw for the chosen source and scope.
+            to: redraw
+          - id: early-plan
+            title: Plan layout
+            action: Keep the agreed brief and start at 01.
+        done_when: The user chooses a route and any selected original is verified for that use.
+        resume_at: direction
 
   - id: composition
     title: Stage the gesture and camera
@@ -103,7 +151,7 @@ phases:
             - Treat a chosen camera angle as approval of the crop.
         goal:
           id: layout-approval
-          number: 3
+          number: 4
           title: Adjustable 3D layout
           outcome: The camera can move while pose and lighting stay fixed.
           criteria:
@@ -131,7 +179,7 @@ phases:
             - Record the reviewed board and render versions and the scope of each approved cue.
         goal:
           id: design-review
-          number: 4
+          number: 5
           title: Design review on the same board
           outcome: The rough artists know what to keep from the render and what to redraw.
           criteria:
@@ -177,7 +225,7 @@ phases:
           check: Can the viewer follow the forms through overlaps and identify their supports?
         goal:
           id: structure
-          number: 5
+          number: 6
           title: Reviewed structure
           outcome: Each pass preserves the approved spatial relationships before colour.
           criteria:
@@ -207,7 +255,7 @@ phases:
           check: Do the chosen hair and clothing designs fit the approved pose and contacts?
         goal:
           id: rough
-          number: 6
+          number: 7
           title: One matching rough per artist
           outcome: Each rough matches the chosen pose and framing.
           criteria:
@@ -294,7 +342,7 @@ phases:
           check: Did cleanup preserve the warmth visible in the guide?
         goal:
           id: comparison
-          number: 7
+          number: 8
           title: Cleanup gallery
           outcome: Users can compare full images and matching close-ups.
           when: {min_cleanup_candidates: 2}
@@ -316,22 +364,26 @@ phases:
         stage: "08"
         title: Redraw selected forms
         icon: vector
-        when: reconstructing editable marks
+        inputs: [compare, early-edit]
+        when: the user selects a redraw at 00a or a correction or editable marks are needed
         agent:
           action: Vary line weight around lids and sleeves. Keep intentional gaps and turns at joints.
+          must:
+            - For 00a, recheck early-redraw and preserve the original. Register the revision with that parent and compare the agreed changes and protected details.
+            - Check the revised whole at 11. Approval of the source leaves the redraw open.
           check: Do the same overlaps and expression survive the redraw?
         goal:
           id: redraw
-          number: 8
-          title: Editable vector redraw
-          outcome: The chosen parts can be edited as vector paths.
+          number: 9
+          title: Selected redraw
+          outcome: Corrections preserve the whole and requested marks are editable.
           criteria:
             - Editing one mark changes the intended region without shifting the rest of the picture.
           reopen_if:
             - A required edit fails or another part shifts.
         user:
           choice: Specify which parts need editable marks.
-        done_when: The required marks remain editable and the redraw holds up at delivery size.
+        done_when: The agreed corrections and editability hold up at delivery size.
 
       - id: assemble
         stage: "09"
@@ -345,7 +397,7 @@ phases:
           check: Do the edges and shadows agree across layers?
         goal:
           id: regions
-          number: 9
+          number: 10
           title: Source picker by region
           outcome: Switching one region’s source leaves the rest unchanged.
           when: the user wants to mix sources by region
@@ -369,7 +421,7 @@ phases:
           check: Does the focal point read more clearly without losing warmth?
         goal:
           id: controls
-          number: 10
+          number: 11
           title: Independent adjustments
           outcome: Users can preview each effect and share its settings.
           when: the user wants sliders or the strength is undecided
@@ -393,9 +445,11 @@ phases:
           - redraw
           - assemble
           - refine
+          - early-original
         agent:
           action: Check the picture and brief first. Then read the anime silhouette, expression and order of emphasis.
           must:
+            - For an unchanged 00a original, recheck early-delivery before handoff. Verify any requested redraw separately.
             - Judge the complete illustration independently of its intermediate results.
           check: Does the character feel composed and quietly charming at the same time?
         done_when: The whole picture meets the brief and conveys both composure and charm.

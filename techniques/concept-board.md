@@ -20,7 +20,7 @@ For a requested Refined Anime comparison, the lead draws **three small [DaC](../
 
 Inspect each sketch independently for silhouette, expression, essential contacts, presence and understated charm. Compare the three at thumbnail size. Flag drift in identity or action. If two views read alike, revisit the framing within the agreed scope. Preserve earlier versions.
 
-Save each original with a stable ID and register the images and board snapshot with their inputs. Insert A, B and C as individually movable images side by side at equal display size on the editable [tldraw board](visual-brief.md#00c--arrange-the-board). Label each with its ID, source and scope as a whole composition. Offer selection badges. Inspect the saved view. Ask which picture comes closest and which details matter. A preference for one expression leaves the overall choice open.
+Save each original with a stable ID and register the images and board snapshot with their inputs. Insert A, B and C as individually movable images side by side at equal display size on the editable [tldraw board](visual-brief.md#arrange-the-board). Label each with its ID, source and scope as a whole composition. Offer selection badges. Inspect the saved view. Ask which picture comes closest and which details matter. A preference for one expression leaves the overall choice open.
 
 If none fits, agree on the difference to test next. If the user wants features from several sketches, draw the proposed combination within scope and show it as one new candidate. [Select one or stop](#select-or-stop). Use the reading tests below only when the illustration also has to explain an idea.
 

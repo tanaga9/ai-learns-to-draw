@@ -21,6 +21,7 @@ export function renderOverview(data) {
   const goals = outputs(data)
   const lines = ['---','config:','  flowchart:','    wrappingWidth: 500','    rankSpacing: 32','---','flowchart TB']
   const owners = new Map()
+  const transfers = new Map()
   for (const phase of data.phases) {
     const {steps} = phase
     const optional = steps.every(s => s.when)
@@ -54,18 +55,25 @@ export function renderOverview(data) {
     lines.push('  p_'+phase.id+'["'+rows.map(label).join('<br/>')+'"]:::'+style)
     for (const step of steps) {
       for (const branch of step.branches ?? []) {
+        if (branch.to) transfers.set(branch.id,branch)
         if (branch.stop) lines.push('  p_'+phase.id+' --> stop_'+branch.id+'(["'+label(branch.title)+' · END"])')
       }
     }
   }
   // Collapse the validated graph, retaining paths around optional phases.
   for (const [i,phase] of data.phases.entries()) {
-    const incoming = new Set(phase.steps.flatMap(s => s.inputs.map(id => owners.get(id))))
+    const incoming = new Set()
+    for (const id of phase.steps.flatMap(s => s.inputs)) {
+      const from = owners.get(id)
+      const branch = transfers.get(id)
+      if (branch) lines.push('  p_'+from.id+' -->|"'+label(branch.title)+'"| p_'+phase.id)
+      else incoming.add(from)
+    }
     incoming.delete(phase)
     for (const from of incoming) {
       const last = from.steps.at(-1)
-      const exits = last.type === 'choice' && last.branches.some(b => b.stop)
-      const onward = exits && last.branches.filter(b => !b.stop).map(b => label(b.title)).join(' / ')
+      const exits = last.type === 'choice' && last.branches.some(b => b.stop || b.to)
+      const onward = exits && last.branches.filter(b => !b.stop && !b.to).map(b => label(b.title)).join(' / ')
       let edge = from === data.phases[i-1] ? ' --> ' : ' -. skip .-> '
       if (onward && from === data.phases[i-1]) edge = ' -->|"'+onward+'"| '
       lines.push('  p_'+from.id+edge+'p_'+phase.id)
@@ -111,7 +119,9 @@ export function renderGuide(data) {
       if (step.branches) {
         lines.push(step.type === 'parallel' ? '**In parallel**' : '**Choose one**','')
         for (const b of step.branches) {
-          lines.push('- **'+md(b.title)+'** '+md(b.action)+(b.stop ? ' Stop here.' : ''))
+          const target = b.to && data.steps.find(s => s.id === b.to)
+          const next = target ? ' Go to **'+target.stage+' · '+md(target.title)+'**.' : ''
+          lines.push('- **'+md(b.title)+'** '+md(b.action)+(b.stop ? ' Stop here.' : next))
         }
         lines.push('')
       }

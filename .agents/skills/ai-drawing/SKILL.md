@@ -81,9 +81,15 @@ For each new illustration, show one short summary of the intended effect, subjec
 
 Use the [approval gate](../../../library/project_state/README.md#check-user-approval) even without a board. The lead records the user's actual decision. Run `uv run --locked python -B -m library.project_state gate ROOT STAGE` for `direction` at 00, then for `layout`, `preview`, `rough`, `cleanup` or `comparison` before that work, including assignments, ImageGen and resumed work. Stop on failure. On a material change, pause affected work immediately, update the brief and revision, show the revised combination and wait for agreement. Keep other details in place.
 
+### Refined Anime 00a Early txt2img
+
+Offer [00a](../../../WORKFLOW.md#00a-early-txt2img) at direction approval when text alone can meet the commission. Skip for independent work, required 3D or strict spatial control. Follow [Project State](../../../library/project_state/README.md#00a-early-txt2img) for the exact scope. Check `early-txt2img` before each submission and verify sharing separately. Use only the agreed text and an authorized backend. For explicitly selected Forge Neo use [the shared client](../../../library/forge_neo/README.md#early-txt2img) with `--mode txt2img --early` at prepare and generate.
+
+Review each original independently and show the labelled set. Wait for the user's actual decision. Verify `early-delivery` for an unchanged original at 11–12 or `early-redraw` before [08](../../../techniques/code-reconstruction.md#redraw-from-00a). Keep the redraw separate and show it for a fresh decision. If more trials are requested stay within scope. For changed direction reopen 00. For the full route continue at 01 without feeding these images into roughs or MAC. Comparison-only trials never qualify.
+
 ## Choose a production route
 
-[Choose the layout](../../../techniques/3d-reference.md#when-to-use-3d) by the spatial question in the intended crop. Stay in 2D when the references settle perspective, depth and contacts. Use 3D when the brief requires it or the remaining uncertainty calls for it. A head, hand or prop and its support can suffice. Use the same render approval and board review for partial 3D, limited to its scope.
+On the full route, [choose the layout](../../../techniques/3d-reference.md#when-to-use-3d) by the spatial question in the intended crop. Stay in 2D when the references settle perspective, depth and contacts. Use 3D when the brief requires it or the remaining uncertainty calls for it. A head, hand or prop and its support can suffice. Use the same render approval and board review for partial 3D, limited to its scope.
 
 At 03, both routes converge on [one rough brief](../../../templates/rough-brief.md). Carry forward settled cues without asking again. Give each feature its controlling reference and settle consequential conflicts before assigning artists. Keep unaffected features anchored to the agreed 2D layout and design.
 

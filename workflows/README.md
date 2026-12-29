@@ -41,7 +41,7 @@ Choose [style](../styles/README.md), [construction and cleanup](../DRAWING_AS_CO
 
 ## Pick the entry and exit
 
-- For a settled commission, confirm the brief at 00 and proceed to 01. If 3D is planned, keep the [Visual Development Board](../techniques/visual-brief.md) for a second look after render approval. A settled 2D direction needs no board unless requested.
+- For a settled commission, confirm the brief at 00. Offer [00a Early txt2img](../WORKFLOW.md#00a-early-txt2img) for eligible Refined Anime work. Otherwise proceed to 01. If 3D is planned, keep the [Visual Development Board](../techniques/visual-brief.md) for a second look after render approval. A settled 2D direction needs no board unless requested.
 - For an open visual explanation, compare [concepts at 00](../techniques/concept-board.md). Stop there if the deliverable is a choice of ideas.
 - For an existing work, [resume at the first affected step](../WORKFLOW.md#where-to-resume). Keep its style and accepted decisions.
 - For an experiment, define its stopping point and any controlled exception in advance. A study can test another workflow.

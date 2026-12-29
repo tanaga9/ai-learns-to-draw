@@ -137,6 +137,11 @@ def timeline(project, rows, current):
         lines.extend([f"### {entry.revision} · {r.goal} · {r.reviewer} · {r.decision}", "",
                       f"**Observation**　{plain(r.observation)}", "",
                       f"**Reason**　{plain(r.reason)}", ""])
+        if r.early:
+            lines.extend([f"**00a**　{r.early.route}", ""])
+            if r.early.route == "redraw":
+                lines.extend([f"**Change**　{plain(r.early.change)}", "",
+                              f"**Preserve**　{plain(r.early.preserve)}", ""])
         if r.question:
             lines.extend([f"**Open question**　{plain(r.question)}", ""])
         lines.extend([f"Evidence — {evidence or 'written brief'}", ""])

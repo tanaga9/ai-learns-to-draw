@@ -83,7 +83,13 @@ export function readWorkflow(source) {
     assert(Array.isArray(branches) && branches.length >= 2 && branches.length <= 4,
       id + ' needs 2 to 4 branches')
     for (const b of branches) {
-      fields(b, [...common, 'stop'], common, id + '.branches')
+      fields(b, versioned ? [...common, 'stop', 'to'] : [...common, 'stop'], common, id + '.branches')
+      if (b.to) {
+        const from = data.phases.findIndex(p => p.steps.at(-1) === step)
+        const to = data.phases.findIndex(p => p.steps[0].id === b.to)
+        assert(step.type === 'choice' && !b.stop && from >= 0 && to > from,
+          b.id + ' must route a choice at phase end to the start of a later phase')
+      }
       register(b.id)
       assert(b.stop === undefined || typeof b.stop === 'boolean', b.id + '.stop must be boolean')
     }
@@ -95,6 +101,7 @@ export function readWorkflow(source) {
 
 function connect(steps) {
   const approvals = new Set()
+  const transfers = new Map()
   let entry = true
   let incoming = []
   for (const block of blocks(steps)) {
@@ -103,6 +110,12 @@ function connect(steps) {
     const available = block.when ? new Set(approvals) : approvals
     for (const step of block.steps) {
       const {id, inputs, branches, requires_approval} = step
+      // A direct entry executes the target even when the normal route can skip it.
+      for (const lane of transfers.get(id) ?? []) {
+        incoming = [...incoming, lane.id]
+        for (const key of available) if (!lane.approvals.has(key)) available.delete(key)
+        for (const key of approvals) if (!lane.approvals.has(key)) approvals.delete(key)
+      }
       assert(!requires_approval || available.has(requires_approval),
         id + ' requires an earlier unconditional approval or one in this block at ' + requires_approval)
       if (step.approval) available.add(id)
@@ -113,7 +126,12 @@ function connect(steps) {
       step.inputs = incoming
       step.entry = entry
       entry = false
-      incoming = branches ? branches.filter(b => !b.stop).map(b => b.id) : [id]
+      for (const b of branches ?? []) {
+        if (!b.to) continue
+        if (!transfers.has(b.to)) transfers.set(b.to, [])
+        transfers.get(b.to).push({id:b.id, approvals:new Set(available)})
+      }
+      incoming = branches ? branches.filter(b => !b.stop && !b.to).map(b => b.id) : [id]
       assert(incoming.length || step === steps.at(-1) || (block.when && step === block.steps.at(-1)),
         id + ' makes later steps unreachable')
     }

@@ -153,26 +153,27 @@ export function renderWorkflow({title,steps,goals = []}) {
     const w = (full+gap)/branches.length-gap
     const items = branches.map((b,i) => ({
       ...b, x:left+w/2+i*(w+gap),
+      exit:b.stop ? 'END' : b.to ? 'GO TO '+steps.find(s => s.id === b.to).stage : '',
       heading:wrap(b.title,w-38,38,true),
       body:wrap(b.action,w-38,33)
     }))
     split(mid,y,items.map(b => b.x))
     y += 76
-    const h = Math.max(...items.map(b => 42+b.heading.length*46+b.body.length*41+(b.stop ? 45 : 0)))
+    const h = Math.max(...items.map(b => 42+b.heading.length*46+b.body.length*41+(b.exit ? 45 : 0)))
     for (const b of items) {
-      const [fg,bg,border] = palette[b.stop ? 'ref' : 'keep']
+      const [fg,bg,border] = palette[b.exit ? 'ref' : 'keep']
       add(`<g id="${b.id}">`)
       rect(b.x-w/2,y,w,h,18,bg,border)
-      const start = y + (h-46*b.heading.length-41*b.body.length-(b.stop ? 45 : 0))/2
+      const start = y + (h-46*b.heading.length-41*b.body.length-(b.exit ? 45 : 0))/2
       b.heading.forEach((s,i) => centre(b.x,start+34+i*46,s,38,fg,700))
       const bodyY = start+b.heading.length*46+33
       b.body.forEach((s,i) => centre(b.x,bodyY+i*41,s,33,fg,400))
-      if (b.stop) centre(b.x,bodyY+b.body.length*41+4,'END',27,plum,700)
+      if (b.exit) centre(b.x,bodyY+b.body.length*41+4,b.exit,27,plum,700)
       add('</g>')
     }
     y += h
     if (!hasNext) return y
-    const xs = items.filter(b => !b.stop).map(b => b.x)
+    const xs = items.filter(b => !b.exit).map(b => b.x)
     // The exit may be off centre if some lanes end here.
     if (xs.length) merge(y,xs)
     return y+32
@@ -211,7 +212,7 @@ export function renderWorkflow({title,steps,goals = []}) {
     }
     if (group.when) {
       const exits = group.steps.at(-1).branches
-      if (!exits || exits.some(b => !b.stop)) path(`M${mid} ${y}v32`)
+      if (!exits || exits.some(b => !b.stop && !b.to)) path(`M${mid} ${y}v32`)
       y += 32
       bypass(group.steps[0],next,start,y)
       if (!next) {

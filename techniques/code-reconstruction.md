@@ -6,6 +6,12 @@
 
 The reference may be a drawing, a render or a [Model-Assisted Cleanup (MAC)](model-assisted-cleanup.md) result. Keep the source's restrictions and provenance even when the finished file contains no source pixels.
 
+## Redraw from 00a
+
+For [Early txt2img](../WORKFLOW.md#00a-early-txt2img), check `early-redraw` before starting or resuming 08. Match the selected ID, revision and hash to the saved original. Work on a copy. Record the correction, the features to preserve and the original as a pinned input of the new artifact. Keep the source out of the independent rough and cleanup routes.
+
+Compare source and redraw at matching bounds, including the corrected area in context. Verify editability where requested. For vector-only delivery inspect the complete render without raster support. Record retained pixels, redraw operations and remaining issues. Show the revised whole for its own decision at 11–12. If the user returns to the untouched original, obtain explicit delivery approval for that use.
+
 ## Generated outputs
 
 A reviewed ImageGen or Forge Neo raster can be delivered as finished artwork when it meets the brief and format requirements. Keep the original as a quality reference. Choose CR when a region needs editable marks or a redraw serves a specific visual purpose.

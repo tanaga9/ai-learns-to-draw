@@ -1,6 +1,6 @@
 # Forge Neo cleanup and comparisons
 
-An optional client for [Model-Assisted Cleanup](../../techniques/model-assisted-cleanup.md#cleanup-backends). ImageGen remains the default for production. The Forge Neo client defaults to img2img with one approved PNG. Select [text-only comparisons](#text-only-comparisons) explicitly. The client never discovers servers, changes routes automatically or starts a server.
+An optional client for [Model-Assisted Cleanup](../../techniques/model-assisted-cleanup.md#cleanup-backends). ImageGen remains the default for production. The Forge Neo client defaults to img2img with one approved PNG. Choose [00a production](#early-txt2img) or a [text-only comparison](#text-only-comparisons) explicitly. The client never discovers servers, changes routes automatically or starts a server.
 
 ## Setup
 
@@ -109,9 +109,32 @@ If a complete response arrives but decoding, image validation or saving fails, l
 
 The case receives one original `result.png`, `result.jpg` or `result.webp` after shape and size checks. Preserve it privately. The report includes the actual seed when available and adapter hash evidence from PNG parameters or EXIF UserComment. The client accepts one unsigned 32-bit seed in the API list, falls back to a valid seed in the image metadata and otherwise reports `null`. A recorded adapter hash without an inventory hash remains unverified. Malformed hashes yield `unknown` without invalidating the image. Inspect the result independently and compare it with the submitted guide. Keep a reviewed raster if it meets the brief. Use [reconstruction](../../techniques/code-reconstruction.md#generated-outputs) for the required editable marks.
 
+## Early txt2img
+
+For [00a](../../WORKFLOW.md#00a-early-txt2img) use a fresh folder in a private artwork project. Follow [Project State](../project_state/README.md#00a-early-txt2img), confirm explicit Forge Neo selection and check the private profile. Use the same text-only JSON fields as below, omitting `seed` for a series. The example assumes a prepared input file and authorized trial budget.
+
+```sh
+trial=private/artworks/example/early/round-1
+uv run --locked python -B -m library.forge_neo probe --mode txt2img
+uv run --locked python -B -m library.forge_neo prepare "$trial" --mode txt2img --early --seeds 42 73
+```
+
+Review each prepared request, including the 00a scope, prompts, frame, model, adapters and sampling settings. After review, submit once.
+
+```sh
+uv run --locked python -B -m library.forge_neo generate "$trial" --mode txt2img --early --seeds 42 73
+uv run --locked python -B -m library.forge_neo compare "$trial/seed-42" "$trial/seed-73" --sheet
+```
+
+Each `generation.json` contains an `artifact` object ready for registration by the lead. Keep the manifest and decisions separate from the client. Recheck the originals at delivery size before offering a choice. The sheet supplies no approval. The reviewed purpose is bound before submission. Omitting `--early` uses the separate comparison mode and cannot replay a prepared 00a case.
+
+Before each POST the client records the case path in the private artwork's `.early-txt2img/pending` under the project lock. A successful save of the result and report clears that reservation. A timeout, interrupted run or failed save blocks further 00a submissions, decisions and handoffs across cases. Check the named case, its `POST.started`, any saved response and the backend records. While the outcome is uncertain, leave the reservation in place. Once resolved, register the completed output or confirmed failure in Project State and move `pending` into that case under a fresh reconciliation filename. Preserve `POST.started`. Never retry an attempted case.
+
+Keep the local SHA-256 markers in `.early-txt2img/`. The client checks them before cleanup, including before a result is registered. It also checks guide paths, hashes and registered dependencies in the case and guide projects. Check provenance manually for unregistered edits and copies moved outside those projects.
+
 ## Text-only comparisons
 
-Use this mode only for an agreed [comparison](../../WORKFLOW.md#optional-text-only-comparison). The same profile, sharing limits and review rules apply. Use a fresh case. Specify dimensions in pixels within the same limits as a guide. The client rejects a guide, mask or strength in this input. It sends no image and requests a single pass without high-resolution processing. A failed cleanup never selects this mode.
+Use `--mode txt2img` without `--early` only for an agreed [comparison](../../WORKFLOW.md#optional-text-only-comparison). The same profile, sharing limits and review rules apply. Use a fresh case. Specify dimensions in pixels within the same limits as a guide. The client rejects a guide, mask or strength in this input. It sends no image and requests a single pass without high-resolution processing. A failed cleanup never selects this mode.
 
 ```json
 {

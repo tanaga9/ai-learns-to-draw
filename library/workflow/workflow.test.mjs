@@ -242,9 +242,9 @@ test('Refined Anime follows the shared stages and approvals', () => {
   assert.equal(output(source), join(dir,'..','styles','refined-anime','workflow.svg'))
   const {steps} = readWorkflow(readFileSync(source,'utf8'))
   assert.deepEqual([...new Set(steps.map(s => s.stage))],
-    Array.from({length:13},(_,i) => String(i).padStart(2,'0')))
+    ['00','00a',...Array.from({length:12},(_,i) => String(i+1).padStart(2,'0'))])
   assert.deepEqual(steps.filter(s => s.approval).map(s => [s.gate,Boolean(s.when)]),
-    [['direction',false],['layout',true]])
+    [['direction',false],['early-txt2img',true],['layout',true]])
   const start = steps.filter(s => s.stage === '00')
   assert.deepEqual(start.map(s => s.id),['board','direction'])
   assert.ok(start[0].when)
@@ -256,7 +256,7 @@ test('Refined Anime follows the shared stages and approvals', () => {
   assert.deepEqual(roughs.inputs,['rough-brief'])
   assert.match(roughs.action,/all three artists.*same brief/)
   assert.ok(roughs.rules.must.some(rule => rule.includes('image ID and revision')))
-  assert.deepEqual(steps.find(s => s.stage === '11').inputs,['compare','redraw','assemble','refine'])
+  assert.deepEqual(steps.find(s => s.stage === '11').inputs,['compare','redraw','assemble','refine','early-original'])
 })
 
 test('style discovery checks only the reserved workflow pair', t => {

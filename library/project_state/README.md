@@ -60,7 +60,7 @@ Start with [project-state.json](example/project-state.json) in the project root.
 - **Goals.** Identify the local, relational or global question. Include every part needed to judge it, including the assembled scene when relevant. Map reference IDs to their intended use. Advance the goal revision when changing the goal, its criteria or reference choices.
 - **References.** Pin the source artifact revision. Optional crops are in source frame units from the top left. If the source advances, only goals using that reference report `reference_changed`. Status returns the old `source_revision`, a null crop and local sharing for that reference. The manifest retains the original coordinates. Reassess the crop and prior feedback before updating the pin. Current crops must fit their frame. Future pins are invalid. Exclusions take precedence over permitted uses.
 - **Sharing.** The caller is the local project owner. Sharing defaults to `local`. A local reference restricts its source and the restriction follows derived inputs. Missing, modified, unreadable and stale artifacts and their descendants stay local. Replacing a private source with a public revision cannot make an old composite public. Rebuild it and update its input revisions before reassessing sharing. Keep status reports inside the owning project. A `public` label does not authorize publication or an external submission.
-- **Attempts.** Record the backend and reviewed guide revision under a unique case ID. A `submitted` or `unknown` case blocks new decisions on its goal. Reconcile with the backend’s records before editing the case to `completed` with an output ID or confirmed `failed`. Keep the original submission marker. Attach adopted evidence to the goal explicitly. The tool has no network or generation command.
+- **Attempts.** Record the backend and reviewed guide revision under a unique case ID. For `early-txt2img` omit both `guide` and `guide_revision`. A `submitted` or `unknown` case blocks new decisions on its goal. Reconcile with the backend’s records before editing the case to `completed` with an output ID or confirmed `failed`. Keep the original submission marker. Attach adopted evidence to the goal explicitly. The tool has no network or generation command.
 
 ## Resume safely
 
@@ -120,7 +120,10 @@ uv run --locked python -B -m library.project_state gate ROOT direction
 | Stage | Required current human decision |
 | --- | --- |
 | `concepts` before limited 2D studies at 00 | [Agreed exploration scope](#explore-and-select-a-concept) with `exploration_only: true` and `use_3d: false`. |
-| `direction` before 01 | Agreed brief |
+| `direction` before 00a or 01 | Agreed brief |
+| `early-txt2img` before 00a | [Explicit text-only production scope](#00a-early-txt2img) in that brief |
+| `early-delivery` before 11–12 from 00a | Exact original reviewed and accepted as finished |
+| `early-redraw` before 08 from 00a | Exact source and agreed correction and preservation instructions |
 | `layout` before building 3D | Agreed brief with `use_3d` enabled. For a limited exploration at 00, set `production.exploration_only` to `true` and agree on that scope. Only this stage can pass until a production brief is agreed. |
 | `comparison` before a separately requested txt2img study | Agreed brief. Check permission for the study separately. |
 | `preview` before 02a | Agreed brief and approved 3D render |
@@ -130,6 +133,30 @@ uv run --locked python -B -m library.project_state gate ROOT direction
 5. Recheck before each stage and on resume. Exit 2 means stop. Inspect the named goal and resolve the issue with the user. For a material change, immediately reopen the affected question, update the brief and advance the goal and project revisions. Preserve history. The tool fingerprints the brief, route, goal and supporting files and checks their revisions. Editing the brief can invalidate approval even if a revision bump was missed. Unrelated goals do not invalidate it.
 
 The [scene builder](../mannequin/scene-builder.md) and [Forge Neo client](../forge_neo/README.md) run checks automatically for artwork projects. The lead must run the gate before other tools, including ImageGen, and verify that the recorded decision matches the user's actual words and the planned action. The tool cannot authenticate a conversation or authorize sharing.
+
+### 00a Early txt2img
+
+For [Refined Anime](../../styles/refined-anime/README.md#00a-early-txt2img), register `production.early_txt2img: true` before direction approval. Use a full brief with `use_3d: false`, no render and no blocking questions. Specify the frame, allowed generation, candidate budget and whether raster delivery is possible. The flag defaults to false. Selecting it after approval changes the direction digest. Required 3D and limited exploration cannot use 00a.
+
+1. Run `gate ROOT early-txt2img` and verify backend and sharing permission. Save its `approvals` object with the generation record. Submit text alone. Keep originals, prompts, seeds or provider IDs, settings and receipts private. A global `early-txt2img` goal can start with `parts: []` before any image exists. For an uncertain first submission, record an attempt such as `{"goal":"early-txt2img","backend":"forge-neo","state":"unknown"}`. During a [Forge Neo batch](../forge_neo/README.md#early-txt2img) the client reserves each submission across the whole project. Register completed attempts after the run and reconcile any pending case before proceeding.
+2. Register each saved original as a distinct artifact with its real path, SHA-256, frame and version. Use `operation: "early-txt2img"` and put the unchanged approvals object in `settings.approvals`. [Forge Neo](../forge_neo/README.md#early-txt2img) returns this fragment. Other authorized backends use the same contract. Never relabel a comparison. Use a global goal named `early-txt2img` with the current candidate IDs in `parts`, the brief's visible test in `check` and new alternatives as a reason to reopen. Advance goal and project revisions when replacing the round.
+3. Inspect all originals, show them at equal size and preserve the user's actual response separately from your assessment. For a selected candidate use `status ROOT early-txt2img`. Retain the digest shown for this round. Record an agent review and then the explicit human decision, each via `record ROOT` with a distinct request ID and the latest project revision. Both must cite the **same single original** and purpose. A keep for redraw says the image is suitable as a source. State any remaining defects. For example, these fields supplement the [regular request](#operations).
+
+```json
+{
+  "goal": "early-txt2img",
+  "evidence": ["option-b"],
+  "decision": "keep",
+  "early": {"route": "redraw", "change": "Repair the hand on the cup", "preserve": "Keep the gaze and framing"}
+}
+```
+
+4. Set `expected_approval_digest` on **both** requests. For an original that passes all requirements and is accepted unchanged, use `"early": {"route": "deliver"}`. A user who wants another round or the full route can be recorded with `revise` and no `early` field. A shortlist confers no permission. Use a new review and user decision if the purpose changes.
+5. Run `gate ROOT early-redraw` or `gate ROOT early-delivery` immediately before use and on resume. Verify the returned candidate, revision, hash and use. A changed file, stale direction, changed review or unresolved submission blocks the handoff. At [08](../../techniques/code-reconstruction.md#redraw-from-00a), save a new artifact with the selected ID and revision in `inputs` and review it under `redraw`. Only the unmodified selected original is covered by early delivery. Apply 11–12 to either result. Use the ordinary planning and approval gates if returning to 01.
+
+Once a human selects delivery or redraw, the generation gate closes. A later `revise`, edited file or new round alone cannot reopen it. On an explicit request for further generation, record a new human `direction` approval covering 00a and its budget. This changes the approval identity, so prepare new cases and review the new round. The previous decisions remain in history.
+
+The library checks recorded evidence and scope. The lead checks the actual words of consent, the provenance of the saved bytes, visual quality, permissions and delivery requirements.
 
 ### Record the board review
 

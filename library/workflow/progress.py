@@ -4,7 +4,7 @@ import sys
 
 from library.project_state import StateError, load, status
 
-APPROVAL_IDS = {"direction", "layout-approval"}
+APPROVAL_IDS = {"direction", "layout-approval", "early-txt2img"}
 
 
 def snapshot(root, ids):
@@ -26,8 +26,11 @@ def snapshot(root, ids):
             raise StateError("revision_changed", key, "Refresh the preview.")
         reviews = {}
         if info["state"] not in {"blocked", "needs_evidence"}:
-            reviews = {role: review["request"]["decision"]
-                       for role, review in info["current_decisions"].items()}
+            for role, review in info["current_decisions"].items():
+                request = review["request"]
+                reviews[role] = request["decision"]
+                if request["early"]:
+                    reviews[role] += " for " + request["early"]["route"] + " (" + request["evidence"][0] + ")"
         # A limited brief can use the same direction ID as a full production brief.
         target = other_reviews if goal in APPROVAL_IDS and approval_scope != "production" else records
         target.append({"goal": goal, "id": key, "scope": item.scope,

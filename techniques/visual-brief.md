@@ -6,7 +6,7 @@ The **Visual Development Board** is one editable tldraw workspace for the pictur
 
 Choose a [workflow](../workflows/README.md) by purpose. A Mood Board compares references. A [Concept Board](concept-board.md) compares original sketches of different explanations or compositions. A [Finish Board](finish-board.md) compares production results. An open explanation may need both references and a concept comparison.
 
-## 00a · Identify the open choices
+## Identify the open choices
 
 Start with the user's words. Identify the intended impression and what needs to be seen together. Use a board to clarify a broad idea, combine features from different references or give the user room to draw a guide. Also use one when requested or when a [3D blockout is planned](3d-reference.md#when-to-use-3d). Start with existing material. Opening the board alone calls for no new drawings.
 
@@ -22,7 +22,7 @@ Choose the [owning project and sharing scope](../WORKFLOW.md#working-files) befo
 
 Check whether the destination can hold the material, including vault sync and sharing. Use only an authorized destination. If a write outcome is uncertain, recover the saved state before retrying or switching editors. Never create a second divergent board to bypass a conflict.
 
-## 00b · Gather references
+## Gather references
 
 Use [Reference Board](../library/reference_board/README.md) to search by intended use and destination, one question at a time. For a new project, register permitted sources and crops in [Project State](../library/project_state/README.md#maintain-a-manifest). Start the search goal with the source artifacts available for the decision. Add permitted user material or sourced examples if the results leave a gap. Respect exclusions and recheck revisions before use.
 
@@ -45,7 +45,7 @@ Inspect the returned `detail` image before placing it on the board. Keep each re
 
 Include existing 3D views when useful. Before making a new comparison render, obtain explicit agreement on the limited exploration and settle any required real-world pose and contacts. Label the views as exploratory. Selecting a view here does not approve the production blockout at 02.
 
-## 00c · Arrange the board
+## Arrange the board
 
 Use the user's language for labels and questions. Arrange the Mood Board area around these choices.
 
@@ -79,7 +79,7 @@ When the user says they have marked the board, read the current page and verify 
 
 Report the marks separately from the proposed interpretation. Keep the revision, card IDs, scope and unresolved questions with the project. A badge alone grants no permission to share a source, start production, approve a 3D render or deliver a final image.
 
-## 00d · Agree on the combination
+## Agree on the combination
 
 For a figure, take the agreed reference cues directly into the Visual Brief. A guide on the Mood Board can indicate a pose, crop or curve without requiring a new drawing. Reserve [composition sketches](../styles/refined-anime/README.md#optional-composition-sketches-at-00) for an explicit user request. For those sketches or an open explanation, agree on a [limited comparison](concept-board.md#set-the-scope-before-drawing) before drawing. Check the reading for explanations.
 
@@ -92,6 +92,8 @@ Record the [Visual Brief](../templates/visual-brief.md) with the exact board rev
 With or without a board, show a short readback of what will be drawn. Cover the subject and distinctive appearance, pose and support, composition and crop, lighting and mood, exclusions and the next step. Identify decisions left to the artist. Omit irrelevant details. For example, “An adult runner pauses with both hands on the rail. Full figure from the side, soft evening light, no crowd. I'll choose the distant buildings. Does that work for the 3D layout?”
 
 One clear instruction accepting that combination is enough. A request to test one pose or a comment that a colour might work leaves the other choices open. If the user changes the figure, action, framing or lighting in a way that changes the picture, pause, preserve the settled choices and read back the revised combination. Record the new decision before resuming. Changes within delegated details need no further round.
+
+For [Refined Anime 00a](../WORKFLOW.md#00a-early-txt2img), include the option of a text-only result when confirming the direction. Record the allowed use, model, destination and trial limit. Only the agreed description goes to the model. Keep board images and sketches local.
 
 ## Return to the board at 02
 

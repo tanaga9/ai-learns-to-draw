@@ -426,3 +426,30 @@ test('full checks find orphaned v2 style views without claiming unrelated notes'
     rmSync(join(style,name))
   }
 })
+
+
+test('00a can deliver, enter redraw directly or leave the full route intact', () => {
+  const early = data.steps.find(s => s.id === 'early-txt2img')
+  assert.equal(early.requires_approval,'direction')
+  assert.equal(early.type,'choice')
+  assert.deepEqual(early.inputs,['direction'])
+  assert.ok(early.when && early.approval)
+  assert.deepEqual(data.steps.find(s => s.id === 'emphasis').inputs,['direction','early-plan'])
+  assert.deepEqual(data.steps.find(s => s.id === 'redraw').inputs,['compare','early-edit'])
+  const overview = renderOverview(data)
+  for (const edge of ['p_brief -. skip .-> p_composition',
+    'p_early -->|"Plan layout"| p_composition','p_early -->|"Redraw"| p_finish',
+    'p_early -->|"Deliver original"| p_delivery']) assert.ok(overview.includes(edge))
+  for (const stage of ['08','11']) {
+    assert.ok(renderWorkflow(data).includes('>GO TO '+stage+'</text>'))
+    assert.ok(renderGuide(data).includes('Go to **'+stage))
+  }
+  for (const change of [{to:'direction'},{to:'absent'},{to:'refine'},{stop:true}]) {
+    assert.throws(() => edited(s => Object.assign(s['early-txt2img'].branches[0],change)),
+      /must route a choice/)
+  }
+  assert.throws(() => edited(s => {
+    s.emphasis.user = {approval:'Approve the plan.'}
+    s.redraw.requires_approval = 'emphasis'
+  }), /earlier unconditional approval/)
+})

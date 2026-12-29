@@ -67,7 +67,7 @@ Test the hardest bend on the intended rig early. Inspect the deformed surface fr
 
 ## Production sequence
 
-At [00](visual-brief.md#00b--gather-references), distinguish exploratory renders on the Mood Board from the production setup. Agree on the scope of any new exploratory views first. At 02, present the chosen production view for approval even if it uses the same camera.
+At [00](visual-brief.md#gather-references), distinguish exploratory renders on the Mood Board from the production setup. Agree on the scope of any new exploratory views first. At 02, present the chosen production view for approval even if it uses the same camera.
 
 When a [Refined Anime composition](../styles/refined-anime/README.md#share-the-selected-image) was selected, open the exact approved image before staging the scene. Use its framing, gesture and placement as targets. Verify the actual support and depth in 3D. Show the chosen render beside that image at matched size and explain any corrections. State [which features each reference governs](../styles/refined-anime/README.md#reference-priorities-by-feature). Mark temporary hair, clothing, colours and lighting explicitly. After the board review, pass both images and the same decisions to every rough artist.
 

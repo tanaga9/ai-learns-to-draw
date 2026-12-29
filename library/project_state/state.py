@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 from tempfile import NamedTemporaryFile
 
 from pydantic import ValidationError
@@ -11,7 +12,10 @@ from pydantic import ValidationError
 from .models import Decision, Impact, Project, RecordRequest, Status
 
 MANIFEST = "project-state.json"
-STAGES = ("concepts", "direction", "layout", "preview", "rough", "cleanup", "comparison")
+EARLY = "early-txt2img"
+EARLY_DIR = ".early-txt2img"
+EARLY_ROUTES = {"early-delivery": "deliver", "early-redraw": "redraw"}
+STAGES = ("concepts", "direction", EARLY, *EARLY_ROUTES, "layout", "preview", "rough", "cleanup", "comparison")
 
 
 class StateError(Exception):
@@ -102,7 +106,7 @@ def _check_file(root, key, asset):
 def _approval_digest(root, project, key, snapshot, issues):
     """Bind a decision to the brief and the exact scope shown to the user."""
     production = project.production
-    if not production or key not in ("direction", "layout-approval"):
+    if not production or key not in ("direction", "layout-approval", EARLY):
         return None
     path = root / "visual-brief.md"
     try:
@@ -115,11 +119,15 @@ def _approval_digest(root, project, key, snapshot, issues):
         issues["visual-brief"] = "missing_or_invalid"
         return None
     goal = project.goals[key]
+    exclude = {"render", "open_questions"}
+    # Preserve existing receipts for projects that never opted into 00a.
+    if not production.early_txt2img:
+        exclude.add("early_txt2img")
     scope = {
         "brief": brief,
         # Clearing a question cannot change the proposal the user saw.
         # Omit an unused concept so existing direction and layout receipts stay valid.
-        "production": production.model_dump(exclude={"render", "open_questions"}, exclude_none=True),
+        "production": production.model_dump(exclude=exclude, exclude_none=True),
         "goal": goal.model_dump(),
         "assets": {k: project.artifacts[k].model_dump() for k in snapshot},
         "references": {k: project.references[k].model_dump(exclude={"reviewer", "feedback"})
@@ -127,6 +135,7 @@ def _approval_digest(root, project, key, snapshot, issues):
     }
     if key == "layout-approval":
         scope["render"] = production.render
+    if key in ("layout-approval", EARLY):
         scope["direction"] = next((d.revision for d in reversed(project.decisions)
                                    if d.request.goal == "direction" and d.request.reviewer == "human"), None)
     return hashlib.sha256(json.dumps(scope, sort_keys=True).encode()).hexdigest()
@@ -162,7 +171,10 @@ def _inspect(root, project, key):
     issues, local = _verify_artifacts(root, project, snapshot)
 
     digest = _approval_digest(root, project, key, snapshot, issues)
-    return _goal_status(project, key, snapshot, issues, local, digest)
+    info = _goal_status(project, key, snapshot, issues, local, digest)
+    if key == EARLY:
+        _check_early_status(root, project, info)
+    return info
 
 
 def _verify_artifacts(root, project, snapshot):
@@ -268,19 +280,117 @@ def _require_render(project, evidence):
                          "Show the selected camera render and cite it in the user's decision.")
 
 
-def gate(root, stage):
+def _early_receipts(root):
+    folder = root / EARLY_DIR
+    if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+        raise StateError("unsafe_path", EARLY_DIR, "Use a local 00a receipt directory.")
+    return folder
+
+
+def _check_early_status(root, project, info):
+    if os.path.lexists(_early_receipts(root) / "pending"):
+        if "pending" not in info.blocked:
+            info.blocked.append("pending")
+        info.state, info.next = "blocked", "reconcile-attempt"
+    if not info.current_decisions or info.blocked or info.issues:
+        return
+    # A direction dependency can change without a new human decision.
+    try:
+        _early_scope(root, project)
+    except StateError:
+        info.current_decisions.clear()
+        info.state, info.next = "needs_review", "inspect-whole"
+        return
+    human = info.current_decisions.get("human")
+    agent = info.current_decisions.get("agent")
+    if human and human.request.early and (not agent or agent.revision >= human.revision):
+        del info.current_decisions["human"]
+        info.state, info.next = "needs_review", "inspect-whole"
+
+
+def _early_scope(root, project):
+    production = _require_scope(project)
+    if (not production.early_txt2img or production.exploration_only
+            or production.use_3d or production.render):
+        raise StateError("wrong_route", EARLY, "Agree on text-only production without a required layout.")
+    direction = _require_human(root, project, "direction")
+    return dict(stage=EARLY, direction=direction.revision, brief_digest=direction.approval_digest)
+
+
+def _early_review(project, info, request, scope):
+    candidate = request.evidence[0]
+    asset = project.artifacts[candidate]
+    if (info.scope != "global" or candidate not in info.parts or asset.operation != EARLY
+            or asset.settings.get("approvals") != scope):
+        raise StateError("invalid_candidate", candidate, "Use an original generated for this 00a brief.")
+    if request.expected_approval_digest != info.approval_digest:
+        raise StateError("stale_approval", EARLY, "Review the current original and scope.")
+    if request.reviewer == "human":
+        review = info.current_decisions.get("agent")
+        if (not review or review.request.decision != "keep"
+                or review.request.evidence != request.evidence or review.request.early != request.early):
+            raise StateError("review_required", candidate, "Review this exact image for the intended use.")
+    return candidate
+
+
+def _early_gate(root, project, stage):
+    scope = _early_scope(root, project)
+    if os.path.lexists(_early_receipts(root) / "pending"):
+        raise StateError("blocked_attempt", EARLY, "Reconcile the pending 00a submission.")
+    for name, attempt in project.attempts.items():
+        if attempt.goal == EARLY and attempt.state in ("submitted", "unknown"):
+            raise StateError("blocked_attempt", name, "Reconcile the existing case.")
+    if stage == EARLY:
+        # A changed round or file cannot silently reopen a finished generation run.
+        if any(d.revision > scope["direction"] and d.request.reviewer == "human"
+               and d.request.early for d in project.decisions):
+            raise StateError("generation_closed", EARLY, "Record renewed permission in direction.")
+        return scope
+    info = _inspect(root, project, EARLY)
+    human = info.current_decisions.get("human")
+    if (info.state != "keep" or not human or human.request.decision != "keep"
+            or human.request.early.route != EARLY_ROUTES[stage]):
+        raise StateError("approval_required", stage, "Obtain explicit approval for this use of the original.")
+    candidate = _early_review(project, info, human.request, scope)
+    asset = project.artifacts[candidate]
+    return dict(scope, selection=human.revision, candidate=candidate, revision=asset.revision,
+                sha256=asset.sha256, use=human.request.early.model_dump(exclude_none=True))
+
+
+def _check_cleanup_guide(root, project, path, sha256):
+    """Exclude registered originals, their derivatives and copies of either."""
+    if not re.fullmatch(r"[a-f0-9]{64}", sha256):
+        raise StateError("invalid_guide", "cleanup", "Supply the SHA-256 of the submitted bytes.")
+    if os.path.lexists(_early_receipts(root) / sha256):
+        raise StateError("invalid_guide", EARLY, "Keep 00a results out of cleanup.")
+    excluded = set()
+    for key in project.order():
+        asset = project.artifacts[key]
+        if asset.operation == EARLY or excluded.intersection(asset.inputs):
+            excluded.add(key)
+            if asset.sha256 == sha256 or (root / asset.path).resolve() == path:
+                raise StateError("invalid_guide", key, "Keep 00a images out of cleanup.")
+
+
+def gate(root, stage, *, guide: tuple[Path, str] | None = None):
     """Read only. Return the approval identities for this stage or stop production."""
     if stage not in STAGES:
         raise StateError("unknown_stage", stage, "Choose a production stage.")
     root = Path(root).resolve()
     project = load(root)
     production = _require_scope(project)
+    if guide is not None:
+        if stage != "cleanup":
+            raise StateError("wrong_route", stage, "Only cleanup accepts an image guide.")
+        _check_cleanup_guide(root, project, *guide)
     if production.exploration_only:
         allowed = "layout" if production.use_3d else "concepts"
         if stage != allowed:
             raise StateError("exploration_only", stage, "Agree on the production brief first.")
     elif stage == "concepts":
         raise StateError("wrong_route", stage, "Agree on a limited 2D exploration first.")
+    if stage == EARLY or stage in EARLY_ROUTES:
+        return {"stage": stage, "approvals": _early_gate(root, project, stage), "external_requests": 0}
     if stage in ("layout", "preview") and not production.use_3d:
         raise StateError("wrong_route", stage, "Agree on a 3D route first.")
     direction = _require_human(root, project, "direction")
@@ -368,6 +478,8 @@ def _record(root, request: RecordRequest):
             if (set(request.evidence) - snapshot.keys()
                     or not request.evidence and (snapshot or not project.production)):
                 raise StateError("invalid_evidence", request.goal, "Cite artifacts in this goal.")
+            if request.early:
+                _early_review(project, info, request, _early_scope(root, project))
             if (project.production and request.goal in ("direction", "layout-approval")
                     and request.reviewer == "human" and request.decision == "keep"):
                 if request.question:

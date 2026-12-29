@@ -12,7 +12,7 @@ For a new figure illustration with no other direction, start with [Refined Anime
 
 Use [the figure supplement](../templates/figure/brief.md) with the shared [Visual Brief](../templates/visual-brief.md). Resolve the specific version and contacts of a recognizable pose using permitted, sourced options when the choice is open. A selected pose reference settles only the features the user chose.
 
-For open choices, a requested board or planned 3D, compare references in the Mood Board area of one [Visual Development Board](../techniques/visual-brief.md). Carry the agreed details and any user guides into the brief. Resolve open framing at 02. Draw [composition sketches at 00](../styles/refined-anime/README.md#optional-composition-sketches-at-00) only on explicit user request.
+For open choices, a requested board or planned 3D, compare references in the Mood Board area of one [Visual Development Board](../techniques/visual-brief.md). Carry the agreed details and any user guides into the brief. For Refined Anime, offer [00a Early txt2img](../WORKFLOW.md#00a-early-txt2img) after agreement when the brief permits it. On the full route resolve open framing at 02. Draw [composition sketches at 00](../styles/refined-anime/README.md#optional-composition-sketches-at-00) only on explicit user request.
 
 ## Priorities
 

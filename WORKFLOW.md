@@ -12,9 +12,10 @@ The lead records the user's decision for the exact version and scope. Check [Pro
 
 | Decision | Scope and stopping point |
 | --- | --- |
-| Visual Development Board at 00 | [Use one editable board](techniques/visual-brief.md#00a--identify-the-open-choices) to clarify an uncertain direction, combine references or let the user sketch. Also use it when requested or when planning 3D. Reuse the existing page for local edits. A settled 2D brief can proceed without a board. Opening a board does not initiate drawing. |
+| Visual Development Board at 00 | [Use one editable board](techniques/visual-brief.md#identify-the-open-choices) to clarify an uncertain direction, combine references or let the user sketch. Also use it when requested or when planning 3D. Reuse the existing page for local edits. A settled 2D brief can proceed without a board. Opening a board does not initiate drawing. |
 | Optional exploration at 00 | Use a [Concept Board](techniques/concept-board.md) for an open explanation or when the user explicitly requests composition sketches. Agree on limited 2D exploration and pass `concepts` before drawing. For explanations, record first readings separately from preference. Stop for a comparison-only study. For production, [bind the chosen sketch](library/project_state/README.md#explore-and-select-a-concept) to the full brief. Use existing 3D views or agree on a separate limited layout before building one. |
-| Direction before 01 | Present one [Visual Brief](techniques/visual-brief.md#confirm-the-direction). A clear user instruction covering the combination counts. Otherwise wait for explicit agreement on the whole, including what the artist may decide. A provisional choice covers only its stated scope. Pass `direction` before 01. |
+| Direction before 00a or 01 | Present one [Visual Brief](techniques/visual-brief.md#confirm-the-direction). A clear user instruction covering the combination counts. Otherwise wait for explicit agreement on the whole, including what the artist may decide. A provisional choice covers only its stated scope. Pass `direction` before 01. |
+| [Early txt2img at 00a](#00a-early-txt2img) | Offer eligible Refined Anime work a text-only pass. Wait for the user's decision on the exact original and its use before taking a shortcut to 08 or 11. |
 | 3DCG at 02 | [Choose the smallest useful layout](techniques/3d-reference.md#when-to-use-3d). Stay in 2D if the intended view, overlaps and supports are clear. Use 3D when the brief requires it or a consequential spatial question remains that 3D can resolve. Check `layout` before building. Even for one part, show the exact render and its scope and wait for explicit approval before preview, roughs or cleanup. |
 | Return to the board at 02 | After explicit production render approval, [return to the same Visual Development Board](techniques/visual-brief.md#return-to-the-board-at-02) before any 02a preview or rough assignment. Show the render beside the original cues and guides. Settle design differences with the user and record what to keep, replace and leave open in the shared rough brief. |
 | Shared rough brief at 03 | Both routes use [one brief](templates/rough-brief.md) before assignment. Carry forward the agreed 2D layout and any approved 3D evidence within its scope. Name the source for each feature, resolve remaining conflicts and leave local drawing choices to the artists. Reuse settled decisions without asking again. |
@@ -34,6 +35,23 @@ Use the [overview and step guide](workflows/diagrams/common.md) for actions, bra
 [Optional preview](#optional-3dcg-preview-before-roughs) · [Text-only study](#optional-text-only-comparison) · [Cleanup choices](#choosing-a-cleanup) · [Finish controls](#choose-parts-and-tune-the-finish)
 
 ![The shared production route from a visual brief through independent roughs, cleanup, review and delivery](workflows/diagrams/common.svg)
+
+### 00a Early txt2img
+
+For [Refined Anime](styles/refined-anime/README.md#00a-early-txt2img), offer a small set of finished candidates when the Visual Brief is ready, after reading back the Visual Development Board where used. Include the offer in the direction decision. Skip to 01 for independent drawing, required 3D, exact spatial control, missing permission or a user who prefers the full route. A draft concept, limited exploration or permission to run a comparison cannot authorize 00a.
+
+Pass [early-txt2img](library/project_state/README.md#00a-early-txt2img) before generating. Check permission for the model and destination separately. Use only the agreed text. Review and show all originals before asking the user to choose. Keep the originals and decisions local. A preference, an automated check and a saved shortlist leave the choice open.
+
+| User decision | Next step |
+| --- | --- |
+| Accept a specific original as finished | Pass `early-delivery`. Skip 01–10. Check the unchanged image at 11 and deliver at 12 if all Musts and format requirements pass. |
+| Redraw a specific original | Pass `early-redraw` for the selected version, change and protected details. Start at [08](techniques/code-reconstruction.md#redraw-from-00a), use 09–10 as needed, then review the revised whole and confirm it separately at 11–12. |
+| Request more options or change direction | Repeat 00a within the agreed budget or return to 00 for a changed brief. Preserve prior versions. |
+| Need more control or decline the candidates | Continue at 01 with the approved brief. Follow the usual 2D or 3D checks and independent rough route. Renew direction if the scope changes. |
+
+Only the selected original can enter its approved branch. Keep 00a outputs out of the rough assignments, mean, mixer and MAC guides. Keep [comparison-only runs](#optional-text-only-comparison) separate throughout.
+
+Choosing delivery or redraw closes 00a generation. If the user explicitly requests more candidates after that choice, record renewed permission under [direction](library/project_state/README.md#00a-early-txt2img) and prepare fresh requests. Resolve any unknown submission before proceeding.
 
 ### Optional 3DCG preview before roughs
 
@@ -118,6 +136,7 @@ Use the [generated guide](workflows/diagrams/common.md) to decide when to move o
 | Stage | Practical checks and instructions |
 | --- | --- |
 | 00 | [Priorities, exclusions and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence) · [Exploration and approval limits](#who-decides) |
+| 00a | [Early txt2img](#00a-early-txt2img) for eligible Refined Anime briefs. Verify the exact candidate and purpose. |
 | 01 | [Plan](templates/drawing-plan.md) for the viewer, delivery size, format and reference limits. Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Test the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md) early and name a fallback. |
 | 02 | Check the silhouette and action at thumbnail size, perspective, contact, value groups, [lighting](library/mannequin/scene-builder.md#lighting-guides) and layer order. When using 3D, obtain render approval and [revisit the board](techniques/visual-brief.md#return-to-the-board-at-02) before roughs. |
 | 02a | [Optional preview](#optional-3dcg-preview-before-roughs) after the board review. Check permissions, crop, pose, contacts and light before 03. |
@@ -134,7 +153,7 @@ Use the [generated guide](workflows/diagrams/common.md) to decide when to move o
 
 ## Route choices and exceptions
 
-- **Original illustration.** For [work from scratch](techniques/production-planning.md#starting-from-scratch), select one composition and assign three independent roughs to three isolated subagents. Preserve the originals and their unblurred equal-weight [ERS mean](techniques/ensemble-rough-sketching.md#blend-without-losing-the-originals). Compare all four at matching scale. Use Model-Assisted Cleanup (MAC) and visual review by default.
+- **Original illustration.** Unless the user selects an [early original for delivery or redraw](#00a-early-txt2img), follow the full route. For [work from scratch](techniques/production-planning.md#starting-from-scratch), select one composition and assign three independent roughs to three isolated subagents. Preserve the originals and their unblurred equal-weight [ERS mean](techniques/ensemble-rough-sketching.md#blend-without-losing-the-originals). Compare all four at matching scale. Use Model-Assisted Cleanup (MAC) and visual review by default.
 - **Rough revisions.** Each subagent owns [revisions to its rough](techniques/ensemble-rough-sketching.md#revise-the-independent-passes), including small adjustments. Return a shared change to all three artists and a local defect to the affected artist. The lead coordinates feedback, preserves each round and repeats 04–05 with the current three passes. Keep lead edits separate from the independent set.
 - **Rough Mixer.** [Open the mixer at 04](techniques/ensemble-rough-sketching.md#choose-a-mix) for each complete set, including after revisions. Preserve the three sources and their unblurred equal mean. Keep the page, settings and full-size exports local to that round. The mean is the starting view. An intentional change of weights or lighting is a normal guide choice.
 - **Stage 1 guide.** At 05 compare the selected full-size PNG with the mean and each rough. Use the reviewed selection as the actual Stage 1 MAC input, including for ImageGen. When the user or backend requires a smaller frame, [fit and verify a smaller guide](library/rough_mixer/README.md#fit-a-smaller-cleanup-frame) from the full-size selection. Record the actual input separately. If the blend obscures a required relationship, preserve it and test a local repair on a copy. Record the exact version used. For separate passes, [prepare layer guides](techniques/model-assisted-cleanup.md#prepare-layer-guides) from that selection. Use an unrelated guide only if repair still leaves a brief-critical problem or the brief restricts the guide. Record the problem or restriction and the actual input. For [Stage 2](#choosing-a-cleanup), the selected Stage 1 output remains the guide.
@@ -161,6 +180,7 @@ Find the earliest version that introduced the problem. Return to that step, pres
 | --- | --- | --- |
 | The chosen direction is unclear or has changed substantially | 00 | Revisit the affected choices with the user. Preserve unrelated decisions. |
 | Readers see the objects but miss the idea or infer an impossible action | 00 or the first lost cue | Compare the chosen concept with its first reading and intended context. Reopen the mechanism if already unclear there. Otherwise repair the first version that lost it. |
+| A 00a candidate misses a requirement | 00a, 00 or 01 | Offer a scoped redraw only for a specific repair. Revisit the brief for a changed premise, or plan the required layout. No automatic fallback to another backend. |
 | The picture fails as a whole | 05, 07, 08 or 11 | Compare the guide, cleanup, redraw and assembly to locate the first failure. If unclear, record the rejection and test one suspected cause. |
 | A convincing picture depicts a different action, structure or effect | First affected step | Identify the failed Must and trace its visible evidence back through the versions. Restore the last sound relationship and recheck the whole. If only a text-only comparison fails, record the result there. |
 | The concept or intended impression changes | 00 | Update the Visual Brief and revisit the Visual Development Board for any open visual decisions. Preserve unaffected cues. |

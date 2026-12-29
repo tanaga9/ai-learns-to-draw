@@ -1,13 +1,16 @@
 """Separate review from submission. Rebuild the request on each side of the review."""
 import base64
+import fcntl
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import tempfile
 
 from library.project_state import StateError, gate
+from library.project_state.state import EARLY_DIR
 
 from .client import Client, check, resolve_stack
 from .images import evidence, inspect_image, unpack
@@ -107,12 +110,17 @@ def project_case(private, path):
     return case
 
 
-def production_approvals(private, case, mode, guide):
+def production_approvals(private, case, mode, source, *, early=False):
     """A study may use a guide owned by a separate artwork project."""
     approvals = {}
     projects = {"case": private.joinpath(*case.relative_to(private).parts[:2])}
-    if guide:
-        parts = Path(guide).relative_to(private).parts
+    if early:
+        check(projects["case"].parent.name == "artworks", "Early txt2img needs an artwork project")
+    guide = None
+    if source:
+        path = Path(source["guide"])
+        guide = path, source["guide_sha256"]
+        parts = path.relative_to(private).parts
         if len(parts) >= 3 and parts[0] in ("artworks", "studies"):
             owner = private.joinpath(*parts[:2])
             if owner != projects["case"]:
@@ -123,7 +131,9 @@ def production_approvals(private, case, mode, guide):
             continue
         try:
             stage = "comparison" if mode == "txt2img" else "cleanup"
-            approvals[role] = gate(project, stage)["approvals"]
+            if early:
+                stage = "early-txt2img"
+            approvals[role] = gate(project, stage, guide=guide)["approvals"]
         except StateError as exc:
             raise ValueError(str(exc)) from exc
     return approvals
@@ -160,7 +170,9 @@ def read_inputs(private, case, mode, seeds):
 
 
 def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
-        exclude_roles=(), seeds=None):
+        exclude_roles=(), seeds=None, early=False):
+    check(not early or (mode == "txt2img" and action in ("prepare", "generate")),
+          "Use --early only for txt2img preparation and generation")
     private = Path(private).resolve()
     cfg = select_loras(read_profile(private, base_model), exclude_roles)
     check(0 <= route < len(cfg["routes"]), "Unconfigured route")
@@ -191,7 +203,7 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
               "An output already exists")
 
     data, size, raw, source = read_inputs(private, case, mode, seeds)
-    approvals = production_approvals(private, case, mode, source.get("guide"))
+    approvals = production_approvals(private, case, mode, source, early=early)
     if seeds is None:
         check(type(data["seed"]) is int and -1 <= data["seed"] < 2**32, "Invalid seed")
     prompt, negative = data["prompt"], data["negative_prompt"]
@@ -230,15 +242,37 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
     if action == "generate":
         reports = []
         for folder, review in zip(paths, reviews):
-            check(production_approvals(private, case, mode, source.get("guide")) == approvals,
-                  "Approval changed. Review a fresh case.")
-            report = submit_case(client, folder, review, raw, size)
+            early_root = private.joinpath(*case.relative_to(private).parts[:2]) if early else None
+            if early:
+                reserve_early(early_root, folder, approvals["case"])
+            else:
+                check(production_approvals(private, case, mode, source) == approvals,
+                      "Approval changed. Review a fresh case.")
+            report = submit_case(client, folder, review, raw, size, early_root=early_root)
             reports.append(report)
         return reports[0] if seeds is None else reports
     return reviews[0] if seeds is None else reviews
 
 
-def submit_case(client, case, review, raw, size):
+def reserve_early(root, case, expected):
+    """Serialize the last approval check and reservation with Project State decisions."""
+    fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            current = gate(root, "early-txt2img")["approvals"]
+        except StateError as exc:
+            raise ValueError(str(exc)) from exc
+        check(current == expected, "Approval changed. Review a fresh case.")
+        receipts = root / EARLY_DIR
+        receipts.mkdir(exist_ok=True)
+        with (receipts / "pending").open("x", encoding="utf-8") as stream:
+            stream.write(case.relative_to(root).as_posix())
+    finally:
+        os.close(fd)
+
+
+def submit_case(client, case, review, raw, size, *, early_root=None):
     req = review["request"].copy()
     if raw is not None:
         req["init_images"] = [base64.b64encode(raw).decode("ascii")]
@@ -253,6 +287,12 @@ def submit_case(client, case, review, raw, size):
     try:
         response = json.loads(body)
         result, suffix = unpack(response, size)
+        digest = hashlib.sha256(result).hexdigest()
+        if early_root:
+            # Cover exact copies before the lead registers the result, even during a batch.
+            receipt = early_root / EARLY_DIR / digest
+            if not receipt.exists():
+                receipt.touch(exist_ok=False)
         target = case / ("result." + suffix)
         with tempfile.TemporaryDirectory(dir=case) as staging:
             staged = Path(staging) / target.name
@@ -264,9 +304,20 @@ def submit_case(client, case, review, raw, size):
             archive.write(body)
         raise RuntimeError(f"Result validation or save failed. Private response: {archive.name}. "
                            "Keep POST.started and do not resubmit.") from exc
-    report = {"image": str(target), "image_sha256": hashlib.sha256(result).hexdigest(),
+    report = {"image": str(target), "image_sha256": digest,
               "review_sha256": review_digest(review),
               **evidence(target, response.get("info"), review["stack"]["loras"])}
+    if early_root:
+        # Return the manifest fragment even if a later seed fails. The lead registers it.
+        report["artifact"] = dict(
+            revision=1, path=Path(report["image"]).relative_to(early_root).as_posix(),
+            sha256=report["image_sha256"], inputs={}, operation="early-txt2img",
+            settings=dict(approvals=review["approvals"]["case"], seed=report["seed"],
+                          review_sha256=report["review_sha256"]),
+            tool_version="Forge Neo txt2img", frame=dict(width=size[0], height=size[1]),
+            sharing="local")
     with (case / "generation.json").open("x", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
+    if early_root:
+        (early_root / EARLY_DIR / "pending").unlink()
     return report

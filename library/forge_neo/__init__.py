@@ -1,1 +1,1 @@
-"""Reviewed Forge Neo cleanup and optional text-only comparisons."""
+"""Reviewed Forge Neo cleanup, Early txt2img and text-only comparisons."""

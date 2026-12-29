@@ -1,4 +1,5 @@
 """Approval is specific to the brief, chosen concept and selected camera render."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -40,6 +41,216 @@ class GateTests(unittest.TestCase):
             values["expected_approval_digest"] = status(self.root, goal)["approval_digest"]
         record(self.root, RecordRequest(**(values | changes)))
         self.data = json.loads(self.manifest.read_text())
+
+    def early_round(self):
+        self.data["production"].update(use_3d=False, early_txt2img=True)
+        self.save()
+        self.decide()
+        scope = gate(self.root, "early-txt2img")["approvals"]
+        for name in ("a", "b"):
+            path = self.root / f"{name}.png"
+            path.write_bytes(name.encode())
+            self.data["artifacts"][name] = dict(
+                revision=1, path=path.name, inputs={}, operation="early-txt2img",
+                sha256=hashlib.sha256(path.read_bytes()).hexdigest(), settings={"approvals": scope},
+                tool_version="test", frame={"width": 640, "height": 480})
+        self.data["goals"]["early-txt2img"] = dict(
+            revision=1, scope="global", effect="A complete image", parts=["a", "b"],
+            check="Can the selected image serve this use?", reopen_if="New round")
+        self.data["revision"] += 1
+        self.save()
+
+    def choose(self, role="human", candidate="a", **options):
+        self.decide("early-txt2img", reviewer=role, evidence=[candidate],
+                    **({"early": {"route": "deliver"}} | options))
+
+    def test_early_requires_distinct_permission_and_no_required_layout(self):
+        self.data["production"]["use_3d"] = False
+        self.save()
+        self.decide()
+        gate(self.root, "comparison")
+        with self.assertRaisesRegex(StateError, "wrong_route"):
+            gate(self.root, "early-txt2img")
+        self.data["production"]["early_txt2img"] = True
+        self.save()
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-txt2img")
+        self.data["production"]["use_3d"] = True
+        self.save()
+        self.decide()
+        with self.assertRaisesRegex(StateError, "wrong_route"):
+            gate(self.root, "early-txt2img")
+        gate(self.root, "layout")
+
+    def test_early_original_requires_review_then_exact_human_decision(self):
+        self.early_round()
+        with self.assertRaisesRegex(StateError, "review_required"):
+            self.choose()
+        self.choose("agent")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-delivery")
+        with self.assertRaisesRegex(StateError, "review_required"):
+            self.choose(candidate="b")
+        for changes in (dict(early=None), dict(question="Open?"), dict(early={"route": "redraw"})):
+            with self.assertRaises(ValueError):
+                self.choose(**changes)
+        self.choose()
+        result = gate(self.root, "early-delivery")["approvals"]
+        self.assertEqual(result["candidate"], "a")
+        self.assertEqual(result["sha256"], self.data["artifacts"]["a"]["sha256"])
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-redraw")
+        self.choose("agent")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-delivery")
+        self.choose()
+        (self.root / "a.png").write_bytes(b"replacement")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-delivery")
+
+    def test_early_redraw_is_scoped_and_never_final_approval(self):
+        self.early_round()
+        redraw = dict(route="redraw", change="Repair the grip", preserve="Keep the gaze")
+        self.choose("agent", early=redraw)
+        with self.assertRaisesRegex(StateError, "review_required"):
+            self.choose(early=dict(redraw, change="Change the pose"))
+        self.choose(early=redraw)
+        self.assertEqual(gate(self.root, "early-redraw")["approvals"]["use"], redraw)
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-delivery")
+        self.decide("early-txt2img", decision="revise")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-redraw")
+        gate(self.root, "direction")
+
+    def test_early_history_distinguishes_source_from_delivery(self):
+        from library.project_state import load
+        from library.project_state.production_log import timeline
+        from library.workflow.progress import snapshot
+
+        self.early_round()
+        for use in [dict(route="redraw", change="Hand", preserve="Gaze"), dict(route="deliver")]:
+            self.choose("agent", early=use)
+            self.choose(early=use)
+            progress = snapshot(self.root, {"early-txt2img"})
+            row, = progress["records"]
+            self.assertEqual(row["reviews"]["human"], "keep for " + use["route"] + " (a)")
+        history = timeline(load(self.root), [], set())
+        for note in ("**00a**　redraw", "**Change**　Hand", "**Preserve**　Gaze", "**00a**　deliver"):
+            self.assertIn(note, history)
+        self.assertEqual(gate(self.root, "early-delivery")["approvals"]["candidate"], "a")
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-redraw")
+
+    def test_early_comparison_and_superseded_original_cannot_be_selected(self):
+        self.early_round()
+        self.data["artifacts"]["b"]["operation"] = "text-only-study"
+        self.save()
+        with self.assertRaisesRegex(StateError, "invalid_candidate"):
+            self.choose("agent", "b")
+        self.choose("agent")
+        self.choose()
+        self.decide()
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-delivery")
+        with self.assertRaisesRegex(StateError, "invalid_candidate"):
+            self.choose("agent")
+
+    def test_early_stale_digest_and_unresolved_submissions(self):
+        self.early_round()
+        self.choose("agent")
+        shown = status(self.root, "early-txt2img")["approval_digest"]
+        self.data["artifacts"]["a"]["frame"]["width"] += 1
+        self.save()
+        with self.assertRaisesRegex(StateError, "stale_approval"):
+            self.choose(expected_approval_digest=shown)
+        self.data["attempts"] = {"pending": dict(goal="early-txt2img", backend="demo", state="unknown")}
+        for state in ("submitted", "unknown"):
+            self.data["attempts"]["pending"]["state"] = state
+            self.save()
+            for stage in ("early-txt2img", "early-redraw", "early-delivery"):
+                with self.assertRaisesRegex(StateError, "blocked_attempt"):
+                    gate(self.root, stage)
+
+    def test_first_text_attempt_has_no_guide_or_result(self):
+        self.data["production"].update(use_3d=False, early_txt2img=True)
+        self.data.update(artifacts={}, references={}, goals={"direction": dict(
+            self.data["goals"]["direction"], parts=[], scope="global")})
+        self.save()
+        self.decide()
+        key = "early-txt2img"
+        self.data["goals"][key] = dict(self.data["goals"]["direction"])
+        attempt = dict(goal=key, backend="demo", state="unknown")
+        self.data["attempts"] = {"first": attempt}
+        self.save()
+        self.assertEqual(status(self.root, key)["blocked"], ["first"])
+        with self.assertRaisesRegex(StateError, "blocked_attempt"):
+            gate(self.root, key)
+        attempt["state"] = "failed"
+        self.save()
+        gate(self.root, key)
+        for changes in (dict(goal="direction"), dict(guide="fake", guide_revision=1)):
+            self.data["attempts"]["first"] = dict(attempt, **changes)
+            self.save()
+            with self.assertRaisesRegex(StateError, "invalid_manifest"):
+                gate(self.root, key)
+
+    def test_early_choice_closes_generation_until_renewed_direction(self):
+        self.early_round()
+        key = "early-txt2img"
+        before = gate(self.root, key)
+        self.choose("agent")
+        self.choose()
+        gate(self.root, "early-delivery")
+        with self.assertRaisesRegex(StateError, "generation_closed"):
+            gate(self.root, key)
+        self.decide(key, decision="revise")
+        self.data["goals"][key]["revision"] += 1
+        self.save()
+        with self.assertRaisesRegex(StateError, "generation_closed"):
+            gate(self.root, key)
+        gate(self.root, "rough")
+        self.decide(reason="User explicitly requested another round.")
+        self.assertNotEqual(gate(self.root, key), before)
+        with self.assertRaisesRegex(StateError, "approval_required"):
+            gate(self.root, "early-delivery")
+
+    def test_early_progress_rechecks_direction_and_review_order(self):
+        from library.workflow.progress import snapshot
+
+        self.early_round()
+        key = "early-txt2img"
+        self.choose("agent")
+        self.choose()
+        self.choose("agent")
+        row, = snapshot(self.root, {key})["records"]
+        self.assertNotIn("human", row["reviews"])
+        self.assertEqual(row["state"], "needs_review")
+        self.choose()
+        self.data["goals"]["direction"]["revision"] += 1
+        self.save()
+        row, = snapshot(self.root, {key})["records"]
+        self.assertEqual(row["reviews"], {})
+        self.assertNotEqual(row["state"], "keep")
+        self.assertEqual(status(self.root, key)["last_decision"]["request"]["reviewer"], "human")
+        self.data["goals"]["direction"]["revision"] -= 1
+        self.save()
+        (self.root / "doorway.svg").write_text("changed")
+        self.assertEqual(snapshot(self.root, {key})["records"][0]["reviews"], {})
+
+    def test_unresolved_early_receipt_blocks_review_and_handoff(self):
+        self.early_round()
+        key = "early-txt2img"
+        self.choose("agent")
+        folder = self.root / ".early-txt2img"
+        folder.mkdir()
+        (folder / "pending").write_text("trial")
+        self.assertEqual(status(self.root, key)["state"], "blocked")
+        with self.assertRaisesRegex(StateError, "blocked_attempt"):
+            self.choose()
+        for stage in (key, "early-redraw", "early-delivery"):
+            with self.assertRaisesRegex(StateError, "blocked_attempt"):
+                gate(self.root, stage)
 
     def test_cli_requires_opt_in_and_human_approval(self):
         del self.data["production"]
