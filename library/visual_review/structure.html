@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="structure-review" content="/*STAGE*/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
 <title>Structure review</title>
@@ -23,10 +24,19 @@ input{accent-color:#99e6df}
 figure{margin:0;min-width:0}
 figcaption{display:flex;align-items:center;gap:10px;height:46px;font-weight:600}
 canvas{display:block;width:100%;height:clamp(290px,52vh,870px);touch-action:none;cursor:grab;background:#090d13;border-radius:6px}
+@media(min-width:741px){#panes:not(.single) canvas{height:clamp(290px,min(52vh,calc(min(46vw,780px) * var(--ratio))),870px)}}
 canvas:active{cursor:grabbing}
 #reading{font-variant-numeric:tabular-nums;color:#ffc981}
 #scale{min-width:54px;text-align:center}
 #marks{color:#a0e5e3;white-space:pre-line}
+#sample{display:block;color:#a0e5e3;font-variant-numeric:tabular-nums;min-height:1.6em;margin:10px 0}
+#scope summary{font-weight:650}
+.rule{display:grid;grid-template-columns:8em 1fr auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #344355}
+.rule:last-child{border:none}
+.rule b{color:#a0e5e3}
+.rule[data-kind=exclude] b{color:#ffb89a}
+.rule button{margin-left:8px;padding:3px 8px;font-size:13px}
+@media(max-width:740px){.rule{grid-template-columns:1fr}.rule select{justify-self:start}}
 details{margin-top:18px;padding:12px 16px;border:1px solid #344355;border-radius:10px}
 summary{cursor:pointer}
 textarea{width:100%}
@@ -38,7 +48,7 @@ textarea{width:100%}
 <div class="bar" id="views">
 <button id="pair">Side by side</button><button id="overlay">Overlay</button>
 <label id="fade" hidden>Drawing <input id="alpha" type="range" value="50" aria-label="Drawing opacity"><output id="percent"></output></label>
-<label>Display <select id="display"><option>Colour</option><option>Grayscale</option><option>Edges</option></select></label>
+<label>Display <select id="display"><option>Colour</option><option>Grayscale</option><option>Edges</option><option>Difference</option></select></label>
 <label><input type="checkbox" id="bones">Projected joints</label>
 <label>Reference <select id="guide"></select></label>
 </div>
@@ -48,9 +58,12 @@ textarea{width:100%}
 <figure id="ref"><figcaption id="leftLabel"></figcaption><canvas id="left" aria-label="Reference"></canvas></figure>
 <figure><figcaption id="rightLabel"></figcaption><canvas id="right" aria-label="Drawing"></canvas></figure>
 </section>
+<div id="sample">Move across either image to compare source RGB and brightness at the same pixel.</div>
 <div class="bar"><label>Measure <select id="joint"><option value="">Pan only</option></select></label>
 <button id="clear">Clear point</button><output id="reading"></output></div>
 <footer>Drag either image to pan. Scroll to zoom. Choose a joint and click the drawing to mark its estimated position. Projected joints can be hidden inside or behind forms. Deltas are in source pixels.</footer>
+<details id="scope" hidden open><summary>Change limits　<small id="progress"></small></summary>
+<div id="rules"></div></details>
 <details id="review"><summary>Record visual review</summary>
 <p id="marks"></p>
 <label for="notes">Describe the full frame, supports, depth order and contact at the critical crop. Note uncertainty or intentional deviations.</label>
@@ -65,12 +78,29 @@ textarea{width:100%}
 const data = /*PAYLOAD*/
 const $ = id => document.getElementById(id)
 const [W,H] = data.size, frames = {}, estimates = new Map()
+$('panes').style.setProperty('--ratio',H/W)
 const reference = data.render+' · r'+data.revision
 $('version').textContent = reference+'   /   '+data.stage+'   /   '+W+' × '+H
 let cx=W/2, cy=H/2, scale=1, overlay=false, ready=false, region=null
 const rect = () => $('right').getBoundingClientRect()
 const selected = () => $('joint').value
 const edges = () => $('display').value==='Edges'
+const difference = () => $('display').value==='Difference'
+const guide = () => edges()?'approved':$('guide').value
+const probe=document.createElement('canvas')
+probe.width=probe.height=1
+const sampler=probe.getContext('2d',{willReadFrequently:true})
+function sample(x,y) {
+  if(!ready || x<0 || y<0 || x>=W || y>=H) return
+  const rgb=name=>{
+    sampler.drawImage(frames[name],x,y,1,1,0,0,1,1)
+    return Array.from(sampler.getImageData(0,0,1,1).data.slice(0,3))
+  }
+  const luma=([r,g,b])=>Math.round(.2126*r+.7152*g+.0722*b)
+  const a=rgb(guide()), b=rgb('drawing'), delta=luma(b)-luma(a)
+  $('sample').textContent='('+x+', '+y+')　'+guide()+' RGB '+a.join(' ')+'　→　drawing RGB '+b.join(' ')+
+    '　·　Δ luma '+(delta>0?'+':'')+delta+' / 255'
+}
 const choices = Object.keys(data.images).filter(k=>!k.endsWith('-edges') && k!=='drawing')
 for(const name of choices) $('guide').add(new Option(name, name))
 $('guide').value='approved'
@@ -109,6 +139,23 @@ function skeleton(ctx, showEstimates) {
     dot(estimates.get(k),'#ffb75c',5)
   }
 }
+// Subtract source pixels before any resampling. Keep only the active pair.
+let diffCanvas, diffSource
+function sourceDifference(){
+  const source=guide()
+  if(diffSource===source) return diffCanvas
+  if(!diffCanvas){
+    diffCanvas=document.createElement('canvas')
+    diffCanvas.width=W;diffCanvas.height=H
+  }
+  const ctx=diffCanvas.getContext('2d')
+  ctx.globalCompositeOperation='copy'
+  ctx.drawImage(frames[source],0,0)
+  ctx.globalCompositeOperation='difference'
+  ctx.drawImage(frames.drawing,0,0)
+  diffSource=source
+  return diffCanvas
+}
 function paint(id, isDrawing) {
   const c=$(id), area=c.getBoundingClientRect(), px=devicePixelRatio||1
   c.width=Math.round(px*area.width);c.height=Math.round(px*area.height)
@@ -119,10 +166,14 @@ function paint(id, isDrawing) {
     ctx.filter=$('display').value==='Grayscale'?'grayscale(1)':'none'
     ctx.drawImage(frames[source],0,0)
   }
-  if(!isDrawing || overlay) layer(edges()?'approved-edges':$('guide').value,1)
-  if(isDrawing) {
-    if(edges() && overlay) ctx.globalCompositeOperation='screen'
-    layer(edges()?'drawing-edges':'drawing',overlay ? Number($('alpha').value)/100 : 1)
+  if(isDrawing && difference()) {
+    ctx.drawImage(sourceDifference(),0,0)
+  } else {
+    if(!isDrawing || overlay) layer(edges()?'approved-edges':guide(),1)
+    if(isDrawing) {
+      if(edges() && overlay) ctx.globalCompositeOperation='screen'
+      layer(edges()?'drawing-edges':'drawing',overlay ? Number($('alpha').value)/100 : 1)
+    }
   }
   ctx.globalCompositeOperation='source-over'; ctx.filter='none'; ctx.globalAlpha=1
   ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip()
@@ -131,8 +182,10 @@ function paint(id, isDrawing) {
 function draw() {
   if(!ready) return
   $('guide').disabled=edges()
+  $('fade').hidden=!overlay || difference()
   $('leftLabel').textContent=edges()?'Approved edges · cyan':$('guide').value==='approved'?reference:$('guide').value
-  $('rightLabel').textContent=(overlay?'Overlay   /   ':'')+(edges()?'Drawing edges · red':data.stage+' drawing')
+  $('rightLabel').textContent=difference()?'RGB difference · calculated at original size':
+    (overlay?'Overlay   /   ':'')+(edges()?'Drawing edges · red':data.stage+' drawing')
   $('percent').value=$('alpha').value+'%'
   $('scale').value=Math.round(scale*100)+'%'
   $('reading').value=selected()?markText(selected()):''
@@ -171,7 +224,33 @@ $('clear').onclick=()=>{estimates.delete(selected());draw()}
 for(const [name,area] of Object.entries(data.details)) {
   const b=document.createElement('button');b.textContent=name;b.onclick=()=>fit(area);$('regions').append(b)
 }
+const kinds={fixed:'Preserve',adapt:'Adapt to pose',free:'Artist choice',exclude:'Exclude'}
+const checks=[]
+function progress(){
+  const passed=checks.filter(c=>c.value==='pass').length
+  $('progress').textContent=passed+' / '+checks.length+' checked'
+}
+for(const item of data.changes) {
+  $('scope').hidden=false
+  const row=document.createElement('div'), kind=document.createElement('b')
+  const cue=document.createElement('span'), check=document.createElement('select')
+  row.className='rule';row.dataset.kind=item.kind
+  kind.textContent=kinds[item.kind]
+  cue.textContent=item.cue
+  if(item.detail){
+    const jump=document.createElement('button')
+    jump.textContent=item.detail
+    jump.onclick=()=>{fit(data.details[item.detail]);$('panes').scrollIntoView({block:'center'})}
+    cue.append(jump)
+  }
+  check.setAttribute('aria-label',item.cue)
+  check.add(new Option('Unchecked','open'));check.add(new Option('Pass','pass'));check.add(new Option('Issue','issue'))
+  check.onchange=progress;checks.push(check)
+  row.append(kind,cue,check);$('rules').append(row)
+}
+progress()
 for(const key of ['display','guide','alpha','bones','joint']) $(key).oninput=draw
+for(const key of ['display','guide']) $(key).onchange=()=>{$('sample').textContent='Move over the image to sample the source pixels.'}
 for(const c of [$('left'),$('right')]) {
   let drag
   const offset=e=>{
@@ -183,7 +262,11 @@ for(const c of [$('left'),$('right')]) {
     c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]
   }
   c.onpointermove=e=>{
-    if(!drag) return
+    if(!drag) {
+      const [u,v]=offset(e)
+      sample(Math.floor(cx+u/scale),Math.floor(cy+v/scale))
+      return
+    }
     const [x,y,a,b]=drag
     if(Math.hypot(e.clientX-x,e.clientY-y)<3) return
     cx=a-(e.clientX-x)/scale;cy=b-(e.clientY-y)/scale
@@ -205,11 +288,15 @@ function report() {
     const delta=xy.map((n,i)=>n-data.points[name].xy[i])
     return {name,xy,delta,distance:Math.hypot(...delta)}
   })
-  return {stage,packet,drawing,structure:data.structure,marks,decision:$('decision').value,observation:$('notes').value.trim()}
+  return {stage,packet,drawing,structure:data.structure,marks,changes:data.changes,checks:checks.map(c=>c.value),
+    decision:$('decision').value,observation:$('notes').value.trim()}
 }
 $('save').onclick=()=>{
   const review=report()
   if(!review.observation) { $('status').value='Add an observation first.';return }
+  if(review.decision==='keep' && review.checks.some(v=>v!=='pass')) {
+    $('status').value='Resolve all change limits before keeping this pass.';return
+  }
   const url=URL.createObjectURL(new Blob([JSON.stringify(review,null,2)],{type:'application/json'}))
   const a=document.createElement('a')
   a.href=url;a.download=data.stage+'-review.json';a.click()

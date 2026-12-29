@@ -80,7 +80,7 @@ def export(blend, config, dest):
     render = scene.render
     if render.use_border or render.use_multiview:
         raise ValueError("Use a single full frame. Border and multiview projections are unsupported.")
-    if set(config) - {"points", "links", "details", "passes", "shadow_masks"}:
+    if set(config) - {"points", "links", "details", "passes", "shadow_masks", "changes"}:
         raise ValueError("Unexpected setting. Camera and pose overrides are forbidden.")
     if not isinstance(config.get("points"), dict) or not config["points"]:
         raise ValueError("Select named landmarks in points")

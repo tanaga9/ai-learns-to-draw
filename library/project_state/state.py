@@ -334,6 +334,14 @@ def _save(root, project):
 
 
 def record(root, request: RecordRequest):
+    from .production_log import after_write
+
+    receipt = _record(root, request)
+    after_write(root)
+    return receipt
+
+
+def _record(root, request: RecordRequest):
     """Return the original receipt for a replay, otherwise append under a directory lock."""
     root = Path(root).resolve()
     request = RecordRequest.model_validate(request.model_dump())

@@ -4,5 +4,6 @@ __pycache__/
 /scratch/
 /exports/
 /private/
+production-log/
 /.obsidian/
 /.venv/

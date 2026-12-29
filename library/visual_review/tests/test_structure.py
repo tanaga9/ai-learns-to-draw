@@ -9,7 +9,8 @@ from unittest.mock import patch
 from PIL import Image, PngImagePlugin
 
 from library.project_state import RecordRequest, StateError, record, status
-from library.visual_review.structure import compare, digest, prepare, verify
+from library.project_state.production_log import sync
+from library.visual_review.structure import change_rules, compare, digest, prepare, verify
 from library.visual_review.tests.test_candidates import check_browser
 
 
@@ -41,7 +42,10 @@ class StructureTests(unittest.TestCase):
                                        expected_approval_digest=info["approval_digest"],
                                        observation="Agreed", reason="Test fixture"))
         self.mapping = root / "mapping.json"
-        self.mapping.write_text(json.dumps({"details": {"</script>": [10, 12, 30, 20]}}))
+        self.rules = [{"kind": "fixed", "cue": "Keep grip", "detail": "</script>"},
+                      {"kind": "adapt", "cue": "Fit sleeve", "stage": "colour"}]
+        self.mapping.write_text(json.dumps({"details": {"</script>": [10, 12, 30, 20]},
+                                            "changes": self.rules}))
         def export(cmd, check):
             dest = Path(cmd[-1])
             data = dict(view=dict(camera="main", frame=1), size=[80, 60], links=[["A", "B"]],
@@ -51,6 +55,7 @@ class StructureTests(unittest.TestCase):
         with patch("library.visual_review.structure.subprocess.run", side_effect=export):
             self.packet = prepare(root, "source", "mapping.json", "packet", "blender")
         self.receipt = dict(stage="structure", observation="Arm rests on the support", decision="keep",
+                            changes=self.rules[:1], checks=["pass"],
                             packet=digest(self.packet / "packet.json"), drawing=digest(root / "line.png"))
         self.review = root / "review.json"
         self.review.write_text(json.dumps(self.receipt))
@@ -78,6 +83,49 @@ class StructureTests(unittest.TestCase):
         self.assertTrue(compare(self.root, "packet", "line.png", "audit.html", "audit").exists())
         self.decide("human", "keep")
         self.assertTrue(self.colour().exists())
+
+    def test_changes_follow_the_stage_and_block_unresolved_checks(self):
+        spec = json.loads(self.mapping.read_text())
+        self.assertEqual(change_rules(spec, "audit"), self.rules)
+        self.assertEqual(change_rules(spec, "colour"), self.rules)
+        self.assertEqual(change_rules({}, "structure"), [])
+        for invalid in ({"kind": "other", "cue": "test"}, dict(self.rules[0], detail="unknown")):
+            with self.assertRaisesRegex(ValueError, "change rule"):
+                change_rules({"changes": [invalid]}, "structure")
+        for update in (dict(checks=[]), dict(checks=["issue"]), dict(changes=self.rules[1:])):
+            self.review.write_text(json.dumps(dict(self.receipt, **update)))
+            with self.assertRaisesRegex(ValueError, "change rule"):
+                self.colour()
+
+    def test_log_collects_comparison_and_review_only_when_enabled(self):
+        report = sync(self.root, enable=True)
+        self.assertNotIn("two.html", report.read_text())
+        self.colour()
+        self.assertIn("two.html", report.read_text())
+        self.assertIn("review.json", report.read_text())
+
+    def test_sync_recovers_comparison_after_failed_hook(self):
+        report = sync(self.root, enable=True)
+        (self.root / "unrelated.html").write_text("<title>Notes</title>")
+        with patch("library.project_state.production_log.sync", side_effect=OSError), patch("sys.stderr"):
+            compare(self.root, "packet", "line.png", "scratch/review.html", "audit")
+        self.assertNotIn("scratch/review.html", report.read_text())
+        sync(self.root)
+        self.assertIn("scratch/review.html", report.read_text())
+        self.assertIn("audit comparison", report.read_text())
+        self.assertNotIn("unrelated.html", report.read_text())
+        before = report.with_name("assets.csv").read_bytes()
+        sync(self.root)
+        self.assertEqual(report.with_name("assets.csv").read_bytes(), before)
+
+    def test_sync_recovers_a_pre_marker_comparison(self):
+        report = sync(self.root, enable=True)
+        with patch("library.visual_review.structure.after_write"):
+            page = compare(self.root, "packet", "line.png", "old.html", "structure")
+        page.write_text(page.read_text().replace('<meta name="structure-review" content="structure">', ''))
+        sync(self.root)
+        self.assertIn("old.html", report.read_text())
+        self.assertIn("structure comparison", report.read_text())
 
     def test_previous_viewport_packet_requires_new_export(self):
         index = self.packet / "packet.json"
@@ -176,12 +224,56 @@ class StructureTests(unittest.TestCase):
             compare(self.root, "packet", "line.png", "stale.html", "structure")
 
     @unittest.skipUnless(os.environ.get("CHROME_BIN"), "set CHROME_BIN to exercise the viewer")
+    def test_difference_is_computed_before_resizing(self):
+        page = compare(self.root, "packet", "line.png", "stripes.html", "structure")
+        check_browser(self, page, """
+loaded.then(()=>{
+  const canvas=$('right')
+  canvas.style.width='400px';canvas.style.height='300px'
+  for(const key of ['approved','drawing']){
+    const src=document.createElement('canvas');src.width=W;src.height=H
+    const ctx=src.getContext('2d')
+    for(let x=0;x<W;x++){
+      ctx.fillStyle=(x%2===(key==='approved'?0:1))?'black':'white'
+      ctx.fillRect(x,0,1,H)
+    }
+    frames[key]=src
+  }
+  $('display').value='Difference'
+  const read=s=>{
+    cx=W/2;cy=H/2;scale=s/devicePixelRatio;draw()
+    return canvas.getContext('2d').getImageData(canvas.width/2,canvas.height/2,1,1).data[0]
+  }
+  if(read(1)!==255 || read(.5)!==255) throw Error('inverse stripes cancelled')
+  $('overlay').click()
+  if(read(.5)!==255) throw Error('overlay')
+  $('guide').add(new Option('same','same'));frames.same=frames.drawing
+  $('guide').value='same'
+  if(read(.5)!==0) throw Error('stale difference after reference change')
+  document.body.dataset.test='passed'
+})
+""")
+
+    @unittest.skipUnless(os.environ.get("CHROME_BIN"), "set CHROME_BIN to exercise the viewer")
     def test_viewer(self):
         # Use real subprocesses for the browser, after the fixture exporter.
         page = compare(self.root, "packet", "line.png", "test.html", "structure")
         check_browser(self, page, """
 loaded.then(()=>{
   if(!ready) throw Error('images missing')
+  if(checks.length!==1 || $('scope').hidden) throw Error('rules')
+  $('decision').value='keep';$('notes').value='Test observation';$('save').click()
+  if(!$('status').value.includes('Resolve')) throw Error('unchecked keep')
+  checks[0].value='pass';checks[0].onchange()
+  if(report().checks[0]!=='pass' || report().changes[0].cue!=='Keep grip') throw Error('receipt')
+  $('rules').querySelector('button').click()
+  if(cx!==25 || cy!==22) throw Error('rule detail')
+  $('fit').click()
+  sample(40,30)
+  if(!$('sample').textContent.includes('52 86 120') || !$('sample').textContent.includes('102 102 102')) throw Error('sample')
+  $('display').value='Difference';draw()
+  const c=$('right'), pixel=c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data
+  if(pixel[0]!==50 || pixel[1]!==16 || pixel[2]!==18) throw Error('difference')
   $('bones').click()
   $('overlay').click()
   $('alpha').value=77

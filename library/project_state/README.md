@@ -64,6 +64,8 @@ Start with [project-state.json](example/project-state.json) in the project root.
 
 ## Resume safely
 
+For an article or process diary, [enable a production log](production-log.md). The local history is derived from this manifest and never grants approval.
+
 Check `state` first. A pending external outcome takes precedence and returns `blocked`. Unverified files and changed reference sources leave the goal at `needs_evidence`. Resolve these issues before recording. None of these states trigger retries.
 
 Three fields distinguish the latest event from the visual judgment.

@@ -232,7 +232,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
 
-- **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+- **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature. Separate fixed cues, adaptations, artist choices and exclusions. Resolve conflicts before assignment.
 - **MUST** For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.
 
 **Done when** Every artist can use the same anchors and knows what remains open.
@@ -245,7 +245,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent** Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
 
-- **MUST** Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Return broken or uncertain supports to the same artist before colour.
+- **MUST** Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Check each change against the brief. Return broken or uncertain supports to the same artist before colour.
 
 **Agent check** Can the viewer follow the forms through overlaps and identify their supports?
 

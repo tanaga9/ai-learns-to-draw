@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 from library.project_state import StateError, gate, load, status
+from library.project_state.production_log import after_write
 
 EXPORT = Path(__file__).resolve().parents[1] / "mannequin" / "structure.py"
 # Version 1 used viewport geometry and could retain Blender stamp metadata.
@@ -74,12 +75,32 @@ def details(config, size):
     return regions
 
 
+def change_rules(spec, stage):
+    """Keep the order of the shared brief. Audit sees both production passes."""
+    rules = spec.get("changes", [])
+    if not isinstance(rules, list):
+        raise ValueError("changes must be a list")
+    selected = []
+    for item in rules:
+        if (not isinstance(item, dict) or set(item) - {"kind", "cue", "detail", "stage"}
+                or item.get("kind") not in ("fixed", "adapt", "free", "exclude")
+                or not isinstance(item.get("cue"), str) or not item["cue"].strip()
+                or item.get("stage", "both") not in ("structure", "colour", "both")
+                or ("detail" in item and (not isinstance(item["detail"], str)
+                    or item["detail"] not in spec.get("details", {})))):
+            raise ValueError("Invalid change rule. Check kind, cue, stage and detail")
+        if stage == "audit" or item.get("stage", "both") in (stage, "both"):
+            selected.append(item)
+    return selected
+
+
 def prepare(root, scene_id, config, out, blender):
     link, scene, render = binding(root, scene_id)
     source = inside(root, scene.path)
     reference = inside(root, render.path)
     spec = json.loads(inside(root, config).read_text())
     regions = details(spec, link["size"])
+    change_rules(spec, "audit")
     dest = inside(root, out)
     if dest.exists():
         raise ValueError("Choose a fresh packet directory")
@@ -115,6 +136,7 @@ def prepare(root, scene_id, config, out, blender):
         packet = dict(version=PACKET_VERSION, binding=link, files=files)
         (folder / "packet.json").write_text(json.dumps(packet, indent=2) + "\n")
         folder.rename(dest)
+    after_write(root, [(dest / name, "saved-camera guides") for name in (*files, "packet.json")])
     return dest
 
 
@@ -149,11 +171,13 @@ def edges(image):
     return values.filter(ImageFilter.FIND_EDGES).point(lambda v: min(255, v * 5))
 
 
-def check_review(review, packet_hash, drawing_hash):
+def check_review(review, packet_hash, drawing_hash, rules):
     if (not isinstance(review, dict) or review.get("stage") != "structure" or review.get("packet") != packet_hash
             or review.get("drawing") != drawing_hash or review.get("decision") != "keep"
             or not isinstance(review.get("observation"), str) or not review["observation"].strip()):
         raise ValueError("Review this exact structure against the current packet before colour")
+    if rules and (review.get("changes") != rules or review.get("checks") != ["pass"] * len(rules)):
+        raise ValueError("Resolve every structure change rule before colour")
 
 
 def require_current_structure(root, source, drawing_hash):
@@ -184,22 +208,26 @@ def require_current_structure(root, source, drawing_hash):
                          "Use a registered structure drawing from the current review.")
 
 
-def checked_structure(root, structure, review, size, packet_hash):
+def checked_structure(root, structure, review, size, packet_hash, spec):
     source = inside(root, structure)
     raw = source.read_bytes()
     drawing_hash = hashlib.sha256(raw).hexdigest()
-    check_review(json.loads(inside(root, review).read_text()), packet_hash, drawing_hash)
+    check_review(json.loads(inside(root, review).read_text()), packet_hash, drawing_hash,
+                 change_rules(spec, "structure"))
     require_current_structure(root, source, drawing_hash)
     return read_image(BytesIO(raw), size), drawing_hash
 
 
 def verify(root, packet, structure, review):
     """Read-only check before starting colour. Does not record an approval."""
-    _, data, packet_hash = packet_data(root, packet)
-    return checked_structure(root, structure, review, data["binding"]["size"], packet_hash)[1]
+    folder, data, packet_hash = packet_data(root, packet)
+    spec = json.loads((folder / "mapping.json").read_text())
+    return checked_structure(root, structure, review, data["binding"]["size"], packet_hash, spec)[1]
 
 
 def compare(root, packet, drawing, out, stage, structure=None, review=None):
+    if stage not in ("structure", "colour", "audit"):
+        raise ValueError("Invalid comparison stage")
     folder, data, packet_hash = packet_data(root, packet)
     link = data["binding"]
     spec = json.loads((folder / "mapping.json").read_text())
@@ -213,7 +241,7 @@ def compare(root, packet, drawing, out, stage, structure=None, review=None):
     if stage == "colour":
         if not structure or not review:
             raise ValueError("Colour requires --structure and --review")
-        images["structure"], structure_hash = checked_structure(root, structure, review, size, packet_hash)
+        images["structure"], structure_hash = checked_structure(root, structure, review, size, packet_hash, spec)
     drawing_hash = digest(candidate)
     images["drawing"] = read_image(candidate, size)
     if digest(candidate) != drawing_hash:
@@ -223,6 +251,7 @@ def compare(root, packet, drawing, out, stage, structure=None, review=None):
     for name, colour in (("approved", "cyan"), ("drawing", "red")):
         images[name + "-edges"] = ImageOps.colorize(edges(images[name]), "black", colour)
     payload = dict(size=size, stage=stage, render=link["render"], revision=link["render_revision"],
+                   changes=change_rules(spec, stage),
                    packet=packet_hash, drawing=drawing_hash, details=details(spec, size),
                    points=projection["points"], links=projection["links"],
                    images={k: encode(v) for k, v in images.items()})
@@ -235,7 +264,12 @@ def compare(root, packet, drawing, out, stage, structure=None, review=None):
         raise ValueError("Choose a new .html file")
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("x", encoding="utf-8") as stream:
-        stream.write(template.replace("/*PAYLOAD*/", text))
+        stream.write(template.replace("/*STAGE*/", stage).replace("/*PAYLOAD*/", text))
+    files = [(dest, f"{stage} comparison"), (candidate, f"{stage} drawing")]
+    if stage == "colour":
+        files.extend([(inside(root, structure), "structure drawing"),
+                      (inside(root, review), "structure review")])
+    after_write(root, files)
     return dest
 
 

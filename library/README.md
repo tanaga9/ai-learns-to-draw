@@ -39,6 +39,8 @@ uv run --locked python -B -m unittest discover -s library/rough_mixer
 
 ## Project State
 
+For a requested process history, [enable the local production log](project_state/production-log.md) to collect versioned assets and separate human, agent and automated decisions.
+
 Use [Project State](project_state/README.md) to resume a drawing, check the evidence for a goal, preview the impact of a change or record a decision. The [example](project_state/README.md#run-a-small-example) runs locally without generation or a private profile.
 
 ## Visual Review Toolkit

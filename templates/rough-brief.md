@@ -26,6 +26,15 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 
 **Frame** — Width × height in pixels, crop, camera, lighting, palette and background. Name the main supports, front-to-back order and required negative spaces. Keep this frame unchanged.
 
+**Change limits** — Fill in the relevant rows before assignment. State the source, stage, visible test and critical crop for each cue. Use the same wording in the [comparison checklist](../library/visual_review/structure.md#change-limits). Reopen the affected decision when an adaptation would break a fixed cue.
+
+| Kind | What the artist may do | Example |
+| --- | --- | --- |
+| Fixed | Preserve this relationship in every pass | The far wrist passes behind the near arm. |
+| Adapt | Fit a specified design to the structure within a stated limit | Shorten the visible cuff where the wrist disappears. Keep the wrist in place. |
+| Free | Choose the treatment independently | Vary fold spacing on the sleeve. |
+| Exclude | Leave this addition or change out | No new accessory to hide the grip. |
+
 **[Shadows](../techniques/materials-and-lighting.md#shadows-in-the-rough) (lit roughs)** — Specify the key direction and softness. Draw broad form shadows, major cast shadows and contact shadows in each pass. Name the shaded planes, what casts onto what and where contact begins and ends. Adapt the edges to your own hair and clothing shapes. Leave AO and second shadow values to cleanup unless a specific area needs them.
 
 | Landmark | Canvas x, y from top left | Source and visibility | What must line up |

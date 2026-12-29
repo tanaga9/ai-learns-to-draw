@@ -45,6 +45,25 @@ Use a fresh directory and repeat the review for packets created before version 2
 
 Keep `packet.json`, the mapping, `approved.png`, `projection.json`, `projection.svg`, details and optional passes together. The approved display copy flattens transparency on white. A new pass render can differ from the approved image. Projected depth measures distance along the camera axis. The depth image indicates visible surfaces with nearer areas brighter. In-frame landmarks are marked `unchecked` because joints can lie inside or behind forms. Identify hidden points, near and far surfaces, estimates and stand-ins in the [shared brief](../../templates/rough-brief.md).
 
+## Change limits
+
+Copy the relevant [rough brief](../../templates/rough-brief.md) rows into the optional `changes` list in the mapping before running `prepare`. Here is a fragment for the example above.
+
+```json
+{
+  "changes": [
+    {"kind": "fixed", "cue": "Keep the thumb behind the handle.", "detail": "Hand and handle"},
+    {"kind": "adapt", "cue": "Fit the cuff to the wrist without hiding the grip.", "stage": "colour"},
+    {"kind": "free", "cue": "Choose the spacing of folds.", "stage": "colour"},
+    {"kind": "exclude", "cue": "Do not add a bracelet."}
+  ]
+}
+```
+
+Each cue states what a reviewer can see. Use `detail` to jump to a named rectangle. Omit `stage` for both passes or choose `structure` or `colour`. Audit shows all rules. A free choice asks whether the artist stayed within the agreed scope. A change to the approved framing or pose requires reopening that decision.
+
+In **Change limits**, mark each applicable row **Pass** or **Issue**. Leave uncertainty unchecked and describe it in the notes. Saving **Keep** requires every row to pass. A structure receipt must contain the matching ordered `changes` and `checks` arrays when configured. The command checks them again before colour. Changing the rules requires a fresh packet and review.
+
 ## Review each artist separately
 
 Use original-size unrotated sRGB PNGs. Keep the lead's comparison files separate from artist inputs. Repeat for every pass with its own files.
@@ -59,6 +78,10 @@ structure_review compare "$project" --packet layout/guides-01 \
 3. Hide the guides, return to **Fit** and judge the action again. Under **Record visual review**, note the whole, critical overlap, support and unresolved issues. Save the JSON in the project, here as `review/a-structure.json`. A consequential uncertainty or failure goes back to that artist. Retain prior evidence and compare the revision in a fresh file.
 4. Register each construction PNG as an artifact in [Project State](../project_state/README.md). Include its ID in the `parts` of the shared `structure` goal or a per-pass goal such as `structure_a`. The lead records the visual decision with the reviewed drawing IDs in `evidence`. An agent review suffices unless a human judgment takes precedence. A human rejection remains in force until resolved for that version.
 5. After all required structures hold, verify each immediately before colour and on resume. The shared goal, when present, and each matching per-pass goal must have a current `keep`. A local JSON file cannot override Project State. Neither command writes decisions.
+
+**Difference** computes absolute RGB differences at the original resolution before zooming or fitting the result. Small changes can still be hard to see at reduced scale. Move over either pane for the original RGB pair and the change in weighted sRGB brightness at the same source pixel. These readings exclude overlays and joints. They help locate shifts in lighting but do not score anatomy or decide whether a change is permitted.
+
+If the [production log](../project_state/production-log.md) is enabled, successful exports and comparisons update its local inventory. Keep the review JSON in the project for the colour comparison.
 
 ```sh
 structure_review verify "$project" --packet layout/guides-01 \

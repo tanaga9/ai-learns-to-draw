@@ -239,7 +239,7 @@ Done when The review is recorded and no blocking design decision remains.</desc>
 <path transform="translate(494 4127) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="rough-brief" data-type="step" data-inputs="layout board-review">
 <desc>Requires approval at direction
-MUST Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+MUST Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature. Separate fixed cues, adaptations, artist choices and exclusions. Resolve conflicts before assignment.
 MUST For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.
 Done when Every artist can use the same anchors and knows what remains open.</desc>
 <rect x="24" y="4127" width="940" height="234" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
@@ -255,7 +255,7 @@ Done when Every artist can use the same anchors and knows what remains open.</de
 <desc>Gate rough
 Requires approval at direction
 Can the viewer follow the forms through overlaps and identify their supports?
-MUST Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Return broken or uncertain supports to the same artist before colour.
+MUST Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Check each change against the brief. Return broken or uncertain supports to the same artist before colour.
 Done when The lead has checked each current structure and resolved critical uncertainties.</desc>
 <rect x="24" y="4415" width="940" height="591" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 4447) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1.3"/><path d="M12 7V16M4 16V11H20V16"/><rect x="1.5" y="16" width="5" height="5" rx="1.3"/><rect x="9.5" y="16" width="5" height="5" rx="1.3"/><rect x="17.5" y="16" width="5" height="5" rx="1.3"/></g>

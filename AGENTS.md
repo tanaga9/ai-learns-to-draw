@@ -38,6 +38,8 @@ Before assigning roughs on either route, finalize [one shared brief](templates/r
 
 ### Production and delivery
 
+- Separate fixed relationships, bounded adaptations, artist choices and exclusions in the [shared brief](templates/rough-brief.md). Use the same [change limits](library/visual_review/structure.md#change-limits) during comparison. For requested process logs, [enable automatic logging](library/project_state/production-log.md) and check the local history at handoffs.
+
 - At 03, [check structure before colour](techniques/ensemble-rough-sketching.md#check-structure-before-colour). For 3D, [transfer the saved view](library/visual_review/structure.md) after the rough gate. Review each separate construction against the layout and verify the current review before colour. Recheck support, overlap and light in the colour pass. Keep structural drawings and overlays out of the mixer and cleanup.
 
 - Enforce the [production defaults and exceptions](WORKFLOW.md#route-choices-and-exceptions). After selecting one composition for an original picture [from scratch](techniques/production-planning.md#starting-from-scratch), assign three independent subagents one rough each in isolated sessions under the same brief and anchors. Save and compare all originals and their [unblurred equal-weight mean](techniques/ensemble-rough-sketching.md). Check disagreements and shared errors. Record independence limits, registration and any blur.
