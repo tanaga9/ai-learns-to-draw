@@ -78,6 +78,10 @@ Use the [Blender Scene Builder](mannequin/scene-builder.md) for shared pose, cam
 
 Use the [optional Blender example](mannequin/README.md) to project chosen joints and surface points to SVG and JSON. The demo supplies its own geometry. See [3D as a mannequin](../techniques/3d-reference.md) for what to keep when redrawing the pose.
 
+## Compositing
+
+Use the [ring example](compositing/README.md#try-the-example) to move a single element across two depth planes. Read [generation metadata](image_metadata/README.md) from the original, check the [foreground cutout](cutout/README.md) and [verify both sides of a masked edit](compositing/README.md#restore-and-verify). For [RAC](../workflows/refined-anime-compositing.md), compare [matched inpaint pairs](forge_neo/README.md#matched-inpaint-pairs) and record [composite findings](visual_review/quality.md#review-a-composite).
+
 ## Forge Neo cleanup
 
 Use the [Forge Neo client](forge_neo/README.md) for [Early txt2img](forge_neo/README.md#early-txt2img), reviewed img2img cleanup, explicitly requested text-only comparisons and offline comparisons of prepared cases. It uses Python and Pillow. Configuration and generated files live in the private workspace.

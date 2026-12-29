@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="3517" viewBox="0 0 1080 3517" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<title>Refined Anime Compositing (RAC) · Experimental  /  Goal map</title>
+<rect width="100%" height="100%" fill="#e8eef5"/>
+<text x="28" y="63" font-size="45" font-weight="700" fill="#192e46">Refined Anime Compositing (RAC)</text>
+<text x="28" y="115" font-size="45" font-weight="700" fill="#192e46">· Experimental / Goal map</text>
+<rect x="24" y="134" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 147) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
+<text x="119" y="178" font-size="32" font-weight="700" fill="white">Start with the solo image</text>
+<g id="goal-direction">
+<rect x="24" y="211" width="1032" height="417" rx="14" fill="white"/>
+<rect x="48" y="229" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="261" font-size="26" font-weight="700" fill="#192e46">GOAL 01</text>
+<text x="232" y="263" font-size="32" font-weight="700" fill="#192e46">Solo image and brief</text>
+<text x="50" y="300" font-size="22" font-weight="700" fill="#485f77">STAGE 00</text>
+<rect x="44" y="323" width="607" height="217" rx="12" fill="#edf4fd"/>
+<rect x="661" y="323" width="375" height="217" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 334) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="355" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 334) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="355" font-size="21" font-weight="700" fill="#086354">USER APPROVAL</text>
+<text x="60" y="390" font-size="27" font-weight="700" fill="#192e46">The artist knows what must</text>
+<text x="60" y="424" font-size="27" font-weight="700" fill="#192e46">remain compelling about the lead.</text>
+<text x="60" y="459" font-size="24" font-weight="400" fill="#174f8b">Identify the source, defining expression or</text>
+<text x="60" y="490" font-size="24" font-weight="400" fill="#174f8b">gesture, protected areas, framing, light,</text>
+<text x="60" y="521" font-size="24" font-weight="400" fill="#174f8b">editing freedom and delivery format.</text>
+<text x="677" y="389" font-size="26" font-weight="400" fill="#086354">Approval required.</text>
+<text x="677" y="422" font-size="26" font-weight="400" fill="#086354">Agree on the lead</text>
+<text x="677" y="455" font-size="26" font-weight="400" fill="#086354">image, intended effect</text>
+<text x="677" y="488" font-size="26" font-weight="400" fill="#086354">and scope for additions.</text>
+<text x="50" y="575" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="575" font-size="23" font-weight="400" fill="#485f77">The lead, interaction, framing or proposed</text>
+<text x="209" y="605" font-size="23" font-weight="400" fill="#485f77">addition exceeds the agreed scope.</text>
+</g>
+<rect x="24" y="652" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 665) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H7L9 4H15L17 7H22V20H2Z" fill="currentColor" fill-opacity=".10"/><circle cx="12" cy="13" r="4"/><path d="M18 10H19"/></g>
+<text x="119" y="696" font-size="32" font-weight="700" fill="white">Design one addition around the lead</text>
+<g id="goal-rac-placement">
+<rect x="24" y="729" width="1032" height="417" rx="14" fill="white"/>
+<rect x="48" y="747" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="779" font-size="26" font-weight="700" fill="#192e46">GOAL 02</text>
+<text x="232" y="781" font-size="32" font-weight="700" fill="#192e46">Placement and drawing guides</text>
+<text x="50" y="818" font-size="22" font-weight="700" fill="#485f77">STAGE 02</text>
+<rect x="44" y="841" width="607" height="217" rx="12" fill="#edf4fd"/>
+<rect x="661" y="841" width="375" height="217" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 852) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="873" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 852) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="873" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="908" font-size="27" font-weight="700" fill="#192e46">The lead reads first and the addition</text>
+<text x="60" y="942" font-size="27" font-weight="700" fill="#192e46">has room to tell its part of the story.</text>
+<text x="60" y="977" font-size="24" font-weight="400" fill="#174f8b">The lead’s defining cue survives at small</text>
+<text x="60" y="1008" font-size="24" font-weight="400" fill="#174f8b">size. The guide shows where the new form</text>
+<text x="60" y="1039" font-size="24" font-weight="400" fill="#174f8b">crosses the lead and what remains visible.</text>
+<text x="677" y="907" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="940" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="1093" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="1093" font-size="23" font-weight="400" fill="#485f77">A shape divides the face, competes with</text>
+<text x="209" y="1123" font-size="23" font-weight="400" fill="#485f77">the gaze or reveals a missing edge.</text>
+</g>
+<g id="goal-layout-approval">
+<rect x="24" y="1156" width="1032" height="356" rx="14" fill="white"/>
+<rect x="48" y="1174" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="1206" font-size="26" font-weight="700" fill="#192e46">GOAL 03</text>
+<text x="232" y="1208" font-size="32" font-weight="700" fill="#192e46">Approved view</text>
+<text x="50" y="1245" font-size="22" font-weight="700" fill="#485f77">STAGE 02 · When 3D is required or needed to resolve a spatial question</text>
+<rect x="44" y="1268" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="1268" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 1279) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="1300" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 1279) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="1300" font-size="21" font-weight="700" fill="#086354">USER APPROVAL</text>
+<text x="60" y="1335" font-size="27" font-weight="700" fill="#192e46">The layout establishes the</text>
+<text x="60" y="1369" font-size="27" font-weight="700" fill="#192e46">intended depth and support.</text>
+<text x="60" y="1404" font-size="24" font-weight="400" fill="#174f8b">The saved frame reproduces the reviewed</text>
+<text x="60" y="1435" font-size="24" font-weight="400" fill="#174f8b">pose, crop and relevant contacts.</text>
+<text x="677" y="1334" font-size="26" font-weight="400" fill="#086354">Approval required. Approve</text>
+<text x="677" y="1367" font-size="26" font-weight="400" fill="#086354">the shown camera render.</text>
+<text x="50" y="1489" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="1489" font-size="23" font-weight="400" fill="#485f77">The camera, pose, crop or lighting changes materially.</text>
+</g>
+<rect x="24" y="1536" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 1549) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H7M10 4H14M17 4H21M5 8L12 15L19 8M12 8V15"/><rect x="7" y="17" width="10" height="5" rx="1.3"/></g>
+<text x="119" y="1580" font-size="32" font-weight="700" fill="white">Draw the new forms in context</text>
+<g id="goal-rac-guide">
+<rect x="24" y="1613" width="1032" height="356" rx="14" fill="white"/>
+<rect x="48" y="1631" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="1663" font-size="26" font-weight="700" fill="#192e46">GOAL 04</text>
+<text x="232" y="1665" font-size="32" font-weight="700" fill="#192e46">Selected guide for the addition</text>
+<text x="50" y="1702" font-size="22" font-weight="700" fill="#485f77">STAGE 04–05 · When inventing the composition or principal forms on the full route</text>
+<rect x="44" y="1725" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="1725" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 1736) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="1757" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 1736) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="1757" font-size="21" font-weight="700" fill="#086354">USER CHOICE</text>
+<text x="60" y="1792" font-size="27" font-weight="700" fill="#192e46">Every new layer can be checked</text>
+<text x="60" y="1826" font-size="27" font-weight="700" fill="#192e46">against the same composition.</text>
+<text x="60" y="1861" font-size="24" font-weight="400" fill="#174f8b">The selected PNG preserves the required</text>
+<text x="60" y="1892" font-size="24" font-weight="400" fill="#174f8b">gaze, overlaps and contacts at full size.</text>
+<text x="677" y="1791" font-size="26" font-weight="400" fill="#086354">Keep the mean, adjust the</text>
+<text x="677" y="1824" font-size="26" font-weight="400" fill="#086354">mix or delegate the choice.</text>
+<text x="50" y="1946" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="1946" font-size="23" font-weight="400" fill="#485f77">A rough changes or a required cue disappears in the blend.</text>
+</g>
+<rect x="24" y="1993" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 2006) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="13" height="13" rx="1.3"/><rect x="9" y="9" width="13" height="13" rx="1.3"/><path d="M9 9H15V15H9Z" fill="currentColor" fill-opacity=".10"/></g>
+<text x="119" y="2037" font-size="32" font-weight="700" fill="white">Finish and insert the new layer</text>
+<g id="goal-rac-assembly">
+<rect x="24" y="2070" width="1032" height="387" rx="14" fill="white"/>
+<rect x="48" y="2088" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="2120" font-size="26" font-weight="700" fill="#192e46">GOAL 05</text>
+<text x="232" y="2122" font-size="32" font-weight="700" fill="#192e46">Reversible addition</text>
+<text x="50" y="2159" font-size="22" font-weight="700" fill="#485f77">STAGE 08–09</text>
+<rect x="44" y="2182" width="607" height="217" rx="12" fill="#edf4fd"/>
+<rect x="661" y="2182" width="375" height="217" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 2193) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="2214" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 2193) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="2214" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="2249" font-size="27" font-weight="700" fill="#192e46">The artist can remove the new element</text>
+<text x="60" y="2283" font-size="27" font-weight="700" fill="#192e46">without disturbing earlier choices.</text>
+<text x="60" y="2318" font-size="24" font-weight="400" fill="#174f8b">Compare the hidden state with the saved</text>
+<text x="60" y="2349" font-size="24" font-weight="400" fill="#174f8b">starting frame. Check for leftover edges,</text>
+<text x="60" y="2380" font-size="24" font-weight="400" fill="#174f8b">colour shifts and shadows.</text>
+<text x="677" y="2248" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="2281" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="2434" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="2434" font-size="23" font-weight="400" fill="#485f77">A previous layer changes unexpectedly or the addition leaves a trace.</text>
+</g>
+<rect x="24" y="2481" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 2494) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5H7M11 5H21M3 12H13M17 12H21M3 19H5M9 19H21"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="19" r="2"/></g>
+<text x="119" y="2525" font-size="32" font-weight="700" fill="white">Keep, revise or remove the addition</text>
+<g id="goal-rac-contribution">
+<rect x="24" y="2558" width="1032" height="417" rx="14" fill="white"/>
+<rect x="48" y="2576" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="2608" font-size="26" font-weight="700" fill="#192e46">GOAL 06</text>
+<text x="232" y="2610" font-size="32" font-weight="700" fill="#192e46">Decision for this addition</text>
+<text x="50" y="2647" font-size="22" font-weight="700" fill="#485f77">STAGE 09–10</text>
+<rect x="44" y="2670" width="607" height="217" rx="12" fill="#edf4fd"/>
+<rect x="661" y="2670" width="375" height="217" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 2681) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="2702" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 2681) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="2702" font-size="21" font-weight="700" fill="#086354">USER CHOICE</text>
+<text x="60" y="2737" font-size="27" font-weight="700" fill="#192e46">The next pass starts from the</text>
+<text x="60" y="2771" font-size="27" font-weight="700" fill="#192e46">strongest retained version.</text>
+<text x="60" y="2806" font-size="24" font-weight="400" fill="#174f8b">Record the visible contribution, any</text>
+<text x="60" y="2837" font-size="24" font-weight="400" fill="#174f8b">cost to the lead and the selected</text>
+<text x="60" y="2868" font-size="24" font-weight="400" fill="#174f8b">version separately from trial settings.</text>
+<text x="677" y="2736" font-size="26" font-weight="400" fill="#086354">Keep, revise or remove.</text>
+<text x="677" y="2769" font-size="26" font-weight="400" fill="#086354">Repeat from 01 for</text>
+<text x="677" y="2802" font-size="26" font-weight="400" fill="#086354">another addition or finish</text>
+<text x="677" y="2835" font-size="26" font-weight="400" fill="#086354">at 11. Delegate if desired.</text>
+<text x="50" y="2922" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="2922" font-size="23" font-weight="400" fill="#485f77">The new element adds clutter or the</text>
+<text x="209" y="2952" font-size="23" font-weight="400" fill="#485f77">combined accents overwhelm the lead.</text>
+</g>
+<rect x="24" y="2999" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 3012) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="119" y="3043" font-size="32" font-weight="700" fill="white">Verify the selected whole</text>
+<g id="goal-rac-finish">
+<rect x="24" y="3076" width="1032" height="417" rx="14" fill="white"/>
+<rect x="48" y="3094" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="3126" font-size="26" font-weight="700" fill="#192e46">GOAL 07</text>
+<text x="232" y="3128" font-size="32" font-weight="700" fill="#192e46">Lead in the finished scene</text>
+<text x="50" y="3165" font-size="22" font-weight="700" fill="#485f77">STAGE 11</text>
+<rect x="44" y="3188" width="607" height="217" rx="12" fill="#edf4fd"/>
+<rect x="661" y="3188" width="375" height="217" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 3199) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="3220" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 3199) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="3220" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="3255" font-size="27" font-weight="700" fill="#192e46">The scene supports the lead and the</text>
+<text x="60" y="3289" font-size="27" font-weight="700" fill="#192e46">selected state can be reproduced.</text>
+<text x="60" y="3324" font-size="24" font-weight="400" fill="#174f8b">Check the lead’s expression, gesture and</text>
+<text x="60" y="3355" font-size="24" font-weight="400" fill="#174f8b">emphasis against the solo image. Restoring</text>
+<text x="60" y="3386" font-size="24" font-weight="400" fill="#174f8b">the edits reproduces the chosen picture.</text>
+<text x="677" y="3254" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="3287" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="3440" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="3440" font-size="23" font-weight="400" fill="#485f77">A shadow stays behind, the focus changes or</text>
+<text x="209" y="3470" font-size="23" font-weight="400" fill="#485f77">an export differs from the selection.</text>
+</g>
+</svg>

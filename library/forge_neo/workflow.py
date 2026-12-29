@@ -12,8 +12,8 @@ import tempfile
 from library.project_state import StateError, gate
 from library.project_state.state import EARLY_DIR
 
-from .client import Client, check, resolve_stack
-from .images import evidence, inspect_image, unpack
+from .client import Client, check, resolve, resolve_stack
+from .images import evidence, inspect_image, inspect_mask, unpack
 
 
 def fields(data, required, optional=()):
@@ -157,7 +157,10 @@ def read_inputs(private, case, mode, seeds):
         check(all(type(n) is int and 256 <= n <= 2048 and n % 8 == 0 for n in size),
               "Use dimensions divisible by eight from 256 through 2048")
         return data, size, None, {}
-    fields(data, required + ["guide"], ["strength"])
+    fields(data, required + ["guide"], ["strength", "mask", "steps", "scheduler", "face_restoration"])
+    if "face_restoration" in data:
+        name = data["face_restoration"]
+        check(isinstance(name, str) and name.strip(), "Invalid face restorer")
     if "strength" in data:
         check(number(data["strength"]) and 0 < data["strength"] <= 1, "Invalid denoising strength")
     check(isinstance(data["guide"], str) and data["guide"], "Expected a guide path")
@@ -203,6 +206,20 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
               "An output already exists")
 
     data, size, raw, source = read_inputs(private, case, mode, seeds)
+    if "steps" in data or "scheduler" in data:
+        cfg = {**cfg, **{k: data[k] for k in ("steps", "scheduler") if k in data}}
+        validate_settings(cfg)
+    mask = None
+    if "mask" in data:
+        name = data["mask"]
+        check(isinstance(name, str) and name and Path(name).name == name,
+              "Use a mask filename in the case folder")
+        path = case / name
+        check(path.is_file() and not path.is_symlink(), "Expected a regular mask file")
+        mask = path.read_bytes()
+        inspect_mask(mask, size)
+        source.update(mask=name, mask_sha256=hashlib.sha256(mask).hexdigest())
+        guide_keys.add("mask")
     approvals = production_approvals(private, case, mode, source, early=early)
     if seeds is None:
         check(type(data["seed"]) is int and -1 <= data["seed"] < 2**32, "Invalid seed")
@@ -212,6 +229,13 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
     stack = resolve_stack(client, cfg)
     req = payload(cfg, stack, size, prompt, negative, data.get("seed", -1),
                   data.get("strength", cfg["strength"]), mode=mode)
+    if "face_restoration" in data:
+        restorer = resolve(client.inventory("face-restorers"), data["face_restoration"], ("name",))
+        req["restore_faces"] = True
+        req["override_settings"]["face_restoration_model"] = restorer["name"]
+    if mask is not None:
+        # Preserve full-frame context and use the guide itself to initialize the edit.
+        req.update(inpaint_full_res=False, inpainting_fill=1, inpainting_mask_invert=0, mask_blur=0)
     client.verify(req.keys() | guide_keys)
     common = dict(endpoint=client.base + client.path, stack=stack, **source)
     if approvals:
@@ -248,7 +272,7 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
             else:
                 check(production_approvals(private, case, mode, source) == approvals,
                       "Approval changed. Review a fresh case.")
-            report = submit_case(client, folder, review, raw, size, early_root=early_root)
+            report = submit_case(client, folder, review, raw, size, mask=mask, early_root=early_root)
             reports.append(report)
         return reports[0] if seeds is None else reports
     return reviews[0] if seeds is None else reviews
@@ -272,10 +296,12 @@ def reserve_early(root, case, expected):
         os.close(fd)
 
 
-def submit_case(client, case, review, raw, size, *, early_root=None):
+def submit_case(client, case, review, raw, size, *, mask=None, early_root=None):
     req = review["request"].copy()
     if raw is not None:
         req["init_images"] = [base64.b64encode(raw).decode("ascii")]
+    if mask is not None:
+        req["mask"] = base64.b64encode(mask).decode("ascii")
     marker = case / "POST.started"
     marker.touch(exist_ok=False)
     try:

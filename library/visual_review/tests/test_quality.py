@@ -68,6 +68,18 @@ class QualityTests(unittest.TestCase):
         self.data["original"]["style"] = finding("fail")
         self.assertEqual(self.check()["next_step"], "revisit")
 
+    def test_composite_questions_do_not_grant_approval(self):
+        data = template(self.root, "candidate", "scene", composite=True)
+        checks = data["candidate"]["musts"]
+        self.assertEqual(set(checks), {"lead-preservation", "anatomy", "lighting", "contact",
+                                      "depth", "focus", "edges", "reversibility"})
+        self.assertEqual(checks, data["original"]["musts"])
+        self.assertTrue(all(v["verdict"] == "uncertain" for v in checks.values()))
+        for side in ("original", "candidate"):
+            self.data[side]["musts"] = {key: finding() for key in checks}
+        self.data["candidate"]["musts"]["anatomy"] = finding("fail")
+        self.assertEqual(self.check()["blockers"], {"must.anatomy": "fail"})
+
     def test_failures_in_whole_or_protected_feature(self):
         for outcome, advice in [("same", "restore"), ("worse", "restore"), ("uncertain", "compare")]:
             self.data["whole"] = difference(outcome)

@@ -16,6 +16,8 @@ The fixture changes a sleeve and moves the head of the figure in the doorway. Op
 
 ## Compare cleanup candidates
 
+For masked edits, compare [verified seed pairs](../forge_neo/README.md#matched-inpaint-pairs) with protected pixels restored. Use the [composite template](quality.md#review-a-composite) to record the visual findings separately.
+
 ### Project gallery
 
 At 07 the lead maintains one [offline gallery](gallery.py) for the project. Open it as soon as two cleanups are comparable. Append later returns to the same ordered list, including variants from earlier favourites. Keep one stage, guide and framing per set. Start a separate set when any of these changes. Keep previews and text-only trials separate.

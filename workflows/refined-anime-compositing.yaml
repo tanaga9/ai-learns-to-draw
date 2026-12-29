@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=../library/workflow/workflow.schema.json
+version: 2
+title: Refined Anime Compositing (RAC) · Experimental
+phases:
+  - id: brief
+    title: Start with the solo image
+    steps:
+      - id: direction
+        stage: "00"
+        title: Preserve the lead
+        icon: brief
+        kind: dark
+        gate: direction
+        agent:
+          action: Start with the solo image. Protect the lead and plan to create each supporting element for this scene.
+          must:
+            - rule: recommend-route
+            - Use the Visual Development Board for open visual choices, a requested board or planned 3D. Preserve guides and record marks separately from approval.
+            - Register the source version, protected features, allowed additions and edit limits. Pass direction before 01. Verify sharing separately.
+            - Keep the original intact. The existing image is required, so a text-only start cannot replace it.
+            - Inspect the original for light and focus before extraction. Keep any generation metadata private and separate identity from reusable treatment.
+            - Treat optional references as design guidance. Use existing pixels for an addition only when reuse is intended, permitted and fits the scene.
+        user:
+          approval: Agree on the lead image, intended effect and scope for additions.
+        goal:
+          id: direction
+          number: 1
+          title: Solo image and brief
+          outcome: The artist knows what must remain compelling about the lead.
+          criteria:
+            - Identify the source, defining expression or gesture, protected areas, framing, light, editing freedom and delivery format.
+          reopen_if:
+            - The lead, interaction, framing or proposed addition exceeds the agreed scope.
+        done_when: The current decision covers the intended picture and delegated choices.
+
+  - id: layout
+    title: Design one addition around the lead
+    steps:
+      - id: sources
+        stage: "01"
+        title: Define the new element
+        icon: layers
+        agent:
+          action: Give the new person, prop, setting or effect a purpose. Separate any reference cues from the pose, scale and light the scene needs.
+          must:
+            - Save the current frame for comparison. Use the retained picture to establish perspective, key light and the order of emphasis.
+            - Record what each permitted reference establishes. Design unspecified features within the brief, even when no supporting image exists.
+            - Treat elements that depend on each other for a gesture or contact as one addition.
+          check: What will the viewer understand or feel that the current picture leaves open?
+        done_when: The intended gain, design cues, starting frame and reason to drop the addition are clear.
+
+      - id: method
+        stage: "01"
+        title: Choose how to add the element
+        type: choice
+        icon: layers
+        agent:
+          action: Mark fixed pixels, permitted overlap and open space. Choose the input by the editing needs and the question being tested.
+          must:
+            - Check any cutout against contrasting grounds. Keep the source, soft alpha and binary edit mask separate.
+            - Agree on any alternate guide, the exact trial scope and the destination before submission. Keep exploration separate from accepted work.
+        branches:
+          - id: independent
+            title: A · Separate layer
+            action: Keep a complete drawing for independent placement.
+          - id: redraw
+            title: B · Inpaint a draft
+            action: Redraw part of an existing assembly in context.
+          - id: explore
+            title: C · Explore open space
+            action: Test an addition from the lead and an edit mask.
+        done_when: The method, permitted context and required edit controls are clear.
+
+      - id: placement
+        stage: "02"
+        title: Fit the silhouette before detail
+        icon: camera
+        requires_approval: direction
+        agent:
+          action: Block in the new shape beside the fixed lead. Set depth, gaze and overlap in the final frame. Toggle the shape at thumbnail size.
+          must:
+            - rule: choose-layout
+            - Pass the layout gate before building any required 3D view.
+            - Check gaze, scale, negative space and overlap. Keep protected features clear. Try moving the addition first if it competes.
+            - Mark contacts, crop limits and how far hidden contours must extend for planned moves. Identify the caster and receiver for each shared shadow.
+        goal:
+          id: rac-placement
+          number: 2
+          title: Placement and drawing guides
+          outcome: The lead reads first and the addition has room to tell its part of the story.
+          criteria:
+            - The lead’s defining cue survives at small size. The guide shows where the new form crosses the lead and what remains visible.
+          reopen_if:
+            - A shape divides the face, competes with the gaze or reveals a missing edge.
+        done_when: A viable placement preserves the lead and identifies any unresolved spatial question.
+
+      - id: render
+        stage: "02"
+        title: Verify the shared view
+        icon: cube
+        when: 3D is required or needed to resolve a spatial question
+        group: camera-review
+        gate: layout
+        agent:
+          action: Check the saved camera and contact from a second angle. Show the exact render and its scope.
+          must:
+            - Wait for explicit approval of this render before preview, roughs or cleanup.
+        user:
+          approval: Approve the shown camera render.
+        goal:
+          id: layout-approval
+          number: 3
+          title: Approved view
+          outcome: The layout establishes the intended depth and support.
+          criteria:
+            - The saved frame reproduces the reviewed pose, crop and relevant contacts.
+          reopen_if:
+            - The camera, pose, crop or lighting changes materially.
+        done_when: The approval identifies the exact render and the relationships it establishes.
+
+      - id: board-review
+        stage: "02"
+        title: Revisit the same board
+        icon: board
+        when: 3D is required or needed to resolve a spatial question
+        group: camera-review
+        requires_approval: render
+        agent:
+          action: Compare the approved render with saved guides. Record design decisions and identify provisional features.
+        user:
+          choice: Mark details or describe changes.
+        done_when: The board review is recorded for this render before any preview or rough assignment.
+
+  - id: roughs
+    title: Draw the new forms in context
+    steps:
+      - id: structure
+        stage: "03"
+        title: Rough the addition in context
+        icon: share
+        when: inventing the composition or principal forms on the full route
+        group: original
+        requires_approval: direction
+        gate: rough
+        agent:
+          action: Have three isolated artists rough the same composition around the fixed lead. Check each structure before colour.
+          must:
+            - Use only permitted context. Mark the lead and retained layers as fixed in the shared brief. Keep their originals for assembly.
+            - Draw the addition for the agreed view. Adapt reference details to the new pose, foreshortening, drape, light and contacts.
+            - rule: finalize-rough-brief
+            - rule: transfer-layout
+            - rule: review-structure
+            - rule: check-colour
+        done_when: Each current pass preserves the layout, identities, contacts and shared light.
+
+      - id: mixer
+        stage: "04–05"
+        title: Choose the full-frame guide
+        icon: average
+        when: inventing the composition or principal forms on the full route
+        group: original
+        agent:
+          action: Open Rough Mixer for the three current passes. Verify the choice before deriving any group guides.
+          must:
+            - rule: open-rough-mixer
+            - rule: revise-independent-roughs
+            - rule: use-selected-guide
+            - rule: repair-mean-on-copy
+        user:
+          choice: Keep the mean, adjust the mix or delegate the choice.
+        goal:
+          id: rac-guide
+          number: 4
+          title: Selected guide for the addition
+          outcome: Every new layer can be checked against the same composition.
+          criteria:
+            - The selected PNG preserves the required gaze, overlaps and contacts at full size.
+          reopen_if:
+            - A rough changes or a required cue disappears in the blend.
+        done_when: The selection is settled and the full-size guide verified.
+
+  - id: layers
+    title: Finish and insert the new layer
+    steps:
+      - id: cleanup
+        stage: "06–07"
+        title: Finish the addition in context
+        when: a separate layer needs model-assisted cleanup
+        icon: cleanup
+        gate: cleanup
+        agent:
+          action: Finish the new element from the verified layer guide. Return it to the planned position and inspect it together with the original lead.
+          must:
+            - Derive guides from the reviewed selection. Record any permitted exception and its source when working from an existing image.
+            - Keep connected gestures together. Verify guide, crop, mask, padding, scale, context and sharing before each submission.
+            - Request the addition alone with transparency where supported. Omit context from the returned layer. Record the mapping back to the full frame.
+            - Preserve the submitted input and original return. Follow the shared comparison and gallery rules.
+            - rule: separate-verdicts
+        done_when: The reviewed returns fit the frame and preserve the agreed relationships.
+
+      - id: inpaint
+        stage: "06–07"
+        title: Test a masked addition
+        when: B or C is explicitly in scope
+        icon: cleanup
+        gate: cleanup
+        agent:
+          action: For B use the registered draft. For C use the lead with open space. Inspect the entire guide and stencil before each trial.
+          must:
+            - Keep the full production route for new principal forms. Document any approved guide exception and keep exploratory trials separate.
+            - Check permission for the whole frame including protected pixels. Preserve the raw result and verify a separate protected copy.
+            - Compare whole frames and contact details. Check every limb and the receiving surface. Match actual seeds and masks for paired tests.
+            - rule: separate-verdicts
+        done_when: The comparison is recorded. Stop exploratory work here until a production use is agreed.
+
+      - id: assembly
+        stage: "08–09"
+        title: Add a removable layer
+        icon: composite
+        agent:
+          action: Place the new artwork at its planned depth. Mask it if needed. Keep its shadows and adjustments switchable with it.
+          must:
+            - Draw simple supporting marks directly in the scene where appropriate. Keep the new layer separate from the lead.
+            - Check the result at its intended size. If perspective, gaze or contact fails, revise the new drawing before adjusting the lead.
+            - Preserve the original lead. Use a separate mask for a background insertion if the source is flat. Save the plain assembly before finishing.
+            - Reconstruct marks where required. Check edges on light, dark and intended backgrounds and contacts without shadows.
+            - A removable patch restores the earlier picture. Independent movement also needs the hidden drawing and background.
+          check: Does hiding the addition and its effects restore the previous picture?
+        goal:
+          id: rac-assembly
+          number: 5
+          title: Reversible addition
+          outcome: The artist can remove the new element without disturbing earlier choices.
+          criteria:
+            - Compare the hidden state with the saved starting frame. Check for leftover edges, colour shifts and shadows.
+          reopen_if:
+            - A previous layer changes unexpectedly or the addition leaves a trace.
+        done_when: The first assembly and its restored starting state have been checked.
+
+  - id: decision
+    title: Keep, revise or remove the addition
+    steps:
+      - id: integration
+        stage: "09–10"
+        title: Compare with and without
+        icon: adjust
+        agent:
+          action: Compare face shadows, rim light, contrast and focus in the whole picture. Check against the previous picture and the solo lead.
+          must:
+            - Keep a useful addition as the next starting version. Otherwise adjust it or restore the previous version. Resolve any unmet Must.
+            - For another addition within scope, repeat from 01 with the current version and check applicable gates. Reopen direction for material changes.
+          should:
+            - Offer a Finish Board for open choices and per-part controls for adjustments. Preserve trials separately.
+          check: Is the intended gain visible while the lead still draws the eye first?
+        user:
+          choice: Keep, revise or remove. Repeat from 01 for another addition or finish at 11. Delegate if desired.
+        goal:
+          id: rac-contribution
+          number: 6
+          title: Decision for this addition
+          outcome: The next pass starts from the strongest retained version.
+          criteria:
+            - Record the visible contribution, any cost to the lead and the selected version separately from trial settings.
+          reopen_if:
+            - The new element adds clutter or the combined accents overwhelm the lead.
+        done_when: The retained version is clear. Proceed to 11 when the brief is met and no further addition is needed.
+
+  - id: delivery
+    title: Verify the selected whole
+    steps:
+      - id: review
+        stage: "11"
+        title: Check the picture and the edits
+        icon: eye
+        agent:
+          action: Judge the whole at delivery size. Inspect the critical overlap closely and in context. Replay the promised edits and restore the chosen version.
+          must:
+            - rule: separate-verdicts
+        goal:
+          id: rac-finish
+          number: 7
+          title: Lead in the finished scene
+          outcome: The scene supports the lead and the selected state can be reproduced.
+          criteria:
+            - Check the lead’s expression, gesture and emphasis against the solo image. Restoring the edits reproduces the chosen picture.
+          reopen_if:
+            - A shadow stays behind, the focus changes or an export differs from the selection.
+        done_when: The picture and requested editing behaviour pass separate checks.
+
+      - id: save
+        stage: "12"
+        title: Preserve the selected state
+        icon: save
+        kind: keep
+        agent:
+          action: Save the layered master, representative export and notes on sources, masks, shared shadows and editing limits.
+          must:
+            - Check hidden content against sharing limits. Deliver only cleared files and identify retained raster and generated material.
+        done_when: The selected image, editable work and source record are accounted for.

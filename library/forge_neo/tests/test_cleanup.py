@@ -13,15 +13,16 @@ from PIL import Image, PngImagePlugin
 from library.forge_neo.client import Client, NoRedirect
 from library.forge_neo.images import evidence
 from library.forge_neo.comparison import case_prompt, compare
+from library.forge_neo.paired import pairs, protect
 from library.visual_review.gallery import gallery
 from library.forge_neo.workflow import run
 from library.project_state import RecordRequest, gate, record, status
 
 
-def picture(color="white", size=(256, 320)):
+def picture(color="white", size=(256, 320), *, seed=77):
     data = io.BytesIO()
     meta = PngImagePlugin.PngInfo()
-    meta.add_text("parameters", 'test\nSteps: 4, Seed: 77, Lora hashes: "test: abcdef12"')
+    meta.add_text("parameters", f'test\nSteps: 4, Seed: {seed}, Lora hashes: "test: abcdef12"')
     Image.new("RGB", size, color).save(data, format="PNG", pnginfo=meta)
     return data.getvalue()
 
@@ -206,6 +207,217 @@ class InteractiveComparison(ForgeFixture):
 
 
 class Cleanup(ForgeFixture):
+    def test_case_sampling_and_face_restoration(self):
+        self.server["face-restorers"] = [{"name": "demo-restorer"}]
+        self.server["schedulers"].append({"name": "second"})
+        self.data.update(steps=10, scheduler="Second", face_restoration="demo-restorer")
+        self.write_input()
+        req = self.step()["request"]
+        self.assertEqual((req["steps"], req["scheduler"]), (10, "second"))
+        self.assertTrue(req["restore_faces"])
+        self.assertEqual(req["override_settings"]["face_restoration_model"], "demo-restorer")
+        self.server["face-restorers"].clear()
+        with self.assertRaisesRegex(ValueError, "inventory match"):
+            self.step("generate")
+        self.assertEqual(self.posts, [])
+
+    def test_invalid_case_sampling(self):
+        for key, value in (("steps", True), ("steps", 151), ("scheduler", ""),
+                           ("scheduler", "missing"), ("face_restoration", False)):
+            with self.subTest(key=key):
+                self.data[key] = value
+                self.write_input()
+                with self.assertRaises(ValueError):
+                    self.step()
+                del self.data[key]
+
+    def stencil(self, edge=120):
+        self.keys.update(dict.fromkeys(("mask", "inpaint_full_res", "inpainting_fill",
+                                        "inpainting_mask_invert", "mask_blur")))
+        self.data["mask"] = "mask.png"
+        self.write_input()
+        path = self.case / "mask.png"
+        mask = Image.new("L", (256, 320))
+        mask.paste(255, (0, 0, edge, 320))
+        mask.save(path)
+        return path
+
+    def test_inpaint_stencil_is_reviewed_and_sent_separately(self):
+        mask = self.stencil()
+        review = self.step()
+        self.assertIn("mask_sha256", review)
+        self.assertNotIn("mask", review["request"])
+        self.assertFalse(self.posts)
+        self.step("generate")
+        req, = self.posts
+        self.assertEqual(base64.b64decode(req["mask"]), mask.read_bytes())
+        self.assertEqual(base64.b64decode(req["init_images"][0]), self.guide.read_bytes())
+        self.assertFalse(req["inpaint_full_res"])
+        self.assertEqual(req["inpainting_mask_invert"], 0)
+        self.assertEqual(req["mask_blur"], 0)
+        self.assertEqual(req["inpainting_fill"], 1)
+
+    def test_changed_stencil_blocks_submission(self):
+        self.stencil()
+        self.step()
+        self.stencil(123)
+        with self.assertRaisesRegex(ValueError, "Request changed"):
+            self.step("generate")
+        self.assertFalse(self.posts)
+
+    def test_exif_transform_rejected_before_preparation(self):
+        mask = self.stencil()
+        for path in (self.guide, mask):
+            original = path.read_bytes()
+            for orientation in (2, 6):
+                with self.subTest(file=path.name, orientation=orientation):
+                    exif = Image.Exif()
+                    exif[274] = orientation
+                    with Image.open(io.BytesIO(original)) as image:
+                        image.save(path, exif=exif)
+                    with self.assertRaisesRegex(ValueError, "orientation"):
+                        self.step()
+                    self.assertFalse((self.case / "prepared.json").exists())
+            path.write_bytes(original)
+        self.http.assert_not_called()
+
+    def test_normal_exif_and_recheck_before_submission(self):
+        mask = self.stencil()
+        for path in (self.guide, mask):
+            exif = Image.Exif()
+            exif[274] = 1
+            with Image.open(io.BytesIO(path.read_bytes())) as image:
+                image.save(path, exif=exif)
+        self.step()
+        self.http.reset_mock()
+        exif[274] = 6
+        with Image.open(io.BytesIO(mask.read_bytes())) as image:
+            image.save(mask, exif=exif)
+        with self.assertRaisesRegex(ValueError, "orientation"):
+            self.step("generate")
+        self.http.assert_not_called()
+        self.assertFalse((self.case / "POST.started").exists())
+
+    def batch(self, name, seeds, edge=120, *, embedded=None):
+        self.case = self.case.parent / name
+        self.case.mkdir()
+        (self.case / "guide.png").write_bytes(picture())
+        self.data = dict(guide="guide.png", prompt=name, negative_prompt="")
+        self.stencil(edge)
+        run(self.root, "prepare", self.case, seeds=seeds)
+
+        def submit(request):
+            seed = request["seed"]
+            raw = picture("red", seed=seed if embedded is None else embedded)
+            return json.dumps({"images": [base64.b64encode(raw).decode()],
+                               "info": {"all_seeds": [seed]}}).encode()
+
+        with patch.object(Client, "submit", side_effect=submit):
+            run(self.root, "generate", self.case, seeds=seeds)
+        return [self.case / f"seed-{s}" for s in seeds]
+
+    def test_seed_conflict_keeps_both_sources_and_stops_comparison(self):
+        left = self.batch("left", [9], embedded=77)
+        right = self.batch("right", [9])
+        report = json.loads((left[0] / "generation.json").read_text())
+        self.assertEqual((report["api_seed"], report["image_seed"]), (9, 77))
+        self.assertIsNone(report["seed"])
+        self.assertEqual((left[0] / "result.png").read_bytes(), picture("red", seed=77))
+        self.http.reset_mock()
+        with self.assertRaisesRegex(ValueError, "Conflicting seed"):
+            compare(self.root, left + right, sheet=True)
+        with self.assertRaisesRegex(ValueError, "Conflicting seed"):
+            pairs(self.root, left, right, "bad.html")
+        self.assertFalse((left[0] / "comparison.png").exists())
+        self.assertFalse((self.case.parent / "scratch/bad.html").exists())
+        restored = protect(self.root, left[0])
+        self.assertEqual((restored["protected_drift"], restored["editable_drift"]), (0, 0))
+        self.http.assert_not_called()
+
+    def test_legacy_seed_rechecked_against_saved_image(self):
+        left = self.batch("left", [9], embedded=77)
+        right = self.batch("right", [9])
+        path = left[0] / "generation.json"
+        report = json.loads(path.read_text())
+        legacy = {k: report[k] for k in ("review_sha256", "image_sha256", "lora_hashes")}
+        path.write_text(json.dumps(dict(legacy, seed=9)))
+        with self.assertRaisesRegex(ValueError, "Conflicting seed"):
+            pairs(self.root, left, right, "bad.html")
+        path.write_text(json.dumps(dict(legacy, seed=None)))
+        with self.assertRaisesRegex(ValueError, "Explicit and returned seeds"):
+            pairs(self.root, left, right, "unknown.html")
+
+    def test_paired_verified_seeds_restore_both_sides_offline(self):
+        left = self.batch("left", [0, 9])
+        right = self.batch("right", [9, 0])
+        self.http.reset_mock()
+        report = pairs(self.root, left, right, "paired.html")
+        self.assertEqual(report["changed_fields"], ["prompt"])
+        self.assertEqual([p["seed"] for p in report["pairs"]], [0, 9])
+        self.assertEqual(report["pairs"][0]["right"]["case"], "right/seed-0")
+        self.assertEqual(report["pairs"][1]["left"]["protected_drift"], 0)
+        page = Path(report["viewer"]).read_text()
+        self.assertIn('"pairedSeeds":true', page)
+        self.assertNotIn("sdapi/v1", page)
+        marks = dict(revision=report["revision"], pair=["A-0", "B-0"], favorite=["B-9"],
+                     hold=[], skip=[])
+        reply = pairs(self.root, left, right, choices=json.dumps(marks))
+        self.assertEqual(reply["choices"], marks)
+        with self.assertRaises(FileExistsError):
+            pairs(self.root, left, right, "paired.html")
+        self.assertGreater(protect(self.root, left[0])["raw_drift"], 0)
+        with Image.open(left[0] / "restored/protected.png") as result:
+            self.assertEqual(result.getpixel((0, 0)), (255, 0, 0, 255))
+            self.assertEqual(result.getpixel((120, 0)), (255, 255, 255, 255))
+        self.http.assert_not_called()
+
+    def test_paired_review_rejects_drift_or_missing_seeds(self):
+        a = self.batch("first", [2, 4])
+        b = self.batch("second", [2, 5])
+        c = self.batch("third", [2], edge=122)
+        with self.assertRaisesRegex(ValueError, "Unpaired"):
+            pairs(self.root, a, b, "bad.html")
+        with self.assertRaisesRegex(ValueError, "mask"):
+            pairs(self.root, a[:1], c, "bad.html")
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            pairs(self.root, [a[0], b[0]], [a[1], b[1]], "bad.html")
+        with self.assertRaisesRegex(ValueError, "vary only"):
+            pairs(self.root, [a[0], b[1]], [a[1], b[0]], "bad.html")
+        (a[0].parent / "mask.png").write_bytes(b"replaced")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            protect(self.root, a[0])
+        self.assertFalse((a[0] / "restored").exists())
+
+    def test_protect_preserves_original_and_checks_guide(self):
+        self.stencil()
+        self.step()
+        self.step("generate")
+        self.guide.write_bytes(picture("blue"))
+        with self.assertRaisesRegex(ValueError, "changed"):
+            protect(self.root, self.case)
+        self.assertEqual((self.case / "result.png").read_bytes(), picture("red"))
+
+    def test_invalid_stencils_do_not_connect(self):
+        mask = self.stencil()
+        for mode, size, fill in [("L", (32, 32), 0), ("RGB", (256, 320), "white"),
+                                 ("L", (256, 320), 0), ("L", (256, 320), 255),
+                                 ("L", (256, 320), 127)]:
+            Image.new(mode, size, fill).save(mask)
+            with self.assertRaisesRegex(ValueError, "Mask"):
+                self.step()
+        self.data["mask"] = "../mask.png"
+        self.write_input()
+        with self.assertRaisesRegex(ValueError, "mask filename"):
+            self.step()
+        self.http.assert_not_called()
+
+    def test_server_without_mask_support_fails_closed(self):
+        self.stencil()
+        del self.keys["mask"]
+        with self.assertRaisesRegex(ValueError, "Unsupported img2img fields"):
+            self.step()
+        self.assertFalse(self.posts)
+
     def test_artwork_requires_current_agreement_before_connection(self):
         project = self.artwork()
         for mode in ("img2img", "txt2img"):
@@ -530,7 +742,11 @@ class Cleanup(ForgeFixture):
                 result = evidence(self.guide, {"all_seeds": seeds}, [])
                 self.assertEqual(result["seed"], 77)
         for seed in (0, 2**32 - 1):
-            self.assertEqual(evidence(self.guide, {"all_seeds": [seed]}, [])["seed"], seed)
+            with patch("library.forge_neo.images.parameters", return_value=""):
+                result = evidence(self.guide, {"all_seeds": [seed]}, [])
+                self.assertEqual(result["seed"], seed)
+                self.assertIsNone(result["image_seed"])
+            self.assertIsNone(evidence(self.guide, {"all_seeds": [seed]}, [])["seed"])
 
     def test_invalid_metadata_seed_is_unknown(self):
         for seed in ("4294967296", "-1", "0.5", "23abc", "9" * 5000):

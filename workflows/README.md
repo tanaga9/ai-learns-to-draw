@@ -4,6 +4,7 @@ Start with what the viewer or the next artist needs to do. Use one primary workf
 
 | What would make the result fail? | Start here | First useful evidence |
 | --- | --- | --- |
+| Adding an element weakens an existing solo picture | [Refined Anime Compositing](refined-anime-compositing.md) | Fixed lead, editable area and a comparison with the addition hidden |
 | The character loses their identity, expression or gesture | [Figure illustration](figure-illustration.md) | Pose, silhouette and contacts in the intended crop |
 | A reader can name the objects but misses the idea | [Conceptual illustration](conceptual-illustration.md) | Different visual explanations and a reader's account of the action |
 | Someone following the picture could do the wrong thing | [Information graphics](information-graphics.md) | A correct example, a changed state and a plausible error |
@@ -20,6 +21,7 @@ Start with the overview to find a **phase** by purpose. Read each **step** for t
 | --- | --- | --- | --- | --- |
 | Common production | [Guide](diagrams/common.md) · [Mermaid](diagrams/common.mmd) | [Workflow](diagrams/common.svg) | [Goals](diagrams/common.goals.svg) | [YAML](common.yaml) |
 | Figure illustration | [Guide](diagrams/figure-illustration.md) · [Mermaid](diagrams/figure-illustration.mmd) | [Workflow](diagrams/figure-illustration.svg) | [Goals](diagrams/figure-illustration.goals.svg) | [YAML](figure-illustration.yaml) |
+| [Refined Anime Compositing](refined-anime-compositing.md) (experimental, start from a solo image) | [Guide](diagrams/refined-anime-compositing.md) · [Mermaid](diagrams/refined-anime-compositing.mmd) | [Workflow](diagrams/refined-anime-compositing.svg) | [Goals](diagrams/refined-anime-compositing.goals.svg) | [YAML](refined-anime-compositing.yaml) |
 | Conceptual illustration | [Guide](diagrams/conceptual-illustration.md) · [Mermaid](diagrams/conceptual-illustration.mmd) | [Workflow](diagrams/conceptual-illustration.svg) | [Goals](diagrams/conceptual-illustration.goals.svg) | [YAML](conceptual-illustration.yaml) |
 | Information graphics | [Guide](diagrams/information-graphics.md) · [Mermaid](diagrams/information-graphics.mmd) | [Workflow](diagrams/information-graphics.svg) | [Goals](diagrams/information-graphics.goals.svg) | [YAML](information-graphics.yaml) |
 | Focused study | [Guide](diagrams/study.md) · [Mermaid](diagrams/study.mmd) | [Workflow](diagrams/study.svg) | [Goals](diagrams/study.goals.svg) | [YAML](study.yaml) |

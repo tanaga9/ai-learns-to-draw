@@ -85,7 +85,38 @@ Create a fresh directory inside `private/artworks/<title>/` or `private/studies/
 }
 ```
 
-The guide path resolves relative to the case or can be absolute inside the private tree. Use one still PNG with dimensions divisible by eight, each from 256 through 2048 pixels. The original file, including any metadata, is sent at its native size. Check it before sharing. Set seed to -1 or an integer from 0 through 4294967295. Optional `strength` overrides the profile for this case (greater than zero and at most one). Put LoRA tags in the profile only.
+The guide path resolves relative to the case or can be absolute inside the private tree. Use one still PNG with dimensions divisible by eight, each from 256 through 2048 pixels. Store both guide and optional mask in display orientation. Preparation and generation reject EXIF rotation or reflection before connecting to the server. The original file, including any metadata, is sent at its native size. Check it before sharing. Set seed to -1 or an integer from 0 through 4294967295. Optional `strength` overrides the profile for this case (greater than zero and at most one). Put LoRA tags in the profile only.
+
+### Optional inpainting
+
+For an authorized inpainting case, add `"mask": "mask.png"` to the img2img input. Put the stencil in the case folder. Use an opaque 8-bit grayscale PNG of the same size with exactly two values. White marks the region to redraw and black marks the region to keep. Review both files and their sharing scope. The server receives the entire guide, including the protected area, plus the stencil.
+
+Preparation checks the server fields and records the mask digest. The client uses full-frame context, original pixels as the starting fill, no inversion and zero mask blur. A changed mask requires fresh preparation. Preserve the original return and check the protected pixels independently. For exact preservation, composite the edit back over the guide through the reviewed stencil and verify the exported pixels in the protected area. Lossy encoders can alter pixels anywhere in the frame.
+
+### Matched inpaint pairs
+
+These local commands use saved results. They verify the prepared request, returned bytes, guide and stencil digests. They neither contact a model nor change the raw output. Keep the original input files available at their reviewed paths.
+
+```sh
+root=private/artworks/example/cleanup
+uv run --locked python -B -m library.forge_neo protect "$root/first/seed-1"
+uv run --locked python -B -m library.forge_neo pairs \
+  --left "$root/first/seed-1" "$root/first/seed-2" \
+  --right "$root/second/seed-2" "$root/second/seed-1" \
+  --viewer matched.html --detail Contact 20 40 96 96
+```
+
+`protect` creates `restored/protected.png` and `restored/check.json` in one new directory inside the case. The saved mask determines every exported pixel. See [how verification works](../compositing/README.md#restore-and-verify).
+
+`pairs` reconstructs protected previews in memory. Use one project and the same guide, mask and frame. Within each side vary only the seed. Each seed must be explicit, unique on its side and confirmed by the generation report. Cases can be separate folders or children of a seed batch. The report lists the matched folders, pixel counts and changed setting names. Use `compare` for exact differences. Changes to several fields together cannot isolate the effect of one setting.
+
+Conflicting API and image seeds stop comparisons. For older reports with a single recorded seed, the client checks it against metadata in the saved result after verifying its digest. You can still run `protect` because pixel restoration uses only the verified images and mask.
+
+Open the new file in the project's `scratch/` directory. Selecting a seed loads both sides. A is the left recipe and B the right. Use `--language ja` for Japanese controls. To check returned marks, repeat the same comparison with `--choices "$reply"` in place of `--viewer matched.html`. Keep raw returns in the [project gallery](../visual_review/README.md#project-gallery) and distinguish the restored versions. Review marks are independent of approval.
+
+### Prepare and run
+
+To reproduce known source settings in an img2img comparison, a case can override `steps` (integer from 1 to 150) and `scheduler` (server name). Optional `face_restoration` selects an exact name from the server's face restorers for this request. Omit it to leave restoration off. Check the prepared values and returned metadata. A restorer can affect protected faces, so check the result against the guide and keep any pixel restoration separate from the original.
 
 For [Stage 1 comparisons](../../techniques/model-assisted-cleanup.md#explore-stage-1-candidates) from an agent rough, omit `strength` to use the selected profile's starting value. Verify it in the prepared request. Give each seed its own case. To test for drift, reuse those explicit seeds in new cases with a lower `strength`. For a random seed, use the verified returned value when pairing cases.
 
@@ -107,7 +138,9 @@ Generation rebuilds the request, checks it against the reviewed snapshot and cre
 
 If a complete response arrives but decoding, image validation or saving fails, look for `recovery-*.bin` in the case. It contains the original response body, which may include private images and prompts. Inspect it locally and keep it separate from validated outputs. No copy can be guaranteed after a transport failure or if the case storage itself is unavailable.
 
-The case receives one original `result.png`, `result.jpg` or `result.webp` after shape and size checks. Preserve it privately. The report includes the actual seed when available and adapter hash evidence from PNG parameters or EXIF UserComment. The client accepts one unsigned 32-bit seed in the API list, falls back to a valid seed in the image metadata and otherwise reports `null`. A recorded adapter hash without an inventory hash remains unverified. Malformed hashes yield `unknown` without invalidating the image. Inspect the result independently and compare it with the submitted guide. Keep a reviewed raster if it meets the brief. Use [reconstruction](../../techniques/code-reconstruction.md#generated-outputs) for the required editable marks.
+The case receives one original `result.png`, `result.jpg` or `result.webp` after shape and size checks. Preserve it privately. The report records `api_seed` from a single entry in the API list and `image_seed` from PNG parameters or EXIF UserComment. Each must be an unsigned 32-bit integer or is recorded as `null`. The resolved `seed` is the sole valid value or the value both sources agree on. It is `null` if neither is valid or the sources disagree.
+
+The report also checks adapter hashes in the image metadata. A recorded adapter hash without an inventory hash remains unverified. Malformed hashes yield `unknown` without invalidating the image. Inspect the result independently and compare it with the submitted guide. Keep a reviewed raster if it meets the brief. Use [reconstruction](../../techniques/code-reconstruction.md#generated-outputs) for the required editable marks.
 
 ## Early txt2img
 

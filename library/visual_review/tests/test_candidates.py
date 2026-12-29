@@ -11,7 +11,7 @@ import unittest
 
 from PIL import Image, PngImagePlugin
 
-from library.visual_review.candidates import Candidate, CandidateReview
+from library.visual_review.candidates import Candidate, CandidateReview, viewer_html
 
 
 def sample(colour, size=(400, 100), orientation=1):
@@ -110,6 +110,21 @@ class CandidateTests(unittest.TestCase):
         });
         """
         check_browser(self, self.page, script)
+
+    @unittest.skipUnless(os.environ.get("CHROME_BIN"), "Set CHROME_BIN to run the browser check")
+    def test_paired_seed_filter_switches_both_frames(self):
+        review = CandidateReview([replace(item, seed=seed, key=f"{key}-{seed}")
+                                  for seed in [0, 3] for key, item in zip("AB", (self.a, self.b))])
+        data = review.page_data(title="Pairs", language="en")
+        self.page.write_text(viewer_html(dict(data, pairedSeeds=True)))
+        check_browser(self, self.page, """
+        for(const value of ["3","0"]){
+          $("seed").value=value;
+          $("seed").dispatchEvent(new Event("change"));
+          if(pair.join()!=="A-"+value+",B-"+value)throw Error("Seed pair");
+        }
+        document.body.dataset.test="passed";
+        """)
 
     def test_invalid_frames_and_ids(self):
         for raw in (sample("red", (200, 100)), sample("red", orientation=6)):

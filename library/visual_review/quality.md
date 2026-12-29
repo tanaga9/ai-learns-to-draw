@@ -31,6 +31,27 @@ The check verifies the approval again before recommending a candidate or prepari
 
 Each finding takes a verdict and evidence, for example `{"verdict":"uncertain","evidence":"The far fingers disappear into the handle."}`. Use `pass`, `fail` or `uncertain`. Use `null` for style or editability only when the brief makes that axis inapplicable. A required check still awaiting evidence is uncertain. Every failure and uncertainty appears in `blockers`. No favourable finding or preference can cancel one.
 
+## Review a composite
+
+Use the registered scene ID and a fresh review. For two comparable assemblies add `--against ORIGINAL`. Keep a single-picture review when the earlier solo image lacks the new gesture.
+
+```sh
+uv run --locked python -B -m library.visual_review.quality "$ROOT" --template candidate --composite
+```
+
+This fills `musts` with questions for [RAC](../../workflows/refined-anime-compositing.md). Tailor them to the actual brief before evaluation. Use the same applicable questions on both pictures. Add the subject-specific Musts. Each verdict starts uncertain and needs evidence. Record automated pixel checks separately from the visual judgment.
+
+| Key | What to inspect |
+| --- | --- |
+| lead-preservation | Compare the original expression, silhouette and pose. Verify the protected export against the exact input. |
+| focus | At thumbnail and delivery size, which face or gesture draws attention first? |
+| anatomy | Follow every limb, including those away from the intended contact. Count visible hands and establish ownership. |
+| contact | Inspect the resting surface, wrist, fingers, local pressure and contact shadow. |
+| depth | Trace which contour passes in front at each crossing. Check hidden coverage by moving a copy if promised. |
+| lighting | Compare direction, face shadow, edge light and reflected colour. |
+| edges | Look for halos, gaps and colour seams on the actual ground and contrasting grounds. |
+| reversibility | Hide the entire addition and its effects. Compare with the saved starting frame and then restore the selection. |
+
 ## Test a partial redraw
 
 Name each independent change in `changes` and compare the assembled picture in `whole`. For each, state what changed and whether the protected relationship survived. For example, a more readable fold might separate the hand from its support.

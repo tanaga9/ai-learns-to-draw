@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 from library.visual_review.candidates import Candidate, CandidateReview
 
 from .client import check
-from .images import inspect_image
+from .images import embedded_seed, image_settings, inspect_image
 from .workflow import project_case, review_digest
 
 
@@ -21,7 +21,7 @@ def read_json(path):
 def settings(review):
     # Compare guide content, not its location. Preserve the effective prompt, including triggers.
     return {**review["request"], "endpoint": review["endpoint"], "stack": review["stack"],
-            "guide_sha256": review.get("guide_sha256")}
+            "guide_sha256": review.get("guide_sha256"), "mask_sha256": review.get("mask_sha256")}
 
 
 def seed_status(requested, returned):
@@ -32,7 +32,7 @@ def seed_status(requested, returned):
     return "match" if requested == returned else "mismatch"
 
 
-def reviewed_case(folder, panel):
+def reviewed_case(folder, panel, *, for_comparison=True):
     """Read a prepared case and check any generation report against it."""
     review = read_json(folder / "prepared.json")
     values = settings(review)
@@ -43,6 +43,17 @@ def reviewed_case(folder, panel):
         check(evidence.get("review_sha256") == review_digest(review),
               f"Prepared request changed after generation for panel {panel}")
         check(evidence.get("image_sha256"), f"Missing image digest for panel {panel}")
+        if for_comparison:
+            recorded = evidence.get("seed")
+            image_seed = evidence.get("image_seed")
+            if "image_seed" not in evidence and recorded is not None:
+                # Older reports kept only the preferred seed, even on a conflict.
+                row = dict(panel=panel, size=[values["width"], values["height"]],
+                           image_sha256=evidence["image_sha256"])
+                image_seed = embedded_seed(image_settings(io.BytesIO(result_bytes(folder, row))))
+            for seed in (evidence.get("api_seed"), image_seed):
+                check(seed is None or (type(seed) is int and type(recorded) is int and seed == recorded),
+                      f"Conflicting seed evidence for panel {panel}")
     return review, values, evidence
 
 

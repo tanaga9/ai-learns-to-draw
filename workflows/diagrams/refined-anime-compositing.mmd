@@ -1,0 +1,22 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 500
+    rankSpacing: 32
+---
+flowchart TB
+  p_brief["00 · Start with the solo image<br/>GOAL 01 · Solo image and brief — approval required"]:::approval
+  p_layout["01–02 · Design one addition around the lead<br/>Choose one · A · Separate layer / B · Inpaint a draft / C · Explore open space<br/>GOAL 02 · Placement and drawing guides<br/>GOAL 03 · Approved view<br/>Approval required when 3D is required or needed to resolve a spatial question"]:::approval
+  p_roughs["03–05 · Draw the new forms in context<br/>Run when inventing the composition or principal forms on the full route<br/>GOAL 04 · Selected guide for the addition"]:::optional
+  p_layers["06–09 · Finish and insert the new layer<br/>GOAL 05 · Reversible addition"]:::standard
+  p_decision["09–10 · Keep, revise or remove the addition<br/>GOAL 06 · Decision for this addition"]:::standard
+  p_delivery["11–12 · Verify the selected whole<br/>GOAL 07 · Lead in the finished scene"]:::standard
+  p_brief --> p_layout
+  p_layout --> p_roughs
+  p_layout -. skip .-> p_layers
+  p_roughs --> p_layers
+  p_layers --> p_decision
+  p_decision --> p_delivery
+  classDef standard fill:#edf4fd,stroke:#174f8b,color:#192e46
+  classDef approval fill:#fff0c7,stroke:#ad731b,color:#563608
+  classDef optional fill:#e1f5ef,stroke:#086354,color:#064e43,stroke-dasharray:5 4

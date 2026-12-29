@@ -166,7 +166,11 @@ def trial_selection(root, review, panel, original, candidate):
                                     if result["parts"][k] == "try"})
 
 
-def template(root, candidate, original=None):
+COMPOSITE_CHECKS = ("lead-preservation", "focus", "anatomy", "contact", "depth",
+                    "lighting", "edges", "reversibility")
+
+
+def template(root, candidate, original=None, *, composite=False):
     """Pin current files before the agent records observations."""
     project = load(root)
 
@@ -174,8 +178,9 @@ def template(root, candidate, original=None):
         if key not in project.artifacts:
             raise ValueError("Unknown artifact")
         asset = project.artifacts[key]
+        cues = COMPOSITE_CHECKS if composite else ("required-cue",)
         return dict(artifact=key, revision=asset.revision, sha256=asset.sha256,
-                    **{axis: finding.copy() for axis in AXES}, musts={"required-cue": finding.copy()})
+                    **{axis: finding.copy() for axis in AXES}, musts={k: finding.copy() for k in cues})
 
     finding = dict(verdict="uncertain", evidence="")
     result = dict(candidate=picture(candidate), user_preference=None)
@@ -194,12 +199,13 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--template", metavar="CANDIDATE")
     parser.add_argument("--against", metavar="ORIGINAL")
+    parser.add_argument("--composite", action="store_true", help="Start with the RAC review questions")
     args = parser.parse_args()
-    if args.against and not args.template:
-        parser.error("--against requires --template")
+    if (args.against or args.composite) and not args.template:
+        parser.error("--against and --composite require --template")
     try:
         if args.template:
-            report = template(args.root, args.template, args.against)
+            report = template(args.root, args.template, args.against, composite=args.composite)
         else:
             report = assess(args.root, parse(Review, sys.stdin.buffer.read()))
         print(json.dumps(report, ensure_ascii=False, indent=2))

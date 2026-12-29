@@ -140,6 +140,36 @@ Include only permitted context needed for alignment. For example, keep the rider
 
 Save the exact input per pass. Record the source versions, group, crop origin and size, mask, scale, padding, context and repairs as applicable. Use that mapping to place the return in the original frame and check margins and contacts. Verify the mapping against the chosen guide. Substituting another drawing requires a [guide exception](../WORKFLOW.md#route-choices-and-exceptions).
 
+### Clean up a supporting figure behind a fixed lead
+
+Use this procedure for an independent drawing. For an agreed masked redraw or exploration on the lead, follow [the masked pass checks](compositing.md#check-a-masked-pass).
+
+For [Refined Anime Compositing](../workflows/refined-anime-compositing.md), keep the lead cutout, its alpha, placement and layer order fixed. Draw the supporting figure in the same canvas coordinates on a separate layer. When the lead hides a shoulder, continue the shoulder behind the lead. Connect it to the arm and leave enough coverage for any agreed movement. The lead's silhouette determines what shows in the composite. Cutting that silhouette out of the drawing would leave a hole.
+
+**Keep two views of one drawing.** Switch layer visibility in the same document. Each independent artist keeps the layers for their own pass.
+
+| View | Visible content | Check |
+| --- | --- | --- |
+| Scene | Working background, supporting figure, fixed lead, and any agreed foreground parts in depth order | At delivery size, check who draws the eye, where the supporting figure looks and which contours meet. |
+| Supporting figure alone | The same drawing with the lead, shared shadows and review marks hidden, on a common opaque ground | Check the hidden shoulder, margins and pose. Keep the frame origin and size. Disable automatic trimming and centring. |
+
+**Derive the guide.** Follow the [layer procedure](#prepare-layer-guides) after verifying the selected full scene. For the untouched equal mean, average the three matching solo views without blur. This retains the covered drawing. For an adjusted mix, derive the visible area from the verified selection. A flattened scene cannot supply pixels behind the lead or disentangle blended hair edges. If necessary, test a local repair on a copy using the matching source layers. Check colour, light and registration with the lead restored. If the repair cannot preserve the selection, revisit the guide choice before submission. Rough Mixer binds settings to its original sources. Do not replay the scene settings against swapped solo images.
+
+**Keep the frame.** Prefer a solo guide the size of the scene. Ask for the supporting figure alone in the same place, with the same crop and margins. Use transparency when available or isolate the returned figure before placement. Exclude the lead and alignment marks from the submitted image. Check sharing permission for the derived guide separately.
+
+For a small subject that needs more pixels, record an explicit crop. With top-left origin `(x0, y0)`, uniform scale `s` and left and top padding `(px, py)`, a scene point `(x, y)` lands at `(u, v) = ((x − x0) × s + px, (y − y0) × s + py)`. Undo the padding and scale, then add the origin. For example, an eye at `(220, 180)` with origin `(100, 80)`, scale 2 and padding `(16, 8)` lands at `(256, 208)`. First round-trip the rough itself. Check the actual return dimensions and margins before applying the inverse.
+
+**Distinguish a placement error from a changed drawing.** Compare the returned figure with its submitted guide, then toggle the rough and cleanup under the same lead. Use separated landmarks such as the visible eye, shoulder tip and wrist. Inspect the narrowest gap at full size and the whole at delivery size.
+
+| Observation | Response |
+| --- | --- |
+| The rough itself shifts on round-trip. | Fix the crop, scaling or placement before using a model. |
+| All landmarks move together in the return. | Check for changed padding or framing. Test one recorded correction on the new layer and recheck the whole. |
+| The eye matches but the wrist misses its contact. | Correct the pose locally or revisit the guide. Moving the entire layer would lose the eye alignment. |
+| A hand reaches across the lead. | Keep the hand attached to its figure during drawing and cleanup. Use linked back and front masks on the same returned layer for assembly. Check the wrist and receiving surface together. |
+
+Restore shared shadows on their receiving surfaces after placement. Hiding the addition and its effects should recover the retained scene. A successful coordinate round-trip checks placement only. The model may still change the drawing.
+
 ## From rough to composite
 
 1. **Compose first.** Draw the large shapes together at the intended aspect ratio. Establish the focal point, eye line or horizon, light direction and foreground order. Use the [sensitivity map](perceptual-sensitivity-map.md) to pick a relationship whose loss would change the picture. Test that relationship before polishing.

@@ -6,6 +6,9 @@ import re
 
 from PIL import Image
 
+from library.compositing import stencil
+from library.image_metadata import parameters, parse
+
 from .client import check
 
 FORMATS = {"WEBP": "webp", "PNG": "png", "JPEG": "jpg"}
@@ -16,12 +19,22 @@ def inspect_image(raw, size=None):
         check(getattr(image, "n_frames", 1) == 1, "Expected one still image")
         if size is None:
             check(image.format == "PNG", "Guide must be PNG")
+            check(image.getexif().get(274, 1) == 1, "Normalize guide orientation before preparation")
             check(all(256 <= n <= 2048 and n % 8 == 0 for n in image.size),
                   "Guide dimensions must be multiples of eight from 256 to 2048")
         else:
             check(image.size == size, "Unexpected result size")
         image.load()
         return image.size, FORMATS[image.format]
+
+
+def inspect_mask(raw, size):
+    """Accept one binary, full-frame grayscale stencil. White is editable."""
+    with Image.open(io.BytesIO(raw), formats=["PNG"]) as image:
+        check(image.size == size and getattr(image, "n_frames", 1) == 1,
+              "Mask must be a single PNG matching the guide size")
+        check(image.getexif().get(274, 1) == 1, "Normalize mask orientation before preparation")
+        stencil(image, size)
 
 
 def unpack(response, size):
@@ -32,34 +45,36 @@ def unpack(response, size):
     return raw, suffix
 
 
-def parameters(path):
-    with Image.open(path) as image:
-        image.load()
-        if image.info.get("parameters"):
-            return image.info["parameters"]
-        comment = image.getexif().get_ifd(34665).get(37510, b"")
-        if comment.startswith(b"UNICODE\0"):
-            return comment[8:].decode("utf-16-be")
-        return comment.removeprefix(b"ASCII\0\0\0").decode("utf-8")
+def image_settings(source):
+    try:
+        text = parameters(source)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+    fields = parse(text) if isinstance(text, str) else None
+    return fields["settings"] if fields else {}
+
+
+def embedded_seed(settings):
+    value = settings.get("Seed", "")
+    return int(value) if re.fullmatch(r"[0-9]{1,10}", value) and int(value) < 2**32 else None
 
 
 def evidence(path, info, adapters):
-    try:
-        text = parameters(path)
-    except (OSError, ValueError, TypeError, AttributeError):
-        text = ""
-    settings = text.rpartition("\nSteps:")[-1] if isinstance(text, str) and "\nSteps:" in text else ""
+    settings = image_settings(path)
     try:
         data = json.loads(info) if isinstance(info, str) else info
     except ValueError:
         data = None
     seeds = data.get("all_seeds") if isinstance(data, dict) else None
-    seed = seeds[0] if isinstance(seeds, list) and len(seeds) == 1 else None
-    if type(seed) is not int or not 0 <= seed < 2**32:
-        match = re.search(r", Seed: ([0-9]{1,10})(?=,|$)", settings)
-        seed = int(match[1]) if match and int(match[1]) < 2**32 else None
-    hashes = re.search(r'Lora hashes: "([^"]*)"', settings, re.I)
-    entries = [s.strip().rpartition(":") for s in hashes[1].split(",")] if hashes else []
+    api_seed = seeds[0] if isinstance(seeds, list) and len(seeds) == 1 else None
+    if type(api_seed) is not int or not 0 <= api_seed < 2**32:
+        api_seed = None
+    image_seed = embedded_seed(settings)
+    seed = api_seed if api_seed is not None else image_seed
+    if image_seed is not None and image_seed != seed:
+        seed = None
+    hashes = next((v for k, v in settings.items() if k.casefold() == "lora hashes"), "").strip('"')
+    entries = [s.strip().rpartition(":") for s in hashes.split(",")] if hashes else []
     results = {}
     for adapter in adapters:
         names = {name for key in ("name", "registered", "alias")
@@ -75,4 +90,4 @@ def evidence(path, info, adapters):
                 elif isinstance(expected, str) and re.fullmatch("[0-9a-fA-F]{64}", expected):
                     status = "match" if expected.lower().startswith(value) else "mismatch"
         results[adapter["name"]] = status
-    return {"seed": seed, "lora_hashes": results}
+    return dict(seed=seed, api_seed=api_seed, image_seed=image_seed, lora_hashes=results)

@@ -308,7 +308,12 @@ for(const [k,title] of Object.entries(filters)){
     if(k!=="model")values.sort((a,b)=>a-b);
     for(const value of values)select.add(new Option(String(value??"?"),JSON.stringify(value)));
   }
-  select.onchange=filter;
+  select.onchange=()=>{
+    if(data.pairedSeeds && k==="seed" && select.value){
+      pair=rows.filter(r=>JSON.stringify(r.seed)===select.value).map(r=>r.id);
+      update();
+    }else filter();
+  };
 }
 function filter(){
   let count=0;

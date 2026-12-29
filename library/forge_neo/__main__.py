@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 from .comparison import compare
+from .paired import pairs, protect
 from .workflow import run
 
 
@@ -34,13 +35,25 @@ def main():
     cmd.add_argument("--pair", nargs=2, metavar=("A", "B"), help="Initial pair of viewer IDs")
     cmd.add_argument("--detail", action="append", nargs=5, default=[],
                      metavar=("LABEL", "X", "Y", "W", "H"), help="Named viewer crop in native pixels")
+    cmd = commands.add_parser("protect", help="Restore a checked inpaint case locally")
+    cmd.add_argument("case", type=Path)
+    cmd = commands.add_parser("pairs", help="Match two inpaint recipes by verified seed")
+    for side in ("left", "right"):
+        cmd.add_argument("--" + side, type=Path, nargs="+", required=True)
+    output = cmd.add_mutually_exclusive_group(required=True)
+    output.add_argument("--viewer", metavar="NAME.html")
+    output.add_argument("--choices", metavar="JSON")
+    cmd.add_argument("--language", choices=("en", "ja"), default="en")
+    cmd.add_argument("--detail", action="append", nargs=5, default=[],
+                     metavar=("LABEL", "X", "Y", "W", "H"))
     args = vars(parser.parse_args())
     os.umask(0o077)
     private = Path(__file__).resolve().parents[2] / "private"
     try:
         action = args.pop("action")
-        if action == "compare":
-            result = compare(private, **args)
+        offline = {"compare": compare, "protect": protect, "pairs": pairs}
+        if action in offline:
+            result = offline[action](private, **args)
         else:
             result = run(private, action, **args)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
