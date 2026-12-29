@@ -63,6 +63,12 @@ At 07–11, offer a [Finish Board](techniques/finish-board.md) for open choices.
 
 At 11–12, [replay the selection](techniques/finish-board.md#apply-the-selection) on the matching revision. Recheck boundaries and the whole. Preserve the selected state separately. When the user ends refinement, export the selected result exactly, report remaining reservations and respect the [review status](#record-the-users-judgment).
 
+### Reuse vector editing controls
+
+Vector correction remains optional. On the next artwork that needs it, use the actual edit to decide which controls to share. Start with [Finish Studio](library/python-svg/drawing/STUDIO.md) and add only the reusable operations needed for that correction to the shared library. Keep subject-specific geometry and rendering in the artwork.
+
+For example, let the user move a few control points to set the overall contour, then have the lead refine the details. Verify that the saved settings reproduce the adjusted shape on the same revision.
+
 ## Check parts and relationships throughout
 
 Use [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition) within the existing steps. At 01–02, state the intended effect of the whole and identify any part or interaction that needs its own evidence. Add a reference or refine a tentative goal when the need becomes clear. Keep the original brief visible.
@@ -118,7 +124,7 @@ Use the [generated guide](workflows/diagrams/common.md) to decide when to move o
 | 05 | Verify the selected PNG, [cleanup groups](techniques/model-assisted-cleanup.md#prepare-layer-guides), essential relationships and allowed redraws. Check visible Musts, crop and backend dimensions. Preserve the chosen lighting and exclude separate 3D construction passes. |
 | 06 | Set [delegation limits and fallback](techniques/specialist-model-delegation.md). For a mixer round, [verify the chosen PNG](library/rough_mixer/README.md#verify-before-cleanup) against the current roughs and selection. Check the [actual guide, frame and permissions](techniques/model-assisted-cleanup.md#check-an-img2img-pass) before every submission. Save inputs and returns. |
 | 07 | [Review the return](#choosing-a-cleanup) in context and against its own guide at matched bounds. Check anatomy, contacts, surrounding forms, perspective, crop and [shadows](techniques/materials-and-lighting.md#from-layout-to-cleanup). |
-| 08 | For [reconstruction](techniques/code-reconstruction.md#generated-outputs), test and undo a local edit. Render rebuilt marks without the source. Disclose retained raster. |
+| 08 | For [reconstruction](techniques/code-reconstruction.md#generated-outputs), [reuse vector editing controls](#reuse-vector-editing-controls) where needed. Test and undo a local edit. Render rebuilt marks without the source. Disclose retained raster. |
 | 09 | For [assembly](techniques/finish-board.md#assemble-in-one-svg), save the first composite. Toggle contributions and check boundaries, scale, occlusion, light and shadows. |
 | 10 | For [refinement](#choose-parts-and-tune-the-finish), change one treatment at a time. Compare with the goal from 01. Test slider limits, reset and selected values. |
 | 11 | [Review](#visual-quality-first) at delivery size, thumbnail size, native resolution and in [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area). Report unresolved defects and unverified judgments. |
