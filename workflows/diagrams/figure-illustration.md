@@ -14,8 +14,8 @@ config:
 flowchart TB
   p_character["00 · Agree on identity and action<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned<br/>GOAL 02 · Character brief — approval required"]:::approval
   p_pose["01–02 · Make the gesture readable<br/>GOAL 03 · Gesture study<br/>GOAL 04 · Camera render<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 05 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
-  p_guide["03–05 · Keep the figure consistent across roughs<br/>GOAL 06 · Aligned figure roughs"]:::standard
-  p_finish["06–12 · Check the character in the finished frame<br/>GOAL 07 · Contact comparison<br/>GOAL 08 · Character review"]:::standard
+  p_guide["03–05 · Keep the figure consistent across roughs<br/>GOAL 06 · Reviewed structure<br/>GOAL 07 · Aligned figure roughs"]:::standard
+  p_finish["06–12 · Check the character in the finished frame<br/>GOAL 08 · Contact comparison<br/>GOAL 09 · Character review"]:::standard
   p_character --> p_pose
   p_pose --> p_guide
   p_guide --> p_finish
@@ -170,22 +170,51 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
 
 - **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+- **MUST** For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.
 
 **Done when** Every artist can use the same anchors and knows what remains open.
 
+### 03 · Check structure before colour (`structure`)
+
+**Requires approval at** `identity`
+
+**Project State gate** `rough`
+
+**Agent** Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
+
+- **MUST** Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Return broken or uncertain supports to the same artist before colour.
+
+**Agent check** Can the viewer follow the forms through overlaps and identify their supports?
+
+**GOAL 06 · Reviewed structure** (`structure`)
+
+**Outcome** Each pass preserves the approved spatial relationships before colour.
+
+**Criteria**
+
+- The full frame and a critical overlap match the layout at the same scale.
+- Each artist has a separate drawing and a recorded review of support and depth order.
+
+**Reopen if**
+
+- A guide changes or a revision obscures a contact or breaks the pose.
+
+**Done when** The lead has checked each current structure and resolved critical uncertainties.
+
 ### 03–05 · Review in Rough Mixer (`roughs`)
 
-**Agent** Open Rough Mixer when all three passes arrive. Inspect the face and supports in the chosen mix.
+**Agent** Colour each checked structure independently. Open Rough Mixer for the three passes and inspect the selected mix.
 
 - **MUST** Check current render approval when using 3D.
 - **MUST** Keep the three passes isolated and preserve each original.
+- **MUST** Fit design and lighting to each checked structure. Compare against the layout again at the same scale, including grayscale. Reopen the structure if contacts, weight or depth order drift.
 - **MUST** Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
 - **MUST** As soon as all three current roughs are registered, save their unblurred equal mean and open Rough Mixer. Repeat after revisions. Let the user adjust weights and lighting or keep the mean.
 - **MUST** If the mean obscures a required cue or relationship, preserve the original and test a local repair on a copy.
 - **MUST** Review the selected full-resolution PNG against the three roughs and mean. Record its revision and settings. For Stage 1 use that guide or verify and document the smaller frame or layer guides derived from it.
 - **SHOULD** Flag provisional mannequin shapes and colours in the rough brief.
 
-**GOAL 06 · Aligned figure roughs** (`rough`)
+**GOAL 07 · Aligned figure roughs** (`rough`)
 
 **Outcome** Each artist keeps the same gaze, contact landmarks and crop.
 
@@ -210,7 +239,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Follow the common cleanup and delivery routes. Locate the first version that lost a required cue.
 
-**GOAL 07 · Contact comparison** (`contact`)
+**GOAL 08 · Contact comparison** (`contact`)
 
 **Outcome** Matching views show whether the figure still touches the intended surface.
 
@@ -230,7 +259,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Record actual human feedback separately from agent judgments and automated checks.
 
-**GOAL 08 · Character review** (`figure-review`)
+**GOAL 09 · Character review** (`figure-review`)
 
 **Outcome** The full picture conveys the intended identity and action.
 

@@ -8,6 +8,10 @@ uv run --locked python -m library.visual_review.demo
 
 The fixture changes a sleeve and moves the head of the figure in the doorway. Open `whole` first, then `context` and `detail`. The earlier revision occupies the left panel. The doorway edit appears in `outside_change_bounds`. The separate `redline` SVG outlines the intended crop in blue and the bounds of the outside changes in red.
 
+## Check structure at 03
+
+[Prepare saved-camera guides and compare roughs](structure.md) offline. Review the construction before colour and verify the same drawing and guides when work resumes.
+
 ## Compare cleanup candidates
 
 ### Project gallery

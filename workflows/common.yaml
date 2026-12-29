@@ -211,22 +211,47 @@ phases:
           action: Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
           must:
             - rule: finalize-rough-brief
+            - rule: transfer-layout
         done_when: Every artist can use the same anchors and knows what remains open.
 
-      - id: roughs
+      - id: structure
+        stage: "03"
+        title: Check structure before colour
+        icon: share
         inputs: [rough-brief]
         requires_approval: direction
+        gate: rough
+        agent:
+          action: Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
+          must:
+            - rule: review-structure
+          check: Can the viewer follow the forms through overlaps and identify their supports?
+        goal:
+          id: structure
+          number: 7
+          title: Reviewed structure
+          outcome: Each pass preserves the approved spatial relationships before colour.
+          criteria:
+            - The full frame and a critical overlap match the layout at the same scale.
+            - Each artist has a separate drawing and a recorded review of support and depth order.
+          reopen_if:
+            - A guide changes or a revision obscures a contact or breaks the pose.
+        done_when: The lead has checked each current structure and resolved critical uncertainties.
+
+      - id: roughs
+        inputs: [structure]
+        requires_approval: direction
         stage: "03"
-        title: Draw one composition
+        title: Draw the colour roughs
         type: parallel
         icon: share
         kind: dark
-        gate: rough
         agent:
-          action: Each artist draws and revises one rough using the shared anchors.
+          action: Each artist colours their own checked structure and revises it independently.
           must:
             - Check current render approval when using 3D.
             - Keep the three passes isolated and preserve each original.
+            - rule: check-colour
             - rule: revise-independent-roughs
         branches:
           - id: rough-a
@@ -240,7 +265,7 @@ phases:
             action: Artist 3
         goal:
           id: rough
-          number: 7
+          number: 8
           title: One rough per artist
           outcome: Each pass tests a different rendering of the same composition.
           criteria:
@@ -278,7 +303,7 @@ phases:
           check: Do the independent passes offer enough alternatives?
         goal:
           id: guide
-          number: 8
+          number: 9
           title: Reviewed cleanup guide
           outcome: The guide separates fixed relationships from shapes cleanup may refine.
           criteria:
@@ -320,7 +345,7 @@ phases:
           check: Does the cleanup preserve the relationships in a sound guide?
         goal:
           id: comparison
-          number: 9
+          number: 10
           title: Cleanup gallery
           outcome: The user can switch between candidates at the same scale.
           criteria:
@@ -370,7 +395,7 @@ phases:
             - Record actual human feedback separately from agent judgments and automated checks.
         goal:
           id: final-review
-          number: 10
+          number: 11
           title: Whole-picture review
           outcome: The finished image can be judged independently of the intermediate checks.
           criteria:
@@ -390,7 +415,7 @@ phases:
             - Keep the artwork, a representative preview and the study notes.
         goal:
           id: delivery
-          number: 11
+          number: 12
           title: Delivery files
           outcome: The recipient can open the artwork and make any required edits.
           criteria:

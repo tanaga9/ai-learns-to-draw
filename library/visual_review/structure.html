@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Structure review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10151d;color:#eff3f8;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1640px;margin:auto;padding:22px 3vw}
+h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.025em;margin:0}
+header,.bar,label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}
+small,footer{color:#adc0d3;font-size:14px}
+.bar{margin:12px 0}
+button,select,textarea{font:inherit;border:1px solid #445064;border-radius:7px;padding:7px 12px;color:inherit;background:#202b3a;max-width:100%}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:#83dbda}
+button[aria-pressed=true],#save{color:#0b2c32;background:#97e4df;border-color:transparent}
+input{accent-color:#99e6df}
+#panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#panes.single{grid-template-columns:1fr}
+figure{margin:0;min-width:0}
+figcaption{display:flex;align-items:center;gap:10px;height:46px;font-weight:600}
+canvas{display:block;width:100%;height:clamp(290px,52vh,870px);touch-action:none;cursor:grab;background:#090d13;border-radius:6px}
+canvas:active{cursor:grabbing}
+#reading{font-variant-numeric:tabular-nums;color:#ffc981}
+#scale{min-width:54px;text-align:center}
+#marks{color:#a0e5e3;white-space:pre-line}
+details{margin-top:18px;padding:12px 16px;border:1px solid #344355;border-radius:10px}
+summary{cursor:pointer}
+textarea{width:100%}
+[hidden]{display:none!important}
+@media(max-width:740px){#panes{grid-template-columns:1fr}canvas{height:32vh}.single canvas{height:50vh}main{padding:12px}}
+</style>
+<main>
+<header><h1>Structure review</h1><small id="version"></small></header>
+<div class="bar" id="views">
+<button id="pair">Side by side</button><button id="overlay">Overlay</button>
+<label id="fade" hidden>Drawing <input id="alpha" type="range" value="50" aria-label="Drawing opacity"><output id="percent"></output></label>
+<label>Display <select id="display"><option>Colour</option><option>Grayscale</option><option>Edges</option></select></label>
+<label><input type="checkbox" id="bones">Projected joints</label>
+<label>Reference <select id="guide"></select></label>
+</div>
+<div class="bar" id="regions"><button id="fit">Fit</button><button id="native">1:1</button>
+<button id="minus" aria-label="Zoom out">−</button><output id="scale"></output><button id="plus" aria-label="Zoom in">+</button></div>
+<section id="panes">
+<figure id="ref"><figcaption id="leftLabel"></figcaption><canvas id="left" aria-label="Reference"></canvas></figure>
+<figure><figcaption id="rightLabel"></figcaption><canvas id="right" aria-label="Drawing"></canvas></figure>
+</section>
+<div class="bar"><label>Measure <select id="joint"><option value="">Pan only</option></select></label>
+<button id="clear">Clear point</button><output id="reading"></output></div>
+<footer>Drag either image to pan. Scroll to zoom. Choose a joint and click the drawing to mark its estimated position. Projected joints can be hidden inside or behind forms. Deltas are in source pixels.</footer>
+<details id="review"><summary>Record visual review</summary>
+<p id="marks"></p>
+<label for="notes">Describe the full frame, supports, depth order and contact at the critical crop. Note uncertainty or intentional deviations.</label>
+<textarea id="notes" rows="3"></textarea>
+<div class="bar"><select id="decision" aria-label="Review decision"><option value="uncertain">Unresolved</option><option value="revise">Revise</option><option value="keep">Keep</option></select>
+<button id="save">Save review JSON</button><output id="status"></output></div>
+<footer>Local working evidence only. A review does not grant user approval.</footer>
+</details>
+</main>
+<script>
+'use strict'
+const data = /*PAYLOAD*/
+const $ = id => document.getElementById(id)
+const [W,H] = data.size, frames = {}, estimates = new Map()
+const reference = data.render+' · r'+data.revision
+$('version').textContent = reference+'   /   '+data.stage+'   /   '+W+' × '+H
+let cx=W/2, cy=H/2, scale=1, overlay=false, ready=false, region=null
+const rect = () => $('right').getBoundingClientRect()
+const selected = () => $('joint').value
+const edges = () => $('display').value==='Edges'
+const choices = Object.keys(data.images).filter(k=>!k.endsWith('-edges') && k!=='drawing')
+for(const name of choices) $('guide').add(new Option(name, name))
+$('guide').value='approved'
+for(const [name,p] of Object.entries(data.points)) {
+  if(p.state!=='outside') $('joint').add(new Option(name,name))
+}
+function markText(key) {
+  const [x,y]=data.points[key].xy, point=estimates.get(key)
+  if(!point) return key+'  ·  ('+x.toFixed(1)+', '+y.toFixed(1)+')'
+  const dx=point[0]-x, dy=point[1]-y
+  return key+'   Δx '+dx.toFixed(1)+'   Δy '+dy.toFixed(1)+'   ·   '+Math.hypot(dx,dy).toFixed(1)+' px'
+}
+function skeleton(ctx, showEstimates) {
+  const pt=k=>data.points[k].xy
+  const line=(a,b,colour)=>{
+    ctx.strokeStyle=colour; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke()
+  }
+  const dot=(xy,colour,r)=>{
+    ctx.fillStyle=colour;ctx.beginPath();ctx.arc(...xy,r/scale,0,2*Math.PI);ctx.fill()
+    ctx.strokeStyle='#152132';ctx.stroke()
+  }
+  ctx.lineWidth=1.6/scale
+  if($('bones').checked) {
+    ctx.setLineDash([6/scale,4/scale])
+    for(const [a,b] of data.links) {
+      if([a,b].every(k=>data.points[k].state!=='outside')) line(pt(a),pt(b),'#80ffef')
+    }
+    ctx.setLineDash([])
+    for(const [k,p] of Object.entries(data.points)) if(p.state!=='outside') dot(pt(k),'#81fff1',4)
+  }
+  const k=selected()
+  if(!k) return
+  dot(pt(k),'#76fff2',6)
+  if(showEstimates && estimates.has(k)) {
+    line(pt(k),estimates.get(k),'#fff')
+    dot(estimates.get(k),'#ffb75c',5)
+  }
+}
+function paint(id, isDrawing) {
+  const c=$(id), area=c.getBoundingClientRect(), px=devicePixelRatio||1
+  c.width=Math.round(px*area.width);c.height=Math.round(px*area.height)
+  const ctx=c.getContext('2d')
+  ctx.setTransform(scale*px,0,0,scale*px,c.width/2-cx*scale*px,c.height/2-cy*scale*px)
+  const layer=(source,opacity)=>{
+    ctx.globalAlpha=opacity
+    ctx.filter=$('display').value==='Grayscale'?'grayscale(1)':'none'
+    ctx.drawImage(frames[source],0,0)
+  }
+  if(!isDrawing || overlay) layer(edges()?'approved-edges':$('guide').value,1)
+  if(isDrawing) {
+    if(edges() && overlay) ctx.globalCompositeOperation='screen'
+    layer(edges()?'drawing-edges':'drawing',overlay ? Number($('alpha').value)/100 : 1)
+  }
+  ctx.globalCompositeOperation='source-over'; ctx.filter='none'; ctx.globalAlpha=1
+  ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip()
+  skeleton(ctx,isDrawing)
+}
+function draw() {
+  if(!ready) return
+  $('guide').disabled=edges()
+  $('leftLabel').textContent=edges()?'Approved edges · cyan':$('guide').value==='approved'?reference:$('guide').value
+  $('rightLabel').textContent=(overlay?'Overlay   /   ':'')+(edges()?'Drawing edges · red':data.stage+' drawing')
+  $('percent').value=$('alpha').value+'%'
+  $('scale').value=Math.round(scale*100)+'%'
+  $('reading').value=selected()?markText(selected()):''
+  $('marks').textContent=Array.from(estimates.keys(),markText).join('\n')
+  $('clear').disabled=!estimates.has(selected())
+  if(!overlay) paint('left',false)
+  paint('right',true)
+}
+function fit(area) {
+  region=area
+  const [x,y,w,h]=area||[0,0,W,H]
+  cx=x+w/2;cy=y+h/2
+  scale=Math.min(rect().width/w,rect().height/h)
+  draw()
+}
+function zoom(factor,x=0,y=0) {
+  const next=Math.max(.01,Math.min(64,scale*factor))
+  cx+=x*(1/scale-1/next);cy+=y*(1/scale-1/next)
+  scale=next;region=undefined;draw()
+}
+function arrangement(single) {
+  overlay=single
+  $('panes').classList.toggle('single',single)
+  $('ref').hidden=single;$('fade').hidden=!single
+  $('overlay').setAttribute('aria-pressed',single)
+  $('pair').setAttribute('aria-pressed',!single)
+  if(region===undefined) draw();else fit(region)
+}
+$('pair').onclick=()=>arrangement(false)
+$('overlay').onclick=()=>arrangement(true)
+$('fit').onclick=()=>fit(null)
+$('native').onclick=()=>zoom(1/scale)
+$('plus').onclick=()=>zoom(1.4)
+$('minus').onclick=()=>zoom(1/1.4)
+$('clear').onclick=()=>{estimates.delete(selected());draw()}
+for(const [name,area] of Object.entries(data.details)) {
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>fit(area);$('regions').append(b)
+}
+for(const key of ['display','guide','alpha','bones','joint']) $(key).oninput=draw
+for(const c of [$('left'),$('right')]) {
+  let drag
+  const offset=e=>{
+    const r=c.getBoundingClientRect()
+    return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]
+  }
+  c.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),...offset(e))}
+  c.onpointerdown=e=>{
+    c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]
+  }
+  c.onpointermove=e=>{
+    if(!drag) return
+    const [x,y,a,b]=drag
+    if(Math.hypot(e.clientX-x,e.clientY-y)<3) return
+    cx=a-(e.clientX-x)/scale;cy=b-(e.clientY-y)/scale
+    region=undefined;draw()
+  }
+  c.onpointercancel=()=>{drag=null}
+  c.onpointerup=e=>{
+    if(drag && c.id==='right' && selected() && Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<3) {
+      const [u,v]=offset(e), x=cx+u/scale, y=cy+v/scale
+      if(x>=0 && x<W && y>=0 && y<H) estimates.set(selected(),[x,y])
+      draw()
+    }
+    drag=null
+  }
+}
+function report() {
+  const {stage,packet,drawing}=data
+  const marks=Array.from(estimates,([name,xy])=>{
+    const delta=xy.map((n,i)=>n-data.points[name].xy[i])
+    return {name,xy,delta,distance:Math.hypot(...delta)}
+  })
+  return {stage,packet,drawing,structure:data.structure,marks,decision:$('decision').value,observation:$('notes').value.trim()}
+}
+$('save').onclick=()=>{
+  const review=report()
+  if(!review.observation) { $('status').value='Add an observation first.';return }
+  const url=URL.createObjectURL(new Blob([JSON.stringify(review,null,2)],{type:'application/json'}))
+  const a=document.createElement('a')
+  a.href=url;a.download=data.stage+'-review.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+  $('status').value='Store the review with this drawing.'
+}
+window.onresize=()=>region===undefined?draw():fit(region)
+const loaded = Promise.all(Object.entries(data.images).map(async ([k,url])=>{
+  const img=new Image();img.src=url;await img.decode();frames[k]=img
+})).then(()=>{ready=true;arrangement(false)}).catch(()=>{$('version').textContent='Image decoding failed'})
+</script>
+</html>

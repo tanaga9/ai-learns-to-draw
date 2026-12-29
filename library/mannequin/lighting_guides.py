@@ -12,6 +12,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from approval import require_layout_approval
 from check_camera import saved_view
+from guides import disable_stamps
 
 
 def mask_indices(scene, masks):
@@ -131,7 +132,8 @@ def render_guides(scene, folder, masks, indices):
     layer.use_pass_material_index = layer.use_pass_object_index = True
     layer.update_render_passes()
     render = scene.render
-    render.use_compositing = render.use_sequencer = render.use_stamp = False
+    render.use_compositing = render.use_sequencer = False
+    disable_stamps(render)
     settings = render.image_settings
     settings.media_type = 'IMAGE'
     settings.file_format = 'PNG'

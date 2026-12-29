@@ -147,18 +147,44 @@ phases:
           action: Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
           must:
             - rule: finalize-rough-brief
+            - rule: transfer-layout
         done_when: Every artist can use the same anchors and knows what remains open.
 
-      - id: roughs
+      - id: structure
+        stage: "03"
+        title: Check structure before colour
+        icon: share
         inputs: [rough-brief]
+        requires_approval: identity
+        gate: rough
+        agent:
+          action: Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
+          must:
+            - rule: review-structure
+          check: Can the viewer follow the forms through overlaps and identify their supports?
+        goal:
+          id: structure
+          number: 6
+          title: Reviewed structure
+          outcome: Each pass preserves the approved spatial relationships before colour.
+          criteria:
+            - The full frame and a critical overlap match the layout at the same scale.
+            - Each artist has a separate drawing and a recorded review of support and depth order.
+          reopen_if:
+            - A guide changes or a revision obscures a contact or breaks the pose.
+        done_when: The lead has checked each current structure and resolved critical uncertainties.
+
+      - id: roughs
+        inputs: [structure]
         stage: "03–05"
         title: Review in Rough Mixer
         icon: average
         agent:
-          action: Open Rough Mixer when all three passes arrive. Inspect the face and supports in the chosen mix.
+          action: Colour each checked structure independently. Open Rough Mixer for the three passes and inspect the selected mix.
           must:
             - Check current render approval when using 3D.
             - Keep the three passes isolated and preserve each original.
+            - rule: check-colour
             - rule: revise-independent-roughs
             - rule: open-rough-mixer
             - rule: repair-mean-on-copy
@@ -167,7 +193,7 @@ phases:
             - Flag provisional mannequin shapes and colours in the rough brief.
         goal:
           id: rough
-          number: 6
+          number: 7
           title: Aligned figure roughs
           outcome: Each artist keeps the same gaze, contact landmarks and crop.
           criteria:
@@ -192,7 +218,7 @@ phases:
             - Follow the common cleanup and delivery routes. Locate the first version that lost a required cue.
         goal:
           id: contact
-          number: 7
+          number: 8
           title: Contact comparison
           outcome: Matching views show whether the figure still touches the intended surface.
           criteria:
@@ -212,7 +238,7 @@ phases:
             - Record actual human feedback separately from agent judgments and automated checks.
         goal:
           id: figure-review
-          number: 8
+          number: 9
           title: Character review
           outcome: The full picture conveys the intended identity and action.
           criteria:

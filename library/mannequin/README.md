@@ -1,5 +1,7 @@
 # Blender drawing guides
 
+For an approved camera at 03, use [saved-camera structure guides](../visual_review/structure.md). The command checks Project State, projects the evaluated pose through the saved camera and keeps the approved image with the guides. The orbit examples below create new views for exploration.
+
 For a prepared figure, use [interactive posing and surface contact](posing.md) to adjust IK targets and check the deformed mesh. For a shared scene with named pose, camera and lighting presets, use the [Blender Scene Builder](scene-builder.md).
 
 For lit roughs, [export lighting guides](scene-builder.md#lighting-guides) from the saved Cycles camera or a Scene Builder preset. Inspect value, direct diffuse light, occlusion, depth, normals and selected parts in the same frame.
@@ -107,6 +109,6 @@ python3 library/mannequin/check.py "$B"
 
 [check.py](check.py) uses temporary directories, Blender and standard Python. It checks the perspective calculation against known geometry, Y direction, stable world anchors, profile occlusion, off-frame and unchecked states, SVG grouping, XML escaping, invalid indices and refusal to overwrite an output directory. It needs no downloaded assets. Review the rendered overlay separately after changes. These checks do not assess artistic quality.
 
-The checks also render a temporary scene with a camera cut and stamps enabled. They compare the centre of a sphere in two PNGs against its projected coordinates within one pixel, check the transparent margins and look for the source filename and custom note in the PNG files.
+The checks also render a temporary scene with a camera cut and stamps enabled. They compare the centre of a sphere in two PNGs against its projected coordinates within one pixel, check the transparent margins and look for the source filename and custom note in the PNG files. The saved-camera tests require Blender 5.3 with Cycles and OpenEXR. They exercise opposite viewport and render displacements, compare projected vertices with the visible mask and check that projection alone gives the same coordinates.
 
 Tested locally with Blender 5.3.1 on Apple Silicon. The optional VRM path was exercised with extension 4.10.5. Model-specific bone names, indices, poses and visual quality are outside the demo's guarantees.

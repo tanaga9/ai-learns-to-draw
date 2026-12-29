@@ -270,6 +270,9 @@ for (const [path,guideId,reviewId] of [
   for (const [id,key] of [
     [steps.find(s => s.id === 'rough-brief').inputs[0],'choose-layout'],
     ['rough-brief','finalize-rough-brief'],
+    ['rough-brief','transfer-layout'],
+    ['structure','review-structure'],
+    ['roughs','check-colour'],
     ['roughs','revise-independent-roughs'],
     [mixerId,'open-rough-mixer'],
     [guideId,'repair-mean-on-copy'],

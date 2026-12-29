@@ -7,8 +7,8 @@ config:
 flowchart TB
   p_character["00 · Agree on identity and action<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned<br/>GOAL 02 · Character brief — approval required"]:::approval
   p_pose["01–02 · Make the gesture readable<br/>GOAL 03 · Gesture study<br/>GOAL 04 · Camera render<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 05 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
-  p_guide["03–05 · Keep the figure consistent across roughs<br/>GOAL 06 · Aligned figure roughs"]:::standard
-  p_finish["06–12 · Check the character in the finished frame<br/>GOAL 07 · Contact comparison<br/>GOAL 08 · Character review"]:::standard
+  p_guide["03–05 · Keep the figure consistent across roughs<br/>GOAL 06 · Reviewed structure<br/>GOAL 07 · Aligned figure roughs"]:::standard
+  p_finish["06–12 · Check the character in the finished frame<br/>GOAL 08 · Contact comparison<br/>GOAL 09 · Character review"]:::standard
   p_character --> p_pose
   p_pose --> p_guide
   p_guide --> p_finish

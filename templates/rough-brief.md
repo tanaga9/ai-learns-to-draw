@@ -32,10 +32,12 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 | --- | --- | --- | --- |
 | … | … | … | … |
 
+**[First return · structure only](../techniques/ensemble-rough-sketching.md#check-structure-before-colour)** — Name the layout revision, [3D guide files](../library/visual_review/structure.md) if used, critical crop, near and far forms, hidden continuation, surfaces in contact and what would break the action. Save your own full-frame construction separately. Stop for the lead's review. Keep the approved frame and draw your own contours.
+
 **Character (if applicable)** — Share the selected design images where permitted. Name the cues for face turn and gaze, hair attachment and fall, garment construction and layering. Identify which mannequin contours and colours to replace. Add a [design sheet](character-design.md) if useful. Distinguish projected landmarks from estimates. Use the character's left and right for body parts. Mark screen directions explicitly.
 
 **[Level of detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs) (figures)** — Default to moderate detail in every figure colour rough. Draw the main contours, overlaps, facial features, major hair and clothing shapes and local colours. Name any small detail needed for identity, gesture or contact. Which finer marks can cleanup resolve?
 
 **Independent decisions** — Name the curves, silhouettes, marks and minor colour boundaries each artist designs. Share [construction methods](../techniques/figure-drawing.md#carry-a-design-into-the-roughs) and landmarks. Keep each artist's paths and revisions private to their pass. Disclose any required common geometry.
 
-**Return** — Save your source and full-frame opaque sRGB rough at the agreed size. Inspect the whole image, then the critical overlap and identifying detail. Report any uncertain feature. Keep annotations and overlays separate from the submitted pixels.
+**Second return · colour** — Start from your own checked structure. Save your source and full-frame opaque sRGB rough at the agreed size. Recheck the whole and critical overlap against the layout and structure, including in grayscale. Report any uncertain feature. Keep annotations and overlays separate from the submitted pixels.

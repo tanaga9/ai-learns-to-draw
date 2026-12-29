@@ -43,6 +43,8 @@ Use [Project State](project_state/README.md) to resume a drawing, check the evid
 
 ## Visual Review Toolkit
 
+For 03, [transfer the approved camera and check each rough](visual_review/structure.md). Compare projected landmarks, supports and light before and after colour.
+
 Use [Visual Review Toolkit](visual_review/README.md) to render registered revisions at matched scales and locate pixel changes outside an intended edit.
 
 Keep one [offline cleanup gallery](visual_review/README.md#project-gallery) per project for cross-batch A/B inspection, parent links, prompt comparisons and a shortlist that the user can return in chat.

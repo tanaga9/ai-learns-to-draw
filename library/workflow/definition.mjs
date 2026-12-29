@@ -9,6 +9,9 @@ const validate = ajv.compile(JSON.parse(readFileSync(schema,'utf8')))
 export const mandatoryRules = {
   'choose-layout': 'Use the agreed 2D layout when it resolves perspective, foreshortening, overlap and support. Use 3D when required or when it can resolve a remaining spatial question. Model only the necessary parts. Arrange the board before building.',
   'finalize-rough-brief': 'Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.',
+  'transfer-layout': 'For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.',
+  'review-structure': 'Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Return broken or uncertain supports to the same artist before colour.',
+  'check-colour': 'Fit design and lighting to each checked structure. Compare against the layout again at the same scale, including grayscale. Reopen the structure if contacts, weight or depth order drift.',
   'revise-independent-roughs': 'Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.',
   'open-rough-mixer': 'As soon as all three current roughs are registered, save their unblurred equal mean and open Rough Mixer. Repeat after revisions. Let the user adjust weights and lighting or keep the mean.',
   'use-selected-guide': 'Review the selected full-resolution PNG against the three roughs and mean. Record its revision and settings. For Stage 1 use that guide or verify and document the smaller frame or layer guides derived from it.',

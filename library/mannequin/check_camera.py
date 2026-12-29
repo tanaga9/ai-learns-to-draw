@@ -69,7 +69,10 @@ def saved_view(path, match_setup=False):
     scene = bpy.context.scene
     if not scene.camera or scene.camera.type != "CAMERA":
         raise ValueError("Check the active render camera with the user.")
-    depsgraph = bpy.context.evaluated_depsgraph_get()
+    return camera_view(scene, bpy.context.evaluated_depsgraph_get(), match_setup)
+
+
+def camera_view(scene, depsgraph, match_setup=False):
     camera = scene.camera.evaluated_get(depsgraph)
     if camera.data.type not in ("PERSP", "ORTHO"):
         raise ValueError("Inspect this camera projection manually.")

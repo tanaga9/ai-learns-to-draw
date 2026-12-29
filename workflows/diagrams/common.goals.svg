@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="5084" viewBox="0 0 1080 5084" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="5512" viewBox="0 0 1080 5512" font-family="Arial, Hiragino Sans, sans-serif" role="img">
 <title>From brief to delivery  /  Goal map</title>
 <rect width="100%" height="100%" fill="#e8eef5"/>
 <text x="28" y="63" font-size="45" font-weight="700" fill="#192e46">From brief to delivery / Goal map</text>
@@ -148,124 +148,147 @@
 <rect x="24" y="2733" width="1032" height="67" rx="14" fill="#192e46"/>
 <g transform="translate(49 2746) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1.3"/><path d="M12 7V16M4 16V11H20V16"/><rect x="1.5" y="16" width="5" height="5" rx="1.3"/><rect x="9.5" y="16" width="5" height="5" rx="1.3"/><rect x="17.5" y="16" width="5" height="5" rx="1.3"/></g>
 <text x="119" y="2777" font-size="32" font-weight="700" fill="white">Build a reliable guide</text>
-<g id="goal-rough">
-<rect x="24" y="2810" width="1032" height="356" rx="14" fill="white"/>
+<g id="goal-structure">
+<rect x="24" y="2810" width="1032" height="418" rx="14" fill="white"/>
 <rect x="48" y="2828" width="164" height="45" rx="12" fill="#ffda85"/>
 <text x="70" y="2860" font-size="26" font-weight="700" fill="#192e46">GOAL 07</text>
-<text x="232" y="2862" font-size="32" font-weight="700" fill="#192e46">One rough per artist</text>
+<text x="232" y="2862" font-size="32" font-weight="700" fill="#192e46">Reviewed structure</text>
 <text x="50" y="2899" font-size="22" font-weight="700" fill="#485f77">STAGE 03</text>
-<rect x="44" y="2922" width="607" height="186" rx="12" fill="#edf4fd"/>
-<rect x="661" y="2922" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<rect x="44" y="2922" width="607" height="248" rx="12" fill="#edf4fd"/>
+<rect x="661" y="2922" width="375" height="248" rx="12" fill="#e1f5ef"/>
 <g transform="translate(60 2933) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
 <text x="95" y="2954" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
 <g transform="translate(677 2933) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
 <text x="711" y="2954" font-size="21" font-weight="700" fill="#086354">USER</text>
-<text x="60" y="2989" font-size="27" font-weight="700" fill="#192e46">Each pass tests a different</text>
-<text x="60" y="3023" font-size="27" font-weight="700" fill="#192e46">rendering of the same composition.</text>
-<text x="60" y="3058" font-size="24" font-weight="400" fill="#174f8b">Each original matches the shared</text>
-<text x="60" y="3089" font-size="24" font-weight="400" fill="#174f8b">anchors, contacts and crop.</text>
+<text x="60" y="2989" font-size="27" font-weight="700" fill="#192e46">Each pass preserves the approved</text>
+<text x="60" y="3023" font-size="27" font-weight="700" fill="#192e46">spatial relationships before colour.</text>
+<text x="60" y="3058" font-size="24" font-weight="400" fill="#174f8b">The full frame and a critical overlap</text>
+<text x="60" y="3089" font-size="24" font-weight="400" fill="#174f8b">match the layout at the same scale.</text>
+<text x="60" y="3120" font-size="24" font-weight="400" fill="#174f8b">Each artist has a separate drawing and a</text>
+<text x="60" y="3151" font-size="24" font-weight="400" fill="#174f8b">recorded review of support and depth order.</text>
 <text x="677" y="2988" font-size="26" font-weight="400" fill="#086354">No choice or</text>
 <text x="677" y="3021" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
-<text x="50" y="3143" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="3143" font-size="23" font-weight="400" fill="#485f77">An artist changes the composition or sees another pass.</text>
+<text x="50" y="3205" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="3205" font-size="23" font-weight="400" fill="#485f77">A guide changes or a revision obscures a contact or breaks the pose.</text>
+</g>
+<g id="goal-rough">
+<rect x="24" y="3238" width="1032" height="356" rx="14" fill="white"/>
+<rect x="48" y="3256" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="3288" font-size="26" font-weight="700" fill="#192e46">GOAL 08</text>
+<text x="232" y="3290" font-size="32" font-weight="700" fill="#192e46">One rough per artist</text>
+<text x="50" y="3327" font-size="22" font-weight="700" fill="#485f77">STAGE 03</text>
+<rect x="44" y="3350" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="3350" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 3361) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="3382" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 3361) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="3382" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="3417" font-size="27" font-weight="700" fill="#192e46">Each pass tests a different</text>
+<text x="60" y="3451" font-size="27" font-weight="700" fill="#192e46">rendering of the same composition.</text>
+<text x="60" y="3486" font-size="24" font-weight="400" fill="#174f8b">Each original matches the shared</text>
+<text x="60" y="3517" font-size="24" font-weight="400" fill="#174f8b">anchors, contacts and crop.</text>
+<text x="677" y="3416" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="3449" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="3571" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="3571" font-size="23" font-weight="400" fill="#485f77">An artist changes the composition or sees another pass.</text>
 </g>
 <g id="goal-guide">
-<rect x="24" y="3176" width="1032" height="479" rx="14" fill="white"/>
-<rect x="48" y="3194" width="164" height="45" rx="12" fill="#ffda85"/>
-<text x="70" y="3226" font-size="26" font-weight="700" fill="#192e46">GOAL 08</text>
-<text x="232" y="3228" font-size="32" font-weight="700" fill="#192e46">Reviewed cleanup guide</text>
-<text x="50" y="3265" font-size="22" font-weight="700" fill="#485f77">STAGE 05</text>
-<rect x="44" y="3288" width="607" height="279" rx="12" fill="#edf4fd"/>
-<rect x="661" y="3288" width="375" height="279" rx="12" fill="#e1f5ef"/>
-<g transform="translate(60 3299) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="95" y="3320" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
-<g transform="translate(677 3299) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="711" y="3320" font-size="21" font-weight="700" fill="#086354">USER</text>
-<text x="60" y="3355" font-size="27" font-weight="700" fill="#192e46">The guide separates fixed relationships</text>
-<text x="60" y="3389" font-size="27" font-weight="700" fill="#192e46">from shapes cleanup may refine.</text>
-<text x="60" y="3424" font-size="24" font-weight="400" fill="#174f8b">Required contacts remain clear in the guide even</text>
-<text x="60" y="3455" font-size="24" font-weight="400" fill="#174f8b">where the three originals differ in contour.</text>
-<text x="60" y="3486" font-size="24" font-weight="400" fill="#174f8b">Landmarks shared by all three</text>
-<text x="60" y="3517" font-size="24" font-weight="400" fill="#174f8b">roughs match the agreed layout and</text>
-<text x="60" y="3548" font-size="24" font-weight="400" fill="#174f8b">any relevant permitted references.</text>
-<text x="677" y="3354" font-size="26" font-weight="400" fill="#086354">No choice or</text>
-<text x="677" y="3387" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
-<text x="50" y="3602" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="3602" font-size="23" font-weight="400" fill="#485f77">A rough or mix changes, a required cue is</text>
-<text x="209" y="3632" font-size="23" font-weight="400" fill="#485f77">obscured or the originals share a structural error.</text>
+<rect x="24" y="3604" width="1032" height="479" rx="14" fill="white"/>
+<rect x="48" y="3622" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="3654" font-size="26" font-weight="700" fill="#192e46">GOAL 09</text>
+<text x="232" y="3656" font-size="32" font-weight="700" fill="#192e46">Reviewed cleanup guide</text>
+<text x="50" y="3693" font-size="22" font-weight="700" fill="#485f77">STAGE 05</text>
+<rect x="44" y="3716" width="607" height="279" rx="12" fill="#edf4fd"/>
+<rect x="661" y="3716" width="375" height="279" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 3727) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="3748" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 3727) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="3748" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="3783" font-size="27" font-weight="700" fill="#192e46">The guide separates fixed relationships</text>
+<text x="60" y="3817" font-size="27" font-weight="700" fill="#192e46">from shapes cleanup may refine.</text>
+<text x="60" y="3852" font-size="24" font-weight="400" fill="#174f8b">Required contacts remain clear in the guide even</text>
+<text x="60" y="3883" font-size="24" font-weight="400" fill="#174f8b">where the three originals differ in contour.</text>
+<text x="60" y="3914" font-size="24" font-weight="400" fill="#174f8b">Landmarks shared by all three</text>
+<text x="60" y="3945" font-size="24" font-weight="400" fill="#174f8b">roughs match the agreed layout and</text>
+<text x="60" y="3976" font-size="24" font-weight="400" fill="#174f8b">any relevant permitted references.</text>
+<text x="677" y="3782" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="3815" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="4030" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="4030" font-size="23" font-weight="400" fill="#485f77">A rough or mix changes, a required cue is</text>
+<text x="209" y="4060" font-size="23" font-weight="400" fill="#485f77">obscured or the originals share a structural error.</text>
 </g>
-<rect x="24" y="3679" width="1032" height="67" rx="14" fill="#192e46"/>
-<g transform="translate(49 3692) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
-<text x="119" y="3723" font-size="32" font-weight="700" fill="white">Choose a sound cleanup</text>
+<rect x="24" y="4107" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 4120) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.7"/></g>
+<text x="119" y="4151" font-size="32" font-weight="700" fill="white">Choose a sound cleanup</text>
 <g id="goal-comparison">
-<rect x="24" y="3756" width="1032" height="447" rx="14" fill="white"/>
-<rect x="48" y="3774" width="164" height="45" rx="12" fill="#ffda85"/>
-<text x="70" y="3806" font-size="26" font-weight="700" fill="#192e46">GOAL 09</text>
-<text x="232" y="3808" font-size="32" font-weight="700" fill="#192e46">Cleanup gallery</text>
-<text x="50" y="3845" font-size="22" font-weight="700" fill="#485f77">STAGE 07</text>
-<text x="50" y="3874" font-size="22" font-weight="700" fill="#485f77">Offer when two or more cleanups need comparison</text>
-<rect x="44" y="3897" width="607" height="248" rx="12" fill="#edf4fd"/>
-<rect x="661" y="3897" width="375" height="248" rx="12" fill="#e1f5ef"/>
-<g transform="translate(60 3908) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="95" y="3929" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
-<g transform="translate(677 3908) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="711" y="3929" font-size="21" font-weight="700" fill="#086354">USER CHOICE</text>
-<text x="60" y="3964" font-size="27" font-weight="700" fill="#192e46">The user can switch between</text>
-<text x="60" y="3998" font-size="27" font-weight="700" fill="#192e46">candidates at the same scale.</text>
-<text x="60" y="4033" font-size="24" font-weight="400" fill="#174f8b">New batches keep earlier IDs,</text>
-<text x="60" y="4064" font-size="24" font-weight="400" fill="#174f8b">parent links and review marks.</text>
-<text x="60" y="4095" font-size="24" font-weight="400" fill="#174f8b">The crop stays fixed and the visible</text>
-<text x="60" y="4126" font-size="24" font-weight="400" fill="#174f8b">image matches the selected ID.</text>
-<text x="677" y="3963" font-size="26" font-weight="400" fill="#086354">Select a candidate</text>
-<text x="677" y="3996" font-size="26" font-weight="400" fill="#086354">or request a</text>
-<text x="677" y="4029" font-size="26" font-weight="400" fill="#086354">different treatment.</text>
-<text x="50" y="4180" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="4180" font-size="23" font-weight="400" fill="#485f77">The view shifts or no candidate meets the brief.</text>
+<rect x="24" y="4184" width="1032" height="447" rx="14" fill="white"/>
+<rect x="48" y="4202" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="4234" font-size="26" font-weight="700" fill="#192e46">GOAL 10</text>
+<text x="232" y="4236" font-size="32" font-weight="700" fill="#192e46">Cleanup gallery</text>
+<text x="50" y="4273" font-size="22" font-weight="700" fill="#485f77">STAGE 07</text>
+<text x="50" y="4302" font-size="22" font-weight="700" fill="#485f77">Offer when two or more cleanups need comparison</text>
+<rect x="44" y="4325" width="607" height="248" rx="12" fill="#edf4fd"/>
+<rect x="661" y="4325" width="375" height="248" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 4336) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="4357" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 4336) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="4357" font-size="21" font-weight="700" fill="#086354">USER CHOICE</text>
+<text x="60" y="4392" font-size="27" font-weight="700" fill="#192e46">The user can switch between</text>
+<text x="60" y="4426" font-size="27" font-weight="700" fill="#192e46">candidates at the same scale.</text>
+<text x="60" y="4461" font-size="24" font-weight="400" fill="#174f8b">New batches keep earlier IDs,</text>
+<text x="60" y="4492" font-size="24" font-weight="400" fill="#174f8b">parent links and review marks.</text>
+<text x="60" y="4523" font-size="24" font-weight="400" fill="#174f8b">The crop stays fixed and the visible</text>
+<text x="60" y="4554" font-size="24" font-weight="400" fill="#174f8b">image matches the selected ID.</text>
+<text x="677" y="4391" font-size="26" font-weight="400" fill="#086354">Select a candidate</text>
+<text x="677" y="4424" font-size="26" font-weight="400" fill="#086354">or request a</text>
+<text x="677" y="4457" font-size="26" font-weight="400" fill="#086354">different treatment.</text>
+<text x="50" y="4608" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="4608" font-size="23" font-weight="400" fill="#485f77">The view shifts or no candidate meets the brief.</text>
 </g>
-<rect x="24" y="4227" width="1032" height="67" rx="14" fill="#192e46"/>
-<g transform="translate(49 4240) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
-<text x="119" y="4271" font-size="32" font-weight="700" fill="white">Check the whole picture and files</text>
+<rect x="24" y="4655" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 4668) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M11 17L14 20L21 12"/></g>
+<text x="119" y="4699" font-size="32" font-weight="700" fill="white">Check the whole picture and files</text>
 <g id="goal-final-review">
-<rect x="24" y="4304" width="1032" height="390" rx="14" fill="white"/>
-<rect x="48" y="4322" width="164" height="45" rx="12" fill="#ffda85"/>
-<text x="70" y="4354" font-size="26" font-weight="700" fill="#192e46">GOAL 10</text>
-<text x="232" y="4356" font-size="32" font-weight="700" fill="#192e46">Whole-picture review</text>
-<text x="50" y="4393" font-size="22" font-weight="700" fill="#485f77">STAGE 11</text>
-<rect x="44" y="4416" width="607" height="220" rx="12" fill="#edf4fd"/>
-<rect x="661" y="4416" width="375" height="220" rx="12" fill="#e1f5ef"/>
-<g transform="translate(60 4427) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="95" y="4448" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
-<g transform="translate(677 4427) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="711" y="4448" font-size="21" font-weight="700" fill="#086354">USER</text>
-<text x="60" y="4483" font-size="27" font-weight="700" fill="#192e46">The finished image can be</text>
-<text x="60" y="4517" font-size="27" font-weight="700" fill="#192e46">judged independently of</text>
-<text x="60" y="4551" font-size="27" font-weight="700" fill="#192e46">the intermediate checks.</text>
-<text x="60" y="4586" font-size="24" font-weight="400" fill="#174f8b">The intended impression holds at full size and</text>
-<text x="60" y="4617" font-size="24" font-weight="400" fill="#174f8b">in a thumbnail. Critical details read in context.</text>
-<text x="677" y="4482" font-size="26" font-weight="400" fill="#086354">No choice or</text>
-<text x="677" y="4515" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
-<text x="50" y="4671" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="4671" font-size="23" font-weight="400" fill="#485f77">The combined impression fails or a required cue disappears.</text>
+<rect x="24" y="4732" width="1032" height="390" rx="14" fill="white"/>
+<rect x="48" y="4750" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="4782" font-size="26" font-weight="700" fill="#192e46">GOAL 11</text>
+<text x="232" y="4784" font-size="32" font-weight="700" fill="#192e46">Whole-picture review</text>
+<text x="50" y="4821" font-size="22" font-weight="700" fill="#485f77">STAGE 11</text>
+<rect x="44" y="4844" width="607" height="220" rx="12" fill="#edf4fd"/>
+<rect x="661" y="4844" width="375" height="220" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 4855) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="4876" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 4855) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="4876" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="4911" font-size="27" font-weight="700" fill="#192e46">The finished image can be</text>
+<text x="60" y="4945" font-size="27" font-weight="700" fill="#192e46">judged independently of</text>
+<text x="60" y="4979" font-size="27" font-weight="700" fill="#192e46">the intermediate checks.</text>
+<text x="60" y="5014" font-size="24" font-weight="400" fill="#174f8b">The intended impression holds at full size and</text>
+<text x="60" y="5045" font-size="24" font-weight="400" fill="#174f8b">in a thumbnail. Critical details read in context.</text>
+<text x="677" y="4910" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="4943" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="5099" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="5099" font-size="23" font-weight="400" fill="#485f77">The combined impression fails or a required cue disappears.</text>
 </g>
 <g id="goal-delivery">
-<rect x="24" y="4704" width="1032" height="356" rx="14" fill="white"/>
-<rect x="48" y="4722" width="164" height="45" rx="12" fill="#ffda85"/>
-<text x="70" y="4754" font-size="26" font-weight="700" fill="#192e46">GOAL 11</text>
-<text x="232" y="4756" font-size="32" font-weight="700" fill="#192e46">Delivery files</text>
-<text x="50" y="4793" font-size="22" font-weight="700" fill="#485f77">STAGE 12</text>
-<rect x="44" y="4816" width="607" height="186" rx="12" fill="#edf4fd"/>
-<rect x="661" y="4816" width="375" height="186" rx="12" fill="#e1f5ef"/>
-<g transform="translate(60 4827) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="95" y="4848" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
-<g transform="translate(677 4827) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="711" y="4848" font-size="21" font-weight="700" fill="#086354">USER</text>
-<text x="60" y="4883" font-size="27" font-weight="700" fill="#192e46">The recipient can open the artwork</text>
-<text x="60" y="4917" font-size="27" font-weight="700" fill="#192e46">and make any required edits.</text>
-<text x="60" y="4952" font-size="24" font-weight="400" fill="#174f8b">The export reopens and the intended edit</text>
-<text x="60" y="4983" font-size="24" font-weight="400" fill="#174f8b">works without undeclared source files.</text>
-<text x="677" y="4882" font-size="26" font-weight="400" fill="#086354">No choice or</text>
-<text x="677" y="4915" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
-<text x="50" y="5037" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="5037" font-size="23" font-weight="400" fill="#485f77">A dependency is missing or a restricted asset remains embedded.</text>
+<rect x="24" y="5132" width="1032" height="356" rx="14" fill="white"/>
+<rect x="48" y="5150" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="5182" font-size="26" font-weight="700" fill="#192e46">GOAL 12</text>
+<text x="232" y="5184" font-size="32" font-weight="700" fill="#192e46">Delivery files</text>
+<text x="50" y="5221" font-size="22" font-weight="700" fill="#485f77">STAGE 12</text>
+<rect x="44" y="5244" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="5244" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 5255) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="5276" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 5255) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="5276" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="5311" font-size="27" font-weight="700" fill="#192e46">The recipient can open the artwork</text>
+<text x="60" y="5345" font-size="27" font-weight="700" fill="#192e46">and make any required edits.</text>
+<text x="60" y="5380" font-size="24" font-weight="400" fill="#174f8b">The export reopens and the intended edit</text>
+<text x="60" y="5411" font-size="24" font-weight="400" fill="#174f8b">works without undeclared source files.</text>
+<text x="677" y="5310" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="5343" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="5465" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="5465" font-size="23" font-weight="400" fill="#485f77">A dependency is missing or a restricted asset remains embedded.</text>
 </g>
 </svg>

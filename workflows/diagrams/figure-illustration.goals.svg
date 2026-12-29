@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="3588" viewBox="0 0 1080 3588" font-family="Arial, Hiragino Sans, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="4016" viewBox="0 0 1080 4016" font-family="Arial, Hiragino Sans, sans-serif" role="img">
 <title>Character, gesture and contact  /  Goal map</title>
 <rect width="100%" height="100%" fill="#e8eef5"/>
 <text x="28" y="63" font-size="45" font-weight="700" fill="#192e46">Character, gesture and contact / Goal map</text>
@@ -118,76 +118,99 @@
 <text x="209" y="2138" font-size="23" font-weight="400" fill="#485f77">The render changes or a new mark affects the design.</text>
 </g>
 <rect x="24" y="2185" width="1032" height="67" rx="14" fill="#192e46"/>
-<g transform="translate(49 2198) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H7M10 4H14M17 4H21M5 8L12 15L19 8M12 8V15"/><rect x="7" y="17" width="10" height="5" rx="1.3"/></g>
+<g transform="translate(49 2198) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1.3"/><path d="M12 7V16M4 16V11H20V16"/><rect x="1.5" y="16" width="5" height="5" rx="1.3"/><rect x="9.5" y="16" width="5" height="5" rx="1.3"/><rect x="17.5" y="16" width="5" height="5" rx="1.3"/></g>
 <text x="119" y="2229" font-size="32" font-weight="700" fill="white">Keep the figure consistent across roughs</text>
-<g id="goal-rough">
-<rect x="24" y="2262" width="1032" height="448" rx="14" fill="white"/>
+<g id="goal-structure">
+<rect x="24" y="2262" width="1032" height="418" rx="14" fill="white"/>
 <rect x="48" y="2280" width="164" height="45" rx="12" fill="#ffda85"/>
 <text x="70" y="2312" font-size="26" font-weight="700" fill="#192e46">GOAL 06</text>
-<text x="232" y="2314" font-size="32" font-weight="700" fill="#192e46">Aligned figure roughs</text>
-<text x="50" y="2351" font-size="22" font-weight="700" fill="#485f77">STAGE 03–05</text>
+<text x="232" y="2314" font-size="32" font-weight="700" fill="#192e46">Reviewed structure</text>
+<text x="50" y="2351" font-size="22" font-weight="700" fill="#485f77">STAGE 03</text>
 <rect x="44" y="2374" width="607" height="248" rx="12" fill="#edf4fd"/>
 <rect x="661" y="2374" width="375" height="248" rx="12" fill="#e1f5ef"/>
 <g transform="translate(60 2385) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
 <text x="95" y="2406" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
 <g transform="translate(677 2385) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="711" y="2406" font-size="21" font-weight="700" fill="#086354">USER CHOICE</text>
-<text x="60" y="2441" font-size="27" font-weight="700" fill="#192e46">Each artist keeps the same gaze,</text>
-<text x="60" y="2475" font-size="27" font-weight="700" fill="#192e46">contact landmarks and crop.</text>
-<text x="60" y="2510" font-size="24" font-weight="400" fill="#174f8b">Each original matches the gaze, contact</text>
-<text x="60" y="2541" font-size="24" font-weight="400" fill="#174f8b">points and crop in the chosen layout.</text>
-<text x="60" y="2572" font-size="24" font-weight="400" fill="#174f8b">Compare gaze, joint structure and contacts</text>
-<text x="60" y="2603" font-size="24" font-weight="400" fill="#174f8b">in the equal mean and the chosen guide.</text>
-<text x="677" y="2440" font-size="26" font-weight="400" fill="#086354">Keep the equal mean or</text>
-<text x="677" y="2473" font-size="26" font-weight="400" fill="#086354">choose a mix for cleanup.</text>
+<text x="711" y="2406" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="2441" font-size="27" font-weight="700" fill="#192e46">Each pass preserves the approved</text>
+<text x="60" y="2475" font-size="27" font-weight="700" fill="#192e46">spatial relationships before colour.</text>
+<text x="60" y="2510" font-size="24" font-weight="400" fill="#174f8b">The full frame and a critical overlap</text>
+<text x="60" y="2541" font-size="24" font-weight="400" fill="#174f8b">match the layout at the same scale.</text>
+<text x="60" y="2572" font-size="24" font-weight="400" fill="#174f8b">Each artist has a separate drawing and a</text>
+<text x="60" y="2603" font-size="24" font-weight="400" fill="#174f8b">recorded review of support and depth order.</text>
+<text x="677" y="2440" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="2473" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
 <text x="50" y="2657" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="2657" font-size="23" font-weight="400" fill="#485f77">The gaze shifts, a joint becomes</text>
-<text x="209" y="2687" font-size="23" font-weight="400" fill="#485f77">ambiguous or a required contact is lost.</text>
+<text x="209" y="2657" font-size="23" font-weight="400" fill="#485f77">A guide changes or a revision obscures a contact or breaks the pose.</text>
 </g>
-<rect x="24" y="2734" width="1032" height="67" rx="14" fill="#192e46"/>
-<g transform="translate(49 2747) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20H10M5 16C1 13 3 7 10 5"/><path d="M8 16L9 12L19 2L22 5L12 15Z" fill="currentColor" fill-opacity=".10"/><path d="M16 5L19 8M15 20H21"/></g>
-<text x="119" y="2778" font-size="32" font-weight="700" fill="white">Check the character in the finished frame</text>
+<g id="goal-rough">
+<rect x="24" y="2690" width="1032" height="448" rx="14" fill="white"/>
+<rect x="48" y="2708" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="2740" font-size="26" font-weight="700" fill="#192e46">GOAL 07</text>
+<text x="232" y="2742" font-size="32" font-weight="700" fill="#192e46">Aligned figure roughs</text>
+<text x="50" y="2779" font-size="22" font-weight="700" fill="#485f77">STAGE 03–05</text>
+<rect x="44" y="2802" width="607" height="248" rx="12" fill="#edf4fd"/>
+<rect x="661" y="2802" width="375" height="248" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 2813) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="2834" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 2813) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="2834" font-size="21" font-weight="700" fill="#086354">USER CHOICE</text>
+<text x="60" y="2869" font-size="27" font-weight="700" fill="#192e46">Each artist keeps the same gaze,</text>
+<text x="60" y="2903" font-size="27" font-weight="700" fill="#192e46">contact landmarks and crop.</text>
+<text x="60" y="2938" font-size="24" font-weight="400" fill="#174f8b">Each original matches the gaze, contact</text>
+<text x="60" y="2969" font-size="24" font-weight="400" fill="#174f8b">points and crop in the chosen layout.</text>
+<text x="60" y="3000" font-size="24" font-weight="400" fill="#174f8b">Compare gaze, joint structure and contacts</text>
+<text x="60" y="3031" font-size="24" font-weight="400" fill="#174f8b">in the equal mean and the chosen guide.</text>
+<text x="677" y="2868" font-size="26" font-weight="400" fill="#086354">Keep the equal mean or</text>
+<text x="677" y="2901" font-size="26" font-weight="400" fill="#086354">choose a mix for cleanup.</text>
+<text x="50" y="3085" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="3085" font-size="23" font-weight="400" fill="#485f77">The gaze shifts, a joint becomes</text>
+<text x="209" y="3115" font-size="23" font-weight="400" fill="#485f77">ambiguous or a required contact is lost.</text>
+</g>
+<rect x="24" y="3162" width="1032" height="67" rx="14" fill="#192e46"/>
+<g transform="translate(49 3175) scale(1.6666666666666667)" color="#a8d6ff" fill="none" stroke="#a8d6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20H10M5 16C1 13 3 7 10 5"/><path d="M8 16L9 12L19 2L22 5L12 15Z" fill="currentColor" fill-opacity=".10"/><path d="M16 5L19 8M15 20H21"/></g>
+<text x="119" y="3206" font-size="32" font-weight="700" fill="white">Check the character in the finished frame</text>
 <g id="goal-contact">
-<rect x="24" y="2811" width="1032" height="356" rx="14" fill="white"/>
-<rect x="48" y="2829" width="164" height="45" rx="12" fill="#ffda85"/>
-<text x="70" y="2861" font-size="26" font-weight="700" fill="#192e46">GOAL 07</text>
-<text x="232" y="2863" font-size="32" font-weight="700" fill="#192e46">Contact comparison</text>
-<text x="50" y="2900" font-size="22" font-weight="700" fill="#485f77">STAGE 06–10</text>
-<rect x="44" y="2923" width="607" height="186" rx="12" fill="#edf4fd"/>
-<rect x="661" y="2923" width="375" height="186" rx="12" fill="#e1f5ef"/>
-<g transform="translate(60 2934) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="95" y="2955" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
-<g transform="translate(677 2934) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="711" y="2955" font-size="21" font-weight="700" fill="#086354">USER</text>
-<text x="60" y="2990" font-size="27" font-weight="700" fill="#192e46">Matching views show whether the</text>
-<text x="60" y="3024" font-size="27" font-weight="700" fill="#192e46">figure still touches the intended surface.</text>
-<text x="60" y="3059" font-size="24" font-weight="400" fill="#174f8b">Both sides of the contact align with the</text>
-<text x="60" y="3090" font-size="24" font-weight="400" fill="#174f8b">supporting forms in close-up and in the full pose.</text>
-<text x="677" y="2989" font-size="26" font-weight="400" fill="#086354">No choice or</text>
-<text x="677" y="3022" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
-<text x="50" y="3144" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="3144" font-size="23" font-weight="400" fill="#485f77">A hand misses its object or a joint shifts against its support.</text>
+<rect x="24" y="3239" width="1032" height="356" rx="14" fill="white"/>
+<rect x="48" y="3257" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="3289" font-size="26" font-weight="700" fill="#192e46">GOAL 08</text>
+<text x="232" y="3291" font-size="32" font-weight="700" fill="#192e46">Contact comparison</text>
+<text x="50" y="3328" font-size="22" font-weight="700" fill="#485f77">STAGE 06–10</text>
+<rect x="44" y="3351" width="607" height="186" rx="12" fill="#edf4fd"/>
+<rect x="661" y="3351" width="375" height="186" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 3362) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="3383" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 3362) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="3383" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="3418" font-size="27" font-weight="700" fill="#192e46">Matching views show whether the</text>
+<text x="60" y="3452" font-size="27" font-weight="700" fill="#192e46">figure still touches the intended surface.</text>
+<text x="60" y="3487" font-size="24" font-weight="400" fill="#174f8b">Both sides of the contact align with the</text>
+<text x="60" y="3518" font-size="24" font-weight="400" fill="#174f8b">supporting forms in close-up and in the full pose.</text>
+<text x="677" y="3417" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="3450" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="3572" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="3572" font-size="23" font-weight="400" fill="#485f77">A hand misses its object or a joint shifts against its support.</text>
 </g>
 <g id="goal-figure-review">
-<rect x="24" y="3177" width="1032" height="387" rx="14" fill="white"/>
-<rect x="48" y="3195" width="164" height="45" rx="12" fill="#ffda85"/>
-<text x="70" y="3227" font-size="26" font-weight="700" fill="#192e46">GOAL 08</text>
-<text x="232" y="3229" font-size="32" font-weight="700" fill="#192e46">Character review</text>
-<text x="50" y="3266" font-size="22" font-weight="700" fill="#485f77">STAGE 11–12</text>
-<rect x="44" y="3289" width="607" height="217" rx="12" fill="#edf4fd"/>
-<rect x="661" y="3289" width="375" height="217" rx="12" fill="#e1f5ef"/>
-<g transform="translate(60 3300) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
-<text x="95" y="3321" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
-<g transform="translate(677 3300) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
-<text x="711" y="3321" font-size="21" font-weight="700" fill="#086354">USER</text>
-<text x="60" y="3356" font-size="27" font-weight="700" fill="#192e46">The full picture conveys the</text>
-<text x="60" y="3390" font-size="27" font-weight="700" fill="#192e46">intended identity and action.</text>
-<text x="60" y="3425" font-size="24" font-weight="400" fill="#174f8b">The first impression holds when gaze,</text>
-<text x="60" y="3456" font-size="24" font-weight="400" fill="#174f8b">anatomy, hair, clothing and any</text>
-<text x="60" y="3487" font-size="24" font-weight="400" fill="#174f8b">essential prop are checked in context.</text>
-<text x="677" y="3355" font-size="26" font-weight="400" fill="#086354">No choice or</text>
-<text x="677" y="3388" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
-<text x="50" y="3541" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
-<text x="209" y="3541" font-size="23" font-weight="400" fill="#485f77">The face works in isolation but the whole gesture fails.</text>
+<rect x="24" y="3605" width="1032" height="387" rx="14" fill="white"/>
+<rect x="48" y="3623" width="164" height="45" rx="12" fill="#ffda85"/>
+<text x="70" y="3655" font-size="26" font-weight="700" fill="#192e46">GOAL 09</text>
+<text x="232" y="3657" font-size="32" font-weight="700" fill="#192e46">Character review</text>
+<text x="50" y="3694" font-size="22" font-weight="700" fill="#485f77">STAGE 11–12</text>
+<rect x="44" y="3717" width="607" height="217" rx="12" fill="#edf4fd"/>
+<rect x="661" y="3717" width="375" height="217" rx="12" fill="#e1f5ef"/>
+<g transform="translate(60 3728) scale(1.0833333333333333)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
+<text x="95" y="3749" font-size="21" font-weight="700" fill="#174f8b">OUTCOME AND CRITERIA</text>
+<g transform="translate(677 3728) scale(1.0833333333333333)" color="#086354" fill="none" stroke="#086354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4H3V21H20V13"/><path d="M8 11L12 15L22 4"/></g>
+<text x="711" y="3749" font-size="21" font-weight="700" fill="#086354">USER</text>
+<text x="60" y="3784" font-size="27" font-weight="700" fill="#192e46">The full picture conveys the</text>
+<text x="60" y="3818" font-size="27" font-weight="700" fill="#192e46">intended identity and action.</text>
+<text x="60" y="3853" font-size="24" font-weight="400" fill="#174f8b">The first impression holds when gaze,</text>
+<text x="60" y="3884" font-size="24" font-weight="400" fill="#174f8b">anatomy, hair, clothing and any</text>
+<text x="60" y="3915" font-size="24" font-weight="400" fill="#174f8b">essential prop are checked in context.</text>
+<text x="677" y="3783" font-size="26" font-weight="400" fill="#086354">No choice or</text>
+<text x="677" y="3816" font-size="26" font-weight="400" fill="#086354">approval needed.</text>
+<text x="50" y="3969" font-size="21" font-weight="700" fill="#485f77">REOPEN IF</text>
+<text x="209" y="3969" font-size="23" font-weight="400" fill="#485f77">The face works in isolation but the whole gesture fails.</text>
 </g>
 </svg>

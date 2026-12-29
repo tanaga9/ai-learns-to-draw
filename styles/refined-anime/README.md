@@ -24,6 +24,8 @@ Agree on the character, gesture, essential contacts, mood and framing constraint
 
 Before assignment, consolidate either route in the [shared rough brief](../../templates/rough-brief.md). Record the pose, expression, silhouette, hair, clothing, light and the source for each. Preserve what conveys composure and where the softer detail should survive. Reuse settled decisions without requesting another approval.
 
+At 03, [check each artist's structure before colour](../../techniques/ensemble-rough-sketching.md#check-structure-before-colour). With 3D, [compare against the saved camera](../../library/visual_review/structure.md). Check the head turn against the neck, the far limbs behind nearer forms and both sides of each grip. Fit hair, clothing and footwear to the checked pose. Recheck silhouettes, weight and light in grayscale before mixing.
+
 ### Optional composition sketches at 00
 
 Draw new compositions **only when the user explicitly requests sketches**. An open camera choice, a Mood Board request or a hand-drawn guide alone leaves the standard route unchanged.

@@ -33,7 +33,9 @@ At 01–05 test the most consequential overlap at thumbnail size. [Choose the la
 
 After render approval, [return to the same board](../techniques/visual-brief.md#return-to-the-board-at-02) before previews or roughs. Show the approved view beside the original guides. Refine the face, hair and garment shapes around the approved pose. Resolve conflicting contacts before assignment and record the choices in the shared rough brief.
 
-Give the rough artists the same [character cues](../templates/character-design.md), contact landmarks and crop. Mark provisional mannequin shapes and colours. Use [moderate figure detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs) in each colour rough. Keep local contours open. When all three are ready, [open Rough Mixer](../techniques/ensemble-rough-sketching.md#choose-a-mix). Inspect expression, support, gesture and essential props in every rough, the equal mean and the selected guide.
+Give the rough artists the same [character cues](../templates/character-design.md), contact landmarks and crop. Mark provisional mannequin shapes and colours. [Check each structure before colour](../techniques/ensemble-rough-sketching.md#check-structure-before-colour). Follow the near and far limbs through overlaps, including any hidden joints. Compare the grip and weight against the supporting objects.
+
+Use [moderate figure detail](../techniques/figure-drawing.md#default-detail-for-colour-roughs) in each colour rough. Keep local contours open. Recheck contacts after clothing and light. When all three are ready, [open Rough Mixer](../techniques/ensemble-rough-sketching.md#choose-a-mix). Inspect expression, support, gesture and essential props in every rough, the equal mean and the selected guide.
 
 ## 06–12 · Preserve presence
 

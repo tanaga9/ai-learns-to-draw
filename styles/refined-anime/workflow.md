@@ -14,9 +14,9 @@ config:
 flowchart TB
   p_brief["00 · Agree on what to draw<br/>GOAL 01 · Visual Development Board<br/>Run when visual comparison, a user sketch or a board is needed, or 3D is planned<br/>GOAL 02 · Written visual brief — approval required"]:::approval
   p_composition["01–02 · Stage the gesture and camera<br/>GOAL 03 · Adjustable 3D layout<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 04 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
-  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 05 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
-  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 06 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
-  p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when reconstructing editable marks<br/>GOAL 07 · Editable vector redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 08 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 09 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
+  p_guide["03–05 · Prepare the cleanup guide<br/>GOAL 05 · Reviewed structure<br/>GOAL 06 · One matching rough per artist<br/>05 · Check the guide<br/>In parallel · Eyes and face / Hair and cloth"]:::standard
+  p_cleanup["06–07 · Preserve the expression through cleanup<br/>GOAL 07 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
+  p_finish["08–10 · Give the user control over the finish<br/>Choose only the steps needed<br/>08 · Redraw selected forms<br/>Run when reconstructing editable marks<br/>GOAL 08 · Editable vector redraw<br/>09 · Unify the lighting<br/>Run when assembling layers<br/>GOAL 09 · Source picker by region<br/>Offer when the user wants to mix sources by region<br/>10 · Test one change<br/>Run when a refinement is needed<br/>GOAL 10 · Independent adjustments<br/>Offer when the user wants sliders or the strength is undecided"]:::optional
   p_delivery["11–12 · Review and deliver the whole picture"]:::standard
   p_brief --> p_composition
   p_composition --> p_guide
@@ -180,30 +180,57 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
 
 - **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+- **MUST** For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.
 
 **Done when** Every artist can use the same anchors and knows what remains open.
 
-### 03 · Direct all three roughs (`roughs`)
+### 03 · Check structure before colour (`structure`)
 
 **Requires approval at** `direction`
 
 **Project State gate** `rough`
 
-**Agent** Give all three artists the same brief, design references and layout. Each draws and revises independently.
+**Agent** Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
 
 - **MUST** If a composition sketch was selected, verify that each artist opens the same image ID and revision used for layout.
 - **MUST** Record agreed exceptions first. Apply the render only within its approved scope.
 - **MUST** Use the agreed 2D layout for structure. When using 3D, verify approval and share the render only for the camera, pose or contacts it establishes.
+- **MUST** Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
+- **MUST** Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Return broken or uncertain supports to the same artist before colour.
+
+**Agent check** Can the viewer follow the forms through overlaps and identify their supports?
+
+**GOAL 05 · Reviewed structure** (`structure`)
+
+**Outcome** Each pass preserves the approved spatial relationships before colour.
+
+**Criteria**
+
+- The full frame and a critical overlap match the layout at the same scale.
+- Each artist has a separate drawing and a recorded review of support and depth order.
+
+**Reopen if**
+
+- A guide changes or a revision obscures a contact or breaks the pose.
+
+**Done when** The lead has checked each current structure and resolved critical uncertainties.
+
+### 03 · Draw the colour roughs (`roughs`)
+
+**Requires approval at** `direction`
+
+**Agent** Each artist develops their own checked structure into a colour rough.
+
 - **MUST** Follow the brief and agreed design references for identity, gaze target, expression, hairstyle, hair volume, garment design, silhouette, palette and mood.
 - **MUST** Redraw hair flow, folds and overlaps around the posed body and supports. Rebuild shadows using the approved light or the agreed design if lighting is provisional.
-- **MUST** Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
 - **MUST** Keep the three passes isolated and save each original.
+- **MUST** Fit design and lighting to each checked structure. Compare against the layout again at the same scale, including grayscale. Reopen the structure if contacts, weight or depth order drift.
 - **MUST** Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
 - **MUST NOT** Trace the reference or share other candidates, board annotations or peer roughs.
 
 **Agent check** Do the chosen hair and clothing designs fit the approved pose and contacts?
 
-**GOAL 05 · One matching rough per artist** (`rough`)
+**GOAL 06 · One matching rough per artist** (`rough`)
 
 **Outcome** Each rough matches the chosen pose and framing.
 
@@ -277,7 +304,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Did cleanup preserve the warmth visible in the guide?
 
-**GOAL 06 · Cleanup gallery** (`comparison`)
+**GOAL 07 · Cleanup gallery** (`comparison`)
 
 **Outcome** Users can compare full images and matching close-ups.
 
@@ -307,7 +334,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Do the same overlaps and expression survive the redraw?
 
-**GOAL 07 · Editable vector redraw** (`redraw`)
+**GOAL 08 · Editable vector redraw** (`redraw`)
 
 **Outcome** The chosen parts can be edited as vector paths.
 
@@ -333,7 +360,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Do the edges and shadows agree across layers?
 
-**GOAL 08 · Source picker by region** (`regions`)
+**GOAL 09 · Source picker by region** (`regions`)
 
 **Outcome** Switching one region’s source leaves the rest unchanged.
 
@@ -361,7 +388,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Does the focal point read more clearly without losing warmth?
 
-**GOAL 09 · Independent adjustments** (`controls`)
+**GOAL 10 · Independent adjustments** (`controls`)
 
 **Outcome** Users can preview each effect and share its settings.
 
@@ -401,5 +428,5 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ## Where to resume
 
-- **04 · Open Rough Mixer** If the agent check fails, resume at **03 · Direct all three roughs** (`roughs`).
+- **04 · Open Rough Mixer** If the agent check fails, resume at **03 · Draw the colour roughs** (`roughs`).
 - **07 · Inspect each result** If the agent check fails, resume at **06 · Direct the cleanup** (`cleanup`).

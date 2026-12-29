@@ -41,9 +41,32 @@ s.render.stamp_font_size = 12
 bpy.data.objects.remove(bpy.data.objects["Cube"], do_unlink=True)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=.15, location=(.6, -.4, .25))
 bpy.context.object.name = "Target"
+s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 400, 300, 50
+s.camera.location = (0, 0, 5)
+s.camera.rotation_euler = (0, 0, 0)
+s.camera.data.shift_x = .1
+s.frame_set(3)
+bpy.ops.object.empty_add(location=(0, 0, 0))
+bpy.context.object.name = "Origin"
 bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
 """, "--", str(scene))
     cfg = root/"shot.json"
+    # Use a shifted saved camera and scaled dimensions, with no orbit overrides.
+    original = scene.read_bytes()
+    folder = root/"structure"
+    folder.mkdir()
+    export = ("-P", str(HERE/"structure.py"), "--", str(scene), str(cfg), str(folder))
+    cfg.write_text('{"rotations":[]}')
+    blender(*export, error="overrides are forbidden")
+    cfg.write_text('{"points":{"centre":{"object":"Origin"}}}')
+    blender(*export)
+    result = json.loads((folder/"projection.json").read_text())
+    assert result["size"] == [200, 150]
+    assert result["view"]["frame"] == 3 and result["view"]["camera"] == "Camera"
+    assert result["points"]["centre"]["xy"] == [80, 75]
+    assert result["points"]["centre"]["depth"] == 5
+    assert scene.read_bytes() == original
+
     cfg.write_text(json.dumps(dict(size=[192, 144], target=[0, 0, 0], distance=5,
                                    lens_mm=48, views=[[0, 0], [90, 0]],
                                    points={"centre": {"object": "Target"}})))
@@ -74,6 +97,62 @@ for i in range(2):
 if errors:
     raise AssertionError(errors)
 """, "--", str(folder))
+
+
+def check_saved_projection(root):
+    scene = root / "offset.blend"
+    blender("--python-expr", """
+import bpy, sys
+s = bpy.context.scene
+s.camera.location = (0, 0, 5)
+s.camera.rotation_euler = (0, 0, 0)
+s.camera.data.type = "ORTHO"
+s.camera.data.ortho_scale = 8
+s.render.resolution_x = s.render.resolution_y = 200
+s.render.resolution_percentage = 100
+s.render.engine = "CYCLES"
+s.cycles.samples = 1
+s.render.film_transparent = True
+s.render.use_stamp = s.render.use_stamp_filename = s.render.use_stamp_note = True
+s.render.stamp_note_text = "PRIVATE_TEST_NOTE"
+cube = s.objects["Cube"]
+for viewport, strength in [(False, 2), (True, -1)]:
+    mod = cube.modifiers.new("Offset", "DISPLACE")
+    mod.direction, mod.strength, mod.mid_level = "X", strength, 0
+    mod.show_viewport, mod.show_render = viewport, not viewport
+bpy.ops.object.armature_add()
+bpy.context.object.name = "Rig"
+bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
+""", "--", str(scene))
+    original = scene.read_bytes()
+    cfg = root / "vertices.json"
+    points = {str(i): {"object": "Cube", "vertex": i} for i in range(8)}
+    points["joint"] = {"object": "Rig", "bone": "Bone"}
+    for passes in (True, False):
+        dest = root / ("lit" if passes else "projection-only")
+        dest.mkdir()
+        config = dict(points=points, passes=passes)
+        if passes:
+            config["shadow_masks"] = {"cube": {"objects": ["Cube"]}}
+        cfg.write_text(json.dumps(config))
+        blender("-P", str(HERE/"structure.py"), "--", str(scene), str(cfg), str(dest))
+        projected = json.loads((dest / "projection.json").read_text())["points"]
+        assert projected.pop("joint")["xy"] == [100, 100]
+        xs = {v["xy"][0] for v in projected.values()}
+        assert xs == {125, 175}, xs
+        assert scene.read_bytes() == original
+        if not passes:
+            assert not (dest / "render.png").exists()
+            continue
+        for png in dest.glob("*.png"):
+            raw = png.read_bytes()
+            assert b"offset.blend" not in raw and b"PRIVATE_TEST_NOTE" not in raw, png
+        blender("--python-expr", """
+import bpy, sys
+mask = bpy.data.images.load(sys.argv[-1])
+xs = [i % mask.size[0] for i, v in enumerate(mask.pixels[:][::4]) if v > .5]
+assert min(xs) == 125 and max(xs) == 174
+""", "--", str(dest / "mask-cube.png"))
 
 
 def inspect(folder):
@@ -115,6 +194,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         check_render(root)
+        check_saved_projection(root)
         run(root/"demo")
         inspect(root/"demo")
         run(root/"demo", error="FileExistsError")

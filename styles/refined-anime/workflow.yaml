@@ -156,33 +156,58 @@ phases:
           action: Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
           must:
             - rule: finalize-rough-brief
+            - rule: transfer-layout
         done_when: Every artist can use the same anchors and knows what remains open.
 
-      - id: roughs
+      - id: structure
         stage: "03"
-        title: Direct all three roughs
+        title: Check structure before colour
         icon: share
-        kind: dark
         inputs: [rough-brief]
         requires_approval: direction
         gate: rough
         agent:
-          action: Give all three artists the same brief, design references and layout. Each draws and revises independently.
+          action: Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
           must:
             - If a composition sketch was selected, verify that each artist opens the same image ID and revision used for layout.
             - Record agreed exceptions first. Apply the render only within its approved scope.
             - Use the agreed 2D layout for structure. When using 3D, verify approval and share the render only for the camera, pose or contacts it establishes.
+            - Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
+            - rule: review-structure
+          check: Can the viewer follow the forms through overlaps and identify their supports?
+        goal:
+          id: structure
+          number: 5
+          title: Reviewed structure
+          outcome: Each pass preserves the approved spatial relationships before colour.
+          criteria:
+            - The full frame and a critical overlap match the layout at the same scale.
+            - Each artist has a separate drawing and a recorded review of support and depth order.
+          reopen_if:
+            - A guide changes or a revision obscures a contact or breaks the pose.
+        done_when: The lead has checked each current structure and resolved critical uncertainties.
+
+      - id: roughs
+        stage: "03"
+        title: Draw the colour roughs
+        icon: share
+        kind: dark
+        inputs: [structure]
+        requires_approval: direction
+        agent:
+          action: Each artist develops their own checked structure into a colour rough.
+          must:
             - Follow the brief and agreed design references for identity, gaze target, expression, hairstyle, hair volume, garment design, silhouette, palette and mood.
             - Redraw hair flow, folds and overlaps around the posed body and supports. Rebuild shadows using the approved light or the agreed design if lighting is provisional.
-            - Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
             - Keep the three passes isolated and save each original.
+            - rule: check-colour
             - rule: revise-independent-roughs
           must_not:
             - Trace the reference or share other candidates, board annotations or peer roughs.
           check: Do the chosen hair and clothing designs fit the approved pose and contacts?
         goal:
           id: rough
-          number: 5
+          number: 6
           title: One matching rough per artist
           outcome: Each rough matches the chosen pose and framing.
           criteria:
@@ -269,7 +294,7 @@ phases:
           check: Did cleanup preserve the warmth visible in the guide?
         goal:
           id: comparison
-          number: 6
+          number: 7
           title: Cleanup gallery
           outcome: Users can compare full images and matching close-ups.
           when: {min_cleanup_candidates: 2}
@@ -297,7 +322,7 @@ phases:
           check: Do the same overlaps and expression survive the redraw?
         goal:
           id: redraw
-          number: 7
+          number: 8
           title: Editable vector redraw
           outcome: The chosen parts can be edited as vector paths.
           criteria:
@@ -320,7 +345,7 @@ phases:
           check: Do the edges and shadows agree across layers?
         goal:
           id: regions
-          number: 8
+          number: 9
           title: Source picker by region
           outcome: Switching one region’s source leaves the rest unchanged.
           when: the user wants to mix sources by region
@@ -344,7 +369,7 @@ phases:
           check: Does the focal point read more clearly without losing warmth?
         goal:
           id: controls
-          number: 9
+          number: 10
           title: Independent adjustments
           outcome: Users can preview each effect and share its settings.
           when: the user wants sliders or the strength is undecided

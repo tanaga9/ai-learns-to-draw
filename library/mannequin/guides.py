@@ -64,9 +64,23 @@ def geometry(scene, config):
         bone.rotation_euler = tuple(math.radians(n) for n in angles)
     bpy.context.view_layer.update()
     deps = bpy.context.evaluated_depsgraph_get()
+    points = evaluated_points(scene, config, deps)
+    masks = []
+    for name in config.get("occluders", []):
+        obj = scene.objects[name].evaluated_get(deps)
+        mesh = obj.data
+        masks.append(BVHTree.FromPolygons(
+            [obj.matrix_world @ v.co for v in mesh.vertices],
+            [p.vertices[:] for p in mesh.polygons]))
+    return points, masks
+
+
+def evaluated_points(scene, config, deps):
     points = {}
     for label, spec in config["points"].items():
         obj = scene.objects[spec["object"]].evaluated_get(deps)
+        if not obj.is_evaluated:
+            raise ValueError(f"Missing evaluated object for {label}")
         if "bone" in spec and "vertex" in spec:
             raise ValueError(f"Ambiguous anchor: {label}")
         if "bone" in spec:
@@ -79,14 +93,15 @@ def geometry(scene, config):
         else:
             local = Vector((0, 0, 0))
         points[label] = obj.matrix_world @ local
-    masks = []
-    for name in config.get("occluders", []):
-        obj = scene.objects[name].evaluated_get(deps)
-        mesh = obj.data
-        masks.append(BVHTree.FromPolygons(
-            [obj.matrix_world @ v.co for v in mesh.vertices],
-            [p.vertices[:] for p in mesh.polygons]))
-    return points, masks
+    return points
+
+
+def disable_stamps(render):
+    # Burn-in and PNG metadata are independent. Disable both in this process.
+    render.use_stamp = False
+    for name in dir(render):
+        if name.startswith("use_stamp_"):
+            setattr(render, name, False)
 
 
 def camera(scene, config):
@@ -111,20 +126,17 @@ def camera(scene, config):
     r.pixel_aspect_x = r.pixel_aspect_y = 1
     r.use_border = r.use_compositing = r.use_sequencer = False
     r.use_multiview = False
-    # Burn-in and PNG metadata are independent. Disable both in this process.
-    r.use_stamp = False
-    for name in dir(r):
-        if name.startswith("use_stamp_"):
-            setattr(r, name, False)
+    disable_stamps(r)
     r.image_settings.file_format = 'PNG'
     r.image_settings.color_mode = 'RGBA'
     return cam
 
 
-def project(scene, cam, world, masks, tolerance):
+def project(scene, cam, world, masks, tolerance, *, size=None):
     u, v, depth = world_to_camera_view(scene, cam, world)
     r = scene.render
-    xy = [round(u * r.resolution_x, 3), round((1 - v) * r.resolution_y, 3)]
+    width, height = size or (r.resolution_x, r.resolution_y)
+    xy = [round(u * width, 3), round((1 - v) * height, 3)]
     if not (cam.data.clip_start <= depth <= cam.data.clip_end and
             0 <= u <= 1 and 0 <= v <= 1):
         state = "outside"
@@ -136,7 +148,7 @@ def project(scene, cam, world, masks, tolerance):
         blocked = any(tree.ray_cast(start, ray.normalized(),
                       max(0, ray.length - tolerance))[0] is not None for tree in masks)
         state = "occluded" if blocked else "clear"
-    return dict(xyz=list(world), xy=xy, state=state)
+    return dict(xyz=list(world), xy=xy, depth=depth, state=state)
 
 
 def svg(path, points, config):

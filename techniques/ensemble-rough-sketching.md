@@ -44,6 +44,14 @@ For independent agent drawings, assign one drawing subagent per pass. Use separa
 
 Each artist may inspect their own drawing. Keep comparisons with the lead and user while independent revisions remain possible. Record shared models, guides or other dependencies. If an artist saw another production pass, label their subsequent work as an informed variation. Jittering or blurring one drawing does not produce independent proposals.
 
+## Check structure before colour
+
+1. **Prepare the handoff.** Check the rough gate. Share the agreed 2D layout and, where applicable, [guides from the approved camera](../library/visual_review/structure.md) within scope. Mark which forms pass in front, which parts are hidden and which landmarks are estimates. Give each artist a separate destination for each return.
+2. **Stop at construction.** Each artist saves a full-frame structural drawing with simple masses, axes, overlaps, supports and contact shapes. Include adjacent objects and the far side of the pose. Leave out decorative detail, finished clothing, hair rendering and lighting. Block in an essential garment or prop when it carries weight or determines the silhouette.
+3. **Review independently.** The lead first reads the whole at delivery size. Compare each drawing with the layout at matching scale. Inspect a critical crop and its context. Follow each limb to its attachment, check what hides and reveals it, and check the contact against both surfaces. Inspect again with guides hidden. Record the versions, observation and keep, revise or uncertain decision for each pass. No distance threshold establishes a convincing support.
+4. **Resolve before colour.** Return a broken or uncertain essential relationship privately to its artist. Preserve prior versions and review the new drawing. Record the `structure` goal against the current drawings and guides in Project State. Once all required passes hold, verify each current review and continue in the same sessions. This also applies to a requested single rough within its agreed scope.
+5. **Check again.** Each artist builds on their own structure. Fit the design to the forms, then add colour and light. Compare with the checked drawing and the layout in colour and grayscale. If the structure holds but the treatment hides a contact, repair the treatment. If the pose moved, reopen construction. Send only completed production roughs to 04. Keep construction images, guides, marks and review pages out of the mean and cleanup inputs.
+
 ## Revise the independent passes
 
 1. At 03, identify the requested starting version for each affected pass. Otherwise use that artist's latest independent source. State the effect to change, what must survive and how to check it. Resolve any change to approved direction or layout first and [check the rough gate](../library/project_state/README.md#check-user-approval) again.

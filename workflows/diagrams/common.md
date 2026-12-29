@@ -17,10 +17,10 @@ flowchart TB
   p_explore --> stop_study(["Comparison only · END"])
   p_direction["00 · Agree on the production direction<br/>GOAL 03 · Production brief — approval required"]:::approval
   p_layout["01–02 · Set the composition<br/>GOAL 04 · Composition study<br/>GOAL 05 · Camera render<br/>Approval required when the brief requires 3D or a spatial question needs it<br/>GOAL 06 · Design review on the same board<br/>Run when the brief requires 3D or a spatial question needs it"]:::approval
-  p_guide["03–05 · Build a reliable guide<br/>GOAL 07 · One rough per artist<br/>In parallel · Rough A / Rough B / Rough C<br/>GOAL 08 · Reviewed cleanup guide"]:::standard
-  p_cleanup["06–07 · Choose a sound cleanup<br/>GOAL 09 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
+  p_guide["03–05 · Build a reliable guide<br/>GOAL 07 · Reviewed structure<br/>GOAL 08 · One rough per artist<br/>In parallel · Rough A / Rough B / Rough C<br/>GOAL 09 · Reviewed cleanup guide"]:::standard
+  p_cleanup["06–07 · Choose a sound cleanup<br/>GOAL 10 · Cleanup gallery<br/>Offer when two or more cleanups need comparison"]:::standard
   p_finish["08–10 · Match the delivery requirements<br/>Choose one · Raster / Editable"]:::standard
-  p_delivery["11–12 · Check the whole picture and files<br/>GOAL 10 · Whole-picture review<br/>GOAL 11 · Delivery files"]:::standard
+  p_delivery["11–12 · Check the whole picture and files<br/>GOAL 11 · Whole-picture review<br/>GOAL 12 · Delivery files"]:::standard
   p_brief --> p_explore
   p_brief -. skip .-> p_direction
   p_explore -->|"Production"| p_direction
@@ -233,19 +233,46 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
 
 - **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature and resolve conflicts before assignment.
+- **MUST** For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.
 
 **Done when** Every artist can use the same anchors and knows what remains open.
 
-### 03 · Draw one composition (`roughs`)
+### 03 · Check structure before colour (`structure`)
 
 **Requires approval at** `direction`
 
 **Project State gate** `rough`
 
-**Agent** Each artist draws and revises one rough using the shared anchors.
+**Agent** Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
+
+- **MUST** Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Return broken or uncertain supports to the same artist before colour.
+
+**Agent check** Can the viewer follow the forms through overlaps and identify their supports?
+
+**GOAL 07 · Reviewed structure** (`structure`)
+
+**Outcome** Each pass preserves the approved spatial relationships before colour.
+
+**Criteria**
+
+- The full frame and a critical overlap match the layout at the same scale.
+- Each artist has a separate drawing and a recorded review of support and depth order.
+
+**Reopen if**
+
+- A guide changes or a revision obscures a contact or breaks the pose.
+
+**Done when** The lead has checked each current structure and resolved critical uncertainties.
+
+### 03 · Draw the colour roughs (`roughs`)
+
+**Requires approval at** `direction`
+
+**Agent** Each artist colours their own checked structure and revises it independently.
 
 - **MUST** Check current render approval when using 3D.
 - **MUST** Keep the three passes isolated and preserve each original.
+- **MUST** Fit design and lighting to each checked structure. Compare against the layout again at the same scale, including grayscale. Reopen the structure if contacts, weight or depth order drift.
 - **MUST** Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
 
 **In parallel**
@@ -254,7 +281,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **Rough B** Artist 2
 - **Rough C** Artist 3
 
-**GOAL 07 · One rough per artist** (`rough`)
+**GOAL 08 · One rough per artist** (`rough`)
 
 **Outcome** Each pass tests a different rendering of the same composition.
 
@@ -288,7 +315,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Do the independent passes offer enough alternatives?
 
-**GOAL 08 · Reviewed cleanup guide** (`guide`)
+**GOAL 09 · Reviewed cleanup guide** (`guide`)
 
 **Outcome** The guide separates fixed relationships from shapes cleanup may refine.
 
@@ -328,7 +355,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Agent check** Does the cleanup preserve the relationships in a sound guide?
 
-**GOAL 09 · Cleanup gallery** (`comparison`)
+**GOAL 10 · Cleanup gallery** (`comparison`)
 
 **Outcome** The user can switch between candidates at the same scale.
 
@@ -372,7 +399,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Record actual human feedback separately from agent judgments and automated checks.
 
-**GOAL 10 · Whole-picture review** (`final-review`)
+**GOAL 11 · Whole-picture review** (`final-review`)
 
 **Outcome** The finished image can be judged independently of the intermediate checks.
 
@@ -392,7 +419,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Keep the artwork, a representative preview and the study notes.
 
-**GOAL 11 · Delivery files** (`delivery`)
+**GOAL 12 · Delivery files** (`delivery`)
 
 **Outcome** The recipient can open the artwork and make any required edits.
 
@@ -408,5 +435,5 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ## Where to resume
 
-- **05 · Inspect the guide** If the agent check fails, resume at **03 · Draw one composition** (`roughs`).
+- **05 · Inspect the guide** If the agent check fails, resume at **03 · Draw the colour roughs** (`roughs`).
 - **07 · Review each return** If the agent check fails, resume at **06 · Clean up the guide** (`cleanup`).

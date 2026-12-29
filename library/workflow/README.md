@@ -99,6 +99,7 @@ phases:
 Most rules and conditions are plain text. These production checks use structured values.
 
 - In `agent.must`, use `- rule: choose-layout` before the optional 3D group and `- rule: finalize-rough-brief` where both routes rejoin before assignment.
+- Use `transfer-layout` at the shared brief, `review-structure` at the internal `structure` goal with the rough gate, then `check-colour` at the roughs. The lead [verifies each review](../visual_review/structure.md) before colour. Rendering the diagram does not run the check.
 - In `agent.must`, use `- rule: revise-independent-roughs` at the rough assignment to keep revisions with each artist and repeat blending and review.
 - Use `- rule: open-rough-mixer` at 04 and `- rule: use-selected-guide` at 05. The figure summary combines these in its 03–05 step. The lead runs the [mixer command](../rough_mixer/README.md) when the current set is complete. Rendering the workflow only describes this action.
 - Use `- rule: repair-mean-on-copy` for the guide check. If the mean obscures a required cue or relationship, preserve the original and try the repair on a copy. Edit the shared wording in [the compiler](definition.mjs). The tests verify the rule ID, its placement and its appearance in the views. Review changes to the meaning of the wording directly.
