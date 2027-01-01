@@ -227,9 +227,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Requires approval at** `direction`
 
-**Agent** Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+**Agent** Combine the agreed layout and design. Choose how to draw and test the key gesture.
 
 - **MUST** Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature. Separate fixed cues, adaptations, artist choices and exclusions. Resolve conflicts before assignment.
+- **MUST** Set priorities by feature using the agreed 2D layout or reviewed 3D cues. Use techniques/figure-roughs.md to give each selected risk a drawing operation, a fixed relationship and a visible test. Leave contours open.
 - **MUST** For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.
 
 **Done when** Every artist can use the same anchors and knows what remains open.
@@ -246,6 +247,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Record agreed exceptions first. Apply the render only within its approved scope.
 - **MUST** Use the agreed 2D layout for structure. When using 3D, verify approval and share the render only for the camera, pose or contacts it establishes.
 - **MUST** Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
+- **MUST** Apply the brief's structural tests with guides hidden. Record what carries the action and what remains unclear in each pass.
 - **MUST** Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Check each change against the brief. Return broken or uncertain supports to the same artist before colour.
 
 **Agent check** Can the viewer follow the forms through overlaps and identify their supports?
@@ -274,6 +276,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Follow the brief and agreed design references for identity, gaze target, expression, hairstyle, hair volume, garment design, silhouette, palette and mood.
 - **MUST** Redraw hair flow, folds and overlaps around the posed body and supports. Rebuild shadows using the approved light or the agreed design if lighting is provisional.
 - **MUST** Keep the three passes isolated and save each original.
+- **MUST** Repeat the applicable tests after adding hair, clothing and light. Check composure and the softer cue together at delivery size.
 - **MUST** Fit design and lighting to each checked structure. Compare against the layout again at the same scale, including grayscale. Reopen the structure if contacts, weight or depth order drift.
 - **MUST** Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
 - **MUST NOT** Trace the reference or share other candidates, board annotations or peer roughs.
@@ -313,6 +316,8 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 ### 05 · Check the guide (`inspect`)
 
 **Agent** Compare each rough, the mean and the chosen mix with the design and layout.
+
+- **MUST** Repeat the brief's visible tests. Distinguish a shared drawing error from a cue lost only in the blend.
 
 **In parallel**
 

@@ -14,6 +14,86 @@ The fixture changes a sleeve and moves the head of the figure in the doorway. Op
 
 [Prepare saved-camera guides and compare roughs](structure.md) offline. Review the construction before colour and verify the same drawing and guides when work resumes.
 
+## Offline feedback
+
+Choose a [review question](../../docs/visual-review-benchmark.md#choose-a-question). Use a new revision for any change to images, order, side assignment, prompt, scale or display conditions. Only opaque IDs, rendered works and viewer instructions belong in the viewer. [Keep predictions and scoring separate](benchmark/README.md).
+
+Load [review-session.js](review-session.js) and the relevant feedback script as classic scripts in an offline page. The same scripts support Node via `require`. This example assumes the page supplies its revision, ordered IDs, export buttons and a hidden read-only textarea for manual copy.
+
+```js
+const codec = SingleFeedback.create(revision, ids)
+const session = ReviewSession.create(codec)
+try {
+  session.resume()
+} catch {
+  showMessage('Could not resume. You can import a saved JSON file.')
+}
+function answer(index, rating, note) {
+  session.set(index, {rating, note})
+  try {
+    session.save()
+  } catch {
+    showMessage('Local storage unavailable. Save a JSON file before leaving.')
+  }
+  showItem(session.next()) // -1 when every slot has an answer
+}
+saveButton.onclick = () => session.download()
+copyButton.onclick = async () => {
+  const copied = await session.copy(copyField)
+  showMessage(copied ? 'Copied' : 'Copy the selected text.')
+}
+```
+
+Use a separate browser profile or storage per respondent. `save()` and `resume()` use local storage keyed by format and revision. A local file may have no persistent storage. Make JSON export available throughout. To import, confirm replacement of any current answers, call `session.restore(await file.text())` and save again. Invalid data throws before replacing any answer. `session.json()` returns the same text used for download and copy. `session.answers()` returns a snapshot. Use zero-based indices and `session.set(index, null)` to undo. Keep notes and responses private.
+
+Changing or restoring answers clears and hides the manual copy field. Copy or download again after an edit. A previous download or system clipboard entry still contains the earlier answers.
+
+### Single feedback
+
+[single-feedback.js](single-feedback.js) accepts a 1–5 integer grade or the string `"skip"` in `rating`. A note, viewport and displayed image dimensions are optional. Record dimensions as positive integer pairs in CSS pixels. Supply the scale on the page. Keep the grade anchors and viewing conditions with the protocol. Where exact size matters, check recorded dimensions against that protocol before interpreting scores.
+
+```js
+const single = SingleFeedback.create('example-edition', ['a', 'b', 'c'])
+const partial = single.encode([
+  {rating: 4, note: 'Clear gaze', viewport: [960, 720], display: [400, 500]},
+  {rating: 'skip'},
+  null
+])
+const answers = single.decode(partial)
+```
+
+Both formats require one ordered slot per ID. An answer object passed to `encode` or `session.set` may include an `id`. If present, it must match the ID assigned to that slot. A mismatch rejects the update and preserves existing answers. A skip is a completed response. A null slot is unanswered. The [scorer](benchmark/README.md) rejects unfinished rounds.
+
+### Paired feedback
+
+For a custom left/right study, embed [paired-feedback.js](paired-feedback.js) in the offline page or load it as a classic script. Give `PairedFeedback.create(revision, ids)` a revision string and the ordered array of unique string IDs. Derive the revision from the source image digests, pair order, left/right assignment, prompt and viewing conditions. Keep the answer key in the study. Use opaque IDs to preserve masking.
+
+Use `ReviewSession.create(PairedFeedback.create(revision, ids))` with `session.set(index, choice)`. Preserve the distinction between a completed decision, an explicit skip and an unanswered pair.
+
+| Choice | Meaning |
+| --- | --- |
+| `left` or `right` | Choose that side |
+| `tie` | Both alternatives are equally good for this question |
+| `neither` | Both alternatives are unacceptable |
+| `skip` | Cannot judge |
+| `null` | No answer yet |
+
+To record viewing conditions, pass an object with `choice` and optional `viewport` and `display`. Record each size as a positive integer width and height in CSS pixels at the moment of the answer. Use the actual displayed image sizes in left, right order. For a correction, supply the measurements again with the new choice. An unanswered slot stays `null`.
+
+```js
+const paired = PairedFeedback.create('example-edition', ['a', 'b'])
+const session = ReviewSession.create(paired)
+session.set(0, {choice: 'left', viewport: [960, 720], display: [[320, 500], [410, 500]]})
+session.set(1, 'tie')
+const reply = JSON.parse(session.json())
+const entries = paired.decode(reply) // Measured entry and plain 'tie'
+const choices = paired.decodeChoices(reply) // ['left', 'tie']
+```
+
+For a page that already maintains its own state, pass the array of choices or measured entries to the codec's `encode`, then call `PairedFeedback.download(reply)` and offer the same JSON as copyable text. Use `decode` to preserve dimensions across imports and `decodeChoices` to compare choices alone. Both accept earlier replies without measurements. The [paired scoring rules](benchmark/README.md#after-submission) exclude viewer skips and report reviewer abstentions separately.
+
+Check partial and full round trips before inviting feedback. Run `node --test library/visual_review/tests/*.test.cjs` from the repository root.
+
 ## Compare cleanup candidates
 
 For masked edits, compare [verified seed pairs](../forge_neo/README.md#matched-inpaint-pairs) with protected pixels restored. Use the [composite template](quality.md#review-a-composite) to record the visual findings separately.

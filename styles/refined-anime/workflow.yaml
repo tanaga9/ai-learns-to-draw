@@ -203,9 +203,10 @@ phases:
         inputs: [silhouette, board-review]
         requires_approval: direction
         agent:
-          action: Combine the agreed 2D layout or reviewed 3D cues with the design. Set priorities by feature.
+          action: Combine the agreed layout and design. Choose how to draw and test the key gesture.
           must:
             - rule: finalize-rough-brief
+            - Set priorities by feature using the agreed 2D layout or reviewed 3D cues. Use techniques/figure-roughs.md to give each selected risk a drawing operation, a fixed relationship and a visible test. Leave contours open.
             - rule: transfer-layout
         done_when: Every artist can use the same anchors and knows what remains open.
 
@@ -223,6 +224,7 @@ phases:
             - Record agreed exceptions first. Apply the render only within its approved scope.
             - Use the agreed 2D layout for structure. When using 3D, verify approval and share the render only for the camera, pose or contacts it establishes.
             - Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
+            - Apply the brief's structural tests with guides hidden. Record what carries the action and what remains unclear in each pass.
             - rule: review-structure
           check: Can the viewer follow the forms through overlaps and identify their supports?
         goal:
@@ -250,6 +252,7 @@ phases:
             - Follow the brief and agreed design references for identity, gaze target, expression, hairstyle, hair volume, garment design, silhouette, palette and mood.
             - Redraw hair flow, folds and overlaps around the posed body and supports. Rebuild shadows using the approved light or the agreed design if lighting is provisional.
             - Keep the three passes isolated and save each original.
+            - Repeat the applicable tests after adding hair, clothing and light. Check composure and the softer cue together at delivery size.
             - rule: check-colour
             - rule: revise-independent-roughs
           must_not:
@@ -291,6 +294,8 @@ phases:
         type: parallel
         agent:
           action: Compare each rough, the mean and the chosen mix with the design and layout.
+          must:
+            - Repeat the brief's visible tests. Distinguish a shared drawing error from a cue lost only in the blend.
         branches:
           - id: gaze
             title: Eyes and face

@@ -28,6 +28,7 @@ uv run --locked python -B -m unittest discover -s library/forge_neo/tests
 uv run --locked python -B -m unittest discover -s library/project_state/tests
 uv run --locked python -B -m unittest library.workflow.test_route library.workflow.test_progress
 uv run --locked python -B -m unittest discover -s library/visual_review/tests
+node --test library/visual_review/tests/*.test.cjs
 uv run --locked python -B -m unittest discover -s library/reference_board/tests
 uv run --locked python -B -m unittest discover -s library/rough_mixer
 (cd library/python-svg && uv run --locked python -B -m unittest discover -s linework/tests)
@@ -53,6 +54,8 @@ At 00a and 07–11 [review pictures on separate axes and test partial redraws](v
 For 03, [transfer the approved camera and check each rough](visual_review/structure.md). Compare projected landmarks, supports and light before and after colour.
 
 Use [Visual Review Toolkit](visual_review/README.md) to render registered revisions at matched scales and locate pixel changes outside an intended edit.
+
+Use [offline feedback](visual_review/README.md#offline-feedback) for single ratings or paired choices. For a study, [freeze predictions and score a review](visual_review/benchmark/README.md) separately from production decisions.
 
 Keep one [offline cleanup gallery](visual_review/README.md#project-gallery) per project for cross-batch A/B inspection, parent links, prompt comparisons and a shortlist that the user can return in chat.
 

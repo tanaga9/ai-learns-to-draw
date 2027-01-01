@@ -17,6 +17,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 | You have a reference for one part but no complete target picture. | [Hierarchical Goal Decomposition (HGD)](production-planning.md#hierarchical-goal-decomposition) · Settle what you can and test how the parts work together. |
 | A small detail could change the action or expression. | [Perceptual Sensitivity Map](perceptual-sensitivity-map.md) · Decide what to test early and compare a tight crop with the whole. |
 | A pose or expression feels wrong and the cause is unclear. | [Figure drawing](figure-drawing.md) · Compare professional workflows and isolate the failing relationship. |
+| A rough needs a clearer gesture, grip, expression or silhouette. | [Drawing principles for figure roughs](figure-roughs.md) · Pick a drawing operation, a visible test and a reason to keep the original. |
 | A model looks convincing but the drawing feels stiff. | [3D as a mannequin](3d-reference.md) · Keep the spatial cues, hide the guide and redraw the gesture. |
 | You can describe a visual choice but need help drawing or judging it. | [Specialist Model Delegation (SMD)](specialist-model-delegation.md) · Decide what to delegate and how to verify a proposal. |
 | One early sketch has settled a contour you still want to explore. | [Ensemble Rough Sketching](ensemble-rough-sketching.md) · Blend independent proposals and inspect where they differ. |

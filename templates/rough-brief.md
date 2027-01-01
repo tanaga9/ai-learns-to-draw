@@ -4,6 +4,8 @@ Freeze one copy for [all three passes](../techniques/ensemble-rough-sketching.md
 
 **Goal** — State the intended action, focus, style and one reason to reject a pass at delivery size. List Must, Should, May and exclusions from the agreed brief.
 
+**[Drawing principles](../techniques/figure-roughs.md#examples-for-the-shared-brief) (Refined Anime)** — For each selected risk, name the fixed relationship, drawing operation, artist's freedom and visible test. For example, “Keep the wrist above the strap. Block in the palm before the cuff. Vary the folds freely. At delivery size the hand must still rest on the bag with shadows hidden.” Apply the test at structure or colour as appropriate and again on the mean and chosen guide.
+
 **[Revision](../techniques/ensemble-rough-sketching.md#revise-the-independent-passes) if applicable** — What changes across the affected passes? What must stay fixed? Give each returning artist their own starting version, local feedback and new destination privately. Compare the revised whole and matching details with that starting version.
 
 **Selected explanation (when applicable)** — Which event makes the idea visible? What plausible wrong reading should the drawing prevent? Exclude rejected explanations and comparison sheets.

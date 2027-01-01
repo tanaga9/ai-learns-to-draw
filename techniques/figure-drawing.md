@@ -70,6 +70,8 @@ An unsolicited finding, agreement after a hint and agreement after a diagram ans
 
 ## Carry a design into the roughs
 
+Use [drawing principles for figure roughs](figure-roughs.md) to turn a specific risk into a drawing instruction. For example, when an arm crosses a dark coat, preserve the approved wrist position and let each artist separate the sleeve with a fold or value change. Check that the arm still reads in the mean.
+
 At 03, give all three artists the selected face, hair and clothing references where available and permitted. In the [common rough brief](../templates/rough-brief.md), name what each image establishes, what changes with the pose and which mannequin details to replace. If a source cannot be shared, pass on only the permitted observations. Keep any direct preview out of the artists' inputs.
 
 For a simple design, a few visible tests in the brief suffice. Add a [Character Design Sheet](../templates/character-design.md) when combining sources or maintaining a recurring character. Where placement matters, share a few landmarks in the approved view. Label projected points and estimates separately. Leave the contours between them to each artist. At 05, inspect the originals and mean for common errors even where the landmarks agree.

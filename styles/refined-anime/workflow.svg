@@ -275,14 +275,15 @@ Done when The review is recorded and no blocking design decision remains.</desc>
 <g id="rough-brief" data-type="step" data-inputs="silhouette board-review">
 <desc>Requires approval at direction
 MUST Carry forward settled choices without asking again. Specify crop, pose, contacts, hair flow, clothing, gaze, expression, palette and light where relevant. Identify the controlling source for each feature. Separate fixed cues, adaptations, artist choices and exclusions. Resolve conflicts before assignment.
+MUST Set priorities by feature using the agreed 2D layout or reviewed 3D cues. Use techniques/figure-roughs.md to give each selected risk a drawing operation, a fixed relationship and a visible test. Leave contours open.
 MUST For 3D, bind the approved render and saved view to projected landmarks, depth order, contact details and relevant masks or lighting guides. Label hidden joints and estimates. Keep guides out of blends and model inputs.
 Done when Every artist can use the same anchors and knows what remains open.</desc>
 <rect x="24" y="4740" width="940" height="234" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 4772) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
 <text x="156" y="4801" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">03 · Finalize the rough brief</text>
-<text x="156" y="4853" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Combine the agreed 2D layout or</text>
-<text x="156" y="4897" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">reviewed 3D cues with the</text>
-<text x="156" y="4941" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">design. Set priorities by feature.</text>
+<text x="156" y="4853" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Combine the agreed layout and</text>
+<text x="156" y="4897" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">design. Choose how to draw</text>
+<text x="156" y="4941" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">and test the key gesture.</text>
 </g>
 <path d="M494 4974V5014" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 5028) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
@@ -294,6 +295,7 @@ MUST If a composition sketch was selected, verify that each artist opens the sam
 MUST Record agreed exceptions first. Apply the render only within its approved scope.
 MUST Use the agreed 2D layout for structure. When using 3D, verify approval and share the render only for the camera, pose or contacts it establishes.
 MUST Resolve conflicts before assignment. Fix the gesture, gaze and expression while leaving local contours open.
+MUST Apply the brief's structural tests with guides hidden. Record what carries the action and what remains unclear in each pass.
 MUST Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Check each change against the brief. Return broken or uncertain supports to the same artist before colour.
 Done when The lead has checked each current structure and resolved critical uncertainties.</desc>
 <rect x="24" y="5028" width="940" height="591" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
@@ -328,6 +330,7 @@ Do the chosen hair and clothing designs fit the approved pose and contacts?
 MUST Follow the brief and agreed design references for identity, gaze target, expression, hairstyle, hair volume, garment design, silhouette, palette and mood.
 MUST Redraw hair flow, folds and overlaps around the posed body and supports. Rebuild shadows using the approved light or the agreed design if lighting is provisional.
 MUST Keep the three passes isolated and save each original.
+MUST Repeat the applicable tests after adding hair, clothing and light. Check composure and the softer cue together at delivery size.
 MUST Fit design and lighting to each checked structure. Compare against the layout again at the same scale, including grayscale. Reopen the structure if contacts, weight or depth order drift.
 MUST Return each rough to its original artist for independent revisions. Preserve earlier versions. Rebuild the unblurred equal-weight mean from the three current passes and review all four.
 MUST NOT Trace the reference or share other candidates, board annotations or peer roughs.
@@ -385,7 +388,8 @@ Done when The equal mean is saved and the intended mix is identified for review.
 <path d="M494 6719V6759" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(494 6773) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="inspect" data-type="parallel" data-inputs="mean">
-<desc>Done when Both checks identify which cues survived and which need repair.</desc>
+<desc>MUST Repeat the brief's visible tests. Distinguish a shared drawing error from a cue lost only in the blend.
+Done when Both checks identify which cues survived and which need repair.</desc>
 <rect x="24" y="6773" width="940" height="226" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 6841) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/><path d="M7 10L9 12L13 8"/></g>
 <text x="156" y="6817" text-anchor="start" font-size="28" font-weight="700" fill="#174f8b">IN PARALLEL</text>

@@ -1,12 +1,17 @@
 # Refined Anime
 
-*Cool, composed and stylish, with an understated sense of cuteness.*
+*Contemporary Japanese character illustration with quiet charm.*
 
-Refined Anime is the default [project style](../README.md) for new [figure illustrations](../../workflows/figure-illustration.md) when the brief leaves style open. **Restraint is part of the design.** Give the viewer a strong first impression and leave room to discover a softer detail. A confident stance might carry the picture while a slight lift of the lower lid gives the face warmth.
+Refined Anime is our [project name](../README.md) for a direction rooted in contemporary Japanese anime and manga illustration. It is the default for new [figure illustrations](../../workflows/figure-illustration.md) when the brief leaves style open.
+
+**Aim for a cool, composed and stylish first impression and an understated sense of cuteness on a second look.** A confident stance might carry the picture while a slight lift of the lower lid gives the face warmth. For viewers familiar with this tradition, aim to make even a highly stylised face feel natural and specific to this character. The drawing should convey who they are and how they feel at the intended viewing size.
 
 ## Required
 
+These are targets for this style. Record [picture quality and style fit separately](review-checklist.md). A work can be excellent with a different aim, and meeting every style cue alone does not establish excellence.
+
 - **Composure and charm together.** At delivery size the character has presence. A gesture, expression or shape adds charm without turning the entire design toward sweetness. Composure can come from the composition even when the character laughs or cries.
+- **A convincing face wherever visible.** The [eyes, nose, mouth and jaw](face.md) belong to the same head at the same angle. Enlarge or simplify features together so that the gaze and expression survive. Judge the whole face before the finish of individual features.
 - **A clear anime silhouette and expression.** Selective contours and distinct shapes of light and shadow make the pose, gaze and major forms easy to read wherever visible.
 - **A clear order of emphasis.** Decide where the strongest contrast belongs. Secondary accents support that choice across the whole frame.
 
@@ -22,9 +27,15 @@ Follow the [figure workflow](../../workflows/figure-illustration.md). When visua
 
 Agree on the character, gesture, essential contacts, mood and framing constraints. Leave the exact camera and crop open for 02 where appropriate. [Recommend a route](../../WORKFLOW.md#recommend-a-route-at-00) before direction approval. Include the [00a](#00a-early-txt2img) offer when eligible. On the full route, plan at 01 and [choose the layout at 02](../../techniques/3d-reference.md#when-to-use-3d). A clear 2D guide often suffices for expression or hair flow. If using 3D, obtain explicit approval of the camera render and [return to the same board](../../techniques/visual-brief.md#return-to-the-board-at-02) before the optional preview or the three independent roughs.
 
-Before assignment, consolidate either route in the [shared rough brief](../../templates/rough-brief.md). Record the pose, expression, silhouette, hair, clothing, light and the source for each. Preserve what conveys composure and where the softer detail should survive. Reuse settled decisions without requesting another approval.
+### From layout to roughs at 03–05
+
+Before assignment, consolidate either layout route in the [shared rough brief](../../templates/rough-brief.md). Record the pose, expression, silhouette, hair, clothing, light and the source for each. Preserve what conveys composure and where the softer detail should survive. Reuse settled decisions without requesting another approval.
+
+Choose the [drawing principles](../../techniques/figure-roughs.md) that address the main risks in this crop. Give the artists a concrete operation and a visible test while leaving contours open. For a quiet glance, keep the head turn fixed and place the irises under both lids before adding reflections. Check that the gaze still reaches its target and the expression stays relaxed. See [three example assignments](../../techniques/figure-roughs.md#examples-for-the-shared-brief).
 
 At 03, [check each artist's structure before colour](../../techniques/ensemble-rough-sketching.md#check-structure-before-colour). With 3D, [compare against the saved camera](../../library/visual_review/structure.md). Check the head turn against the neck, the far limbs behind nearer forms and both sides of each grip. Fit hair, clothing and footwear to the checked pose. Recheck silhouettes, weight and light in grayscale before mixing.
+
+At 04–05 repeat the visible tests on the originals, the equal mean and the selected guide. A subtle expression can disappear in a blend even when all three head positions match. Check the [whole impression](review-checklist.md) before deciding which mark needs attention.
 
 ### 00a Early txt2img
 

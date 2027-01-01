@@ -63,6 +63,8 @@ Use this optional study to test [whether an agent can recognise an improvement](
 
 Record the conditions in the [study notes](templates/study.md). Agreement on one pair supports a narrow observation. It cannot establish a community-wide preference or confirm that the agent will recognise the effect on a new subject.
 
+For repeated trials, choose one [visual review question](docs/visual-review-benchmark.md#choose-a-question) and its reference judgment before selecting works. Measure recognition of exceptional work separately from detecting defects. A predicted grade and the reason for it need separate evidence.
+
 ## How much can a plan rely on?
 
 - **Confirmed** — A person explicitly accepted the named result under the stated conditions. Reuse within those limits. A new pose or scale may need another check.
