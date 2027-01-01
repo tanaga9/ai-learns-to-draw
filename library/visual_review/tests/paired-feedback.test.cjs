@@ -1,6 +1,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const {create} = require('../paired-feedback.js')
+const Session = require('../review-session.js')
 
 const round = create('v1', ['01', '02', '03', '04'])
 test('partial and complete replies preserve sides, ties, rejection, skips and omissions', () => {
@@ -24,7 +25,36 @@ test('reject malformed choices, reordered or missing answers and stale revisions
   assert.throws(() => round.decode(reply))
 })
 
-test('paired dimensions survive mixed legacy and measured answers in left-right order', () => {
+test('paired files and saved sessions keep predictions separate from viewer answers', () => {
+  const ids = ['a', 'b']
+  const viewer = create('edition', ids)
+  const predictor = create('edition', ids, 'prediction')
+  assert.throws(() => create('edition', ids, 'other'), /role/)
+  const reply = viewer.encode(['tie', null])
+  const method = predictor.encode(['left', 'right'])
+  assert.equal(reply.format, 'paired-feedback/v2')
+  assert.equal(reply.role, 'viewer')
+  assert.equal(method.role, 'prediction')
+  assert.throws(() => predictor.decode(reply), /role/)
+  assert.throws(() => viewer.decodeChoices(method), /role/)
+  assert.throws(() => viewer.decode({...reply, role: undefined}), /role/)
+  assert.throws(() => viewer.decode({...reply, format: 'paired-feedback/v1'}), /format/)
+  const data = new Map()
+  const storage = {setItem: (k, v) => data.set(k, v), getItem: k => data.get(k) ?? null}
+  const session = Session.create(viewer)
+  session.restore(JSON.stringify(reply))
+  session.save(storage)
+  const other = Session.create(predictor)
+  assert.equal(other.resume(storage), false)
+  other.restore(JSON.stringify(method))
+  other.save(storage)
+  assert.throws(() => session.restore(other.json()), /role/)
+  assert.equal(session.next(), 1)
+  assert.equal(session.resume(storage), true)
+  assert.equal(session.json(), JSON.stringify(reply))
+})
+
+test('paired dimensions survive mixed plain and measured answers in left-right order', () => {
   const values = [{choice: 'right', viewport: [960, 720], display: [[320, 500], [410, 500]]},
     'tie', {choice: 'skip', viewport: [900, 700]}, null]
   const reply = round.encode([{...values[0], source: 'secret'}, ...values.slice(1)])

@@ -8,7 +8,7 @@ First [judge the picture on its own](../../WORKFLOW.md#visual-quality-first). If
 2. **Structure.** Can you follow the gaze, weight and visible points of contact? Where visible, does the [whole face](face.md#read-the-face-as-a-whole) feel plausible in this pose? Record an unresolved impression even when individual features look convincing. Flag uncertain anatomy separately from style preferences.
 3. **Emphasis.** Which edge or colour competes with the intended focus? Has restraint removed a detail essential to the character?
 4. **Combination.** Where do composure and understated charm come through together? If the tone has shifted, which cues might reinforce each other? Which cue carries information that the scene needs?
-5. **Comparison.** Keep that cue fixed and change one other variable. Inspect a [tight crop, its surroundings and the full image](../../techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) at matched scales. What improved or got worse?
+5. **Comparison.** Keep that cue fixed and change one other variable. Inspect a [tight crop, its surroundings and the full image](../../techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area) at matched scales. What improved, got worse or stayed equally effective? For a face study, [compare form and expression](face.md#compare-form-and-expression) separately. What lifts a strong result above another convincing treatment?
 6. **Decision.** Keep, revise or restore the earlier treatment. Record the visible reason and unresolved questions in the [study](../../templates/study.md). Preserve the viewer's actual feedback and its scope.
 
 A count of preferred techniques cannot determine whether the picture succeeds.

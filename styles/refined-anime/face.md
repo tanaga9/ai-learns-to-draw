@@ -12,6 +12,19 @@ At viewing size, describe the expression before studying the features. If the fa
 
 **Experimental** — If a slight change of brow height helps, compare the whole head again with the original. If a second feature now needs adjustment, keep the first trial and test the combination separately. Preserve the character's identity, pose and intended expression throughout.
 
+## Compare form and expression
+
+**Experimental** · Use these questions after the first reading. Compare heads of similar maturity, turn and expression where possible. Allow for character design, foreshortening and gaze direction. A fixed eye size or feature ratio cannot settle the judgment.
+
+| Question | Look for | Challenge the reading |
+| --- | --- | --- |
+| Does the construction hold together? | Follow the near and far lids around the head, the space beneath the eyes, the cheek turning into the jaw and the position of the chin under the mouth. | Could the turn or a deliberate asymmetry explain the apparent mismatch? Check the whole head and silhouette before naming a defect. |
+| How refined is the form? | Follow the rhythm from brow to lid, cheek to chin and back up the far side. Where does an edge gain weight, break or disappear while the volume stays legible? | Does the extra contour clarify the turn or carve a distracting groove into the cheek? Would a quieter line lose a needed plane? |
+| How refined is the expression? | Describe the implied movement of the lids, gaze, brows, cheeks and mouth corners together. Ask what gives this particular expression its character. | A restrained smile can be precise. A wider smile may change intensity alone. Does the relationship make the feeling clearer, more specific or less convincing? |
+| What makes it exceptional? | Name a relationship that gives the whole face unusual appeal and survives at viewing size. Compare with a convincing alternative close in quality. | If the same praise fits both, what elevates one? Separate attractive rendering, accessories and lighting from the contribution of the face. |
+
+For example, a lifted cheek can narrow the eye just enough to make a small smile reach the gaze. Give that version an advantage for expression only if the coordination makes the intended feeling or appeal more convincing at viewing size. If one smile is more open and the other more reserved but both convey the intended warmth equally well, record a tie. Judge the form separately. Keep an unresolved structural concern visible even when the expression is engaging. Use [separate decisions](../../techniques/visual-judgment.md) for each question.
+
 ## Blush in context
 
 Blush is available across the full range of intensity. It can describe cold, exertion, embarrassment, makeup or simply the character's colouring. Choose the shape and colour for the scene.

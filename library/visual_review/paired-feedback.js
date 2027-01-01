@@ -1,6 +1,6 @@
 // Works as a classic script in a standalone HTML review and in Node for analysis.
 const PairedFeedback = (() => {
-  const format = 'paired-feedback/v1'
+  const format = 'paired-feedback/v2'
   const allowedChoices = new Set(['left', 'right', 'tie', 'neither', 'skip', null])
   function size(value, field) {
     if (!Array.isArray(value) || value.length !== 2 ||
@@ -25,7 +25,8 @@ const PairedFeedback = (() => {
     }
     return result
   }
-  function create(revision, ids) {
+  function create(revision, ids, role = 'viewer') {
+    if (role !== 'viewer' && role !== 'prediction') throw new Error('Invalid review role')
     const valid = s => typeof s === 'string' && s.trim().length > 0
     if (!valid(revision) || !Array.isArray(ids) || !ids.length ||
         !Array.from(ids).every(valid) || new Set(ids).size !== ids.length) {
@@ -33,6 +34,7 @@ const PairedFeedback = (() => {
     }
     const order = ids.slice()
     function decode(reply) {
+      if (reply?.role !== role) throw new Error('Expected review role ' + role)
       if (reply?.format !== format || reply.revision !== revision ||
           !Array.isArray(reply.answers) || reply.answers.length !== order.length) {
         throw new Error('Wrong review revision, format or number of pairs')
@@ -52,9 +54,9 @@ const PairedFeedback = (() => {
         throw new Error('Expected one answer slot per pair')
       }
       const answers = order.map((id, i) => ({id, ...clean(id, choices[i])}))
-      return {format, revision, answers}
+      return {format, role, revision, answers}
     }
-    return {format, revision, size: order.length, encode, decode, decodeChoices}
+    return {format, role, revision, size: order.length, encode, decode, decodeChoices}
   }
   function download(reply, filename = 'feedback.json') {
     const blob = new Blob([JSON.stringify(reply, null, 2)], {type: 'application/json'})

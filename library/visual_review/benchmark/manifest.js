@@ -3,6 +3,7 @@ const {createHash} = require('node:crypto')
 const {readFileSync, writeFileSync} = require('node:fs')
 const {isDeepStrictEqual} = require('node:util')
 const PairedFeedback = require('../paired-feedback.js')
+const MultiAxisFeedback = require('../multi-axis-feedback.js')
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 
@@ -19,10 +20,12 @@ function evidenceHashes(paths) {
 }
 
 // Bind the actual display bytes to their item and, for comparisons, their side.
-function plan({kind, protocol, items}) {
-  if (!['single', 'paired'].includes(kind) || !Array.isArray(items) || !items.length) {
+function plan({kind, protocol, items, schema}) {
+  if (!['single', 'paired', 'multi-axis'].includes(kind) || !Array.isArray(items) || !items.length) {
     throw new Error('Expected a review kind and ordered items')
   }
+  if (kind !== 'multi-axis' && schema !== undefined) throw new Error('Unexpected schema')
+  const extra = kind === 'multi-axis' ? {schema: MultiAxisFeedback.schema(schema)} : {}
   const ids = Array.from(items, item => item?.id)
   if (ids.some(id => typeof id !== 'string' || !id.trim()) || new Set(ids).size !== ids.length) {
     throw new Error('Expected unique item IDs')
@@ -46,13 +49,15 @@ function plan({kind, protocol, items}) {
     }
     return render
   })
-  const revision = hash(JSON.stringify({kind, protocolHash, renders}))
-  return {kind, revision, ids, renders}
+  const revision = hash(JSON.stringify({kind, protocolHash, renders, ...extra}))
+  return {kind, revision, ids, renders, ...extra}
 }
 
-function checkPlan({kind, revision, ids, renders}, inputs) {
+function checkPlan({kind, revision, ids, renders, schema}, inputs) {
   const current = plan(inputs)
-  if (!isDeepStrictEqual({kind, revision, ids, renders}, current)) {
+  const actual = {kind, revision, ids, renders}
+  if (schema !== undefined) actual.schema = schema
+  if (!isDeepStrictEqual(actual, current)) {
     throw new Error('Review inputs changed')
   }
   return current
@@ -82,15 +87,23 @@ function validatePredictions({revision, ids, renders}, predictions) {
 
 function validate(record) {
   const {kind, revision, ids, methods} = record
-  if (!['single', 'paired'].includes(kind) || !methods || typeof methods !== 'object' ||
+  if (!['single', 'paired', 'multi-axis'].includes(kind) || !methods || typeof methods !== 'object' ||
       Array.isArray(methods) || !Object.keys(methods).length) throw new Error('Invalid review methods')
-  const codec = kind === 'paired' ? PairedFeedback.create(revision, ids) : null
+  const codec = kind === 'multi-axis'
+    ? MultiAxisFeedback.create(revision, ids, record.schema, 'prediction')
+    : kind === 'paired' ? PairedFeedback.create(revision, ids, 'prediction') : null
   return Object.entries(methods).map(([name, predictions]) => {
     if (!name.trim()) throw new Error('Empty method name')
     if (predictions == null) throw new Error('Missing predictions for ' + name)
     if (kind === 'single') return [name, validatePredictions(record, predictions)]
     const answers = codec.decode(predictions)
     if (answers.includes(null)) throw new Error('Incomplete comparison')
+    if (kind === 'multi-axis') {
+      const probabilistic = answers[0].probabilities !== undefined
+      if (answers.some(a => (a.probabilities !== undefined) !== probabilistic)) {
+        throw new Error('Incomplete probability forecasts')
+      }
+    }
     return [name, answers]
   })
 }

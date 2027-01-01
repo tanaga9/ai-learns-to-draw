@@ -12,6 +12,7 @@ Measure [evaluation](../CAPABILITIES.md#production-and-evaluation) independently
 | Locate a flaw | What visible relationship causes the problem? | Agreement on location and mechanism, including unsupported diagnoses |
 | Judge absolute quality | How well does this finished work hold up? | Independent viewer grades on the same anchored scale, agreement and error table |
 | Compare alternatives | Which work is stronger overall? | Matched choices including ties, with side assignments decoded |
+| Recognise a meaningful difference | Does either treatment achieve this effect better? | [Tie recall and correct direction](#8-comparing-review-methods) on matched pairs |
 | Recognise a style | Which work fits the stated direction? | Style judgments from familiar viewers, each kept separate from personal preference |
 | Identify exceptional work | Which accomplished works stand out? | Ranking of adjacent grades and accuracy of top-grade calls |
 | Explain appeal | What makes the work stand out? | Independent evidence of the same visible relationship and effect |
@@ -140,3 +141,22 @@ Defer style fit and personal preference to a second study with independently acc
 - Show which works changed the result relative to the ordinary prompt. For a small study, recompute after leaving out one family at a time and label any unplanned subgroup checks as exploratory. If inference is planned, specify the resampling unit and assumptions in advance. Testing a single ranking against chance does not establish a difference between methods.
 
 Report a hypothesis as unverified when it fails to beat the controls. Repeat a promising result on unseen families before recommending adoption. A study outcome alone cannot establish a production requirement or a community-wide preference.
+
+## 8. Comparing review methods
+
+**Experimental** · Test whether a reviewer can tell [when a visible difference matters](../techniques/visual-judgment.md). Choose a primary axis, such as clarity of expression. A second axis, such as construction, can help explain mistakes. Keep decisions separate. Two judgments on the same pair share evidence.
+
+### Plan the contrast
+
+1. **Freeze the question.** Define an advantage, a tie, uncertainty and any rejection option in the viewer's language. Set minimum counts for usable pairs, ties and directional choices, a worthwhile gain over the baseline and limits on losses in each group. For top grades also require examples just below the boundary. Specify the stopping rule and what will remain inconclusive if a group is missing.
+2. **Separate examples from the test.** Build a small reference set from previously judged works with permission. Include strong neighbours on either side of a grade boundary, plausible exceptions and failures. Keep each example's source, variants, crops and close relatives together. Exclude these families from the unseen test and keep the viewer's answers out of the reviewer packet for that test.
+3. **Sample for informative decisions.** Include visibly different alternatives expected to work equally well and contrasts expected to affect the result in either direction. Match pose, finish and scale within pairs where relevant. Balance side, source and difficulty across conditions. Rehearse visibility without asking the final viewer to grade duplicates. Predicted contrast is a sampling hypothesis. Only the submitted judgment determines the outcome group.
+4. **Isolate the change.** Give ordinary and candidate methods the same unseen items, presentation, model, question and response budget in fresh contexts. Save independent first readings. Change one factor, such as access to examples or the comparison question. If both change, attribute the result to the combination. Record any shared context. Freeze the protocol, examples, assignments, forecasts and first predictions [before feedback](../library/visual_review/benchmark/README.md).
+5. **Ask once.** Collect one masked [response per pair](../library/visual_review/README.md#multi-axis-feedback) for all methods. Allow independent ties and skips per axis. Collect side grades only when needed. Grades given in a pair may depend on the neighbour. For independent absolute quality use a separate single-work study. Avoid adding comparisons after inspecting the answers to force a target distribution.
+
+### Interpret matched outcomes
+
+- Show actual counts first. Compare exact agreement with ordinary review and a frozen constant choice such as always tying. The most frequent observed answer gives a descriptive ceiling for a constant choice selected after feedback. Report tie recall, spurious preferences, correct directions, missed advantages, reversals and abstentions. A method that always ties can score perfectly on all-tie data. Such a round tests restraint and leaves sensitivity to real advantages **untested**. A round without ties leaves restraint untested.
+- List corrections and regressions on the same pairs. Inspect the size and sign of the change when each pair is omitted. When works recur, remove a whole family together. If collecting probabilities, compare Brier scores on the same outcomes. A change in confidence can affect that score even when every choice stays the same.
+- Report top-grade precision and recall separately. When a grade is absent, leave the affected measure undefined. If the adjacent grade is absent, the study cannot establish discrimination near that boundary. A preference for one side does not imply that either deserves the highest grade.
+- Apply the frozen minimums and decision rule. Report missing evidence, sensitivity to individual works and dependence on a single generator, treatment or subject. A shared reviewer bias can survive unanimous votes. One viewer's answers support conclusions about that viewer under those conditions. Repeat on fresh families and other sources before extending the claim. Keep exploratory changes for the next test.

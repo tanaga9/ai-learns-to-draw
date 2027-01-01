@@ -6,6 +6,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 
 | What do you see? | What to try |
 | --- | --- |
+| Two treatments look different but seem equally effective. | [Visual judgment](visual-judgment.md) · Trace a visible difference to its effect before choosing a side. |
 | A promising reference may not explain the idea. | [Concept Board](concept-board.md) · Compare actual thumbnails and test what viewers infer before fixing a composition. |
 | Several ideas look different but explain the action the same way. | [Inventing a visual metaphor](visual-metaphor.md) · Change which parts move and what limits them. Keep [worked examples](visual-metaphor-examples.md) separate for independent studies. |
 | The diagram shows the current setting, but the reader may miss what can change. | [Drawing a concept diagram](concept-diagrams.md) · Try another valid setting and one forbidden move on the rough. |

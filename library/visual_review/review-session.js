@@ -1,7 +1,7 @@
 // Keep browser storage optional. Import and export only through the assigned codec.
 const ReviewSession = (() => {
   function create(codec) {
-    const key = codec.format + '/' + codec.revision
+    const key = codec.format + '/' + (codec.role ? codec.role + '/' : '') + codec.revision
     let values = Array(codec.size).fill(null)
     let manualField
 

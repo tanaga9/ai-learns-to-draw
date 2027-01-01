@@ -31,6 +31,8 @@ The check verifies the approval again before recommending a candidate or prepari
 
 Each finding takes a verdict and evidence, for example `{"verdict":"uncertain","evidence":"The far fingers disappear into the handle."}`. Use `pass`, `fail` or `uncertain`. Use `null` for style or editability only when the brief makes that axis inapplicable. A required check still awaiting evidence is uncertain. Every failure and uncertainty appears in `blockers`. No favourable finding or preference can cancel one.
 
+For an optional comparison study, [trace a visible difference to its effect](../../techniques/visual-judgment.md) after recording both independent findings. Keep the comparison in the study notes. A tie gives no evidence that an edit improved the picture.
+
 ## Review a composite
 
 Use the registered scene ID and a fresh review. For two comparable assemblies add `--against ORIGINAL`. Keep a single-picture review when the earlier solo image lacks the new gesture.

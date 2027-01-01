@@ -5,8 +5,9 @@ const {tmpdir} = require('node:os')
 const {join} = require('node:path')
 const Single = require('../single-feedback.js')
 const Paired = require('../paired-feedback.js')
+const Multi = require('../multi-axis-feedback.js')
 const {plan, freeze, verify} = require('../benchmark/manifest.js')
-const {singles, pairs} = require('../benchmark/scoring.js')
+const {singles, pairs, multiAxis, compare} = require('../benchmark/scoring.js')
 
 const ids = ['dawn', 'dusk', 'noon', 'night', 'fog', 'snow']
 function predict(review) {
@@ -28,7 +29,8 @@ function round(t, kind) {
     const digest = freeze(path, {...spec, methods}, inputs, evidence)
     return verify(path, digest, inputs, evidence)
   }
-  return {spec, codec, lock}
+  const predictor = kind === 'paired' ? Paired.create(spec.revision, ids, 'prediction') : null
+  return {spec, codec, predictor, lock}
 }
 
 test('ranking includes ties, excludes lower grades and stays separate from grades', t => {
@@ -73,22 +75,38 @@ test('empty denominators, no predicted positives and malformed assignments', t =
 })
 
 test('paired agreement keeps ties, rejects missing votes and a changed edition', t => {
-  const {codec: paired, lock} = round(t, 'paired')
+  const {codec: paired, predictor, lock} = round(t, 'paired')
   const votes = paired.encode(ids.map(() => 'tie'))
-  const agent = paired.encode(ids.map((_, i) => i ? 'tie' : 'left'))
+  const agent = predictor.encode(ids.map((_, i) => i ? 'tie' : 'left'))
   assert.throws(() => lock({agent: {...agent, revision: 'stale'}}), /revision/)
-  assert.throws(() => lock({agent: paired.encode(ids.map(() => null))}), /Incomplete/)
+  assert.throws(() => lock({agent: predictor.encode(ids.map(() => null))}), /Incomplete/)
   const saved = lock({agent})
   assert.equal(pairs(saved, 'agent', votes).agreement, 5 / 6)
   assert.throws(() => pairs(saved, 'agent', {...votes, revision: 'stale'}), /revision/)
 })
 
+test('paired methods cannot supply viewer answers or accept them as predictions', t => {
+  const {codec, predictor, lock} = round(t, 'paired')
+  const choices = ['tie', 'left', 'right', 'tie', 'neither', 'skip']
+  const reply = codec.encode(choices)
+  const prediction = predictor.encode(choices)
+  const legacy = {format: 'paired-feedback/v1', revision: reply.revision, answers: reply.answers}
+  assert.throws(() => lock({a: reply}), /role/)
+  assert.throws(() => lock({a: legacy}), /role/)
+  const review = lock({a: prediction, b: predictor.encode(ids.map(() => 'tie'))})
+  for (const invalid of [legacy, JSON.parse(JSON.stringify(prediction)), review.methods.b]) {
+    assert.throws(() => pairs(review, 'a', invalid), /role/)
+    assert.throws(() => compare(review, 'a', 'b', invalid), /role/)
+  }
+  assert.equal(compare(review, 'a', 'b', reply).before.agreement, 1)
+})
+
 test('viewer skips have no target, reviewer skips cannot inflate agreement', t => {
-  const {codec: paired, lock} = round(t, 'paired')
+  const {codec: paired, predictor, lock} = round(t, 'paired')
   const votes = paired.encode(['neither', 'tie', 'neither', 'skip', 'left', 'skip'])
-  const agent = paired.encode(['neither', 'tie', 'tie', 'skip', 'skip', 'right'])
-  const skips = paired.encode(ids.map(() => 'skip'))
-  const review = lock({agent, skips})
+  const agent = predictor.encode(['neither', 'tie', 'tie', 'skip', 'skip', 'right'])
+  const skips = ids.map(() => 'skip')
+  const review = lock({agent, skips: predictor.encode(skips)})
   const result = pairs(review, 'agent', votes)
   assert.equal(result.eligible, 4)
   assert.equal(result.agreement, 0.5)
@@ -99,7 +117,7 @@ test('viewer skips have no target, reviewer skips cannot inflate agreement', t =
     {id: 'noon', choice: 'neither', predicted: 'tie'},
     {id: 'fog', choice: 'left', predicted: 'skip'},
   ])
-  assert.equal(pairs(review, 'agent', skips).agreement, null)
+  assert.equal(pairs(review, 'agent', paired.encode(skips)).agreement, null)
   assert.equal(pairs(review, 'skips', votes).agreement, 0)
   votes.answers[3].choice = null
   assert.throws(() => pairs(review, 'skips', votes), /Incomplete/)
@@ -174,7 +192,7 @@ test('each slot requires its own labelled render before planning, freezing and v
   assert.throws(() => plan({...inputs, items: [{id: 'one', image: file('empty', '')}]}), /Empty image/)
   assert.throws(() => plan({...paired, items: [single]}))
   const current = plan(paired)
-  const method = Paired.create(current.revision, current.ids).encode(['neither'])
+  const method = Paired.create(current.revision, current.ids, 'prediction').encode(['neither'])
   const run = {...current, methods: {method}}
   for (const side of ['left', 'right']) {
     const missing = {...paired, items: [{...pair, [side]: undefined}]}
@@ -191,7 +209,7 @@ test('each slot requires its own labelled render before planning, freezing and v
 test('a paired lock requires complete choices in the planned orientation', t => {
   const {path, paired: inputs, evidence} = fixture(t)
   const planA = plan(inputs)
-  const codecA = Paired.create(planA.revision, planA.ids)
+  const codecA = Paired.create(planA.revision, planA.ids, 'prediction')
   const run = {...planA, kind: 'paired', methods: {test: codecA.encode([null])}}
   assert.throws(() => freeze(path, run, inputs, evidence), /Incomplete/)
   run.methods.test = codecA.encode(['right'])
@@ -207,13 +225,13 @@ test('a paired lock requires complete choices in the planned orientation', t => 
 
 for (const kind of ['single', 'paired']) {
   test(kind + ' scoring requires the original verified record and a registered method', t => {
-    const {spec, codec, lock} = round(t, kind)
+    const {spec, codec, predictor, lock} = round(t, kind)
     const single = kind === 'single'
     const score = single ? singles : pairs
     const reply = codec.encode(ids.map(() => single ? {rating: 5} : 'right'))
     const predictAll = hit => single
       ? predict(spec).map(p => ({...p, rating: hit ? 5 : 1}))
-      : codec.encode(ids.map(() => hit ? 'right' : 'left'))
+      : predictor.encode(ids.map(() => hit ? 'right' : 'left'))
     const saved = lock({baseline: predictAll(false)})
     const substitute = predictAll(true)
     const copy = {...saved, methods: {baseline: substitute}}
@@ -231,8 +249,8 @@ for (const kind of ['single', 'paired']) {
   })
 
   test(kind + ' freeze rejects missing methods and changes during JSON serialization', t => {
-    const {spec, codec, lock} = round(t, kind)
-    const improved = kind === 'single' ? predict(spec) : codec.encode(ids.map(() => 'tie'))
+    const {spec, predictor, lock} = round(t, kind)
+    const improved = kind === 'single' ? predict(spec) : predictor.encode(ids.map(() => 'tie'))
     assert.throws(() => lock({ordinary: undefined, improved}), /Missing predictions for ordinary/)
     const methods = {ordinary: improved, improved}
     Object.defineProperty(methods, 'toJSON', {value: () => ({improved})})
@@ -259,9 +277,9 @@ test('freeze detects lost grades and rewritten scores before writing a lock', t 
 })
 
 test('paired freeze checks choices and scoring compares decisions across display sizes', t => {
-  const {codec, lock} = round(t, 'paired')
-  const votes = codec.encode(ids.map(() => ({choice: 'left', display: [[300, 400], [350, 400]]})))
-  const changed = {...votes, toJSON: () => codec.encode(ids.map(() => 'right'))}
+  const {codec, predictor, lock} = round(t, 'paired')
+  const votes = predictor.encode(ids.map(() => ({choice: 'left', display: [[300, 400], [350, 400]]})))
+  const changed = {...votes, toJSON: () => predictor.encode(ids.map(() => 'right'))}
   assert.throws(() => lock({changed}), /methods changed/)
   const saved = lock({ordinary: votes})
   const reply = codec.encode(ids.map((_, i) => i
@@ -287,7 +305,7 @@ test('byte-identical pairs require an explicit control for each matching item', 
   assert.throws(() => plan({...paired, items: [{...pair, identicalControl: true}]}), /control/)
   assert.throws(() => plan({...paired, items: [control, {...duplicate, id: 'other'}]}), /Identical/)
   const spec = plan(inputs)
-  const method = Paired.create(spec.revision, spec.ids).encode(['tie'])
+  const method = Paired.create(spec.revision, spec.ids, 'prediction').encode(['tie'])
   const run = {...spec, methods: {method}}
   const unmarked = {...paired, items: [duplicate]}
   assert.throws(() => freeze(path, run, unmarked, evidence), /Identical/)
@@ -295,5 +313,163 @@ test('byte-identical pairs require an explicit control for each matching item', 
   assert.throws(() => verify(path, digest, unmarked, evidence), /Identical/)
   const saved = verify(path, digest, inputs, evidence)
   assert.equal(saved.renders[0].identicalControl, true)
-  assert.equal(pairs(saved, 'method', method).agreement, 1)
+  const reply = Paired.create(spec.revision, spec.ids).encode(['tie'])
+  assert.equal(pairs(saved, 'method', reply).agreement, 1)
+})
+
+test('compare frozen paired methods on the same eligible decisions', t => {
+  const {codec, predictor, lock} = round(t, 'paired')
+  const reply = codec.encode(['tie', 'left', 'right', 'tie', 'neither', 'skip'])
+  const review = lock({
+    ordinary: predictor.encode(['left', 'right', 'tie', 'tie', 'neither', 'right']),
+    revised: predictor.encode(['tie', 'left', 'skip', 'right', 'neither', 'left'])
+  })
+  const report = compare(review, 'ordinary', 'revised', reply, {choices: {directional: 3}})
+  const {before, after, delta, changes, omissions} = report
+  assert.deepEqual(before.evidence.missing, ['directional'])
+  assert.deepEqual(before.falseDifferences, ['dawn'])
+  assert.deepEqual(before.reversals, ['dusk'])
+  assert.deepEqual(before.missedDifferences, ['noon'])
+  assert.deepEqual(after.falseDifferences, ['night'])
+  assert.deepEqual(after.abstained, ['noon'])
+  assert.equal(before.majority, 2 / 5)
+  assert.equal(after.alwaysTie, 2 / 5)
+  assert.deepEqual(changes, {fixed: ['dawn', 'dusk'], lost: ['night'], both: ['fog'], neither: ['noon']})
+  assert.equal(delta.directionAccuracy, 0.5)
+  assert.equal(delta.tieRecall, 0)
+  assert.equal(delta.brier, null)
+  assert.ok(Math.abs(delta.agreement - 0.2) < 1e-12)
+  assert.equal(omissions.length, 5)
+  assert.equal(omissions[1].directionAccuracy, 0)
+  assert.equal(omissions[3].tieRecall, 1)
+  assert.throws(() => compare(review, 'ordinary', 'revised', reply, {choices: {ties: 3}}))
+  assert.throws(() => compare(review, 'ordinary', 'revised', reply, {choices: {directional: 0}}))
+  assert.throws(() => compare(review, 'ordinary', 'revised', reply, {grades: {high: 1}}))
+})
+
+test('empty subsets leave no apparent advantage or evidence of discrimination', t => {
+  const {codec, predictor, lock} = round(t, 'paired')
+  const ties = predictor.encode(ids.map(() => 'tie'))
+  const skips = codec.encode(ids.map(() => 'skip'))
+  const left = ids.map(() => 'left')
+  const review = lock({ties, left: predictor.encode(left)})
+  const empty = compare(review, 'ties', 'left', skips)
+  assert.equal(empty.delta.agreement, null)
+  assert.equal(empty.before.majority, null)
+  assert.equal(empty.after.evidence.enough, false)
+  assert.deepEqual(empty.omissions, [])
+  const allSides = compare(review, 'ties', 'left', codec.encode(left))
+  assert.equal(allSides.after.agreement, 1)
+  assert.equal(allSides.after.majority, 1)
+  assert.equal(allSides.after.tieRecall, null)
+  assert.deepEqual(allSides.after.evidence.missing, ['tie'])
+})
+
+test('omitting the only correction or regression leaves exactly zero change', t => {
+  const {codec, predictor, lock} = round(t, 'paired')
+  const a = predictor.encode(['tie', 'left', 'left', 'right', 'right', 'skip'])
+  const b = predictor.encode(['tie', 'left', 'left', 'left', 'right', 'skip'])
+  const reply = codec.encode(['tie', 'left', 'left', 'left', 'left', 'skip'])
+  const review = lock({a, b})
+  for (const [before, after] of [['a', 'b'], ['b', 'a']]) {
+    const {delta, omissions} = compare(review, before, after, reply)
+    assert.equal(Math.abs(delta.agreement), 1 / 5)
+    assert.deepEqual(omissions[3], {id: 'night', agreement: 0, tieRecall: 0,
+      directionAccuracy: 0, brier: null})
+  }
+})
+
+test('negative zero in a forecast survives freezing as ordinary zero', t => {
+  const {path, paired, evidence} = fixture(t)
+  const inputs = {...paired, kind: 'multi-axis', schema: {axes: ['motion']}}
+  const spec = plan(inputs)
+  const predictor = Multi.create(spec.revision, spec.ids, spec.schema, 'prediction')
+  const viewer = Multi.create(spec.revision, spec.ids, spec.schema)
+  const choices = {motion: 'tie'}
+  const method = predictor.encode([{choices, probabilities: {motion: [-0, 1, -0]}}])
+  assert.deepEqual(method.answers[0].value.probabilities.motion, [0, 1, 0])
+  // A packet from an external writer can still contain -0 before validation.
+  method.answers[0].value.probabilities.motion[0] = -0
+  const digest = freeze(path, {...spec, methods: {method}}, inputs, evidence)
+  const saved = verify(path, digest, inputs, evidence)
+  assert.deepEqual(saved.methods.method.answers[0].value.probabilities.motion, [0, 1, 0])
+  assert.equal(multiAxis(saved, 'method', viewer.encode([{choices}])).axes.motion.brier, 0)
+})
+
+test('Brier deltas ignore roundoff after cancellation but retain small real changes', t => {
+  const {path, inputs, evidence} = fixture(t)
+  inputs.kind = 'multi-axis'
+  inputs.schema = {axes: ['motion']}
+  inputs.items = inputs.items.slice(0, 3).map(({id, image}, i) =>
+    ({id, left: image, right: inputs.items[i + 3].image}))
+  const spec = plan(inputs)
+  const method = Multi.create(spec.revision, spec.ids, spec.schema, 'prediction')
+  const viewer = Multi.create(spec.revision, spec.ids, spec.schema)
+  const reply = viewer.encode(spec.ids.map(() => ({choices: {motion: 'tie'}})))
+  const predict = ps => method.encode(ps.map(p => ({
+    choices: {motion: 'tie'}, probabilities: {motion: [p, 1 - p, 0]}
+  })))
+  const methods = {a: predict([0, 0, 0.1]), b: predict([0.1, 0.2, 0]),
+    c: predict([0.1, 0.2, 0.000001])}
+  const digest = freeze(path, {...spec, methods}, inputs, evidence)
+  const review = verify(path, digest, inputs, evidence)
+  const result = name => compare(review, 'a', name, reply).axes.motion
+  assert.equal(result('b').omissions[1].brier, 0)
+  assert.ok(result('c').omissions[1].brier > 0)
+})
+
+test('multi-axis lock binds the scale, axes, forecasts and ordered responses', t => {
+  const {path, inputs, evidence} = fixture(t)
+  const schema = {axes: ['balance', 'motion'], high: 3}
+  inputs.kind = 'multi-axis'
+  inputs.schema = schema
+  inputs.items = inputs.items.slice(0, 2).map(({id, image}, i) =>
+    ({id, left: image, right: inputs.items[i + 2].image}))
+  const spec = plan(inputs)
+  const codec = Multi.create(spec.revision, spec.ids, schema, 'prediction')
+  const viewer = Multi.create(spec.revision, spec.ids, schema)
+  const a = {choices: {balance: 'left', motion: 'tie'}, grades: [3, 2],
+    probabilities: {balance: [1, 0, 0], motion: [0, 1, 0]}}
+  const b = {choices: {balance: 'tie', motion: 'right'}, grades: [1, 'skip'],
+    probabilities: {balance: [0, 1, 0], motion: [0, 0.5, 0.5]}}
+  const ordinary = codec.encode([a, b]), revised = codec.encode([b, a])
+  const lock = methods => freeze(path, {...spec, methods}, inputs, evidence)
+  const reply = viewer.encode([
+    {choices: {balance: 'tie', motion: 'skip'}, grades: [2, 'skip']},
+    {choices: {balance: 'tie', motion: 'tie'}, grades: [3, 2]}
+  ])
+  assert.throws(() => lock({bad: reply}), /role/)
+  assert.throws(() => lock({bad: codec.encode([a, null])}), /Incomplete/)
+  assert.throws(() => lock({bad: codec.encode([a, {...b, probabilities: undefined}])}), /forecasts/)
+  assert.throws(() => multiAxis(spec, 'ordinary', ordinary), /verified/)
+  const digest = lock({ordinary, revised})
+  for (const change of [{axes: ['motion', 'balance']}, {high: 4}, {neither: true}]) {
+    assert.throws(() => verify(path, digest, {...inputs, schema: {...schema, ...change}}, evidence),
+      /inputs changed/)
+  }
+  const review = verify(path, digest, inputs, evidence)
+  assert.throws(() => multiAxis(review, 'ordinary', ordinary), /role/)
+  assert.throws(() => compare(review, 'ordinary', 'revised', revised), /role/)
+  assert.throws(() => multiAxis(review, 'ordinary', viewer.encode([null, null])), /Incomplete/)
+  const {axes, grades} = compare(review, 'ordinary', 'revised', reply, {grades: {high: 2}})
+  assert.equal(axes.balance.before.brier, 1)
+  assert.equal(axes.balance.delta.brier, 0)
+  assert.equal(axes.balance.omissions[0].brier, 2)
+  assert.equal(axes.motion.before.brier, 0.5)
+  assert.equal(axes.motion.delta.brier, -0.5)
+  assert.equal(axes.motion.omissions[0].brier, null)
+  assert.equal(axes.motion.after.agreement, 1)
+  assert.equal(axes.motion.after.alwaysTie, 1)
+  assert.equal(axes.motion.after.directionAccuracy, null)
+  assert.equal(axes.motion.delta.directionAccuracy, null)
+  assert.deepEqual(axes.motion.after.evidence.missing, ['directional'])
+  assert.deepEqual(grades.before.evidence.missing, ['high'])
+  assert.deepEqual(grades.before.over, [{id: 'dawn', side: 'left'}])
+  assert.deepEqual(grades.before.under, [{id: 'dusk', side: 'left'}])
+  assert.equal(grades.before.precision, 0)
+  assert.equal(grades.before.recall, 0)
+  assert.equal(grades.before.agreement, 0)
+  assert.equal(grades.after.precision, 1)
+  assert.equal(grades.after.recall, 1)
+  assert.equal(grades.after.agreement, 2 / 3)
 })

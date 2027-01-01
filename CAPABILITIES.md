@@ -65,6 +65,8 @@ Record the conditions in the [study notes](templates/study.md). Agreement on one
 
 For repeated trials, choose one [visual review question](docs/visual-review-benchmark.md#choose-a-question) and its reference judgment before selecting works. Measure recognition of exceptional work separately from detecting defects. A predicted grade and the reason for it need separate evidence.
 
+When [comparing review methods](docs/visual-review-benchmark.md#8-comparing-review-methods), check recognition of comparable quality and recognition of a genuine advantage separately. If viewers always tie, report how often the method invented a preference and leave direction untested. A gain over ordinary review needs evidence beyond a constant response. Keep a method experimental until it succeeds on held-out families under the stated conditions. Record human acceptance separately.
+
 ## How much can a plan rely on?
 
 - **Confirmed** — A person explicitly accepted the named result under the stated conditions. Reuse within those limits. A new pose or scale may need another check.

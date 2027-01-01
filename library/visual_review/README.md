@@ -44,7 +44,7 @@ copyButton.onclick = async () => {
 }
 ```
 
-Use a separate browser profile or storage per respondent. `save()` and `resume()` use local storage keyed by format and revision. A local file may have no persistent storage. Make JSON export available throughout. To import, confirm replacement of any current answers, call `session.restore(await file.text())` and save again. Invalid data throws before replacing any answer. `session.json()` returns the same text used for download and copy. `session.answers()` returns a snapshot. Use zero-based indices and `session.set(index, null)` to undo. Keep notes and responses private.
+Use a separate browser profile or storage per respondent. `save()` and `resume()` use local storage keyed by format, revision and role where applicable. A local file may have no persistent storage. Make JSON export available throughout. To import, confirm replacement of any current answers, call `session.restore(await file.text())` and save again. Invalid data throws before replacing any answer. `session.json()` returns the same text used for download and copy. `session.answers()` returns a snapshot. Use zero-based indices and `session.set(index, null)` to undo. Keep notes and responses private.
 
 Changing or restoring answers clears and hides the manual copy field. Copy or download again after an edit. A previous download or system clipboard entry still contains the earlier answers.
 
@@ -62,13 +62,13 @@ const partial = single.encode([
 const answers = single.decode(partial)
 ```
 
-Both formats require one ordered slot per ID. An answer object passed to `encode` or `session.set` may include an `id`. If present, it must match the ID assigned to that slot. A mismatch rejects the update and preserves existing answers. A skip is a completed response. A null slot is unanswered. The [scorer](benchmark/README.md) rejects unfinished rounds.
+All formats require one ordered slot per ID. In the single and paired formats an answer object passed to `encode` or `session.set` may include an `id`. If present, it must match the ID assigned to that slot. A mismatch rejects the update and preserves existing answers. A skip is a completed response. A null slot is unanswered. The [scorer](benchmark/README.md) rejects unfinished rounds.
 
 ### Paired feedback
 
 For a custom left/right study, embed [paired-feedback.js](paired-feedback.js) in the offline page or load it as a classic script. Give `PairedFeedback.create(revision, ids)` a revision string and the ordered array of unique string IDs. Derive the revision from the source image digests, pair order, left/right assignment, prompt and viewing conditions. Keep the answer key in the study. Use opaque IDs to preserve masking.
 
-Use `ReviewSession.create(PairedFeedback.create(revision, ids))` with `session.set(index, choice)`. Preserve the distinction between a completed decision, an explicit skip and an unanswered pair.
+Use `ReviewSession.create(PairedFeedback.create(revision, ids, 'viewer'))` with `session.set(index, choice)`. Each `paired-feedback/v2` file carries a required `role`. The codec defaults to `viewer`. Use a separate [prediction codec](benchmark/README.md#before-feedback) with the role `prediction` for each method. Import rejects missing or mismatched roles. Preserve the distinction between a completed decision, an explicit skip and an unanswered pair.
 
 | Choice | Meaning |
 | --- | --- |
@@ -81,7 +81,7 @@ Use `ReviewSession.create(PairedFeedback.create(revision, ids))` with `session.s
 To record viewing conditions, pass an object with `choice` and optional `viewport` and `display`. Record each size as a positive integer width and height in CSS pixels at the moment of the answer. Use the actual displayed image sizes in left, right order. For a correction, supply the measurements again with the new choice. An unanswered slot stays `null`.
 
 ```js
-const paired = PairedFeedback.create('example-edition', ['a', 'b'])
+const paired = PairedFeedback.create('example-edition', ['a', 'b'], 'viewer')
 const session = ReviewSession.create(paired)
 session.set(0, {choice: 'left', viewport: [960, 720], display: [[320, 500], [410, 500]]})
 session.set(1, 'tie')
@@ -90,7 +90,30 @@ const entries = paired.decode(reply) // Measured entry and plain 'tie'
 const choices = paired.decodeChoices(reply) // ['left', 'tie']
 ```
 
-For a page that already maintains its own state, pass the array of choices or measured entries to the codec's `encode`, then call `PairedFeedback.download(reply)` and offer the same JSON as copyable text. Use `decode` to preserve dimensions across imports and `decodeChoices` to compare choices alone. Both accept earlier replies without measurements. The [paired scoring rules](benchmark/README.md#after-submission) exclude viewer skips and report reviewer abstentions separately.
+For a page that already maintains its own state, pass the array of choices or measured entries to the codec's `encode`, then call `PairedFeedback.download(reply)` and offer the same JSON as copyable text. Use `decode` to preserve dimensions across imports and `decodeChoices` to compare choices alone. Both accept v2 replies without measurements. The [paired scoring rules](benchmark/README.md#after-submission) exclude viewer skips and report reviewer abstentions separately.
+
+**Earlier studies.** Files in `paired-feedback/v1` carry no role. The v2 reader rejects them and leaves older browser storage untouched. Keep the original answers, prediction manifest and digest together. Use the original study's viewer and scoring code to resume or verify that round. Check the source of each file before interpreting the results. Never infer its role from the choices. Start new rounds with v2 on both sides.
+
+### Multi-axis feedback
+
+Load [multi-axis-feedback.js](multi-axis-feedback.js) with the same session controls. Use the [planned schema](benchmark/README.md#several-questions-per-pair) for both viewer and predictions. Give each axis a distinct name and a visible question. Keep each pair open until every required field has an answer. Save one value per pair.
+
+```js
+const schema = {axes: ['balance', 'motion'], high: 3, neither: true}
+const codec = MultiAxisFeedback.create(revision, ids, schema, 'viewer')
+const session = ReviewSession.create(codec)
+session.set(0, {
+  choices: {balance: 'tie', motion: 'right'}, grades: [2, 3],
+  note: 'The right pose leans into the turn.',
+  viewport: [960, 720], display: [[320, 500], [410, 500]]
+})
+const reply = JSON.parse(session.json())
+const values = codec.decode(reply)
+```
+
+Each axis accepts `left`, `tie`, `right` or `skip`. Enable `neither` explicitly when both can fail. Optional `high` sets the maximum integer grade from 2 through 5. When enabled, require one grade per side in left, right order from 1 through that maximum or `skip`. Otherwise omit `grades`. Notes and dimensions are optional. A null value leaves the whole pair unanswered. The exported `multi-axis-feedback/v1` JSON binds each value to its ordered ID and the revision. Use the same download, copy and restore handlers as above.
+
+The codec writes a required `role` field. Viewer sessions use `viewer` (the default) and reject forecasts. Use `prediction` for method packets even if they contain no forecasts. Import rejects a missing or mismatched role before replacing answers. This helps catch file mix-ups. It cannot authenticate the author.
 
 Check partial and full round trips before inviting feedback. Run `node --test library/visual_review/tests/*.test.cjs` from the repository root.
 
