@@ -63,6 +63,7 @@ phases:
             - Use only the production stages needed for the study and document exceptions.
             - Follow the full production route for a finished original illustration.
             - In an independent critique trial, save the first reading before disclosing the brief or diagnosis. Record any loss of isolation.
+            - In both critique methods, consider a structural change if the same fault is verified again after a repair. Record the choice within each run's budget.
           may:
             - End drawing once the comparison is available.
         branches:

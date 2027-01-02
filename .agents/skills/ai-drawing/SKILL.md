@@ -214,6 +214,8 @@ Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to re
 
 Consult [comparable corrections](../../../library/project_state/production-log.md#correction-cases) within the reference limits when planning a repair. For recurring faults, ambiguous required cues or disputed readings, [trial an independent critique](../../../techniques/corrections.md#independent-critique) before suggesting an edit. Record your own verdict, then give a fresh permitted reviewer only the whole render and a neutral question. Save the answer before showing the brief or details. Verify the observation yourself. If isolation is unavailable, record the limitation and use the ordinary checks.
 
+In both self-critique and independent critique, [consider a structural change](../../../techniques/corrections.md#when-the-same-fault-returns) when the same fault is verified again after a repair attempt. Record the option and why you chose it, stayed local or stopped. In a comparison, apply this within each run's history, scope and remaining budget.
+
 For each [consequential repair](../../../WORKFLOW.md#review-a-correction), preserve the original. As lead, append a [local case](../../../templates/study.md#correction-cases) with the tested versions, critique, operation, protected cues, regressions and whole-picture decision. Include undone attempts. Keep unaided recognition, prompted correction and human acceptance separate.
 
 For registered artwork, use the [Visual Review Toolkit](../../../library/visual_review/README.md) to render the whole before inspecting matched detail and context. Treat differences outside the intended edit as locations to check.

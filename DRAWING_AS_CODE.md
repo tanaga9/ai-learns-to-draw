@@ -28,7 +28,7 @@ Consider the [swallow in the lantern example](library/python-svg/drawing/README.
 
 Suppose the intent is to make the wing feel lighter without losing the tip at delivery size. The stroke can taper exactly as planned and still make the wing look clipped. In that case, restore the tip and try a different taper. Once the gesture reads and the rest of the picture holds up, stop adjusting the stroke unless there is another visible problem to solve.
 
-Keep a [correction case](templates/study.md#correction-cases) for a consequential repair. A later artist looking up “wing tip” should find the taper that clipped it as well as the one that worked. Use the earlier observation to choose a test on the new picture. Check the result again at its own delivery size.
+If the tip still looks clipped after a repair, [reconsider the structure](techniques/corrections.md#when-the-same-fault-returns) before adjusting the taper again. Would changing the wing curve give the tip more room? Keep a [correction case](templates/study.md#correction-cases) for a consequential repair. A later artist looking up “wing tip” should find the taper that clipped it as well as the one that worked. Use the earlier observation to choose a test on the new picture. Check the result again at its own delivery size.
 
 These checks have different roles in [judging improvement](PHILOSOPHY.md#what-counts-as-improvement). The agent can choose a working version on its own. Record human acceptance only when someone explicitly gives it, and keep unresolved concerns visible.
 

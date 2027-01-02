@@ -234,7 +234,9 @@ Find the earliest version that introduced the problem. Return to that step, pres
 
 If a submission may still be pending, [reconcile its outcome](techniques/model-assisted-cleanup.md#check-an-img2img-pass) before considering another. For a known failure, check the actual input and name a plausible cause, one change and the visible improvement to test. Compare the result with the prior version. Keep accepted work intact.
 
-If the same fault persists, try a local repair or isolate the affected group while keeping essential contacts together. Stop repeating a pass when there is no new hypothesis or evidence to test. Seek user agreement before changing the agreed composition or pose. If the requirement remains unmet, preserve the best available draft and report the defect, attempts and what would enable further work.
+For both self-critique and independent critique, [consider a structural change](techniques/corrections.md#when-the-same-fault-returns) as soon as the same fault is verified again after an attempted repair. Record why you would change the underlying relationship, try a local repair or stop. Keep essential contacts together. Seek user agreement before changing the agreed composition or pose.
+
+Stop when the retry budget runs out or there is no new hypothesis or evidence to test. If the requirement remains unmet, preserve the best available draft and report the defect, attempts and what would enable further work.
 
 ## Working files
 

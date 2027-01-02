@@ -79,6 +79,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Use only the production stages needed for the study and document exceptions.
 - **MUST** Follow the full production route for a finished original illustration.
 - **MUST** In an independent critique trial, save the first reading before disclosing the brief or diagnosis. Record any loss of isolation.
+- **MUST** In both critique methods, consider a structural change if the same fault is verified again after a repair. Record the choice within each run's budget.
 - **MAY** End drawing once the comparison is available.
 
 **In parallel**

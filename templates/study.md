@@ -127,5 +127,6 @@ For each [consequential repair](../techniques/corrections.md), the lead appends 
 ```
 
 - Pin the brief and renders by artifact ID and revision, or use immutable project-relative files. Reference the saved review or study section for roles, assistance, original observations, proposed cause, matched views and separate judgments. Preserve the actual baseline after an undo.
+- If [the same fault returns](../techniques/corrections.md#when-the-same-fault-returns), cite both versions in the review. What structural change did the editor consider? Why change the structure, stay local or stop? If no edit follows, keep the decision in the review without adding an attempt.
 - Record the operation actually tried. Describe the target effect, any loss and the whole separately. Use `keep`, `undo`, `revise` or `uncertain` for the lead's decision. If a render failed, use `null` for unavailable evidence and record the failure. A missing check cannot establish preservation.
 - Use `null` for missing human feedback. Otherwise cite the scoped [user decision](#user-decisions) in the local notes. Link later feedback by case and attempt there without rewriting the original verdict. Keep approvals in Project State.

@@ -19,10 +19,18 @@ Follow the [reviewer packet procedure](../docs/visual-review-benchmark.md#2-what
 
 An artist who already knows the issue can still check it. Label that check as informed. Record any leaked context and shared model family. An AI reading remains a prediction about a viewer. Only score a spontaneous miss if the cue was visible without the brief. For a controlled comparison, [freeze the predictions](../library/visual_review/benchmark/README.md) before collecting feedback.
 
+## When the same fault returns
+
+Use the same rule for self-critique and independent critique. After a repair attempt, the lead checks whether the same visible relationship still fails or fails again at the intended size. Match the effect across versions even if reviewers describe it differently. Two comments on one unchanged render count as one finding. A new problem in the same area gets its own diagnosis.
+
+At the **second verified finding**, the editor considers a structural change before choosing another edit. Identify the arrangement that could be causing the problem. Compare one way to change that relationship with a local repair. For example, if a sleeve still hides the wrist after thinning its outline, consider changing how the cuff overlaps the hand. Check whether that would preserve the approved gesture.
+
+Record the two versions, the structural option and why you chose it, kept the repair local or stopped. Use the [existing case or review](../templates/study.md#correction-cases). A sketch or extra render is optional and counts against the agreed budget. If the change would disturb an approved decision, follow the [resume and approval rules](../WORKFLOW.md#where-to-resume) first.
+
 ## From observation to edit
 
 1. **Verify.** The lead checks the reported relationship in the whole and at matched scale. Preserve disagreements. A plausible diagnosis is a hypothesis. If the brief permits the variation, leave it alone. Record a false alarm if the evidence establishes one.
-2. **Bound the change.** Name the intended effect, protected details and reason to undo. Pass only the verified observation and relevant limits to the editor. Return [rough revisions](ensemble-rough-sketching.md#revise-the-independent-passes) to their original artists in isolation. The critic neither edits nor approves the work.
+2. **Bound the change.** [Check for recurrence](#when-the-same-fault-returns) before choosing the repair. Name the intended effect, protected details and reason to undo. Pass only the verified observation and relevant limits to the editor. Return [rough revisions](ensemble-rough-sketching.md#revise-the-independent-passes) to their original artists in isolation. The critic neither edits nor approves the work.
 3. **Test.** Preserve the baseline. Change one operation where possible. Inspect the new whole independently, then compare the target, surroundings and full frame at matching scale. Check for losses outside the edit. Reuse [separate findings](../library/visual_review/quality.md) and the existing stage checks.
 4. **Decide.** Keep a supported gain, undo a loss or a neutral edit, or preserve uncertain alternatives. Record any remaining defect separately. [Resume and stop](../WORKFLOW.md#where-to-resume) under the usual rules. A disagreement alone never requires another generation.
 5. **Reuse.** Save the [case](../templates/study.md#correction-cases) with the affected versions, including rejected attempts. Look up similar cases when planning the next repair. Match the relationship, scale and constraints. Keep prior cases out of independent first readings and held-out tests.

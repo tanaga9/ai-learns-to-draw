@@ -357,6 +357,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 - **MUST** Inspect even a single return. Compare critical details at matching bounds.
 - **MUST** Once two returns are comparable, open the project gallery and append later batches.
 - **MUST** Save the chosen image intact. Verify any critique before acting on it.
+- **MUST** If the same fault is verified again after a repair, consider a structural change and record the decision.
 - **SHOULD** For a recurring fault, try an independent critique with a permitted reviewer. Record the first reading before revealing the brief.
 - **MAY** Keep a passing raster for final review if it meets the delivery requirements.
 
