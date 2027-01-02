@@ -44,6 +44,7 @@ def reviewed_case(folder, panel, *, for_comparison=True):
               f"Prepared request changed after generation for panel {panel}")
         check(evidence.get("image_sha256"), f"Missing image digest for panel {panel}")
         if for_comparison:
+            check(not evidence.get("conflicting_keys"), f"Conflicting image settings for panel {panel}")
             recorded = evidence.get("seed")
             image_seed = evidence.get("image_seed")
             if "image_seed" not in evidence and recorded is not None:

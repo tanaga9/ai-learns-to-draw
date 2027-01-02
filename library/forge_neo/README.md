@@ -140,6 +140,8 @@ If a complete response arrives but decoding, image validation or saving fails, l
 
 The case receives one original `result.png`, `result.jpg` or `result.webp` after shape and size checks. Preserve it privately. The report records `api_seed` from a single entry in the API list and `image_seed` from PNG parameters or EXIF UserComment. Each must be an unsigned 32-bit integer or is recorded as `null`. The resolved `seed` is the sole valid value or the value both sources agree on. It is `null` if neither is valid or the sources disagree.
 
+If the embedded record contains [contradictory settings](../image_metadata/README.md#compare-a-folder), the client preserves the image and API seed, lists `conflicting_keys` and leaves both `image_seed` and `seed` null. Comparison stops for this report. The original remains available for protection and inspection.
+
 The report also checks adapter hashes in the image metadata. A recorded adapter hash without an inventory hash remains unverified. Malformed hashes yield `unknown` without invalidating the image. Inspect the result independently and compare it with the submitted guide. Keep a reviewed raster if it meets the brief. Use [reconstruction](../../techniques/code-reconstruction.md#generated-outputs) for the required editable marks.
 
 ## Early txt2img

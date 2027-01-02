@@ -44,13 +44,34 @@ At delivery size, trace the action with your eye. Where does a sleeve disappear 
 
 If the underlying shape, overlap or support is wrong, [repair it first](../WORKFLOW.md#where-to-resume). When borrowing a [treatment](finish-board.md#rebuild-a-treatment), locate the light and the folds on the selected composition.
 
+## Diagnose a material
+
+Name what the surface should feel like at delivery size. Pick two places on the same material, such as a broad sleeve and a folded cuff, and one neighbouring material that should read differently. Describe the visible cues in a permitted reference. Use the questions below to locate a mismatch. Skip cues that do not belong in the intended treatment.
+
+| Cue | Reversible test | What would count against it? |
+| --- | --- | --- |
+| Volume and orientation | Mark the broad planes and compare where each would catch the same light. | Bright marks make a round surface read flat. |
+| Deformation | Trace tension from a support or seam. Turn, split or compress the reflection across the resulting folds. | Extra ridges change the silhouette or look like surface decoration. |
+| Local colour and shadow | Hold the brightest patch fixed. Vary the value and saturation on either side. | Darkening loses a seam or changes the material's colour identity. |
+| Environment | Let a nearby colour appear on the planes that face it. Limit its extent. | The colour becomes a continuous stripe across unrelated surfaces. |
+| Broad sheen | Adjust the width and direction of the lighter area around a turn. | The whole surface looks uniformly lit. |
+| Bright core | Within that area, vary the shape, taper and edge softness of the strongest reflection. | A hard tube or a repeated white outline appears. |
+| Fine texture | Compare a cluster near the reflection, a looser falloff and both together. | Points float outside the light or compete with the main form. |
+| Optical softness | Vary the blur of the marks separately from the glow around them. | Blur erases small folds or spills onto another material. |
+
+Start with the earliest relationship that fails. If the reflection already reaches white, compare its width and the values beside it before raising brightness. A line across the highlight can locate these changes. The intended impression still needs a visual check.
+
+Hide fine texture and compare the broad shapes, then restore it at the intended scale. Check whether the two parts still suggest the same material under different orientations. For example, a narrow fold can have a thinner, sharper return than a broad panel. A uniform brightness across both can hide their different shapes.
+
 ## Build the effect in layers
 
 Keep an untouched version for comparison. Clip the following groups to the owning material. Give each group its own strength and start with only the effect needed to solve the visible problem.
 
 1. **Reflected light** establishes a broad, subtle shift in value or hue near another surface. Follow the receiving plane and keep the darkest contact readable.
 2. **Sheen** describes a larger turn in the material. Shape a soft band around the volume. Vary its width and direction at bends. Check the form with fine texture hidden.
-3. **Glints** add sparse accents within the lit area. Keep their locations fixed during strength comparisons. Check whether they merge into distracting speckles when the image is reduced.
+3. **Glints** can be sparse or locally dense. Keep their locations fixed during strength comparisons. Check whether they merge into distracting speckles when the image is reduced.
+
+For [two particle layers](../library/python-svg/drawing/STUDIO.md#particle-layers), place centres along the lit turns. Try a narrow spread with soft edges and a wider spread with fewer points. Vary one property at a time and compare each layer alone and together. When testing the underlying colour, freeze both overlays. Their apparent strength can change against a darker ground. When a fold moves, check registration again before keeping the result. Moving the centres creates a new comparison.
 
 Toggle each group alone and in combination. If a stronger highlight obscures a seam, restore the seam locally before increasing contrast elsewhere.
 

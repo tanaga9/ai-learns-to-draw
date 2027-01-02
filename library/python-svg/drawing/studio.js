@@ -9,8 +9,9 @@ const [X, Y, W, H] = d.frame,
 const original = initial(d),
   undo = [],
   redo = [];
-let session = { revision: d.revision, current: clone(original), snapshots: [] },
+let session = JSON.parse($("start").textContent) ?? { revision: d.revision, current: clone(original), snapshots: [] },
   pending = null;
+checkSession(d, session);
 let tab = 0,
   scope = 0,
   reference = "base",
@@ -204,26 +205,51 @@ function field(
   reset,
   enabled = null,
   toggle = null,
-  format = (n) => n + unit
+  format = (n) => n + unit,
+  compact = null
 ) {
   const row = add(parent, "div", "", "field"),
-    caption = add(row, "label");
+    caption = add(row, "div", "", "row"),
+    name = add(caption, "label");
   if (enabled !== null) {
-    const check = add(caption, "input");
+    const check = add(name, "input");
     check.type = "checkbox";
     check.checked = enabled;
     check.onchange = () => toggle(check.checked);
     check.setAttribute("aria-label", label + " on/off");
   }
-  add(caption, "span", label);
+  add(name, "span", label);
   const out = add(caption, "output"),
     input = add(row, "input");
   Object.assign(input, { type: "range", min: lo, max: hi, step, value, disabled: enabled === false });
   input.setAttribute("aria-label", label);
   const display = () => {
+    const min = +input.min, max = +input.max;
     out.textContent = format(+input.value);
-    input.style.setProperty("--fill", (100 * (input.value - lo)) / (hi - lo) + "%");
+    input.setAttribute("aria-valuetext", out.textContent);
+    input.style.setProperty("--fill", (100 * (input.value - min)) / (max - min) + "%");
+    row.classList.toggle("limit", +input.value === min || +input.value === max);
   };
+  if (compact && (compact[0] !== lo || compact[1] !== hi)) {
+    const [low, high, control] = compact;
+    const key = scope + ":" + control;
+    const wide = wideRanges.has(key) || value < low || value > high;
+    if (!wide) {
+      input.min = low;
+      input.max = high;
+    }
+    const btn = button(caption, wide ? t("Narrow", "標準幅") : t("Widen", "範囲拡張"), () => {
+      if (wide && (+input.value < low || +input.value > high)) {
+        message(t("Return to the compact range first", "標準範囲内の値に戻してから縮小してください"));
+        return;
+      }
+      wide ? wideRanges.delete(key) : wideRanges.add(key);
+      sidebar();
+    });
+    btn.className = "range-mode";
+    btn.title = [lo, hi].map(format).join(" … ");
+    btn.setAttribute("aria-label", label + " · " + btn.textContent);
+  }
   input.oninput = () => {
     showB();
     begin();
@@ -233,8 +259,6 @@ function field(
   };
   input.onchange = () => commit();
   out.title = t("Double-click to reset", "ダブルクリックで初期値");
-  // The surrounding label also owns the bypass checkbox.
-  out.onclick = (event) => event.preventDefault();
   out.ondblclick = (event) => {
     event.preventDefault();
     change(() => update(reset));
@@ -242,7 +266,8 @@ function field(
   display();
   return input;
 }
-const expanded = new Set(["custom", "color", "texture"]);
+const expanded = new Set(["custom", "color", "texture", "particles"]);
+const wideRanges = new Set();
 function group(id, title) {
   const g = add(body, "details");
   g.open = expanded.has(id);
@@ -306,10 +331,34 @@ function graph(g) {
   draw();
   return draw;
 }
+function particlePanel() {
+  const g = group("particles", t("Particles", "粒状レイヤー"));
+  const fine = group("particle-detail", t("Shape & placement", "粒の形と配置"));
+  for (const [key, spec] of entries(Particles.controls)) {
+    const [en, ja, lo, hi, zero, step, unit, compact] = spec;
+    field(key === "strength" || key === "count" ? g : fine, t(en, ja), lo, hi, step,
+      read().settings[key] ?? zero, unit, (n) => { edit().settings[key] = n; }, zero,
+      key === "strength" ? !read().disabled.includes(key) : null,
+      (on) => change(() => {
+        showB();
+        edit().disabled = on ? [] : [key];
+      }), undefined, compact ? [lo, compact, key] : null);
+  }
+  add(body, "p", t("Raise opacity to show marks. Count includes marks outside the mask.",
+    "不透明度を上げると粒が見えます。粒の数にはマスク外も含みます。"));
+  const actions = add(body, "div", "", "tools");
+  button(actions, names[1], () => switchTab(1));
+  button(actions, t("Reset particles", "粒の設定を戻す"), () => change(() => {
+    showB();
+    edit().settings = {};
+    edit().disabled = [];
+  }));
+}
 function adjust() {
+  if (scopeInfo().kind === "particles") return particlePanel();
   if (scope === 0 && Object.keys(d.controls).length) {
     const g = group("custom", t("Artwork", "作品固有の調整"));
-    for (const [k, { label, choices, initial, unit }] of entries(d.controls)) {
+    for (const [k, { label, choices, initial, unit, window: compact }] of entries(d.controls)) {
       if (unit === null) {
         const row = add(g, "label", label, "row item");
         const select = add(row, "select", "", "grow");
@@ -333,7 +382,8 @@ function adjust() {
           choices.indexOf(initial),
           null,
           null,
-          (i) => choices[i] + unit
+          (i) => choices[i] + unit,
+          compact && [...compact, "custom-" + k]
         );
     }
   }
@@ -362,8 +412,7 @@ function adjust() {
       field(
         g,
         t(en, ja),
-        lo,
-        hi,
+        ...bounds(k, effects[k]),
         step,
         read().settings[k] ?? zero,
         unit,
@@ -378,7 +427,9 @@ function adjust() {
             showB();
             const e = edit();
             e.disabled = on ? e.disabled.filter((n) => n !== k) : [...e.disabled, k];
-          })
+          }),
+        undefined,
+        [lo, hi, k]
       );
     }
   }
@@ -667,12 +718,12 @@ function snapshots() {
     )
   );
 }
-const scopeLabel = (r) =>
-  r.kind === "all"
-    ? t("Whole image", "全体")
-    : r.kind === "layer"
-      ? t("Layer · ", "効果のみ · ") + r.label
-      : r.label;
+function scopeLabel(r) {
+  if (r.kind === "all") return t("Whole image", "全体");
+  if (r.kind === "particles") return t("Particles · ", "粒 · ") + r.label;
+  if (r.kind === "layer") return t("Layer · ", "効果のみ · ") + r.label;
+  return r.label;
+}
 function sidebar() {
   const y = body.scrollTop;
   body.replaceChildren();
@@ -965,6 +1016,10 @@ $("undo").title = t("Undo", "元に戻す");
 $("redo").title = t("Redo", "やり直す");
 $("target").textContent = t("Target", "対象");
 d.scopes.forEach((r, i) => $("scope").add(new Option(scopeLabel(r), i)));
+if (!Object.keys(d.controls).length && d.scopes[1]?.kind === "particles") {
+  scope = 1;
+  $("scope").value = "1";
+}
 $("scope").onchange = (e) => {
   scope = +e.target.value;
   op = scopeInfo().kind === "layer" ? "subtract" : "add";

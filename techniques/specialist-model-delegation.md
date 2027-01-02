@@ -21,6 +21,16 @@ When [starting from scratch](production-planning.md#starting-from-scratch), the 
 
 [MAC](model-assisted-cleanup.md) delegates cleanup to the [selected backend](model-assisted-cleanup.md#cleanup-backends). The lead may keep a reviewed raster or [reconstruct regions that need editable marks](code-reconstruction.md#generated-outputs). Record which output and source material were used.
 
+## Explore a missing effect
+
+A failed attempt tells us what happened with the tested inputs. To investigate a model's ability to draw a particular effect, define a small comparison within the [approved route and scope](../WORKFLOW.md#who-decides). Check the permissions for each input and destination. Use the [text-only comparison rules](model-assisted-cleanup.md#text-only-comparison) when applicable.
+
+1. **Locate the gap.** Describe one visible relationship and one feature to protect. For a glazed cup the bright patch might need to narrow around the handle while the grip and rim stay intact. Use the [material checks](materials-and-lighting.md#diagnose-a-material) for surface questions.
+2. **Describe the result in different ways.** Separate the object, material, response to light or force, visible shape of the effect, surrounding influences and specific parts. Decide which descriptions apply. A material name alone may leave the treatment of a small attachment open.
+3. **Explore, then isolate.** During exploration try a coherent combination. When one looks promising, return to that exact baseline for each omission, addition or change of emphasis. Keep unrelated wording, guide, framing, model stack and sampling controls fixed where supported. Compare the same explicit seeds across conditions. If repeatability matters, repeat the pairs on fresh seeds within the agreed budget.
+4. **Check the actual returns.** [Group the recorded settings](../library/image_metadata/README.md#compare-a-folder) and check for confounds. Record target gains, losses in protected features and misses across the full set. A shared seed can still give a different pose. Compare corresponding features in context if they moved. Reserve a causal claim for the difference the test isolates.
+5. **Choose the next operation.** When the broad effect works and one boundary or amount remains wrong, try a reversible local edit on an eligible source. When the underlying form fails, reopen that decision. Follow the [retry limit](../WORKFLOW.md#when-to-stop-retrying) and keep comparison-only images separate from production.
+
 ## Before and after the handoff
 
 1. **Check the brief.** Respect restrictions on references, generated imagery, sharing and reuse. Consultation also counts as reference use. Keep the skill being tested in an unaided study with the artist. Record any departure from the planned route.

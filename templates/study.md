@@ -108,6 +108,10 @@ For [consequential feedback](../WORKFLOW.md#record-the-users-judgment), use one 
 
 If the user chose only the whole image, record that scope. Leave any unexpressed judgment open. For an interactive choice, link the comparison or settings above and record what the agent verified independently.
 
+### Adjustment review (optional)
+
+Keep viewer-specific evidence private. Link the starting and returned states for the exact revision. Record the region, viewing size, changed values, bypassed effects and limits reached. Which visible change mattered in context? What did the viewer explicitly say or choose? Give a possible explanation, an alternative and a comparison that could separate them. Record whether the choice was exploratory or accepted and how far the observation applies.
+
 ## Drawing decision (optional)
 
 For a useful [Drawing as Code](../DRAWING_AS_CODE.md) comparison, pick one edit. Reuse the observations and review above where they already answer these questions.

@@ -6,8 +6,8 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .checks import identifier
-from .finish import FinishPanel, _json, _label
+from .checks import color, identifier
+from .finish import FinishPanel, _json, _label, _number
 
 _HOME = Path(__file__).parent
 
@@ -19,7 +19,8 @@ def _read(name):
 def _engine():
     return ("/* perfect-freehand 1.2.2\n" + _read("vendor/perfect-freehand.LICENSE")
             + "*/\nconst ink = {};\n(function(exports){\n"
-            + _read("vendor/perfect-freehand.cjs") + "\n})(ink);\n" + _read("studio_engine.js"))
+            + _read("vendor/perfect-freehand.cjs") + "\n})(ink);\n"
+            + _read("particles.js") + "\n" + _read("studio_engine.js"))
 
 
 def _revision(data):
@@ -44,8 +45,30 @@ def _render(data, session):
     return result.stdout
 
 
+def _particle_scope(panel, label, options, index):
+    if not isinstance(options, dict) or options.keys() - {"seed", "anchors", "color", "mask"}:
+        raise ValueError("Expected particle seed, anchors, color or mask")
+    seed = options.get("seed", index)
+    if type(seed) is not int or not 0 <= seed < 2**32:
+        raise ValueError("Expected an unsigned 32-bit particle seed")
+    mask = options.get("mask")
+    if mask is not None:
+        node = panel.nodes.get(identifier(mask))
+        if node is None or node.localName != "mask":
+            raise ValueError("Expected a full-frame particle mask")
+    anchors = options.get("anchors")
+    if anchors is not None:
+        x, y, w, h = panel.frame
+        if (not isinstance(anchors, (list, tuple)) or not anchors
+                or any(not isinstance(p, (tuple, list)) or len(p) != 2 or not all(map(_number, p))
+                       or not x <= p[0] <= x + w or not y <= p[1] <= y + h for p in anchors)):
+            raise ValueError("Expected particle centres in the SVG viewBox")
+    return dict(kind="particles", label=_label(label), seed=seed, anchors=anchors,
+                color=color(options.get("color", "#ffffff")), ids=[mask] if mask else [])
+
+
 class FinishStudio:
-    def __init__(self, panel, regions, layers):
+    def __init__(self, panel, regions, layers, particles):
         if panel.root.tagName != "svg" or not panel.root.hasChildNodes():
             raise ValueError("Use a nonempty SVG with the default SVG namespace")
         if any(key.startswith("fs-") for key in panel.nodes):
@@ -73,9 +96,12 @@ class FinishStudio:
                             ancestor = ancestor.parentNode
                         assigned.add(key)
                 scopes.append(dict(kind=kind, label=_label(label), ids=ids))
-        self._data = json.loads(_json(panel._data(allow_empty=True)))
-        self._data.pop("revision")
-        self._data["scopes"] = scopes
+        for index, (label, options) in enumerate(particles.items(), 1):
+            scopes.append(_particle_scope(panel, label, options, index))
+        data = panel._data(allow_empty=True)
+        data.pop("revision")
+        data["scopes"] = scopes
+        self._data = json.loads(_json(data))
         self._data["revision"] = _revision(self._data)
 
     def session(self):
@@ -86,12 +112,16 @@ class FinishStudio:
     def render(self, session):
         return _render(self._data, session)
 
-    def save(self, filename):
+    def save(self, filename, *, session=None):
         dest = Path(filename)
         if dest.suffix.lower() != ".html":
             raise ValueError("Expected an .html destination")
         page = _read("studio.html").replace("/*ENGINE*/", _engine()).replace("/*UI*/", _read("studio.js"))
-        dest.write_text(page.replace("/*DATA*/", _json(self._data).replace("<", "\\u003c")), encoding="utf-8")
+        if session is not None:
+            self.render(session)  # Validate every saved choice before embedding it.
+        prefix, suffix = page.split("/*DATA*/")
+        suffix = suffix.replace("/*SESSION*/", _json(session).replace("<", "\\u003c"))
+        dest.write_text(prefix + _json(self._data).replace("<", "\\u003c") + suffix, encoding="utf-8")
 
 
 def replay(page, session):
@@ -105,7 +135,7 @@ def replay(page, session):
     return _render(data, session)
 
 
-def create(source, *, title=None, language="en", regions=None, layers=None):
+def create(source, *, title=None, language="en", regions=None, layers=None, particles=None):
     """One-call setup for flat PNGs or prepared SVGs."""
     path = Path(source)
     title = title or path.stem
@@ -125,4 +155,4 @@ def create(source, *, title=None, language="en", regions=None, layers=None):
             panel = FinishPanel(svg, title, language=language)
     else:
         panel = FinishPanel(path, title, language=language)
-    return panel.studio(regions=regions, layers=layers)
+    return panel.studio(regions=regions, layers=layers, particles=particles)

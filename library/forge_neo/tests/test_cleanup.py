@@ -334,6 +334,21 @@ class Cleanup(ForgeFixture):
         self.assertEqual((restored["protected_drift"], restored["editable_drift"]), (0, 0))
         self.http.assert_not_called()
 
+    def test_conflicting_embedded_settings_preserve_result_but_block_comparison(self):
+        left = self.batch("left", [9], embedded="77, Seed: 9")
+        right = self.batch("right", [9])
+        report = json.loads((left[0] / "generation.json").read_text())
+        self.assertEqual(report["conflicting_keys"], ["Seed"])
+        self.assertEqual(report["api_seed"], 9)
+        self.assertIsNone(report["image_seed"])
+        self.assertIsNone(report["seed"])
+        self.assertTrue((left[0] / "result.png").exists())
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            compare(self.root, left + right)
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            pairs(self.root, left, right, "bad.html")
+        self.assertEqual(protect(self.root, left[0])["protected_drift"], 0)
+
     def test_legacy_seed_rechecked_against_saved_image(self):
         left = self.batch("left", [9], embedded=77)
         right = self.batch("right", [9])

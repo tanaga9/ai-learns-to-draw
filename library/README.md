@@ -24,6 +24,7 @@ Run the offline suites from the repository root. Rough Mixer also uses Node.js t
 
 ```sh
 uv run --locked python -B -m unittest discover -s library/python-svg
+uv run --locked python -B -m unittest library.image_metadata.test_metadata
 uv run --locked python -B -m unittest discover -s library/forge_neo/tests
 uv run --locked python -B -m unittest discover -s library/project_state/tests
 uv run --locked python -B -m unittest library.workflow.test_route library.workflow.test_progress
@@ -69,6 +70,8 @@ Use [Drawing and the lantern example](python-svg/drawing/README.md) for layers, 
 
 Use [Finish Studio](python-svg/drawing/STUDIO.md) for offline A/B review, color, texture, masks and pins on an SVG or PNG. The [panel API](python-svg/drawing/README.md#interactive-finish-controls) adds artwork-specific part switches and sliders.
 
+Try [particle layers](python-svg/drawing/STUDIO.md#particle-layers) on the river lantern. Adjust separate clusters of marks, reuse a mask and [widen a slider](python-svg/drawing/STUDIO.md#slider-ranges) without changing the current value.
+
 For three registered roughs, [Rough Mixer](rough_mixer/README.md) computes the equal mean in the browser and lets the user test other weights and two movable lights before cleanup.
 
 ## SVG linework
@@ -86,6 +89,8 @@ Use the [optional Blender example](mannequin/README.md) to project chosen joints
 Use the [ring example](compositing/README.md#try-the-example) to move a single element across two depth planes. Read [generation metadata](image_metadata/README.md) from the original, check the [foreground cutout](cutout/README.md) and [verify both sides of a masked edit](compositing/README.md#restore-and-verify). For [RAC](../workflows/refined-anime-compositing.md), compare [matched inpaint pairs](forge_neo/README.md#matched-inpaint-pairs) and record [composite findings](visual_review/quality.md#review-a-composite).
 
 ## Forge Neo cleanup
+
+For existing originals, [compare a folder of recorded settings](image_metadata/README.md#compare-a-folder) offline. Check which inputs varied and which seeds can be paired before interpreting the pictures.
 
 Use the [Forge Neo client](forge_neo/README.md) for [Early txt2img](forge_neo/README.md#early-txt2img), reviewed img2img cleanup, explicitly requested text-only comparisons and offline comparisons of prepared cases. It uses Python and Pillow. Configuration and generated files live in the private workspace.
 

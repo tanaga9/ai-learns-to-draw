@@ -119,13 +119,18 @@ class FinishPanel:
             if target is not None:
                 self._bind(target, "display", key, ["inline" if c == choice else "none" for c in options])
 
-    def slider(self, key, label, *, values, initial, unit, targets):
+    def slider(self, key, label, *, values, initial, unit, targets, window=None):
         """Sample artwork-defined numeric mappings once for both browser and replay."""
         choices = list(values)
         if (not targets or not isinstance(unit, str) or not _number(initial)
                 or not all(map(_number, choices))
                 or any(a >= b for a, b in zip(choices, choices[1:]))):
             raise ValueError(f"Expected increasing finite values and targets for {key}")
+        if window is not None:
+            low, high = window
+            if (not _number(low) or not _number(high) or low not in choices or high not in choices or low >= high
+                    or not low <= initial <= high):
+                raise ValueError("Choose a slider window within the samples containing the initial value")
         samples = {}
         for (target, attr), fn in targets.items():
             if attr not in _UNIT | _POSITIVE | _LENGTH:
@@ -133,6 +138,8 @@ class FinishPanel:
             self._target(target, attr)
             samples[target, attr] = [_sample(attr, fn(n)) for n in choices]
         self._control(key, label, choices, initial, unit)
+        if window is not None:
+            self.controls[key]["window"] = [choices.index(low), choices.index(high)]
         for (target, attr), table in samples.items():
             self._bind(target, attr, key, table)
 
@@ -262,7 +269,7 @@ class FinishPanel:
         payload = _json(self._data()).replace("<", "\\u003c")
         dest.write_text(template.replace("/*PANEL*/", payload), encoding="utf-8")
 
-    def studio(self, *, regions=None, layers=None):
+    def studio(self, *, regions=None, layers=None, particles=None):
         """Freeze this panel and add reusable adjustment, masking and review tools."""
         from .studio import FinishStudio
-        return FinishStudio(self, regions or {}, layers or {})
+        return FinishStudio(self, regions or {}, layers or {}, particles or {})

@@ -71,7 +71,7 @@ class StudioTests(unittest.TestCase):
                 studio.render({**state, **entry})
         edit = dict(settings={}, disabled=[], shapes=[], invert=False)
         state["current"]["edits"]["0"] = edit
-        for invalid in [dict(settings={"grain": 101}), dict(settings={"red": "0\"/>"}),
+        for invalid in [dict(settings={"grain": 201}), dict(settings={"red": "0\"/>"}),
                         dict(settings={"curve": 2}), dict(invert=1),
                         dict(shapes=[dict(tool="ellipse", op="add", points=[[1, 2], [5, 2]],
                                           alpha=1, size=1, feather=0)]),
@@ -80,3 +80,70 @@ class StudioTests(unittest.TestCase):
             state["current"]["edits"]["0"] = {**edit, **invalid}
             with self.assertRaises(ValueError):
                 studio.render(state)
+
+    def test_compact_window_and_particle_scopes(self):
+        panel = FinishPanel(self.base, "Study")
+        for window in [(2, 7), (0, 12), (0, 0)]:
+            with self.assertRaises(ValueError):
+                panel.slider("size", "Size", values=range(10), initial=1, unit="px",
+                             window=window, targets={("other", "x"): float})
+        panel.slider("size", "Size", values=range(10), initial=1, unit="px",
+                     window=(1, 4), targets={("other", "x"): float})
+        self.assertIn('x="8.0"', panel.render(panel.selection(size=8)))
+        for invalid in [{"seed": -1}, {"color": "red"}, {"mask": "shine"},
+                        {"anchors": []}, {"anchors": [(1, 88)]}, {"strength": 20}]:
+            with self.assertRaises(ValueError):
+                panel.studio(particles={"Dots": invalid})
+
+    @unittest.skipUnless(shutil.which("node"), "Offline replay needs Node")
+    def test_seeded_particles_and_extended_replay(self):
+        studio = create(self.base, particles={"Dust": {"seed": 13, "anchors": [[35, 15]]},
+                                             "Drops": {"seed": 14}})
+        session = studio.session()
+        edits = session["current"]["edits"]
+        edits["0"] = dict(settings={"exposure": -3, "saturation": 120},
+                          shapes=[], invert=False, disabled=[])
+        edits["1"] = dict(settings={"count": 30, "strength": 70, "blur": 1.25, "spread": 2.5},
+                          shapes=[], invert=False, disabled=[])
+        edits["2"] = dict(settings={"count": 40, "strength": 60},
+                          shapes=[], invert=False, disabled=[])
+        studio.save(self.page, session=session)
+        xml = replay(self.page, session)
+        self.assertEqual(xml, studio.render(session))
+        self.assertEqual(xml.count("<circle "), 70)
+        self.assertIn('stdDeviation="1.25"', xml)
+        edits["2"]["disabled"] = ["strength"]
+        edits["1"]["settings"]["count"] = 35
+        second = studio.render(session)
+        self.assertEqual(second.count("<circle "), 35)
+
+        def marks(text):
+            return [el.attrib for el in ET.fromstring(text).iter("{http://www.w3.org/2000/svg}circle")]
+
+        self.assertEqual(marks(xml)[:30], marks(second)[:30])
+        edits["1"]["settings"].update(radius=4.5, blur=6, strength=10)
+        changed = marks(studio.render(session))
+        self.assertEqual([(m["cx"], m["cy"]) for m in marks(second)], [(m["cx"], m["cy"]) for m in changed])
+        self.assertNotEqual(marks(second)[0]["r"], changed[0]["r"])
+        for bad in [{"count": 2.5}, {"blur": -1}, {"spread": 514}, {"strength": 101},
+                    {"radius": 0}, {"glow": 2}]:
+            edits["1"]["settings"] = bad
+            with self.assertRaises(ValueError):
+                studio.render(session)
+
+    @unittest.skipUnless(shutil.which("node"), "Offline replay needs Node")
+    def test_particle_revision_and_global_mask(self):
+        studio = create(self.base, particles={"Dust": {"seed": 7}})
+        session = studio.session()
+        cut = dict(tool="ellipse", op="add", points=[[50, 20], [65, 28]], alpha=1, feather=0, size=3)
+        session["current"]["edits"] = {
+            "0": dict(settings={"contrast": 130}, disabled=[], shapes=[cut], invert=False),
+            "1": dict(settings={"count": 12, "strength": 80}, disabled=[], shapes=[], invert=False),
+        }
+        doc = ET.fromstring(studio.render(session))
+        ids = [node.get("id") for node in doc.iter() if node.get("id")]
+        self.assertEqual(len(set(ids)), len(ids))
+        other = create(self.base, particles={"Dust": {"seed": 8}})
+        with self.assertRaises(ValueError):
+            other.save(self.page, session=session)
+        self.assertFalse(self.page.exists())

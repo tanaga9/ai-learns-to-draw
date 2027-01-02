@@ -76,6 +76,12 @@ Offer direct adjustment when the structure works and the remaining choice concer
 - Recompute from the saved master on every change. Include a full view, a useful detail, the last accepted appearance and a reversible proposal. Allow a return to the user's mix after comparison. A source preview or crop must never replace the selected full frame on export.
 - Try the low and high ends, intermediate values, interacting limits and a return to the start. Check the result at delivery size. If a range produces seams or implausible changes, narrow it or rework the affected marks.
 
+### When a slider reaches its limit
+
+An endpoint can mean “enough”, “as far as I could go” or simply “untouched”. Preserve the current result. If the user wants more room, [widen the range](../library/python-svg/drawing/STUDIO.md#slider-ranges) without moving the value or changing the step. Keep fine control near the current choice. Test the old endpoint, one value beyond it and a return to the saved choice. Check whether the extra movement still changes the picture.
+
+At zero opacity the added paint is gone. To reduce a feature already present in the source, offer a separate, reversible correction to that feature within the agreed mask. At full opacity inspect the underlying shape and colour before adding more paint. Explain any physical or technical limit. Rebuild a sampled control on a new revision when its mapping needs to change.
+
 ### Reuse the adjustment page
 
 Generate [Finish Studio](../library/python-svg/drawing/STUDIO.md) from the current master. Keep the initial view available as A. Give the user a full view and a useful detail at the same scale for both versions.
@@ -93,6 +99,15 @@ Give the user the local page and a short explanation of what to adjust. Provide 
 Replay the confirmed choices using the same source, control definitions and mapping as the preview. For a partial instruction, start from the last agreed state and change only the named settings. For a different revision, recover the matching files or resolve changed choices before applying them. Never silently clamp an unsupported value, substitute a preset or transfer an old adjustment to a new mask.
 
 Preserve the selected SVG and a fresh full-frame render. Compare it with the intended preview and the prior version, check for changes outside the target and repeat 11. Record what the user chose, which choices remain open and whether they want to stop. Keep a request for a trial distinct from a decision to finish.
+
+## Learn from a user's adjustments
+
+Keep personal settings and interpretations in the private project. Record the exact revision, starting state, final state, viewing size, region and the user's own words. Identify controls that stayed at their defaults, were bypassed or hit a boundary. A saved state alone cannot reveal the order of edits or which controls the viewer tried.
+
+1. **Observe.** Compare the two renders. For example, a viewer kept a bright centre and reduced the number of outlying points. Check what changed with both layers on.
+2. **Propose a narrow explanation.** The viewer might prefer attention concentrated near that centre. An alternative is that the outliers obscured a particular edge. Keep both explanations separate from any reason the viewer supplied.
+3. **Test the distinction.** Within the agreed scope, hold the centre fixed. Compare moving the points inward with removing only the points over the edge. Preserve the last choice, allow a tie or rejection and check the whole at the intended size.
+4. **Limit the conclusion.** Record which result the viewer chose and what remains open in the [study](../templates/study.md#adjustment-review-optional). Test on another subject before treating it as a broader preference. Follow the [evidence rules](../CAPABILITIES.md#maintaining-the-register).
 
 ## Record and deliver
 

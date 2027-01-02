@@ -51,6 +51,8 @@ summary,.section{margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--
 summary{cursor:pointer}
 details:first-child summary,.section:first-child{border:0;margin-top:0}
 .field{margin:9px 0}
+.range-mode{font-size:11px;padding:2px 7px;margin-left:6px}
+.field.limit output{color:#ffcf86}
 .field label{display:flex;gap:8px;align-items:center;font-size:12px;min-height:20px}
 output{color:#d1d9e5;font-variant-numeric:tabular-nums;font-size:12px;margin-left:auto;cursor:pointer}
 input[type=range]{width:100%;margin:4px 0;display:block;appearance:none;background:transparent;height:13px;cursor:pointer}
@@ -100,6 +102,7 @@ aside{border-top:1px solid var(--line)}
 </aside>
 <div id="toast" hidden role="status"></div>
 <script id="data" type="application/json">/*DATA*/</script>
+<script id="start" type="application/json">/*SESSION*/</script>
 <script>
 /*ENGINE*/
 /*UI*/

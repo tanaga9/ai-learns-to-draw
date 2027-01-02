@@ -7,6 +7,14 @@ import re
 from PIL import Image
 
 
+class ConflictingSettings(ValueError):
+    """Different values for one or more keys in a single generation record."""
+
+    def __init__(self, keys):
+        super().__init__("Conflicting settings in the generation record")
+        self.keys = sorted(keys)
+
+
 def _text(value):
     if isinstance(value, str):
         return value.strip("\0")
@@ -68,10 +76,18 @@ def parse(text):
     body = text[:start].rstrip("\n")
     positive, _, negative = ("\n" + body).partition("\nNegative prompt:")
     settings = {}
+    conflicts = set()
     for item in _fields(text[start:]):
         key, sep, value = item.partition(":")
-        if sep and key.strip():
-            settings[key.strip()] = value.strip()
+        key, value = key.strip(), value.strip()
+        if not sep or not key:
+            continue
+        if key in settings and settings[key] != value:
+            conflicts.add(key)
+        else:
+            settings[key] = value
+    if conflicts:
+        raise ConflictingSettings(conflicts)
     return dict(prompt=positive.strip(), negative_prompt=negative.strip(), settings=settings)
 
 
@@ -79,8 +95,14 @@ def inspect(source, roles=None):
     """Keep prompt roles explicit. No adapter or phrase is inherited by default."""
     raw = Path(source).read_bytes()
     text = parameters(BytesIO(raw))
-    fields = parse(text)
-    report = dict(sha256=sha256(raw).hexdigest(), found=fields is not None, fields=fields)
+    digest = sha256(raw).hexdigest()
+    try:
+        fields = parse(text)
+    except ConflictingSettings as exc:
+        if roles:
+            raise
+        return dict(sha256=digest, found=False, fields=None, conflicting_keys=exc.keys)
+    report = dict(sha256=digest, found=fields is not None, fields=fields)
     if fields is None:
         if roles:
             raise ValueError("No generation record to annotate")

@@ -11,6 +11,8 @@ INK = "#112337"
 GOLD = "#ffce78"
 PAPER = "#ffebbd"
 OUT = Path(__file__).resolve().parents[2] / "scratch" / "python-svg"
+BANKS = "M111 186Q233 213 270 243H110ZM508 194Q388 227 379 257H510Z"
+RIPPLES = [(350 + i % 3 * 4, 229 + i * 6, w) for i, w in enumerate([35, 21, 39, 16, 26, 10, 14, 7])]
 
 
 def spark(layer):
@@ -62,11 +64,10 @@ def demo(pressure="late"):
         fill=shift_hue("#24445a", 14),
     )
     inside.rect(110, 224, 420, 121, fill=water)
-    inside.path("M111 186Q233 213 270 243H110ZM508 194Q388 227 379 257H510Z", fill=INK)
+    inside.path(BANKS, fill=INK)
     reflection = Pen(2.4, color=lighten(GOLD, 0.3))
-    for i, w in enumerate([35, 21, 39, 16, 26, 10, 14, 7]):
-        x = 350 + i % 3 * 4
-        reflection.draw(inside, f"M{x - w} {229 + i * 6}h{w * 2}")
+    for x, y, w in RIPPLES:
+        reflection.draw(inside, f"M{x - w} {y}h{w * 2}")
     for i in range(6):
         inside.path(
             f"M144 {263 + i * 13}h{98 + i * 11}m48 0h34",

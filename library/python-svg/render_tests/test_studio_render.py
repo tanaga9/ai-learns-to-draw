@@ -81,3 +81,15 @@ class StudioRender(unittest.TestCase):
         self.assertIsNotNone(difference_bounds(self.base, first))
         self.assertIsNone(difference_bounds(first, self.output(0, settings=effects)))
         self.assertIsNone(difference_bounds(self.base, self.output(0, settings=effects, disabled=list(effects))))
+
+    def test_blurred_particles_respect_both_masks(self):
+        self.studio = create(self.svg, particles={"Test": dict(mask="left", anchors=[(69, 34)])})
+        settings = dict(strength=100, spread=8, radius=3, blur=2)
+        visible = self.output(1, settings=settings)
+        x, _, width, _ = difference_bounds(self.base, visible)
+        self.assertLessEqual(x + width, 60)
+        self.assertIsNone(difference_bounds(self.base, self.output(1, settings=settings, disabled=["strength"])))
+        circle = dict(tool="ellipse", op="add", points=[[65, 35], [80, 45]], alpha=1, feather=0, size=1)
+        clipped = self.output(1, settings=settings, shapes=[circle])
+        self.assertEqual(difference_bounds(self.base, clipped), (40, 20, 20, 20))
+        self.assertIsNone(difference_bounds(self.base, self.output(1)))

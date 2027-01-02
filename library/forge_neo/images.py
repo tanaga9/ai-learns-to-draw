@@ -7,7 +7,7 @@ import re
 from PIL import Image
 
 from library.compositing import stencil
-from library.image_metadata import parameters, parse
+from library.image_metadata import ConflictingSettings, parameters, parse
 
 from .client import check
 
@@ -60,7 +60,13 @@ def embedded_seed(settings):
 
 
 def evidence(path, info, adapters):
-    settings = image_settings(path)
+    conflicts = []
+    try:
+        settings = image_settings(path)
+    except ConflictingSettings as exc:
+        # Keep the original and write the report even when image evidence conflicts.
+        conflicts = exc.keys
+        settings = {}
     try:
         data = json.loads(info) if isinstance(info, str) else info
     except ValueError:
@@ -90,4 +96,7 @@ def evidence(path, info, adapters):
                 elif isinstance(expected, str) and re.fullmatch("[0-9a-fA-F]{64}", expected):
                     status = "match" if expected.lower().startswith(value) else "mismatch"
         results[adapter["name"]] = status
-    return dict(seed=seed, api_seed=api_seed, image_seed=image_seed, lora_hashes=results)
+    report = dict(seed=seed, api_seed=api_seed, image_seed=image_seed, lora_hashes=results)
+    if conflicts:
+        report.update(seed=None, conflicting_keys=conflicts)
+    return report

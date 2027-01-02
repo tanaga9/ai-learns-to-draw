@@ -17,6 +17,15 @@ const effects = {
   grain: ["Film grain", "フィルム粒子", 0, 100, 0, 1, "%"],
 };
 const entries = Object.entries;
+// Compact endpoints are for interaction only. Replay always uses the full domain.
+const wideLimits = {
+  exposure: [-5, 5], contrast: [-100, 200], saturation: [-100, 400],
+  warmth: [-200, 200], red: [-100, 200], green: [-100, 200], blue: [-100, 200],
+  glow: [0, 160], sharp: [0, 300], grain: [0, 200],
+};
+function bounds(key, spec) {
+  return wideLimits[key] ?? [spec[2], spec[3]];
+}
 const blankEdit = () => ({ settings: {}, disabled: [], shapes: [], invert: false });
 function initial(d) {
   return {
@@ -67,11 +76,14 @@ function checkSession(d, session) {
       assert(/^(0|[1-9]\d*)$/.test(k) && +k < d.scopes.length);
       keys(e, "disabled invert settings shapes");
       assert(typeof e.invert === "boolean" && record(e.settings));
-      list(e.disabled, Object.keys(effects).length);
-      for (const key of e.disabled) assert(typeof key === "string" && Object.hasOwn(effects, key));
+      const particles = d.scopes[k].kind === "particles";
+      const specs = particles ? Particles.controls : effects;
+      list(e.disabled, particles ? 1 : Object.keys(specs).length);
+      for (const key of e.disabled)
+        assert(typeof key === "string" && (particles ? key === "strength" : Object.hasOwn(specs, key)));
       for (const [key, v] of entries(e.settings)) {
-        assert(Object.hasOwn(effects, key) && d.scopes[k].kind !== "layer");
-        const [, , lo, hi, , step] = effects[key];
+        assert(Object.hasOwn(specs, key) && d.scopes[k].kind !== "layer");
+        const [lo, hi] = bounds(key, specs[key]), step = specs[key][5];
         assert(bounded(v, lo, hi) && Math.abs(v / step - Math.round(v / step)) < 1e-7);
       }
       list(e.shapes, 500);
@@ -130,7 +142,7 @@ function makeMask(ctx, k, e, scope) {
     return `mask="url(#${name})"`;
   }
   let region = "";
-  if (scope.kind === "region") {
+  if (scope.kind === "region" || (scope.kind === "particles" && scope.ids.length)) {
     region = mask(
       id + "r",
       scope.ids
@@ -242,15 +254,22 @@ function compile(d, s, { overlay = -1, comparison = null } = {}) {
   const use = '<use xlink:href="#fs-base"/>';
   let base = use,
     regions = "",
+    particles = "",
     tint = "";
   for (const [k, scope] of d.scopes.entries()) {
     if (!s.edits[k] && overlay !== k) continue;
     const e = s.edits[k] || blankEdit(),
-      masked = e.invert || e.shapes.length || scope.kind === "region";
+      masked = e.invert || e.shapes.length || scope.kind === "region" ||
+        (scope.kind === "particles" && scope.ids.length);
     const mask = masked ? makeMask(ctx, k, e, scope) : "";
     if (overlay === k) tint = rect("#19e6ce", `${mask} opacity=".39"`);
     if (scope.kind === "layer") {
       if (mask) for (const key of scope.ids) layerMasks.set(key, mask);
+    } else if (scope.kind === "particles") {
+      if (!e.disabled.includes("strength")) {
+        const marks = Particles.render(d.frame, scope, e.settings, "fs-p" + k);
+        if (marks) particles += `<g ${mask}>${marks}</g>`;
+      }
     } else if (k !== 0) {
       const adjusted = treatment(ctx, k, e, use);
       if (adjusted) regions += `<g ${mask}>${adjusted}</g>`;
@@ -270,6 +289,11 @@ function compile(d, s, { overlay = -1, comparison = null } = {}) {
     if (layerMasks.size) throw Error("Missing paint group");
   }
   base += regions;
+  if (particles) {
+    // A masked global adjustment uses the assembled base twice. Define each mark once.
+    defs.push(`<g id="fs-particles">${particles}</g>`);
+    base += '<use xlink:href="#fs-particles"/>';
+  }
   const global = s.edits[0];
   if (global) {
     const adjusted = treatment(ctx, 0, global, base);
