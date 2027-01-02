@@ -29,7 +29,21 @@ A failed attempt tells us what happened with the tested inputs. To investigate a
 2. **Describe the result in different ways.** Separate the object, material, response to light or force, visible shape of the effect, surrounding influences and specific parts. Decide which descriptions apply. A material name alone may leave the treatment of a small attachment open.
 3. **Explore, then isolate.** During exploration try a coherent combination. When one looks promising, return to that exact baseline for each omission, addition or change of emphasis. Keep unrelated wording, guide, framing, model stack and sampling controls fixed where supported. Compare the same explicit seeds across conditions. If repeatability matters, repeat the pairs on fresh seeds within the agreed budget.
 4. **Check the actual returns.** [Group the recorded settings](../library/image_metadata/README.md#compare-a-folder) and check for confounds. Record target gains, losses in protected features and misses across the full set. A shared seed can still give a different pose. Compare corresponding features in context if they moved. Reserve a causal claim for the difference the test isolates.
-5. **Choose the next operation.** When the broad effect works and one boundary or amount remains wrong, try a reversible local edit on an eligible source. When the underlying form fails, reopen that decision. Follow the [retry limit](../WORKFLOW.md#when-to-stop-retrying) and keep comparison-only images separate from production.
+5. **Choose the next operation.** [Diagnose the result](#diagnose-a-model-return) before another trial. When the broad effect works and only a boundary or amount needs adjustment, try a reversible local edit on an eligible source. Follow the [retry limit](../WORKFLOW.md#when-to-stop-retrying) and keep comparison-only images separate from production.
+
+## Diagnose a model return
+
+Compare the return with the actual input and the agreed target. If a fault was already in the guide, [return to its source](../WORKFLOW.md#where-to-resume). If a crop or changed view hides the feature, mark it unassessable and record the framing change separately.
+
+| What happened? | Example | Next test within scope |
+| --- | --- | --- |
+| No visible change at the target | The handle still merges with the cup. | Check the submitted inputs. If the change was present, try describing the light gap between the two contours. |
+| The effect appeared elsewhere | The rim brightened while the handle stayed dark. | Locate the effect relative to a landmark. If the rest passes, consider a masked repair with enough context to judge the join. |
+| A visual cue became a new object or marking | A reflected window appears as a window painted on the cup. | Describe how the pale patch narrows around the curve. Test removing the object name separately. |
+| The form or composition changed | The handle grew or the cup turned to reveal it. | Check the original view and grip. If they worked, restore that version and [compare local corrections](corrections.md#compare-correction-layers). If the construction fails, revisit it before changing the finish. |
+| The target improved at a protected feature's expense | The handle reads clearly but a finger loses contact. | Record both findings. Reject the whole if it breaks a requirement. On an eligible baseline, try a smaller edit that preserves the contact. |
+
+Several findings may apply to one image. Describe what changed before suggesting a cause. A new marking after a wording change is a reason to test that wording. It does not establish which word caused the marking. Record [the evidence and next decision](../templates/study.md#drawing-decision-optional), including a decision to stop. If a repair repeats the fault, [consider the structure](corrections.md#when-the-same-fault-returns).
 
 ## Before and after the handoff
 

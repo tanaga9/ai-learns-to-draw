@@ -121,6 +121,14 @@ For a useful [Drawing as Code](../DRAWING_AS_CODE.md) comparison, pick one edit.
 - **Result** — Compare the same view at the same scale. What changed in the detail and in the whole picture?
 - **Decision** — Did the edit work as intended? Did it improve the picture? What did the agent keep, undo or leave open, and why? Distinguish that choice from any human preference or approval.
 
+For a [model return](../techniques/specialist-model-delegation.md#diagnose-a-model-return), locate the intended effect and the actual change. Was the cue visible enough to judge? What changed elsewhere or was already present in the guide? Separate a possible cause from the evidence. What would distinguish it from another explanation, or why stop?
+
+For a [layer comparison](../techniques/corrections.md#compare-correction-layers), identify the common baseline and allowed area. Link the existing settings or use one row per tested version. Which prerequisites stayed enabled? Which effects could you judge only as a group? Did any edit become redundant, hidden or harmful in the mix? Did disabling the corrections restore the baseline?
+
+| Version | Active layers in order, strengths and dependencies | Compared with | Target effect and protected details | Whole image and decision |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
+
 ## Correction cases
 
 For each [consequential repair](../techniques/corrections.md), the lead appends one JSON object per attempt to [the project's local record](../library/project_state/production-log.md#correction-cases). Group attempts with a stable `case` and give each an `attempt` number. Reuse a short `feature` term for lookup. Keep unsuccessful, reverted and uncertain attempts. The following fictional example shows two edits from the same original.

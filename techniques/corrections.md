@@ -35,6 +35,20 @@ Record the two versions, the structural option and why you chose it, kept the re
 4. **Decide.** Keep a supported gain, undo a loss or a neutral edit, or preserve uncertain alternatives. Record any remaining defect separately. [Resume and stop](../WORKFLOW.md#where-to-resume) under the usual rules. A disagreement alone never requires another generation.
 5. **Reuse.** Save the [case](../templates/study.md#correction-cases) with the affected versions, including rejected attempts. Look up similar cases when planning the next repair. Match the relationship, scale and constraints. Keep prior cases out of independent first readings and held-out tests.
 
+## Compare correction layers
+
+Use this comparison when several edits might explain the same improvement. For example, a pale route on a map could be easier to follow after widening the line, dimming the terrain beneath it or doing both. The junctions must still read as separate paths.
+
+1. **Save the starting point.** Keep the original and identify the exact revision to improve, including any accepted edits. Fix the view, scale and unrelated settings. Mark where changes are allowed and which details must survive, including any inside that area.
+2. **Give each hypothesis a switch.** Name the operation, its boundary and the visible result you expect. Keep shared geometry and any random samples fixed. If one operation needs another, compare it with that prerequisite held on and record the dependency.
+3. **Start each trial from the same revision.** For two independent layers X and Y, render the baseline, X alone, Y alone and X + Y. If Y requires X, skip Y alone and compare X with X + Y to judge Y. With more layers, test each with just its prerequisites, then try promising combinations. Remove one layer at a time from a mix where possible. If removing a layer also requires removing its dependents, assess the group together. Keep strengths and stacking order fixed.
+4. **Check the interaction.** Judge each whole at delivery size, then compare matching details and their surroundings. For independent layers, compare X with the baseline and X + Y with Y. Does X still help? Repeat for Y. If a later layer hides an earlier one, inspect the overlap. Test a change of order separately where dependencies allow it.
+5. **Choose by the whole picture.** On the map, both edits together might obscure a minor junction even though each improves the main route. Keep the original line width if dimming the terrain alone works just as well and preserves the junction. Keep the baseline if no edit helps. Preserve uncertain alternatives for review. Check that switching off all new edits restores the starting view.
+
+Check changes against the intended boundary defined before painting. A mask derived from the finished strokes can show where paint landed, but cannot establish where it was allowed. For fine detail embedded in a raster, distinguish pixels verified unchanged from the perceived texture. Dimming the ground can make unchanged specks more prominent.
+
+Record the [comparison](../templates/study.md#drawing-decision-optional). For user adjustment, save the named trials in [Finish Studio](../library/python-svg/drawing/STUDIO.md) and [replay the chosen values](finish-board.md#apply-the-selection) on the same master.
+
 ## Example
 
 In [First light](../studies/002-ceramic-cup/README.md), a thin highlight merged with the handle at 600 px. Moving it up created a new tangent at the rim. Removing it preserved the strip of terracotta above the handle and left the broader light visible through the opening. The failed move suggests checking **both** neighbouring contours on the next drawing. The notes alone cannot establish who would have spotted the problem unaided.

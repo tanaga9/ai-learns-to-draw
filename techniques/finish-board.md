@@ -70,6 +70,8 @@ The board helps discuss the candidates. A [local finish panel](../library/python
 
 ## Tune the effect
 
+When several corrections overlap, [compare each edit with its prerequisites in place](corrections.md#compare-correction-layers) before offering sliders. Save the starting view, useful individual edits and combined proposals under distinct names. Identify the opening mix as a trial unless the user has accepted it.
+
 Offer direct adjustment when the structure works and the remaining choice concerns the amount, position or extent of an effect. Start with a small number of independent controls. For [materials and lighting](materials-and-lighting.md), establish how the surface turns and where a highlight should break before tuning its strength. Keep accepted settings, the silhouette, other materials and contact shadows fixed. A change in structure belongs back at the relevant drawing or assembly step.
 
 - Name the effect, affected part, unit, baseline, range and step. Explain the reference for percentages. Omit settled controls when opening a more local question. For procedural marks keep the seed and the reference geometry fixed.

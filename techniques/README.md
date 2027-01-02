@@ -7,6 +7,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 | What do you see? | What to try |
 | --- | --- |
 | A fault keeps returning or a repair weakens another detail. | [Correct a drawing](corrections.md) · Try a fresh reading and check the repair against what must survive. |
+| Two edits help separately but look excessive together. | [Compare correction layers](corrections.md#compare-correction-layers) · Remove one edit from the mix and check what it contributes. |
 | Two treatments look different but seem equally effective. | [Visual judgment](visual-judgment.md) · Trace a visible difference to its effect before choosing a side. |
 | A promising reference may not explain the idea. | [Concept Board](concept-board.md) · Compare actual thumbnails and test what viewers infer before fixing a composition. |
 | Several ideas look different but explain the action the same way. | [Inventing a visual metaphor](visual-metaphor.md) · Change which parts move and what limits them. Keep [worked examples](visual-metaphor-examples.md) separate for independent studies. |
@@ -17,6 +18,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 | Dark surfaces merge or highlights run across folds. | [Materials and lighting](materials-and-lighting.md) · Separate reflected light, sheen and glints. Shape them around the form. |
 | A finish works on one part yet looks like a different material on another. | [Diagnose a material](materials-and-lighting.md#diagnose-a-material) · Compare the same surface at two different turns before changing its texture. |
 | A model keeps missing a particular cue. | [Explore a missing effect](specialist-model-delegation.md#explore-a-missing-effect) · Try a different description and isolate its contribution. |
+| A model put the effect in the wrong place or changed the subject. | [Diagnose a model return](specialist-model-delegation.md#diagnose-a-model-return) · Locate the change and decide whether to revise the request, repair a region or revisit the drawing. |
 | A viewer reaches a slider limit or combines several adjustments. | [Tune the effect](finish-board.md#when-a-slider-reaches-its-limit) · Check the range and [test interpretations](finish-board.md#learn-from-a-users-adjustments) against the viewer's judgment. |
 | Several combinations could fit the same request. | [Visual Development Board & Visual Brief](visual-brief.md) · Compare references and user guides, then revisit the same board after 3D render approval. |
 | You have a reference for one part but no complete target picture. | [Hierarchical Goal Decomposition (HGD)](production-planning.md#hierarchical-goal-decomposition) · Settle what you can and test how the parts work together. |
