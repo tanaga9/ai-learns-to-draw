@@ -143,11 +143,13 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 **Requires approval at** `direction`
 
-**Agent** Choose tools, layers and early tests.
+**Agent** Plan who can draw, judge and correct the critical relationships.
 
+- **MUST** Check production, evaluation and correction separately. Mark untested skills.
+- **SHOULD** Look up comparable repairs when choosing tools, layers and tests.
 - **SHOULD** Test uncertain relationships with serious consequences first.
 
-**Done when** The plan names critical relationships, early tests and who can judge them.
+**Done when** The plan names critical relationships, early tests, reviewers and a fallback for repairs.
 
 ### 02 · Set the composition (`layout`)
 
@@ -247,6 +249,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
 
 - **MUST** Save each structural rough separately. Compare the whole and matched crops with the layout, then inspect without overlays. Check each change against the brief. Return broken or uncertain supports to the same artist before colour.
+- **SHOULD** For a disputed contact, try a fresh reading before revealing the intended pose. The lead still checks the layout.
 
 **Agent check** Can the viewer follow the forms through overlaps and identify their supports?
 
@@ -348,11 +351,13 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 07 · Review each return (`select`)
 
-**Agent** Judge the whole, then check the guide. Save the chosen image intact.
+**Agent** Judge the whole, then check the guide. Try a fresh reading for ambiguous cues.
 
 - **MUST** Judge the picture alone first. Record brief fidelity, structure, style, editability and each Must separately. Keep user preference separate. A failed or uncertain requirement blocks delivery.
 - **MUST** Inspect even a single return. Compare critical details at matching bounds.
 - **MUST** Once two returns are comparable, open the project gallery and append later batches.
+- **MUST** Save the chosen image intact. Verify any critique before acting on it.
+- **SHOULD** For a recurring fault, try an independent critique with a permitted reviewer. Record the first reading before revealing the brief.
 - **MAY** Keep a passing raster for final review if it meets the delivery requirements.
 
 **Agent check** Does the cleanup preserve the relationships in a sound guide?
@@ -380,11 +385,12 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 08–10 · Choose the finish (`finish`)
 
-**Agent** Match the requested format. Test each edit against the original and keep only gains.
+**Agent** Match the format. Check what each repair fixed and what else changed.
 
 - **MUST** Keep the original. Compare each edit at matching bounds and in context. Restore weaker or neutral changes, show uncertain alternatives and test the improved parts together. Review the new whole before selection.
 - **MUST** Reconstruct all visible marks for a fully vector delivery.
 - **MUST** Recheck affected regions and the whole after assembly or adjustment.
+- **MUST** Record consequential attempts as local correction cases, including regressions and reversions.
 - **MUST** Offer a region picker for a requested mix and sliders when the user wants them or the strength is open.
 
 **Choose one**
@@ -419,9 +425,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 12 · Deliver and record (`deliver`)
 
-**Agent** Verify files. Save the preview and notes.
+**Agent** Verify files and local correction records. Save the preview and notes.
 
 - **MUST** Keep the artwork, a representative preview and the study notes.
+- **MUST** Check the versions cited by each repair. Keep raw cases and personal feedback out of shared files.
 
 **GOAL 12 · Delivery files** (`delivery`)
 
@@ -430,6 +437,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Criteria**
 
 - The export reopens and the intended edit works without undeclared source files.
+- Shared files exclude local review records and restricted evidence.
 
 **Reopen if**
 

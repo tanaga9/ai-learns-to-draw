@@ -126,6 +126,14 @@ At 10–11, distinguish [a successful edit from a better picture](PHILOSOPHY.md#
 
 When both a cleanup and a redraw exist, compare them at matching size and review brief-critical details in matching crops. Keep the stronger candidate that meets the delivery requirements and record the user's choice separately from the agent's judgment. Once the user selects a reviewed result that meets the brief, save that version and stop optional generation and redraw. A raster selection still needs delivery review. If an editable deliverable is required and the redraw falls short, report the quality gap and address it within that requirement.
 
+### Review a correction
+
+Apply this within the affected stage, including local edits. Before changing a consequential relationship, preserve the current render and the lead's finding. State the intended effect, what must survive and the test for undoing the edit.
+
+**Trial during production.** When a required cue is ambiguous, a fault recurs or reviewers disagree, try an [independent critique](techniques/corrections.md#independent-critique) before giving the artist a diagnosis. Use only permitted reviewers and inputs. Capture an unbriefed first reading, then check the brief and any necessary detail. If independence is unavailable, record why and continue the usual checks. The lead verifies the observation and retains responsibility for review. No additional approval is created.
+
+Follow the [resume rules](#where-to-resume) and preserve the original artist assignments. Compare the repair with the saved version at matching size. Record the target effect, protected cues, regressions and the whole, including failed or undone attempts, in a [local correction case](templates/study.md#correction-cases). Keep user decisions separate. [Stop](#when-to-stop-retrying) when further attempts lack a new test.
+
 ### Record the user's judgment
 
 At selection and final review, keep the agent's original observation and verdict. For each consequential difference the user addresses, [record](templates/study.md#user-decisions) the version, the feature, what the user said and what to do next. The same picture can have several different outcomes.
@@ -152,7 +160,7 @@ Use the [generated guide](workflows/diagrams/common.md) to decide when to move o
 | --- | --- |
 | 00 | [Priorities, exclusions and visible tests](techniques/visual-brief.md#priorities-and-visible-evidence) · [Exploration and approval limits](#who-decides) |
 | 00a | [Early txt2img](#00a-early-txt2img) for eligible Refined Anime briefs. Verify the exact candidate and purpose. |
-| 01 | [Plan](templates/drawing-plan.md) for the viewer, delivery size, format and reference limits. Check [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Test the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md) early and name a fallback. |
+| 01 | [Plan](templates/drawing-plan.md) for the viewer, delivery size, format and reference limits. Check [production, evaluation and correction](CAPABILITIES.md#production-evaluation-and-correction) separately. Consult comparable repairs. Test the [most consequential uncertainty](techniques/perceptual-sensitivity-map.md) early and name a fallback. |
 | 02 | Check the silhouette and action at thumbnail size, perspective, contact, value groups, [lighting](library/mannequin/scene-builder.md#lighting-guides) and layer order. When using 3D, obtain render approval and [revisit the board](techniques/visual-brief.md#return-to-the-board-at-02) before roughs. |
 | 02a | [Optional preview](#optional-3dcg-preview-before-roughs) after the board review. Check permissions, crop, pose, contacts and light before 03. |
 | 03 | [Plan independent passes](techniques/production-planning.md#starting-from-scratch) with one [rough brief](templates/rough-brief.md). Share the layout, anchors, design and shadow requirements. Flag stand-ins. Check each structure at full frame and at critical contacts before colour. Compare again after design and lighting, including grayscale. |
@@ -162,9 +170,9 @@ Use the [generated guide](workflows/diagrams/common.md) to decide when to move o
 | 07 | [Review the return](#choosing-a-cleanup) in context and against its own guide at matched bounds. Check anatomy, contacts, surrounding forms, perspective, crop and [shadows](techniques/materials-and-lighting.md#from-layout-to-cleanup). |
 | 08 | For [reconstruction](techniques/code-reconstruction.md#generated-outputs), [reuse vector editing controls](#reuse-vector-editing-controls) where needed. Test and undo a local edit. Render rebuilt marks without the source. Disclose retained raster. |
 | 09 | For [assembly](techniques/finish-board.md#assemble-in-one-svg), save the first composite. Toggle contributions and check boundaries, scale, occlusion, light and shadows. |
-| 10 | For [refinement](#choose-parts-and-tune-the-finish), change one treatment at a time. Compare with the goal from 01. Test slider limits, reset and selected values. |
+| 10 | For [refinement](#choose-parts-and-tune-the-finish), change one treatment at a time. [Review corrections](#review-a-correction) against the goal from 01. Test slider limits, reset and selected values. |
 | 11 | [Review](#visual-quality-first) at delivery size, thumbnail size, native resolution and in [sensitive crops](techniques/perceptual-sensitivity-map.md#inspect-and-correct-a-small-area). Report unresolved defects and unverified judgments. |
-| 12 | Reopen exports and check size, appearance, editability, provenance and permissions, including hidden content. Keep restricted sources separate. Record [evidence and limits](CAPABILITIES.md#evidence-for-assisted-work) in the [notes](templates/study.md). |
+| 12 | Reopen exports and check size, appearance, editability, provenance and permissions, including hidden content. Check [case references](library/project_state/production-log.md#correction-cases) locally. Keep restricted sources separate. Record [evidence and limits](CAPABILITIES.md#evidence-for-assisted-work) in the [notes](templates/study.md). |
 
 ## Route choices and exceptions
 

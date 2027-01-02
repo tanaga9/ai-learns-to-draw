@@ -40,7 +40,9 @@ If a choice belongs to the user, [plan the comparison or control](../techniques/
 
 **[Goal for a revision](../techniques/production-planning.md#define-the-goal)** — What visible change would help? What must survive? What would make you undo the edit, try another approach or stop?
 
-**[Capabilities](../CAPABILITIES.md#production-and-evaluation)** — For the feature most at risk, who can draw it and under what conditions? Who can judge it and against what evidence? Record separate support or uncertainty for each.
+**[Capabilities](../CAPABILITIES.md#production-evaluation-and-correction)** — For the feature most at risk, who can draw it, who can recognise a fault and who can correct it while preserving the rest? Record evidence or uncertainty for each. Which [earlier case](study.md#correction-cases) suggests a test?
+
+**[Independent critique trial](../techniques/corrections.md#independent-critique)** — What ambiguity or recurring fault warrants a fresh reading? At which stage? Who may see the render, what will you withhold and how will you check the observation if isolation is unavailable?
 
 **[Style](../styles/README.md)** — Which treatment fits the brief? Which cues should the roughs, cleanup and redraw share, and what can vary?
 

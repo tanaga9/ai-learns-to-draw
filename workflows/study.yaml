@@ -14,6 +14,7 @@ phases:
           action: Define what would change the conclusion and when to stop.
           must:
             - Agree on the scope and reference limits before making examples.
+            - Identify which capability the test measures. Separate production, evaluation and correction.
         goal:
           id: question
           number: 1
@@ -32,7 +33,9 @@ phases:
         title: Fix the controls
         icon: plan
         agent:
-          action: Set the permitted assistance, shared inputs, viewing size and evaluation criteria.
+          action: Fix inputs, assistance, viewing size, reviewer context and criteria.
+          must:
+            - For a correction test, fix the starting fault, given diagnosis, protected cues and attempt budget.
           must_not:
             - Delegate the skill that the study is testing.
         goal:
@@ -59,6 +62,7 @@ phases:
           must:
             - Use only the production stages needed for the study and document exceptions.
             - Follow the full production route for a finished original illustration.
+            - In an independent critique trial, save the first reading before disclosing the brief or diagnosis. Record any loss of isolation.
           may:
             - End drawing once the comparison is available.
         branches:
@@ -90,6 +94,7 @@ phases:
           action: Judge each result on its own. Compare matching views and record disagreement.
           must:
             - Record the agent’s prediction before collecting feedback.
+            - For a repair, compare the target effect, protected cues and whole. Keep unaided detection separate from prompted fixes.
           must_not:
             - Treat a measured change as proof of preference.
         goal:
@@ -99,6 +104,7 @@ phases:
           outcome: The record separates visible differences, predictions and human responses.
           criteria:
             - Each judgment stands on its own and shows what the reviewer knew before feedback.
+            - A correction has evidence for both the intended gain and any losses elsewhere.
           reopen_if:
             - The viewing order or a prompt could explain the difference.
         done_when: Individual judgments and matched comparisons are recorded with any disagreements.
@@ -109,9 +115,10 @@ phases:
         kind: keep
         stage: "12"
         agent:
-          action: Save the files and notes. Separate observations from hypotheses and state the limits.
+          action: Save the files, notes and any local correction cases. State the limits.
           must:
             - Keep private examples and verdicts with their project.
+            - Separate observations from hypotheses. Link attempts to the versions tested, including failed or undone edits.
           should:
             - Update capability claims only to the level the evidence supports.
         goal:
@@ -121,6 +128,7 @@ phases:
           outcome: A reader can trace each conclusion to the examples and see its limits.
           criteria:
             - Each conclusion cites a supporting observation and identifies any other factors that changed.
+            - Evidence for drawing, judging and correcting stays separate.
           reopen_if:
             - The conclusion extends beyond the tested conditions.
         done_when: The files, preview, findings and unresolved questions are saved.

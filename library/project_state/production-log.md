@@ -21,6 +21,21 @@ Each log has its own `.gitignore`. The logger keeps existing lines and appends a
 
 For paths that could start a spreadsheet formula, the CSV uses a relative `./` prefix. The history and links use the original filename, including literal apostrophes.
 
+## Correction cases
+
+The lead maintains `production-log/corrections.jsonl` by hand using the [study template](../../templates/study.md#correction-cases). This local file can stand alone. Creating it does not enable automatic logging. The logger leaves it intact on `enable` and `sync`. Reuse registered versions and findings instead of copying artwork, prompts or entire reviews into each line.
+
+Use a real project-local directory and a regular, Git-ignored file. Check that neither is a symlink and that the log has no tracked files before writing. Follow the [private workspace rules](../../WORKFLOW.md#private-workspace) for restricted evidence. Keep raw cases, personal judgments and local links out of shared notes and commits.
+
+For example, set `ROOT` to the permitted project and look up earlier grip repairs with jq. Supply additional permitted case files explicitly to include other projects.
+
+```sh
+jq -c 'select(.feature == "grip") | {case, attempt, change, effect, regression, decision, review}' \
+  "$ROOT/production-log/corrections.jsonl"
+```
+
+Check the cited versions and the scope of any later user decision before reusing a lesson. If the evidence is missing, treat the idea as unverified. Add only transferable, independently shareable observations to [technique notes](../../techniques/README.md#reading-the-evidence).
+
 ## At handoff
 
 After manual edits or tools outside these hooks, run a refresh. Add specific scratch images, HTML comparisons or other supplements with repeated `--include` paths relative to the project.

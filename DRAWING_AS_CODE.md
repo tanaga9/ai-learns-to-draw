@@ -16,6 +16,8 @@ In the [lantern example](library/python-svg/drawing/README.md#compare-local-chan
 
 Before editing, state the visible effect you want and what would make you undo the change. Inspect the rendered image against the brief, make the edit and compare both versions at the same size. If you cannot inspect the image, report what remains unchecked.
 
+Separate [production, evaluation and correction](CAPABILITIES.md#production-evaluation-and-correction). Who drew the mark? Who noticed the problem, and with what clues? Who could fix it without losing what worked? When the artist's knowledge might mask a consequential error, [try an independent critique](techniques/corrections.md#independent-critique) before suggesting a fix.
+
 Consider the [swallow in the lantern example](library/python-svg/drawing/README.md#compare-local-changes). Move the widest part of a stroke along the wing while keeping the curve fixed.
 
 | Review | What it can tell us |
@@ -25,6 +27,8 @@ Consider the [swallow in the lantern example](library/python-svg/drawing/README.
 | Human critique | A viewer may notice a different problem or prefer the earlier gesture. Record what they actually said and which version, if any, they accepted. |
 
 Suppose the intent is to make the wing feel lighter without losing the tip at delivery size. The stroke can taper exactly as planned and still make the wing look clipped. In that case, restore the tip and try a different taper. Once the gesture reads and the rest of the picture holds up, stop adjusting the stroke unless there is another visible problem to solve.
+
+Keep a [correction case](templates/study.md#correction-cases) for a consequential repair. A later artist looking up “wing tip” should find the taper that clipped it as well as the one that worked. Use the earlier observation to choose a test on the new picture. Check the result again at its own delivery size.
 
 These checks have different roles in [judging improvement](PHILOSOPHY.md#what-counts-as-improvement). The agent can choose a working version on its own. Record human acceptance only when someone explicitly gives it, and keep unresolved concerns visible.
 
@@ -55,7 +59,7 @@ DaC is the creative practice. A [production plan](templates/drawing-plan.md) sel
 | How should it feel? | Choose [art direction](styles/README.md) independently. Use the figure workflow's default only for a new figure illustration with unspecified style. |
 | Which decisions can we settle along the way? | Use [Hierarchical Goal Decomposition (HGD)](techniques/production-planning.md#hierarchical-goal-decomposition) to set local targets, test relationships and revisit the effect of the whole. Keep each decision reversible where practical. |
 | What support is needed? | Check [capabilities](CAPABILITIES.md). Choose permitted references, a [3D mannequin](techniques/3d-reference.md), landmarks or colour blocks. |
-| Who should resolve a visual choice? | Assess [production and evaluation](CAPABILITIES.md#production-and-evaluation) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
+| Who should resolve a visual choice? | Assess [production, evaluation and correction](CAPABILITIES.md#production-evaluation-and-correction) separately. Draw directly or delegate a bounded choice with [SMD](#specialist-model-delegation). |
 | Which forms can vary? | Fix the gesture and contact points. Look for useful differences between [independent roughs](#ensemble-rough-sketching) and check for shared errors. |
 | Which parts need individual control? | Plan [cleanup](#model-assisted-cleanup) groups around interacting forms. Identify marks that need [reconstruction](#code-reconstruction) for later edits. |
 | How will the marks be controlled? | Choose [techniques](techniques/README.md) such as AFC, Faux G-Pen, selective line weight, cel shading, gradients, clipping and focus control. |

@@ -54,6 +54,7 @@ Optional apps include [Inkscape](https://inkscape.org/) for visually editing SVG
 - **Choose** the reviewed raster or use [Code Reconstruction (CR)](techniques/code-reconstruction.md) where editable marks or a specific correction matter.
 - **Try** a [brush](library/README.md) on a different subject. Save the finished artwork and a preview.
 - **Compare** at the intended viewing size. See [how to judge a group of strands](techniques/strand-groups.md).
+- **Correct** a fault [without losing what works](techniques/corrections.md). Track who noticed it, what fixed it and what else changed.
 - **Test a judgment** on a fresh drawing. Can the agent [recognise an improvement](CAPABILITIES.md#testing-a-review-criterion) before hearing what viewers think?
 - **Record** what changed and what remains uncertain in a [short study](templates/study.md).
 - **Revisit** a technique on another subject or save a new question in [Study ideas](IDEAS.md).

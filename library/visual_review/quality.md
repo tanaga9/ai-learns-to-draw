@@ -33,6 +33,8 @@ Each finding takes a verdict and evidence, for example `{"verdict":"uncertain","
 
 For an optional comparison study, [trace a visible difference to its effect](../../techniques/visual-judgment.md) after recording both independent findings. Keep the comparison in the study notes. A tie gives no evidence that an edit improved the picture.
 
+For a consequential repair, cite the saved review from the [correction case](../../templates/study.md#correction-cases). Keep the [fresh reviewer's first reading](../../techniques/corrections.md#independent-critique) in separate notes. The lead completes the usual findings for each version. The case and critique add no fields to the review JSON.
+
 ## Review a composite
 
 Use the registered scene ID and a fresh review. For two comparable assemblies add `--against ORIGINAL`. Keep a single-picture review when the earlier solo image lacks the new gesture.

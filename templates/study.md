@@ -92,7 +92,9 @@ How many distinct mechanisms were proposed and how many were selected? State how
 
 **Review (when available)** — Separate AI judgments from human feedback. Which feature was accepted or rejected, under what conditions? Record unresolved issues and any change to the plan. Update [capabilities](../CAPABILITIES.md#maintaining-the-register) when the evidence changes what to rely on.
 
-**[Capability evidence](../CAPABILITIES.md#production-and-evaluation) (if relevant)** — What could the artist produce independently or with assistance? Which judgments were checked, by whom and against what? Record misses, false alarms and unresolved cases separately.
+**[Capability evidence](../CAPABILITIES.md#production-evaluation-and-correction)** — Record production, evaluation and correction separately for the feature under test. Who drew it with what help? Who noticed the fault unaided or after a cue? Who fixed it given what diagnosis? Cite each test or mark it untested. Preserve misses, false alarms and disagreements.
+
+**[Independent critique](../techniques/corrections.md#independent-critique) (trial)** — Identify the revision, viewing size, lead's prior verdict, reviewer, shared context and what each could see. Preserve the first reading before the brief, directed checks and suggestions. What did the lead verify or dispute? If unavailable, record the limitation and fallback.
 
 **Next test** — Change one variable and name what should stay fixed. For a correction, specify how you will tell whether it worked at the same viewing size.
 
@@ -114,3 +116,16 @@ For a useful [Drawing as Code](../DRAWING_AS_CODE.md) comparison, pick one edit.
 - **Change** — Which mark, operation or parameter changed? What stayed fixed? Include any manual edits the script would miss.
 - **Result** — Compare the same view at the same scale. What changed in the detail and in the whole picture?
 - **Decision** — Did the edit work as intended? Did it improve the picture? What did the agent keep, undo or leave open, and why? Distinguish that choice from any human preference or approval.
+
+## Correction cases
+
+For each [consequential repair](../techniques/corrections.md), the lead appends one JSON object per attempt to [the project's local record](../library/project_state/production-log.md#correction-cases). Group attempts with a stable `case` and give each an `attempt` number. Reuse a short `feature` term for lookup. Keep unsuccessful, reverted and uncertain attempts. The following fictional example shows two edits from the same original.
+
+```jsonl
+{"case":"reach-1","attempt":1,"feature":"grip","brief":"reach@2","stage":"08","view":"600 px wide","before":"hand@1","after":"hand@2","review":"review-1.json","fault":"Fingers float above handle","critique":"Fresh reviewer saw a wave. Lead verified gap.","protect":"Relaxed wrist","change":"Rotate whole hand","effect":"Contact reads","regression":"Wrist bends sharply","whole":"Gesture looks tense","decision":"undo","human":null}
+{"case":"reach-1","attempt":2,"feature":"grip","brief":"reach@2","stage":"08","view":"600 px wide","before":"hand@1","after":"hand@3","review":"review-2.json","fault":"Fingers float above handle","critique":"Lead suspects fingertip contour","protect":"Relaxed wrist","change":"Curve fingertips around handle","effect":"Contact reads","regression":"None seen. Wrist unchanged.","whole":"Relaxed reach reads","decision":"keep","human":null}
+```
+
+- Pin the brief and renders by artifact ID and revision, or use immutable project-relative files. Reference the saved review or study section for roles, assistance, original observations, proposed cause, matched views and separate judgments. Preserve the actual baseline after an undo.
+- Record the operation actually tried. Describe the target effect, any loss and the whole separately. Use `keep`, `undo`, `revise` or `uncertain` for the lead's decision. If a render failed, use `null` for unavailable evidence and record the failure. A missing check cannot establish preservation.
+- Use `null` for missing human feedback. Otherwise cite the scoped [user decision](#user-decisions) in the local notes. Link later feedback by case and attempt there without rewriting the original verdict. Keep approvals in Project State.

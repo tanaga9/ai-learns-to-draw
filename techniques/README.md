@@ -6,6 +6,7 @@ For the intended impression and ways to evaluate it, see [drawing styles](../sty
 
 | What do you see? | What to try |
 | --- | --- |
+| A fault keeps returning or a repair weakens another detail. | [Correct a drawing](corrections.md) · Try a fresh reading and check the repair against what must survive. |
 | Two treatments look different but seem equally effective. | [Visual judgment](visual-judgment.md) · Trace a visible difference to its effect before choosing a side. |
 | A promising reference may not explain the idea. | [Concept Board](concept-board.md) · Compare actual thumbnails and test what viewers infer before fixing a composition. |
 | Several ideas look different but explain the action the same way. | [Inventing a visual metaphor](visual-metaphor.md) · Change which parts move and what limits them. Keep [worked examples](visual-metaphor-examples.md) separate for independent studies. |

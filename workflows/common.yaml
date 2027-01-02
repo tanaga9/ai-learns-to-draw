@@ -121,10 +121,13 @@ phases:
         title: Plan the work
         icon: plan
         agent:
-          action: Choose tools, layers and early tests.
+          action: Plan who can draw, judge and correct the critical relationships.
+          must:
+            - Check production, evaluation and correction separately. Mark untested skills.
           should:
+            - Look up comparable repairs when choosing tools, layers and tests.
             - Test uncertain relationships with serious consequences first.
-        done_when: The plan names critical relationships, early tests and who can judge them.
+        done_when: The plan names critical relationships, early tests, reviewers and a fallback for repairs.
 
       - id: layout
         stage: "02"
@@ -226,6 +229,8 @@ phases:
           action: Give all three artists the same brief and layout. Each draws a separate structural rough in isolation.
           must:
             - rule: review-structure
+          should:
+            - For a disputed contact, try a fresh reading before revealing the intended pose. The lead still checks the layout.
           check: Can the viewer follow the forms through overlaps and identify their supports?
         goal:
           id: structure
@@ -337,11 +342,14 @@ phases:
         title: Review each return
         icon: eye
         agent:
-          action: Judge the whole, then check the guide. Save the chosen image intact.
+          action: Judge the whole, then check the guide. Try a fresh reading for ambiguous cues.
           must:
             - rule: separate-verdicts
             - Inspect even a single return. Compare critical details at matching bounds.
             - Once two returns are comparable, open the project gallery and append later batches.
+            - Save the chosen image intact. Verify any critique before acting on it.
+          should:
+            - For a recurring fault, try an independent critique with a permitted reviewer. Record the first reading before revealing the brief.
           may:
             - Keep a passing raster for final review if it meets the delivery requirements.
           check: Does the cleanup preserve the relationships in a sound guide?
@@ -370,11 +378,12 @@ phases:
         icon: layers
         type: choice
         agent:
-          action: Match the requested format. Test each edit against the original and keep only gains.
+          action: Match the format. Check what each repair fixed and what else changed.
           must:
             - rule: review-redraw
             - Reconstruct all visible marks for a fully vector delivery.
             - Recheck affected regions and the whole after assembly or adjustment.
+            - Record consequential attempts as local correction cases, including regressions and reversions.
             - Offer a region picker for a requested mix and sliders when the user wants them or the strength is open.
         branches:
           - id: raster
@@ -414,9 +423,10 @@ phases:
         icon: export
         kind: dark
         agent:
-          action: Verify files. Save the preview and notes.
+          action: Verify files and local correction records. Save the preview and notes.
           must:
             - Keep the artwork, a representative preview and the study notes.
+            - Check the versions cited by each repair. Keep raw cases and personal feedback out of shared files.
         goal:
           id: delivery
           number: 12
@@ -424,6 +434,7 @@ phases:
           outcome: The recipient can open the artwork and make any required edits.
           criteria:
             - The export reopens and the intended edit works without undeclared source files.
+            - Shared files exclude local review records and restricted evidence.
           reopen_if:
             - A dependency is missing or a restricted asset remains embedded.
         done_when: The reopened files meet the agreed format, dimensions and sharing limits.

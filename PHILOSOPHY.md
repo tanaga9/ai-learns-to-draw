@@ -20,7 +20,7 @@ We give a general-purpose agent responsibility for the choices between the brief
 
 ## What counts as improvement?
 
-[Making a picture and judging it](CAPABILITIES.md#production-and-evaluation) are separate abilities. An agent can miss a serious flaw in its own drawing and then explain the flaw convincingly once someone points it out. We distinguish three questions.
+[Drawing, judging and correcting](CAPABILITIES.md#production-evaluation-and-correction) are separate abilities. An agent can miss a serious flaw, repair it once someone points it out, or spot it immediately and lose a good gesture in the attempt to fix it. We distinguish three questions.
 
 | Question | What to check |
 | --- | --- |

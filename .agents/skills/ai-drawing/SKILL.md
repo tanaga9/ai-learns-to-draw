@@ -132,7 +132,7 @@ When a preference depends on seeing the alternatives, [make the comparison or co
 
 Use [Specialist Model Delegation (SMD)](../../../techniques/specialist-model-delegation.md) for a specific drawing decision when the brief permits it. Decide separately whether the selected rough needs specialist help.
 
-1. Check [production and evaluation](../../../CAPABILITIES.md#production-and-evaluation) separately. Name the feature, who can draw it and what can verify it. If evaluation is weak, line up a permitted reference, construction check or human review. Leave unsupported judgments open.
+1. Check [production, evaluation and correction](../../../CAPABILITIES.md#production-evaluation-and-correction) separately. Name who can draw the feature, verify it and repair it without disturbing the rest. If evaluation is weak, line up a permitted reference, construction check or human review. Leave unsupported judgments open.
 2. Choose a specialist for a concrete task such as proposing sleeve folds or cleaning a silhouette. Define fixed landmarks, allowable changes, rejection criteria and a fallback. Preserve the rough and respect reference and sharing limits even for consultation.
 3. As lead, inspect the return in context, compare it with the original and decide whether to keep, revise or reject it. Recheck the integrated drawing at delivery size. Record assistance and distinguish reference use, generated pixels and reconstruction. Keep evidence of unaided drawing and fault detection separate.
 
@@ -211,6 +211,10 @@ Use [Code Reconstruction (CR)](../../../techniques/code-reconstruction.md) to re
 [Locate the first change](../../../techniques/code-reconstruction.md#locate-a-change) in matched views. Compare each redraw with its own cleanup before attributing a difference to the backend. When geometry holds but the expression shifts, isolate edge contrast, length or softness. Verify unique SVG IDs, local edit bounds and restoration after undo.
 
 ## Drawing and review
+
+Consult [comparable corrections](../../../library/project_state/production-log.md#correction-cases) within the reference limits when planning a repair. For recurring faults, ambiguous required cues or disputed readings, [trial an independent critique](../../../techniques/corrections.md#independent-critique) before suggesting an edit. Record your own verdict, then give a fresh permitted reviewer only the whole render and a neutral question. Save the answer before showing the brief or details. Verify the observation yourself. If isolation is unavailable, record the limitation and use the ordinary checks.
+
+For each [consequential repair](../../../WORKFLOW.md#review-a-correction), preserve the original. As lead, append a [local case](../../../templates/study.md#correction-cases) with the tested versions, critique, operation, protected cues, regressions and whole-picture decision. Include undone attempts. Keep unaided recognition, prompted correction and human acceptance separate.
 
 For registered artwork, use the [Visual Review Toolkit](../../../library/visual_review/README.md) to render the whole before inspecting matched detail and context. Treat differences outside the intended edit as locations to check.
 

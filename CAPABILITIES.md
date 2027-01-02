@@ -4,7 +4,7 @@ Use this register to choose a starting point for a [drawing plan](templates/draw
 
 ## Reviewing Direct DaC
 
-The working assumption for original finished illustrations is that unaided direct drawing is unreliable. The lead can also miss serious defects. Treat production and evaluation as separate risks. [Review each delivered candidate independently](WORKFLOW.md#visual-quality-first), including any redraw.
+The working assumption for original finished illustrations is that unaided direct drawing is unreliable. The lead can also miss serious defects or lose a good feature during a repair. [Review each delivered candidate independently](WORKFLOW.md#visual-quality-first), including any redraw.
 
 For a proposed change, compare both routes on several subjects and poses using the same rough per pair, brief, framing and output size. Show each result on its own before revealing the method. Record human judgments of whether each picture holds up, including failures and disagreements with the agent. Compare style only among passing results. Include the cleanup separately to identify losses in reconstruction. Propose only the scope supported by repeated human acceptance. A single preference or a model release is insufficient.
 
@@ -20,12 +20,17 @@ To compare reconstruction by different agents or models, give each the same sour
 
 When [checking parts of a picture separately](techniques/production-planning.md#hierarchical-goal-decomposition), record who selected each reference and what they endorsed. Reproducing a selected expression gives evidence about reconstruction. Choosing the right expression for an interaction and predicting whether viewers will like the full scene each need separate evidence.
 
-## Production and evaluation
+## Production, evaluation and correction
 
-Assess two capabilities separately for each important drawing decision.
+Assess three capabilities separately for each important drawing decision. Name the artist, reviewer and editor, even when one agent plays all three roles. Record what each saw and what help they received.
 
 - **Production** — Can the artist or agent construct the required form under these conditions? Distinguish independent drawing, model-assisted work and reconstruction.
 - **Evaluation** — Can the reviewer detect a relevant failure and distinguish it from an acceptable variation? Specify the reviewer, viewing size, available cues and basis for checking the verdict.
+- **Correction** — Given a specific fault, can the editor fix it while preserving the agreed cues and the whole picture? Identify the diagnosis supplied, the operation tried and any regressions. A prompted fix gives no evidence of unaided detection. An untouched first pass leaves correction untested.
+
+### Production and evaluation
+
+Use these two questions to choose a starting point. Plan separately for a repair if one becomes necessary.
 
 | Production supported? | Evaluation supported? | Plan for this feature |
 | --- | --- | --- |
@@ -35,6 +40,12 @@ Assess two capabilities separately for each important drawing decision.
 | No | No | Establish a way to check the relationship first. Use a supported view if the brief permits it. Keep any unresolved judgment explicit. |
 
 “Supported” depends on the task and its consequences. An observed effect may justify a rough trial while a critical contact still needs independent evidence. Missing evidence leaves a capability unverified.
+
+### Test a correction
+
+Start from a saved failing version. Fix the viewing size, target, protected relationships and assistance allowed. Judge the result on its own, then compare the same views. In the [case record](templates/study.md#correction-cases), separate the local effect, preservation and whole-picture judgment. A clearer grip that stiffens a required relaxed wrist fails the correction. A successful repair can still leave an unrelated problem open.
+
+For repeated tests, give editors the same starting versions, diagnosis and attempt budget. Report fixes that preserved the required cues, unresolved faults, regressions and uncertain outcomes over all assigned cases. Count a regression even if a later attempt repairs it. Test unaided detection separately **before** giving the diagnosis. If repair evidence is weak, keep the original and test the smallest reversible change first.
 
 ## Evaluating conceptual illustrations
 
@@ -88,8 +99,11 @@ Each status applies only to its named task and capability. An unlisted counterpa
 | Construct a face at a new angle | Production | Unverified | No public comparison establishes an accepted range of turns or tilts. | Check the eyes, lower face and skull against a matching view before shading. |
 | Connect a posed arm to a gripping hand | Production | Unverified | A visible outline alone provides little evidence about hidden joints. | Trace the shoulder-to-wrist path and check digit contact against a pose reference. |
 | Detect structural errors by AI review | Evaluation | Unverified | Consistent verdicts alone cannot establish accuracy. | Compare with independent human judgments on the same features. Record disagreements. |
+| Clarify a grip while preserving a relaxed wrist | Correction | Unverified | No matched repair here establishes both effects. | Compare the hand, wrist and whole gesture at the intended size. |
 
 ## Maintaining the register
+
+For correction, cite the failed version, help supplied and preservation test. Confirm only the specific repair a person explicitly accepted. Keep failed attempts and counterexamples with the evidence.
 
 A person accepting a finished image does not confirm that a reviewer can detect faults. For evaluation claims, record the original verdict before revealing the check, include acceptable cases as well as faults, and report misses and false alarms. Confirmation requires explicit human acceptance of the scoped evaluation result. Credit an assisted result to its actual production route.
 

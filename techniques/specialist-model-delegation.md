@@ -8,7 +8,7 @@
 
 Start with the [goal](production-planning.md#hierarchical-goal-decomposition). A 3D construction check may settle a question without delegation. If the goal concerns an interaction, include enough context to judge both sides. A model’s proposal becomes a target for reconstruction only after the lead selects it for a specified purpose. Check the resulting scene separately.
 
-Check [production and evaluation evidence](../CAPABILITIES.md#production-and-evaluation) for the specific feature. A model that produces attractive alternatives may also change the pose. Pick a specialist for the visible result you can test. When its suitability is unknown, try a small permitted sample before committing a layer.
+Check [production, evaluation and correction](../CAPABILITIES.md#production-evaluation-and-correction) for the specific feature. A model that produces attractive alternatives may also change the pose during a repair. Pick a specialist for the visible result you can test. When its suitability is unknown, try a small permitted sample before committing a layer.
 
 | Purpose | Example request | What the lead does with the return |
 | --- | --- | --- |

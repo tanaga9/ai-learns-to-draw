@@ -4,6 +4,7 @@
 <text x="28" y="72" text-anchor="start" font-size="54" font-weight="700" fill="#192e46">What does the study establish?</text>
 <g id="question" data-type="step" data-inputs="" data-entry="true">
 <desc>MUST Agree on the scope and reference limits before making examples.
+MUST Identify which capability the test measures. Separate production, evaluation and correction.
 Done when The question, evaluation method, reviewer and stopping point are stated.</desc>
 <rect x="24" y="104" width="1032" height="450" rx="20" fill="#192e46" stroke="#192e46" stroke-width="3"/>
 <g transform="translate(50 136) scale(3.1666666666666665)" color="#b9e0fa" fill="none" stroke="#b9e0fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21H4V3H19V8"/><path d="M8 7H14M8 11H11"/><path d="M10 20L11 16L19 8L22 11L14 19Z" fill="currentColor" fill-opacity=".10"/></g>
@@ -29,13 +30,14 @@ Done when The question, evaluation method, reviewer and stopping point are state
 <path d="M540 554V594" stroke="#536c86" stroke-width="5" fill="none" stroke-linejoin="round" />
 <path transform="translate(540 608) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="controls" data-type="step" data-inputs="question">
-<desc>MUST NOT Delegate the skill that the study is testing.
+<desc>MUST For a correction test, fix the starting fault, given diagnosis, protected cues and attempt budget.
+MUST NOT Delegate the skill that the study is testing.
 Done when The factor to vary and the conditions to hold fixed are recorded.</desc>
 <rect x="24" y="608" width="1032" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
 <g transform="translate(50 640) scale(3.1666666666666665)" color="#20374f" fill="none" stroke="#20374f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H3V22H21V4H18M7 11H9M13 11H17M7 16H9M13 16H17"/><rect x="8" y="2" width="8" height="4" rx="1.3"/></g>
 <text x="156" y="669" text-anchor="start" font-size="44" font-weight="700" fill="#20374f">01–02 · Fix the controls</text>
-<text x="156" y="721" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Set the permitted assistance, shared inputs,</text>
-<text x="156" y="765" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">viewing size and evaluation criteria.</text>
+<text x="156" y="721" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">Fix inputs, assistance, viewing</text>
+<text x="156" y="765" text-anchor="start" font-size="35" font-weight="400" fill="#20374f">size, reviewer context and criteria.</text>
 <g data-goal="study-controls">
 <rect x="28" y="798" width="1024" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
 <rect x="40" y="842" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>
@@ -51,6 +53,7 @@ Done when The factor to vary and the conditions to hold fixed are recorded.</des
 <g id="experiment" data-type="parallel" data-inputs="controls">
 <desc>MUST Use only the production stages needed for the study and document exceptions.
 MUST Follow the full production route for a finished original illustration.
+MUST In an independent critique trial, save the first reading before disclosing the brief or diagnosis. Record any loss of isolation.
 MAY End drawing once the comparison is available.
 Done when The baseline and variant are saved with any deviations from the controls.</desc>
 <rect x="24" y="1002" width="1032" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
@@ -90,6 +93,7 @@ Done when The baseline and variant are saved with any deviations from the contro
 <path transform="translate(540 1633) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="review" data-type="step" data-inputs="baseline trial">
 <desc>MUST Record the agent’s prediction before collecting feedback.
+MUST For a repair, compare the target effect, protected cues and whole. Keep unaided detection separate from prompted fixes.
 MUST NOT Treat a measured change as proof of preference.
 Done when Individual judgments and matched comparisons are recorded with any disagreements.</desc>
 <rect x="24" y="1633" width="1032" height="340" rx="20" fill="#ffffff" stroke="#afc1d2" stroke-width="3"/>
@@ -111,13 +115,14 @@ Done when Individual judgments and matched comparisons are recorded with any dis
 <path transform="translate(540 2027) rotate(0)" d="M0 0L-13 -22H13Z" fill="#536c86"/>
 <g id="conclusion" data-type="step" data-inputs="review">
 <desc>MUST Keep private examples and verdicts with their project.
+MUST Separate observations from hypotheses. Link attempts to the versions tested, including failed or undone edits.
 SHOULD Update capability claims only to the level the evidence supports.
 Done when The files, preview, findings and unresolved questions are saved.</desc>
 <rect x="24" y="2027" width="1032" height="340" rx="20" fill="#dcecff" stroke="#78a8db" stroke-width="3"/>
 <g transform="translate(50 2059) scale(3.1666666666666665)" color="#174f8b" fill="none" stroke="#174f8b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3H17L21 7V21H3Z" fill="currentColor" fill-opacity=".10"/><path d="M7 3V9H16V3M7 21V14H17V21"/></g>
 <text x="156" y="2088" text-anchor="start" font-size="44" font-weight="700" fill="#174f8b">12 · Record the evidence</text>
-<text x="156" y="2140" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Save the files and notes. Separate observations</text>
-<text x="156" y="2184" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">from hypotheses and state the limits.</text>
+<text x="156" y="2140" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">Save the files, notes and any local</text>
+<text x="156" y="2184" text-anchor="start" font-size="35" font-weight="400" fill="#174f8b">correction cases. State the limits.</text>
 <g data-goal="study-result">
 <rect x="28" y="2217" width="1024" height="146" rx="15" fill="#fff6dc" stroke="#fff6dc" stroke-width="3"/>
 <rect x="40" y="2261" width="214" height="58" rx="29" fill="#ffda85" stroke="#ffda85" stroke-width="3"/>

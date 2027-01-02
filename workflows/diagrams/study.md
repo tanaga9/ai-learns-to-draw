@@ -31,6 +31,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Define what would change the conclusion and when to stop.
 
 - **MUST** Agree on the scope and reference limits before making examples.
+- **MUST** Identify which capability the test measures. Separate production, evaluation and correction.
 
 **GOAL 01 · Test question** (`question`)
 
@@ -50,8 +51,9 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 01–02 · Fix the controls (`controls`)
 
-**Agent** Set the permitted assistance, shared inputs, viewing size and evaluation criteria.
+**Agent** Fix inputs, assistance, viewing size, reviewer context and criteria.
 
+- **MUST** For a correction test, fix the starting fault, given diagnosis, protected cues and attempt budget.
 - **MUST NOT** Delegate the skill that the study is testing.
 
 **GOAL 02 · Comparison plan** (`study-controls`)
@@ -76,6 +78,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 - **MUST** Use only the production stages needed for the study and document exceptions.
 - **MUST** Follow the full production route for a finished original illustration.
+- **MUST** In an independent critique trial, save the first reading before disclosing the brief or diagnosis. Record any loss of isolation.
 - **MAY** End drawing once the comparison is available.
 
 **In parallel**
@@ -104,6 +107,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Agent** Judge each result on its own. Compare matching views and record disagreement.
 
 - **MUST** Record the agent’s prediction before collecting feedback.
+- **MUST** For a repair, compare the target effect, protected cues and whole. Keep unaided detection separate from prompted fixes.
 - **MUST NOT** Treat a measured change as proof of preference.
 
 **GOAL 04 · Observation record** (`observations`)
@@ -113,6 +117,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Criteria**
 
 - Each judgment stands on its own and shows what the reviewer knew before feedback.
+- A correction has evidence for both the intended gain and any losses elsewhere.
 
 **Reopen if**
 
@@ -122,9 +127,10 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 
 ### 12 · Record the evidence (`conclusion`)
 
-**Agent** Save the files and notes. Separate observations from hypotheses and state the limits.
+**Agent** Save the files, notes and any local correction cases. State the limits.
 
 - **MUST** Keep private examples and verdicts with their project.
+- **MUST** Separate observations from hypotheses. Link attempts to the versions tested, including failed or undone edits.
 - **SHOULD** Update capability claims only to the level the evidence supports.
 
 **GOAL 05 · Study record** (`study-result`)
@@ -134,6 +140,7 @@ Use Project State to verify applicable gates. Stop on a failed gate. A check or 
 **Criteria**
 
 - Each conclusion cites a supporting observation and identifies any other factors that changed.
+- Evidence for drawing, judging and correcting stays separate.
 
 **Reopen if**
 
