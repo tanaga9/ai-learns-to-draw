@@ -7,9 +7,31 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter
 
 
+def _check_samples(image):
+    if image.mode not in ("1", "L", "LA", "P", "PA", "RGB", "RGBA"):
+        raise ValueError("Convert to 8-bit sRGB before processing")
+    # Pillow can expose a 16-bit colour PNG as RGB(A) even before decoding.
+    # Check the IHDR bit depth while the original stream is still available.
+    if image.format == "PNG" and getattr(image, "fp", None) is not None:
+        stream = image.fp
+        position = stream.tell()
+        try:
+            stream.seek(24)
+            if stream.read(1) == b"\x10":
+                raise ValueError("Convert 16-bit PNGs to 8-bit sRGB before processing")
+        finally:
+            stream.seek(position)
+
+
+def _rgba(image):
+    _check_samples(image)
+    return image.convert("RGBA")
+
+
 def still(source):
     """Read a single, already oriented frame. Never silently rescale or rotate."""
     with Image.open(source, formats=["PNG", "JPEG", "WEBP"]) as image:
+        _check_samples(image)
         if getattr(image, "n_frames", 1) != 1 or image.getexif().get(274, 1) != 1:
             raise ValueError("Expected one still in display orientation")
         frame = image.copy()
@@ -19,6 +41,16 @@ def still(source):
 def registered(size, *images):
     if any(im.size != size for im in images):
         raise ValueError("All images must share the same frame")
+
+
+def opaque_rgb(image):
+    """Prepare stored 8-bit colour samples for detection and measurement."""
+    _check_samples(image)
+    if image.mode == "RGB" and "transparency" not in image.info:
+        return image
+    if image.convert("RGBA").getchannel("A").getextrema() != (255, 255):
+        raise ValueError("Flatten the image on its intended background before measuring detail")
+    return image.convert("RGB")
 
 
 def stencil(mask, size, *, require_split=True):
@@ -50,29 +82,60 @@ def edit_mask(area, *, grow=0, protect=None):
 def changed(a, b):
     """One white pixel for any changed channel, including RGB under zero alpha."""
     registered(a.size, b)
-    diff = ImageChops.difference(a.convert("RGBA"), b.convert("RGBA"))
+    diff = ImageChops.difference(_rgba(a), _rgba(b))
     r, g, b, alpha = diff.split()
     return ImageChops.lighter(ImageChops.lighter(r, g), ImageChops.lighter(b, alpha)).point(
         lambda v: 255 if v else 0)
 
 
-def restore(guide, result, mask):
+def _coverage(mask, size, protection):
+    stencil(mask, size)
+    if protection is None:
+        return mask
+    if protection.size != size or protection.mode != "L" or "transparency" in protection.info:
+        raise ValueError("Protection must be opaque grayscale at the working size")
+    return ImageChops.subtract(mask, protection)
+
+
+def _blend(guide, result, coverage):
+    guide, result = _rgba(guide), _rgba(result)
+    if any(coverage.histogram()[1:255]):
+        partial = coverage.point(lambda v: 255 if 0 < v < 255 else 0)
+        alpha = ImageChops.darker(guide.getchannel("A"), result.getchannel("A"))
+        if ImageChops.subtract(partial, alpha).getbbox():
+            raise ValueError("Partial protection requires opaque pixels in both images")
+    return Image.composite(result, guide, coverage)
+
+
+def restore(guide, result, mask, *, protection=None):
     registered(guide.size, result)
-    return Image.composite(result.convert("RGBA"), guide.convert("RGBA"), stencil(mask, guide.size))
+    return _blend(guide, result, _coverage(mask, guide.size, protection))
 
 
-def verify(guide, result, mask, exported):
-    """Check both sides of the stencil on the decoded final export."""
-    stencil(mask, guide.size)
+def verify(guide, result, mask, exported, *, protection=None):
+    """Check hard locks, fully editable pixels and any partial blends separately."""
     registered(guide.size, result, exported)
-    protected = ImageChops.invert(mask)
+    coverage = _coverage(mask, guide.size, protection)
+    protected = coverage.point(lambda v: 255 if v == 0 else 0)
+    editable = coverage.point(lambda v: 255 if v == 255 else 0)
 
     def count(a, b, region):
         return ImageChops.multiply(changed(a, b), region).histogram()[255]
 
-    return dict(protected=mask.histogram()[0], raw_drift=count(guide, result, protected),
-                protected_drift=count(guide, exported, protected),
-                editable_drift=count(result, exported, mask))
+    report = dict(protected=protected.histogram()[255], raw_drift=count(guide, result, protected),
+                  protected_drift=count(guide, exported, protected),
+                  editable_drift=count(result, exported, editable))
+    if protection is not None:
+        partial = coverage.point(lambda v: 255 if 0 < v < 255 else 0)
+        report.update(locked_inside=report["protected"] - mask.histogram()[0],
+                      blended=partial.histogram()[255],
+                      blended_drift=count(_blend(guide, result, coverage), exported, partial))
+    return report
+
+
+def export_drift(report):
+    """Count mismatches on the final export. The raw return may have drifted."""
+    return report["protected_drift"] + report["editable_drift"] + report.get("blended_drift", 0)
 
 
 def png(image):
@@ -83,11 +146,11 @@ def png(image):
     return data.getvalue()
 
 
-def save_restored(folder, guide, result, mask):
+def save_restored(folder, guide, result, mask, *, protection=None):
     output = Path(folder)
-    data = png(restore(guide, result, mask))
-    report = verify(guide, result, mask, still(BytesIO(data)))
-    if report["protected_drift"] or report["editable_drift"]:
+    data = png(restore(guide, result, mask, protection=protection))
+    report = verify(guide, result, mask, still(BytesIO(data)), protection=protection)
+    if export_drift(report):
         raise ValueError("PNG failed the pixel check")
     output.mkdir(parents=True, exist_ok=False)
     (output / "protected.png").write_bytes(data)
@@ -100,15 +163,15 @@ def planes(background, lead, addition, front, shadow=None):
     registered(lead.size, background, addition, front)
     stencil(front, lead.size, require_split=False)
     clear = Image.new("RGBA", lead.size)
-    lead, addition = lead.convert("RGBA"), addition.convert("RGBA")
+    lead, addition = _rgba(lead), _rgba(addition)
     if shadow is None:
         shadow = clear
     else:
         registered(lead.size, shadow)
-        shadow = shadow.convert("RGBA")
+        shadow = _rgba(shadow)
         # Keep the shadow's strength independent of partial receiver coverage.
         shadow.paste((0, 0, 0, 0), mask=lead.getchannel("A").point(lambda a: 0 if a else 255))
-    return {"background": background.convert("RGBA"),
+    return {"background": _rgba(background),
             "rear": Image.composite(clear, addition, front), "lead": lead,
             "shadow": shadow, "front": Image.composite(addition, clear, front)}
 

@@ -1,10 +1,11 @@
-"""Work in one full frame. White opens an edit or brings a part forward."""
+"""Work in one full frame. White opens the edit mask and locks the protection mask."""
 import argparse
 import json
 import os
 from pathlib import Path
 
-from . import edit_mask, planes, png, save_restored, save_scene, still, verify
+from . import edit_mask, export_drift, planes, png, save_restored, save_scene, still, verify
+from .details import save_details
 
 
 def main():
@@ -15,10 +16,21 @@ def main():
     mask.add_argument("output", type=Path)
     mask.add_argument("--grow", type=int, default=0)
     mask.add_argument("--protect", type=still)
+    details = sub.add_parser("details", help="Suggest protection from the unedited guide")
+    details.add_argument("guide", type=still)
+    details.add_argument("area", type=still)
+    details.add_argument("folder", type=Path)
+    for name in ("peaks", "texture", "edges"):
+        details.add_argument("--" + name, type=int, metavar="THRESHOLD")
+    details.add_argument("--radius", type=int, default=1)
+    details.add_argument("--strength", type=float, default=1.0)
+    details.add_argument("--blur", type=float, default=0.0)
+    details.add_argument("--protect", type=still, help="Additional binary hard locks")
     for name in ("restore", "verify"):
         cmd = sub.add_parser(name)
         for field in ("guide", "result", "mask"):
             cmd.add_argument(field, type=still)
+        cmd.add_argument("--protection", type=still, help="Grayscale guide weight inside the edit")
         if name == "restore":
             cmd.add_argument("folder", type=Path)
         else:
@@ -35,14 +47,19 @@ def main():
             data = png(edit_mask(a.area, grow=a.grow, protect=a.protect))
             with a.output.open("xb") as stream:
                 stream.write(data)
+        elif a.action == "details":
+            print(json.dumps(save_details(a.folder, a.guide, a.area, peaks=a.peaks,
+                                          texture=a.texture, edges=a.edges, radius=a.radius,
+                                          strength=a.strength, blur=a.blur, protect=a.protect)))
         elif a.action == "scene":
             save_scene(a.folder, planes(a.background, a.lead, a.addition, a.front, a.shadow))
         elif a.action == "restore":
-            print(json.dumps(save_restored(a.folder, a.guide, a.result, a.mask)))
+            print(json.dumps(save_restored(a.folder, a.guide, a.result, a.mask,
+                                           protection=a.protection)))
         else:
-            report = verify(a.guide, a.result, a.mask, a.export)
+            report = verify(a.guide, a.result, a.mask, a.export, protection=a.protection)
             print(json.dumps(report))
-            if report["protected_drift"] or report["editable_drift"]:
+            if export_drift(report):
                 parser.exit(1)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

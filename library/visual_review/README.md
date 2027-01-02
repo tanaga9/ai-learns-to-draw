@@ -14,6 +14,28 @@ The fixture changes a sleeve and moves the head of the figure in the doorway. Op
 
 [Prepare saved-camera guides and compare roughs](structure.md) offline. Review the construction before colour and verify the same drawing and guides when work resumes.
 
+## Measure regions and cross-sections
+
+Use [measure.py](measure.py) to check a specific observation, such as whether a stroke widened or the ground beside it darkened. Choose a region and a line across the feature before comparing. Use opaque 8-bit sRGB stills in stored orientation. Flatten transparency on the intended background first. The tool does no registration, rescaling or colour management.
+
+After the [detail protection example](../compositing/README.md#protect-existing-detail), compare a section across the upper ring with its original. Run from the repository root.
+
+```sh
+d=scratch/ring-test
+uv run --locked python -B -m library.visual_review.measure "$d/retained/protected.png" --against "$d/assembly/scene.png" \
+  --box 435 86 490 127 --line 450 86 450 123 --threshold 180 --flank 3 --reference 38
+```
+
+The command prints JSON. Omit `--against` for one image. For registered pairs, `delta` is candidate minus baseline, including the sample-by-sample signal difference. Keep the report with the exact inputs and selections. For different compositions, measure corresponding features separately and specify each object's reference length in pixels.
+
+- **Region.** Supply `--box LEFT TOP RIGHT BOTTOM` with right and bottom excluded, or a full-frame binary grayscale `--mask` with white selecting pixels. Together they select the intersection. With no region or line the whole image is measured. The report gives mean and nearest-rank percentiles for Pillow luma and HSV saturation on 0–255 scales. Hue bins use RGB directly to avoid rounding near boundaries. Each of the twelve bins includes its lower bound and excludes its upper bound, starting with red at 0° to below 30°. Zero-saturation samples are counted separately.
+- **Section.** Supply `--line X0 Y0 X1 Y1` and `--threshold` from 0 to 255. Both endpoints are included. The line samples the nearest pixel at each step along the longer axis, independently of the region. Inspect luma, saturation and Pillow hue (0–255, null for grey). The signal defaults to `luma`. Choose `--channel min_rgb` to require all three channels to reach the threshold, or `--channel darkness` for 255 minus luma.
+- **Width.** Choose a zero-based `--focus` sample inside the intended band. The default is the first signal maximum in the baseline or single image. The same index is tested in both frames. A band is the contiguous run at or above threshold containing that index. A missing band gives null. Width is the sample count times the pitch along the line, an estimate for oblique lines. A run touching an endpoint has unknown width. `--reference` divides width by the specified length to give `relative_width`.
+- **Surroundings.** `before` and `after` follow line order. Each side uses the adjacent `--flank` samples (default 3) for mean luma and saturation. An incomplete window gives null. For each edge, follow the signal inward across rises and flat steps until the first drop or the opposite edge. That side's `peak` gives the sample index used for contrast against the mean flank signal. `transition_px` measures the distance between the first 90% and 10% crossings of that contrast from the local peak outwards, interpolated between samples.
+- **Multiple peaks.** The band's `peak` is the first maximum. When a valley separates the two edge peaks, `multiple_peaks` is true. Inspect the profile before interpreting the widths as softness. A flat top alone counts as one peak. Other marks in the flank can still distort the estimate.
+
+For repeated checks, import `region`, `section` or `measure` and pass Pillow images. Repeat at several positions. Record [visual findings](quality.md) separately. Pixel measurements cannot determine whether a material looks convincing.
+
 ## Offline feedback
 
 Choose a [review question](../../docs/visual-review-benchmark.md#choose-a-question). Use a new revision for any change to images, order, side assignment, prompt, scale or display conditions. Only opaque IDs, rendered works and viewer instructions belong in the viewer. [Keep predictions and scoring separate](benchmark/README.md).

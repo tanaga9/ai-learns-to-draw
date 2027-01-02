@@ -59,7 +59,7 @@ Name what the surface should feel like at delivery size. Pick two places on the 
 | Fine texture | Compare a cluster near the reflection, a looser falloff and both together. | Points float outside the light or compete with the main form. |
 | Optical softness | Vary the blur of the marks separately from the glow around them. | Blur erases small folds or spills onto another material. |
 
-Start with the earliest relationship that fails. If the reflection already reaches white, compare its width and the values beside it before raising brightness. A line across the highlight can locate these changes. The intended impression still needs a visual check.
+Start with the earliest relationship that fails. If the reflection already reaches white, compare its width and the values beside it before raising brightness. [Measure matching cross-sections](../library/visual_review/README.md#measure-regions-and-cross-sections) across the highlight and compare how quickly it fades on each side. The intended impression still needs a visual check.
 
 Hide fine texture and compare the broad shapes, then restore it at the intended scale. Check whether the two parts still suggest the same material under different orientations. For example, a narrow fold can have a thinner, sharper return than a broad panel. A uniform brightness across both can hide their different shapes.
 

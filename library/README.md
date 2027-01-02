@@ -86,6 +86,8 @@ Use the [optional Blender example](mannequin/README.md) to project chosen joints
 
 ## Compositing
 
+For local corrections, [measure regions and cross-sections](visual_review/README.md#measure-regions-and-cross-sections) and [protect existing detail](compositing/README.md#protect-existing-detail) across registered trials.
+
 Use the [ring example](compositing/README.md#try-the-example) to move a single element across two depth planes. Read [generation metadata](image_metadata/README.md) from the original, check the [foreground cutout](cutout/README.md) and [verify both sides of a masked edit](compositing/README.md#restore-and-verify). For [RAC](../workflows/refined-anime-compositing.md), compare [matched inpaint pairs](forge_neo/README.md#matched-inpaint-pairs) and record [composite findings](visual_review/quality.md#review-a-composite).
 
 ## Forge Neo cleanup
