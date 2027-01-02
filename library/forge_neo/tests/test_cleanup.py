@@ -991,10 +991,20 @@ class Comparison(ForgeFixture):
             self.text("generate", early=True)
         self.assertFalse(self.posts)
 
+    def test_text_face_restoration_is_opt_in(self):
+        self.assertFalse(self.text()["request"]["restore_faces"])
+        self.server["face-restorers"] = [{"name": "demo-restorer"}]
+        self.data["face_restoration"] = "demo-restorer"
+        self.new_text_case("restored")
+        req = self.text()["request"]
+        self.assertTrue(req["restore_faces"])
+        self.assertEqual(req["override_settings"]["face_restoration_model"], "demo-restorer")
+
     def test_bad_text_cases_do_not_connect(self):
         for changes in (dict(strength=.4), dict(guide="guide.png"), dict(width=257),
                         dict(height=0), dict(width=2056), dict(width=True),
-                        dict(prompt="<LoRA:test:1>"), dict(init_images=[])):
+                        dict(prompt="<LoRA:test:1>"), dict(init_images=[]),
+                        dict(face_restoration=False), dict(face_restoration=" ")):
             (self.case / "input.json").write_text(json.dumps({**self.data, **changes}))
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.text()

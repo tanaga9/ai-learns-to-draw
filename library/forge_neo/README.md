@@ -169,6 +169,8 @@ Keep the local SHA-256 markers in `.early-txt2img/`. The client checks them befo
 
 ## Text-only comparisons
 
+To match a source that used face restoration, set `face_restoration` in the text case to the exact server name. It defaults to off. Keep the same setting across the series and verify the returned metadata.
+
 Use `--mode txt2img` without `--early` only for an agreed [comparison](../../WORKFLOW.md#optional-text-only-comparison). The same profile, sharing limits and review rules apply. Use a fresh case. Specify dimensions in pixels within the same limits as a guide. The client rejects a guide, mask or strength in this input. It sends no image and requests a single pass without high-resolution processing. A failed cleanup never selects this mode.
 
 ```json

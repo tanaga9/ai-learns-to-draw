@@ -152,15 +152,12 @@ def read_inputs(private, case, mode, seeds):
     if seeds is None:
         required.append("seed")
     if mode == "txt2img":
-        fields(data, required + ["width", "height"])
+        fields(data, required + ["width", "height"], ["face_restoration"])
         size = data["width"], data["height"]
         check(all(type(n) is int and 256 <= n <= 2048 and n % 8 == 0 for n in size),
               "Use dimensions divisible by eight from 256 through 2048")
         return data, size, None, {}
     fields(data, required + ["guide"], ["strength", "mask", "steps", "scheduler", "face_restoration"])
-    if "face_restoration" in data:
-        name = data["face_restoration"]
-        check(isinstance(name, str) and name.strip(), "Invalid face restorer")
     if "strength" in data:
         check(number(data["strength"]) and 0 < data["strength"] <= 1, "Invalid denoising strength")
     check(isinstance(data["guide"], str) and data["guide"], "Expected a guide path")
@@ -206,6 +203,9 @@ def run(private, action, case=None, route=0, *, base_model=None, mode="img2img",
               "An output already exists")
 
     data, size, raw, source = read_inputs(private, case, mode, seeds)
+    if "face_restoration" in data:
+        name = data["face_restoration"]
+        check(isinstance(name, str) and name.strip(), "Invalid face restorer")
     if "steps" in data or "scheduler" in data:
         cfg = {**cfg, **{k: data[k] for k in ("steps", "scheduler") if k in data}}
         validate_settings(cfg)
